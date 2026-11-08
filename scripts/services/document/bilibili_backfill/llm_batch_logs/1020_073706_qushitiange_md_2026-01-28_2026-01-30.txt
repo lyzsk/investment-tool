@@ -1,0 +1,18 @@
+exit=0 subtype=success cost=$2.2552564 errors=[]
+--- result ---
+MD_OK 2026-01-30
+MD_OK 2026-01-28
+
+Both days are written. I followed the 10-19 section format and used the batch rewrite path, so nothing was sent to `markSummarized`.
+
+- **What changed:** In both md files the `#### 趋势天哥` heading had no content under it, so there was nothing hand-added to keep and no 挂载注 video blocks. Each file got the full section: title line, the transcript copied word for word from the pack (I checked it matches the pack exactly), the ASR corrections, then 定调, 操作, 个股, 画面增量 and 规则沉淀. Each section has 0 `#####` headings. The md files only gained lines (+23 for 01-30, +24 for 01-28).
+- **Checks against the market database and that day's 电报:** the numbers he quotes mostly hold up. On 01-28 he said 300 ETF trading was "400多亿 / 300多亿" and 50 ETF "200多亿"; estimates give 510300 at 401.5亿 (the highest on record in the database), 510310 at 319.8亿 and 510050 at 214.9亿. These are estimates because the old daily data has no turnover field, so I used volume × close. On 01-30, his claim that 50/300 "全天没动手" fits: 510300 dropped to 78.7亿 and 510050 to 36.0亿.
+- **Where his numbers are off:** on 01-30 he said "七八十家" limit-down stocks; I estimate about 62. He said gold was down "将近10%"; it was actually about 7%. On 01-28 he said ASML's Q4 was "120亿美元", but that doesn't match the 132亿欧元 in the 电报; he may have mixed it up with the 120亿欧元 buyback (my guess).
+- **What happened next (after publication):** his 01-28 warning that the precious-metals run-up would end in a sharp drop came true within two trading days: 白银有色 hit limit-down three days running, -27.1%. His call that the market would "开始往上走" once the ETF selling stopped did not: the Shanghai index was still 1.7% lower by the last day before the holiday.
+- **Mismatched pack codes I didn't use:** 农产品(000061) is a single stock, but he meant the farming sector. 五菱的ETF(510980) is 上证指数ETF, not the 50 ETF he meant. 五菱300 is a subtitle typo for 50/300. 台积电 6241.TW is a misread; I used 2330.TW.
+- **Still unconfirmed:** "50300" being the 上证50/沪深300 ETFs is my reading, though the 01-28 audio ("50以及300") strongly supports it. Five other figures he gives can't be checked against the md or database: 碳酸锂 at 19万 a few days earlier, the 4400-stock intraday low, compute demand doubling every 7 months, the 80–90亿 ASML expectation, and northbound turnover. These are marked 不可证.
+
+The rule entries are all marked single-sample. Where they repeat existing rules (A5, A13, A17, A21, A12), I noted that the counts should be merged during distill. I created temporary query scripts and deleted them afterwards.
+
+BATCH_DONE
+--- stderr ---

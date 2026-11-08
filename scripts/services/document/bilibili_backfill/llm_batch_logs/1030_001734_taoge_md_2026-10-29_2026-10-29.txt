@@ -1,0 +1,16 @@
+exit=0 subtype=success cost=$0.8760279999999999 errors=[]
+--- result ---
+MD_OK 2026-10-29
+
+已完成 2026-10-29 桃哥复盘小节整节覆盖：
+
+- 以 `BV1DHxF6EEM6.pack.md` 为主原料，T2/T3 技术快照数字照抄。
+- 从同名视频元数据补齐标题、16:37 发布时间及 1 分 35 秒时长。
+- 旧小节为空，无人工补充或挂载注顺延块需要保留。
+- 国轩高科异常 B 点、中国电影“作主题”及此前持仓去留均明确标注待核，未作推断性断言。
+- 格式校验通过：小节内 `#####` 子标题数量为 0。
+- 历史回填分支，未调用 `markSummarized`。
+
+BATCH_DONE
+--- stderr ---
+[claude-code:unrecognized_model] {"model":"kimi-k3.1-pro[1m]","query_source":"sdk"}

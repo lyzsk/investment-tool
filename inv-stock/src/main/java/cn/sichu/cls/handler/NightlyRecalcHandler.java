@@ -15,7 +15,7 @@ import java.util.List;
 
 /**
  * 夜间重算(零 token): 交易日 T 的 tzzb 账本 23:10 全部出齐后, T+1 凌晨把导师指纹 / 强势股次日 / 事件本体 / 样例库 / 规则体检 / 电报统计 /
- * 下一交易日信号参数和盘前名单等按依赖顺序重算一遍(scripts/md/nightly_recalc.py)
+ * 下一交易日信号参数和盘前名单等按依赖顺序重算一遍(scripts/services/document/md/nightly_recalc.py)
  * <p/>
  * 主任务 04:00 + 兜底 05:00 / 06:00 / 07:00 用同一个 handler: 脚本按状态文件只重跑失败 / 没跑完的步骤, 全部成功过就秒退
  *
@@ -40,7 +40,7 @@ public class NightlyRecalcHandler implements JobHandler {
         String rootDir = projectConfig.getRootDir();
         List<String> cmd = new ArrayList<>(
             Arrays.asList(ProcessUtils.venvPython(rootDir), "-X", "utf8",
-                Paths.get(rootDir, "scripts", "md", "nightly_recalc.py").toString(), "--date", target.toString()));
+                Paths.get(rootDir, "scripts", "services", "document", "md", "nightly_recalc.py").toString(), "--date", target.toString()));
         ProcessBuilder pb = new ProcessBuilder(cmd);
         pb.directory(Paths.get(rootDir).toFile());
         String tail = ProcessUtils.runChecked(pb, TIMEOUT_MIN, "nightly_recalc.py");

@@ -1,0 +1,29 @@
+exit=0
+--- stdout ---
+All five days are done. Every day was a second pass (the first ran 2026-09-28), so I only checked what the rewritten md sections added. 7 rule notes in the earlier days cited later-dated facts; I removed those, and the cutoff now holds. Edits went only to the source files under `skills/taoge-skill/persona/`. A re-check 75 seconds after writing showed no concurrent overwrite, and I rebuilt `rules_index.md`.
+
+**Status changes (two):**
+- **C16** (news at a high position = cash-out point, not a buy) → now confirmed as of 10-24, partially. His 10/23 call "闻泰 opens lower tomorrow" did come true: it opened -0.46%. But that's a small move, and it then closed flat on a day when tech rallied. The first pass deferred this check for missing price data.
+- **B6** (影子股战法, shadow-stock play) → now partially confirmed. The new screen data shows he did hold 七匹狼: he bought it at the 10/16 open (~9.03) as a 沐曦 shadow stock, and it hit limit-up on 10/20 when 沐曦's IPO advanced. That's the first real trade under this rule. He put it down to "运气是有点好" (luck), so I filed it as a new 神操作 case and as a counterexample in profile §2.5.
+
+No new rules. The md "rule takeaways" for each day either duplicate existing rules or are inferences by whoever wrote the summary, not things he said.
+
+**Main corrections from the rewritten md and subtitles:**
+- 10/24: 合锻's intraday high was +3.5%, not +4.58% as first recorded. "达到正一" means price fell back to +1%, not rose to it. 和而泰 never traded below the previous close all day, so the price he was waiting for never existed.
+- 10/23: 群兴 opened slightly lower, not higher. Its regional tag is "广东(除深圳)", so his reason for holding ("it's a Shenzhen stock") was factually wrong. 闻泰's buy mark is ~40.2, not the 42.29 day high; I've left both readings open.
+- 10/22: the first pass said 闻泰's sell day "wasn't a spike-up day", but it spiked +4.27% in the morning. He was also quietly holding the equipment stock 太原重工 while saying he "should have bought equipment".
+- 10/21: "设了一个本" is actually "吃了一个板" — he bought 太原重工 at the open and it hit limit-up the same day, not a base position.
+
+**Things you may want to check:**
+- **Cutoff leaks I fixed:** in the 10/23 and 10/24 notes I'd compared against later dates (10/24, 2026-08-06, 2026-09-03, the 沐曦 attention record). I removed those and logged the fix in the 10-21 revision entry.
+- **Judgement call on C16:** I counted the next-day check as sample 2, following the earlier C14 precedent. It's really the same event, not an independent sample. The rule's existing later notes (10/28–11/07) already argue against it.
+- **Overlapping workflow:** `rules_index.md` already had uncommitted changes from earlier sessions before I rebuilt it.
+
+DISTILL_OK 2025-10-24
+DISTILL_OK 2025-10-23
+DISTILL_OK 2025-10-22
+DISTILL_OK 2025-10-21
+DISTILL_OK 2025-10-20
+BATCH_DONE
+
+--- stderr ---

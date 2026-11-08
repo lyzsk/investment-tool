@@ -1,0 +1,66 @@
+{
+ "source": "B-taoge",
+ "cash": 100000,
+ "positions": {},
+ "orders": [],
+ "trades": [],
+ "nav": [
+  {
+   "date": "2026-09-28",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0
+  },
+  {
+   "date": "2026-09-29",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0
+  },
+  {
+   "date": "2026-09-30",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0
+  }
+ ],
+ "chain": [
+  {
+   "at": "2026-10-10T18:36:02.779Z",
+   "why": "init 10万",
+   "prev": "GENESIS",
+   "hash": "591cc3d308c1fb0c"
+  },
+  {
+   "at": "2026-10-11T01:36:04.257Z",
+   "why": "EOD 2026-09-28 nav=100000",
+   "prev": "591cc3d308c1fb0c",
+   "hash": "ee9503b5380f0b45"
+  },
+  {
+   "at": "2026-10-11T05:26:46.609Z",
+   "why": "EOD 2026-09-29 nav=100000",
+   "prev": "ee9503b5380f0b45",
+   "hash": "7cd84b1d7604a117"
+  },
+  {
+   "at": "2026-10-11T11:56:55.457Z",
+   "why": "EOD 2026-09-30 nav=100000",
+   "prev": "7cd84b1d7604a117",
+   "hash": "fd43cc0226ed2b16"
+  }
+ ],
+ "lastHash": "fd43cc0226ed2b16"
+}

@@ -1,0 +1,26 @@
+exit=0
+--- stdout ---
+All 5 days are done. Each `#### 股市 - 桃哥复盘` section was fully rewritten to the 2026-10-09 five-bullet format. I waited 20 s after the last write and rechecked every file: no `#####` subheadings, exactly one section per file, the next heading (`#### 趋势天哥`) is intact, and the git diff touches only the 桃哥 section.
+
+MD_OK 2025-11-11
+MD_OK 2025-11-10
+MD_OK 2025-11-07
+MD_OK 2025-11-06
+MD_OK 2025-11-05
+BATCH_DONE
+
+**Cross-check against the old sections.** None of them had manual additions that the results files couldn't reproduce, so there was nothing to carry over. Each section ends with an HTML comment recording what changed:
+- **11-06:** the old section had the stock "惠州" as "maybe ST皇台 (unverified)". That's wrong. The ST皇台 footage is a replay of a 2022 video, and 惠州 is ST汇洲 (from the 11/05 voiceover plus 11/06's opening intraday chart).
+- **11-05:** the old section said 雅本 was "bought around 8 yuan, sold at a loss". Nothing in the results supports that, so I marked it unverified. The embedded old video is titled 算力股票⑨, not ③.
+- **11-11:** the old reading "平了七八个票 = closed out positions" is an over-reading of unclear speech. I marked it as unclear and noted alongside it that the purple-highlighted holdings list shrank from 8 to 5.
+- **11-05 to 11-11:** the old sections said "no holdings page / no buy-sell markers". The 10/11 vision rerun now has both, so I added the purple-highlighted holdings and buy-sell markers.
+
+**Things that need a decision or a check:**
+- **Holdings highlight vs sells:** on several days the voiceover and the buy-sell markers both show a sale (汉宇, 福石, 合富, 盈新, 合锻, 雅本, ST汇洲), but the stock is still purple-highlighted. I listed both readings (partial sale, or the highlight hadn't refreshed) and didn't pick one.
+- **Two Beijing Stock Exchange stocks have no snapshot:** 苏轴股份 and 鼎智科技 failed on all three sources (东财 returned nothing, 腾讯 was blocked by its firewall, 新浪 returned nothing). The sections say so.
+- **Unscaled prices:** 东财, 科陆 and 京泉华 had no on-screen price to scale against, so their snapshots are labelled "未经画面校准". 京泉华's code 002885 was taken from the name and is marked [?].
+- **Two places use other days' videos:** 11-07 cites 11/07 index figures from a chart in the 11/10 video, and 11-05 confirms ST太重 was locked limit-down using the daily price file. Neither is an outcome after that day.
+
+As instructed, I didn't call `markSummarized`. To compute the snapshots I added 21 daily price files to `downloads/quotes/daily/`. The working drafts and helper scripts are in the temp folder, not the repo.
+
+--- stderr ---

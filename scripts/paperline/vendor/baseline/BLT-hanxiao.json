@@ -1,0 +1,957 @@
+{
+ "source": "BLT-hanxiao",
+ "kind": "baseline",
+ "ledger": "hanxiao",
+ "name": "含笑96998",
+ "generated_at": "2026-10-23T19:48:36",
+ "since": "2026-10-08",
+ "until": "2026-10-23",
+ "note": "基线虚拟账户(统计模型/延续/常数出 L1·L2·L4 + fingerprint 池按打法挑票), 不进 books/、不进 matcher SOURCES; 开盘撮合保守口径见 mentor_model.py",
+ "layer_choice": {
+  "L1": "延续",
+  "L1_n": 0,
+  "L2": "延续",
+  "L2_n": 0,
+  "L4": "延续",
+  "L3": "常数",
+  "size": "常数"
+ },
+ "eval_used": "scripts\\tzzb\\model_out\\eval_2026-10-17.json",
+ "config": {
+  "initCash": 100000.0,
+  "feeRate": 0.00025,
+  "minFee": 5.0,
+  "stampTax": 0.0005
+ },
+ "cash": 104223.82,
+ "positions": {},
+ "orders": [
+  {
+   "date": "2026-10-08",
+   "side": "BUY",
+   "code": "002074",
+   "amount": 32666.67,
+   "why": "建仓对齐: 目标总仓 98%(账户从未持仓) | 打法 涨停回调(按打法) 池分 8.721",
+   "status": "filled",
+   "price": 29.742,
+   "qty": 1000
+  },
+  {
+   "date": "2026-10-08",
+   "side": "BUY",
+   "code": "300450",
+   "amount": 32666.67,
+   "why": "建仓对齐: 目标总仓 98%(账户从未持仓) | 打法 弱势震荡(按打法) 池分 5.507",
+   "status": "filled",
+   "price": 34.923,
+   "qty": 900
+  },
+  {
+   "date": "2026-10-08",
+   "side": "BUY",
+   "code": "300489",
+   "amount": 32666.67,
+   "why": "建仓对齐: 目标总仓 98%(账户从未持仓) | 打法 趋势跟随(按打法) 池分 7.982",
+   "status": "filled",
+   "price": 254.856,
+   "qty": 100
+  },
+  {
+   "date": "2026-10-09",
+   "side": "SELL",
+   "code": "002074",
+   "qty": 1000,
+   "why": "换股: 卖持有最久",
+   "status": "filled",
+   "price": 31.793
+  },
+  {
+   "date": "2026-10-09",
+   "side": "BUY",
+   "code": "002074",
+   "amount": 10433.33,
+   "why": "换股: 等额买入新票 | 打法 涨停回调(按打法) 池分 11.731",
+   "status": "filled",
+   "price": 30.069,
+   "qty": 300
+  },
+  {
+   "date": "2026-10-09",
+   "side": "BUY",
+   "code": "300207",
+   "amount": 10433.33,
+   "why": "换股: 等额买入新票 | 打法 趋势回踩(按打法) 池分 5.319",
+   "status": "filled",
+   "price": 20.443,
+   "qty": 500
+  },
+  {
+   "date": "2026-10-09",
+   "side": "BUY",
+   "code": "002487",
+   "amount": 10433.33,
+   "why": "换股: 等额买入新票 | 打法 趋势跟随(按打法) 池分 7.688",
+   "status": "filled",
+   "price": 44.489,
+   "qty": 200
+  },
+  {
+   "date": "2026-10-12",
+   "side": "SELL",
+   "code": "300450",
+   "qty": 900,
+   "why": "换股: 卖持有最久",
+   "status": "filled",
+   "price": 38.271
+  },
+  {
+   "date": "2026-10-12",
+   "side": "BUY",
+   "code": "600026",
+   "amount": 11019.0,
+   "why": "换股: 等额买入新票 | 打法 涨停回调(按打法) 池分 8.528",
+   "status": "filled",
+   "price": 21.599,
+   "qty": 500
+  },
+  {
+   "date": "2026-10-12",
+   "side": "BUY",
+   "code": "688099",
+   "amount": 11019.0,
+   "why": "换股: 等额买入新票 | 打法 趋势跟随(按打法) 池分 7.347",
+   "status": "reject",
+   "note": "资金不足一手"
+  },
+  {
+   "date": "2026-10-12",
+   "side": "BUY",
+   "code": "300413",
+   "amount": 11019.0,
+   "why": "换股: 等额买入新票 | 打法 首板次日(按打法) 池分 6.591",
+   "status": "filled",
+   "price": 22.609,
+   "qty": 400
+  },
+  {
+   "date": "2026-10-16",
+   "side": "SELL",
+   "code": "300489",
+   "qty": 100,
+   "why": "减仓: 目标总仓 0%(持有最久优先)",
+   "status": "filled",
+   "price": 269.627
+  },
+  {
+   "date": "2026-10-16",
+   "side": "SELL",
+   "code": "002074",
+   "qty": 300,
+   "why": "减仓: 目标总仓 0%(持有最久优先)",
+   "status": "filled",
+   "price": 28.058
+  },
+  {
+   "date": "2026-10-16",
+   "side": "SELL",
+   "code": "300207",
+   "qty": 500,
+   "why": "减仓: 目标总仓 0%(持有最久优先)",
+   "status": "filled",
+   "price": 18.691
+  },
+  {
+   "date": "2026-10-16",
+   "side": "SELL",
+   "code": "002487",
+   "qty": 200,
+   "why": "减仓: 目标总仓 0%(持有最久优先)",
+   "status": "filled",
+   "price": 37.24
+  },
+  {
+   "date": "2026-10-16",
+   "side": "SELL",
+   "code": "600026",
+   "qty": 500,
+   "why": "减仓: 目标总仓 0%(持有最久优先)",
+   "status": "filled",
+   "price": 20.732
+  },
+  {
+   "date": "2026-10-16",
+   "side": "SELL",
+   "code": "300413",
+   "qty": 400,
+   "why": "减仓: 目标总仓 0%(持有最久优先)",
+   "status": "filled",
+   "price": 25.633
+  }
+ ],
+ "trades": [
+  {
+   "id": "2026-10-08-BLT-hanxiao-001",
+   "side": "BUY",
+   "code": "002074",
+   "price": 29.742,
+   "qty": 1000,
+   "fee": 7.44,
+   "why": "建仓对齐: 目标总仓 98%(账户从未持仓) | 打法 涨停回调(按打法) 池分 8.721 | 导师典型买点日内位置 0.10"
+  },
+  {
+   "id": "2026-10-08-BLT-hanxiao-002",
+   "side": "BUY",
+   "code": "300450",
+   "price": 34.923,
+   "qty": 900,
+   "fee": 7.86,
+   "why": "建仓对齐: 目标总仓 98%(账户从未持仓) | 打法 弱势震荡(按打法) 池分 5.507 | 导师典型买点日内位置 0.10"
+  },
+  {
+   "id": "2026-10-08-BLT-hanxiao-003",
+   "side": "BUY",
+   "code": "300489",
+   "price": 254.856,
+   "qty": 100,
+   "fee": 6.37,
+   "why": "建仓对齐: 目标总仓 98%(账户从未持仓) | 打法 趋势跟随(按打法) 池分 7.982 | 导师典型买点日内位置 0.10"
+  },
+  {
+   "id": "2026-10-09-BLT-hanxiao-004",
+   "side": "SELL",
+   "code": "002074",
+   "price": 31.793,
+   "qty": 1000,
+   "fee": 23.84,
+   "why": "换股: 卖持有最久 | 导师典型卖点日内位置 0.90"
+  },
+  {
+   "id": "2026-10-09-BLT-hanxiao-005",
+   "side": "BUY",
+   "code": "002074",
+   "price": 30.069,
+   "qty": 300,
+   "fee": 5.0,
+   "why": "换股: 等额买入新票 | 打法 涨停回调(按打法) 池分 11.731 | 导师典型买点日内位置 0.10"
+  },
+  {
+   "id": "2026-10-09-BLT-hanxiao-006",
+   "side": "BUY",
+   "code": "300207",
+   "price": 20.443,
+   "qty": 500,
+   "fee": 5.0,
+   "why": "换股: 等额买入新票 | 打法 趋势回踩(按打法) 池分 5.319 | 导师典型买点日内位置 0.10"
+  },
+  {
+   "id": "2026-10-09-BLT-hanxiao-007",
+   "side": "BUY",
+   "code": "002487",
+   "price": 44.489,
+   "qty": 200,
+   "fee": 5.0,
+   "why": "换股: 等额买入新票 | 打法 趋势跟随(按打法) 池分 7.688 | 导师典型买点日内位置 0.10"
+  },
+  {
+   "id": "2026-10-12-BLT-hanxiao-008",
+   "side": "SELL",
+   "code": "300450",
+   "price": 38.271,
+   "qty": 900,
+   "fee": 25.83,
+   "why": "换股: 卖持有最久 | 导师典型卖点日内位置 0.90"
+  },
+  {
+   "id": "2026-10-12-BLT-hanxiao-009",
+   "side": "BUY",
+   "code": "600026",
+   "price": 21.599,
+   "qty": 500,
+   "fee": 5.0,
+   "why": "换股: 等额买入新票 | 打法 涨停回调(按打法) 池分 8.528 | 导师典型买点日内位置 0.10"
+  },
+  {
+   "id": "2026-10-12-BLT-hanxiao-010",
+   "side": "BUY",
+   "code": "300413",
+   "price": 22.609,
+   "qty": 400,
+   "fee": 5.0,
+   "why": "换股: 等额买入新票 | 打法 首板次日(按打法) 池分 6.591 | 导师典型买点日内位置 0.10"
+  },
+  {
+   "id": "2026-10-16-BLT-hanxiao-011",
+   "side": "SELL",
+   "code": "300489",
+   "price": 269.627,
+   "qty": 100,
+   "fee": 20.22,
+   "why": "减仓: 目标总仓 0%(持有最久优先) | 导师典型卖点日内位置 0.90"
+  },
+  {
+   "id": "2026-10-16-BLT-hanxiao-012",
+   "side": "SELL",
+   "code": "002074",
+   "price": 28.058,
+   "qty": 300,
+   "fee": 9.21,
+   "why": "减仓: 目标总仓 0%(持有最久优先) | 导师典型卖点日内位置 0.90"
+  },
+  {
+   "id": "2026-10-16-BLT-hanxiao-013",
+   "side": "SELL",
+   "code": "300207",
+   "price": 18.691,
+   "qty": 500,
+   "fee": 9.67,
+   "why": "减仓: 目标总仓 0%(持有最久优先) | 导师典型卖点日内位置 0.90"
+  },
+  {
+   "id": "2026-10-16-BLT-hanxiao-014",
+   "side": "SELL",
+   "code": "002487",
+   "price": 37.24,
+   "qty": 200,
+   "fee": 8.72,
+   "why": "减仓: 目标总仓 0%(持有最久优先) | 导师典型卖点日内位置 0.90"
+  },
+  {
+   "id": "2026-10-16-BLT-hanxiao-015",
+   "side": "SELL",
+   "code": "600026",
+   "price": 20.732,
+   "qty": 500,
+   "fee": 10.18,
+   "why": "减仓: 目标总仓 0%(持有最久优先) | 导师典型卖点日内位置 0.90"
+  },
+  {
+   "id": "2026-10-16-BLT-hanxiao-016",
+   "side": "SELL",
+   "code": "300413",
+   "price": 25.633,
+   "qty": 400,
+   "fee": 10.13,
+   "why": "减仓: 目标总仓 0%(持有最久优先) | 导师典型卖点日内位置 0.90"
+  }
+ ],
+ "nav": [
+  {
+   "date": "2026-10-08",
+   "cash": 13320.04,
+   "mv": 91431.0,
+   "nav": 104751.04,
+   "filled": 3,
+   "orders": 3
+  },
+  {
+   "date": "2026-10-09",
+   "cash": 16934.19,
+   "mv": 89142.0,
+   "nav": 106076.19,
+   "filled": 4,
+   "orders": 4
+  },
+  {
+   "date": "2026-10-12",
+   "cash": 31499.16,
+   "mv": 75482.0,
+   "nav": 106981.16,
+   "filled": 3,
+   "orders": 4
+  },
+  {
+   "date": "2026-10-13",
+   "cash": 31499.16,
+   "mv": 77914.0,
+   "nav": 109413.16,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-14",
+   "cash": 31499.16,
+   "mv": 76208.0,
+   "nav": 107707.16,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-15",
+   "cash": 31499.16,
+   "mv": 70991.0,
+   "nav": 102490.16,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-16",
+   "cash": 104223.82,
+   "mv": 0.0,
+   "nav": 104223.82,
+   "filled": 6,
+   "orders": 6
+  },
+  {
+   "date": "2026-10-19",
+   "cash": 104223.82,
+   "mv": 0.0,
+   "nav": 104223.82,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-20",
+   "cash": 104223.82,
+   "mv": 0.0,
+   "nav": 104223.82,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-21",
+   "cash": 104223.82,
+   "mv": 0.0,
+   "nav": 104223.82,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-22",
+   "cash": 104223.82,
+   "mv": 0.0,
+   "nav": 104223.82,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-23",
+   "cash": 104223.82,
+   "mv": 0.0,
+   "nav": 104223.82,
+   "filled": 0,
+   "orders": 0
+  }
+ ],
+ "daily": [
+  {
+   "date": "2026-10-08",
+   "orders": [
+    {
+     "side": "BUY",
+     "code": "002074",
+     "name": "国轩高科",
+     "play": "涨停回调",
+     "how": "按打法",
+     "filled": true,
+     "price": 29.742,
+     "qty": 1000
+    },
+    {
+     "side": "BUY",
+     "code": "300450",
+     "name": "先导智能",
+     "play": "弱势震荡",
+     "how": "按打法",
+     "filled": true,
+     "price": 34.923,
+     "qty": 900
+    },
+    {
+     "side": "BUY",
+     "code": "300489",
+     "name": "光智科技",
+     "play": "趋势跟随",
+     "how": "按打法",
+     "filled": true,
+     "price": 254.856,
+     "qty": 100
+    }
+   ],
+   "stale": 0,
+   "state_day": "2026-09-30",
+   "p_trade": 0.645,
+   "p_dir_given_trade": [
+    0.179,
+    0.776,
+    0.045
+   ],
+   "decision": {
+    "trade": true,
+    "dir": 1,
+    "tp_hat": 0.996,
+    "tp_target_cap": 0.98,
+    "tp_final": 1.068883992504597,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.07288399250459708,
+    "red_step": 0.072468330557243,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.0,
+   "sizing": {
+    "single_size": 0.018,
+    "k": 3,
+    "top_play": "涨停回调"
+   }
+  },
+  {
+   "date": "2026-10-09",
+   "orders": [
+    {
+     "side": "SELL",
+     "code": "002074",
+     "filled": true,
+     "why": "换股: 卖持有最久",
+     "price": 31.793,
+     "qty": 1000
+    },
+    {
+     "side": "BUY",
+     "code": "002074",
+     "name": "国轩高科",
+     "play": "涨停回调",
+     "how": "按打法",
+     "filled": true,
+     "price": 30.069,
+     "qty": 300
+    },
+    {
+     "side": "BUY",
+     "code": "300207",
+     "name": "欣旺达",
+     "play": "趋势回踩",
+     "how": "按打法",
+     "filled": true,
+     "price": 20.443,
+     "qty": 500
+    },
+    {
+     "side": "BUY",
+     "code": "002487",
+     "name": "大金重工",
+     "play": "趋势跟随",
+     "how": "按打法",
+     "filled": true,
+     "price": 44.489,
+     "qty": 200
+    }
+   ],
+   "stale": 0,
+   "state_day": "2026-10-08",
+   "p_trade": 0.626,
+   "p_dir_given_trade": [
+    0.101,
+    0.868,
+    0.032
+   ],
+   "decision": {
+    "trade": true,
+    "dir": 0,
+    "tp_hat": 0.9956999999999999,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9956999999999999,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.07288399250459708,
+    "red_step": 0.072468330557243,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.873,
+   "sizing": {
+    "single_size": 0.018,
+    "k": 3,
+    "top_play": "涨停回调"
+   }
+  },
+  {
+   "date": "2026-10-12",
+   "orders": [
+    {
+     "side": "SELL",
+     "code": "300450",
+     "filled": true,
+     "why": "换股: 卖持有最久",
+     "price": 38.271,
+     "qty": 900
+    },
+    {
+     "side": "BUY",
+     "code": "600026",
+     "name": "中远海能",
+     "play": "涨停回调",
+     "how": "按打法",
+     "filled": true,
+     "price": 21.599,
+     "qty": 500
+    },
+    {
+     "side": "BUY",
+     "code": "688099",
+     "name": "晶晨股份",
+     "play": "趋势跟随",
+     "how": "按打法",
+     "filled": false,
+     "note": "资金不足一手"
+    },
+    {
+     "side": "BUY",
+     "code": "300413",
+     "name": "芒果超媒",
+     "play": "首板次日",
+     "how": "按打法",
+     "filled": true,
+     "price": 22.609,
+     "qty": 400
+    }
+   ],
+   "stale": 0,
+   "state_day": "2026-10-09",
+   "p_trade": 0.658,
+   "p_dir_given_trade": [
+    0.098,
+    0.88,
+    0.022
+   ],
+   "decision": {
+    "trade": true,
+    "dir": 0,
+    "tp_hat": 0.9959,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9959,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.07288399250459708,
+    "red_step": 0.072468330557243,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.84,
+   "sizing": {
+    "single_size": 0.018,
+    "k": 3,
+    "top_play": "涨停回调"
+   }
+  },
+  {
+   "date": "2026-10-13",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-12",
+   "p_trade": 0.328,
+   "p_dir_given_trade": [
+    0.114,
+    0.847,
+    0.04
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.9957,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9957,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.07288399250459708,
+    "red_step": 0.072468330557243,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.706
+  },
+  {
+   "date": "2026-10-14",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-13",
+   "p_trade": 0.324,
+   "p_dir_given_trade": [
+    0.122,
+    0.835,
+    0.042
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.9958,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9958,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.07288399250459708,
+    "red_step": 0.072468330557243,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.712
+  },
+  {
+   "date": "2026-10-15",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-14",
+   "p_trade": 0.258,
+   "p_dir_given_trade": [
+    0.109,
+    0.846,
+    0.044
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.9978,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9978,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.07288399250459708,
+    "red_step": 0.072468330557243,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.708
+  },
+  {
+   "date": "2026-10-16",
+   "orders": [
+    {
+     "side": "SELL",
+     "code": "300489",
+     "filled": true,
+     "why": "减仓: 目标总仓 0%(持有最久优先)",
+     "price": 269.627,
+     "qty": 100
+    },
+    {
+     "side": "SELL",
+     "code": "002074",
+     "filled": true,
+     "why": "减仓: 目标总仓 0%(持有最久优先)",
+     "price": 28.058,
+     "qty": 300
+    },
+    {
+     "side": "SELL",
+     "code": "300207",
+     "filled": true,
+     "why": "减仓: 目标总仓 0%(持有最久优先)",
+     "price": 18.691,
+     "qty": 500
+    },
+    {
+     "side": "SELL",
+     "code": "002487",
+     "filled": true,
+     "why": "减仓: 目标总仓 0%(持有最久优先)",
+     "price": 37.24,
+     "qty": 200
+    },
+    {
+     "side": "SELL",
+     "code": "600026",
+     "filled": true,
+     "why": "减仓: 目标总仓 0%(持有最久优先)",
+     "price": 20.732,
+     "qty": 500
+    },
+    {
+     "side": "SELL",
+     "code": "300413",
+     "filled": true,
+     "why": "减仓: 目标总仓 0%(持有最久优先)",
+     "price": 25.633,
+     "qty": 400
+    }
+   ],
+   "stale": 0,
+   "state_day": "2026-10-15",
+   "p_trade": 0.735,
+   "p_dir_given_trade": [
+    0.008,
+    0.0,
+    0.992
+   ],
+   "decision": {
+    "trade": true,
+    "dir": -1,
+    "tp_hat": 0.0,
+    "tp_target_cap": 0.0,
+    "tp_final": 0.0,
+    "tp_final_cap": 0.0,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.07288399250459708,
+    "red_step": 0.07255419806399743,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.693
+  },
+  {
+   "date": "2026-10-19",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-16",
+   "p_trade": 0.389,
+   "p_dir_given_trade": [
+    0.023,
+    0.0,
+    0.977
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.0,
+    "tp_target_cap": 0.0,
+    "tp_final": 0.0,
+    "tp_final_cap": 0.0,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.07288399250459708,
+    "red_step": 0.07255419806399743,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.0
+  },
+  {
+   "date": "2026-10-20",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-19",
+   "p_trade": 0.427,
+   "p_dir_given_trade": [
+    0.027,
+    0.106,
+    0.867
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.0,
+    "tp_target_cap": 0.0,
+    "tp_final": 0.0,
+    "tp_final_cap": 0.0,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.07288399250459708,
+    "red_step": 0.07255419806399743,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.0
+  },
+  {
+   "date": "2026-10-21",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-20",
+   "p_trade": 0.39,
+   "p_dir_given_trade": [
+    0.026,
+    0.239,
+    0.735
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.0,
+    "tp_target_cap": 0.0,
+    "tp_final": 0.0,
+    "tp_final_cap": 0.0,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.07288399250459708,
+    "red_step": 0.07255419806399743,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.0
+  },
+  {
+   "date": "2026-10-22",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-21",
+   "p_trade": 0.373,
+   "p_dir_given_trade": [
+    0.023,
+    0.521,
+    0.456
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.0,
+    "tp_target_cap": 0.0,
+    "tp_final": 0.0,
+    "tp_final_cap": 0.0,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.07288399250459708,
+    "red_step": 0.07255419806399743,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.0
+  },
+  {
+   "date": "2026-10-23",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-22",
+   "p_trade": 0.291,
+   "p_dir_given_trade": [
+    0.082,
+    0.293,
+    0.624
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.0,
+    "tp_target_cap": 0.0,
+    "tp_final": 0.0,
+    "tp_final_cap": 0.0,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.07288399250459708,
+    "red_step": 0.07255419806399743,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.0
+  }
+ ]
+}

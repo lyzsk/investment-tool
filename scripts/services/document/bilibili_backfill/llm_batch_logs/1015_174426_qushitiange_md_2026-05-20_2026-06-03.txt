@@ -1,0 +1,48 @@
+exit=0 subtype=success cost=$6.267356 errors=[]
+--- result ---
+MD_OK 2026-06-03
+MD_OK 2026-05-28
+MD_OK 2026-05-26
+MD_OK 2026-05-25
+MD_OK 2026-05-20
+
+All five `#### 趋势天哥` sections are written. I re-checked all five files after a short wait: each section still has its content and none contains a `#####` heading. The md files kept their CRLF line endings. I did not call `markSummarized`.
+
+**How each day was done**
+- I wrote each section from that day's `pack.md`, using the format of the 10/14 section. The quote blocks only merge adjacent pack paragraphs. A script confirmed every quoted character comes from pack section ②.
+- All five old sections were empty, so there was no manual content and no carried-over video blocks to keep. Each section just replaced the empty one.
+- Rule counts are as of each video's date. Every day is earlier than 06-04, the earliest section already written, so every rule is marked (样本1, 待验证).
+
+**Pack errors I found and did not use** (each one is noted in the section)
+- **Wrong code matches:**
+  - 06-03: 迈威尔科技 → 002659, which is 凯文教育. The real stock is US-listed MRVL.
+  - 05-25: 上证指数 snapshot is 平安银行's 000001 data (closes at 10.071). 长鑫存储 → 002678, which is 珠江钢琴.
+  - 05-20: 长鑫存储 → 002645, which is 华宏科技.
+  - 05-26: the T3 entry 机器人 → 300024 is a sector word wrongly matched to a stock.
+  - 05-26: I dropped the code the pack gives 宇树科技, because it comes from today's security master and the company had not listed on 5/26.
+- **Bad readings from the vision model:** several price, change and "position" values appear nowhere in the same frame's on-screen text (OCR). Examples:
+  - 06-03: 迈威尔 at 14.70 and 15.69.
+  - 05-26: XD兆易创 "position" at 330.2. That figure is its turnover (亿).
+  - 05-20: NVIDIA shown as a position under code 002470.
+  - Some readings were axis ticks or the leading-index value taken as a price or opening price.
+- **Transcript-correction layer mistakes:**
+  - 05-28: 树子 → 数字. The on-screen subtitle says 树脂.
+  - 05-26: 净率 → 劲旅. The subtitle says 净利润.
+  - 05-20: 伟达 → 纬达, so 英伟达 became 英纬达.
+
+  The quotes keep the transcript text as-is; the corrections appear only in the bullet points.
+
+**Things marked [?] that I couldn't settle**
+- 05-26: He says 宇树's profit "下滑的比较少" (fell only a little). The prospectus on screen shows net profit down 47.69%.
+- 05-28: "600 家个股下跌" looks like it's missing a leading digit. The 5/27 close summary says nearly 4,500 stocks fell.
+- 05-20: He says domestic equipment has made breakthroughs in deposition (沉积). His own on-screen table puts CVD/ALD domestic share at only 5%–10%.
+
+Index closes and highs/lows were checked against the repo's daily bars and the 加红电报 close summaries.
+
+MD_OK 2026-06-03
+MD_OK 2026-05-28
+MD_OK 2026-05-26
+MD_OK 2026-05-25
+MD_OK 2026-05-20
+BATCH_DONE
+--- stderr ---

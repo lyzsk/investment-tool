@@ -30,14 +30,14 @@ public class CheckMarkdownHandler implements JobHandler {
         String rootDir = projectConfig.getRootDir();
         List<String> cmd = new ArrayList<>(
             Arrays.asList(ProcessUtils.venvPython(rootDir), "-X", "utf8",
-                Paths.get(rootDir, "scripts", "md", "check_md_daily.py").toString()));
+                Paths.get(rootDir, "scripts", "services", "document", "md", "check_md_daily.py").toString()));
         if (StringUtils.isNotEmpty(params)) {
             cmd.addAll(Arrays.asList(params.trim().split("\\s+")));
         }
         ProcessBuilder pb = new ProcessBuilder(cmd);
         pb.directory(Paths.get(rootDir).toFile());
         String tail = ProcessUtils.runChecked(pb, TIMEOUT_MIN, "check_md_daily.py");
-        /* 只回末行 JSON 摘要(各步 完成/未就绪/跳过), 完整过程在 scripts/md/logs/check_md_<日期>.log */
+        /* 只回末行 JSON 摘要(各步 完成/未就绪/跳过), 完整过程在 scripts/services/document/md/logs/check_md_<日期>.log */
         String[] lines = tail.trim().split("\n");
         String last = lines[lines.length - 1].trim();
         return last.startsWith("JSON:") ? last.substring(5) : last;

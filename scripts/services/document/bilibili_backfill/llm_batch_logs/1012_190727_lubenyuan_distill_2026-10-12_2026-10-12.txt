@@ -1,0 +1,48 @@
+exit=0 subtype=success cost=$1.6332854 errors=[]
+--- result ---
+DISTILL_OK 2026-10-12
+BATCH_DONE
+
+DISTILL_OK 2026-10-12
+
+I finished the distill for 2026-10-12 and all four persona files were updated. The edits were still in place when I re-checked them 20 seconds after writing. The source video (BV1A7pj6LEzY) really was published 2026-10-12 08:08 Beijing time, so it isn't one of the misfiled old videos.
+
+**Verification step:** none of the unverified rules L9–L24 had anything that came due on 10/12, so no rule was confirmed or falsified. One observation went under L1 (the volume rule): total market turnover was 1.54 trillion yuan that day, still under his 2.2 trillion line for opening new tech positions.
+
+**rules.md**
+- **New rule L24** (unverified, 3 samples): he limits speculative trades and keeps his core holdings in the sectors he's most confident about. Evidence:
+  - 9/18: on his 爱丽 speculation, "这种习惯并不好"
+  - 10/8: "投机积极性不高"
+  - 10/12: "投机票我本人是不能多做的,纪律性的问题"
+- **New evidence added to existing rules:**
+  - L1: he repeated the 2.2 trillion rule for a second time.
+  - L8: he quoted the 10/8 video title as his current view.
+  - L19: he sold 国瓷 in the 70s and bought it back in the 50s.
+- I also corrected L19's sample count to 10+. The 8/18 backfill had recorded +1 in the change log but never updated the count in the rule text.
+
+**profile.md**
+- How he splits his two accounts: the main account (实盘号) holds AI 漫剧 and no AI hardware stocks. The other account (打野号) used its pharma profits to buy tech in September and is now trapped in it.
+- AI 漫剧: he says he's firmly bullish. That day the short-drama sector had the most limit-up stocks, so his "keep holding if it stays strong" scenario applied.
+- Two one-sample frameworks:
+  - Spotting sentiment lows (冰点识别).
+  - Not betting on a rebound in a sector facing possible EU sanctions. Counter-example: wind power did rebound on 10/12, with 天顺 and 通达 hitting limit-up. I recorded that as an observation, not a falsification, because his advice was "don't jump in right away," not a bearish call.
+- Also added: his remark that people should treat finance bloggers like a book to flip through, his 40th giveaway, and the fact that this video showed no trade records at all.
+
+**cases.md:** one new case. He used pharma profits to buy tech (storage / optical fiber / MLCC) betting that trading volume would pick up, then got trapped. He is now trading in and out of those positions (做T) instead of adding to them.
+
+**language.md:** 13 new speech-to-text corrections. 档野号 = 打野号, which clears the "name to be checked" note in the md section. 40抽 also clears up the earlier "抽奖车39次" puzzle (it meant "抽奖了"). Four new catchphrases.
+
+**Uncertain points:**
+- In "掏别人的屁股" I read it as buying the shares others are trapped in. That's an extension of his "抄自己屁股" usage, not something he spelled out.
+- I don't know when the 国瓷 trade happened.
+- "老朋友" is probably 中文在线, but he didn't name it.
+- 高争民爆 stayed on screen 32.6s but he never mentioned it; it may or may not be one of his speculative trades.
+
+**Follow-ups:**
+- He referred to a "上上个视频," so at least one video between 10/8 and 10/12 isn't in the library.
+- `rules_index.md` wasn't regenerated (the workflow doesn't call for it), so L24 won't be visible to the A-lubenyuan chain until it is.
+- The 10-12 md section still says "档野号（名称待核）". I left it unchanged because this run only writes persona files.
+
+DISTILL_OK 2026-10-12
+BATCH_DONE
+--- stderr ---

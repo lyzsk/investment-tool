@@ -1,0 +1,21 @@
+exit=0 subtype=success cost=$2.3755234000000005 errors=[]
+--- result ---
+MD_OK 2026-04-03
+BATCH_DONE
+
+I rewrote the whole `#### 股市 - 桃哥复盘` section in `md/2026S2/2026-04-03.md` from the BV1gb9KBKEDp material, following the latest format (the 10-21 section). The format check passed: there are 0 `#####` headings in the section. Following your rules, I did not curl markSummarized, and the rest of the md file is unchanged.
+
+- **Source material**: the txt, vision.json and pack.md were all present. I copied the header line and transcript blocks from the pack unchanged. ASR errors are noted in a separate paragraph, corrected against the on-screen subtitle OCR (e.g. 斯特 = ST司特, 吉尔 = *ST集友, 零矿 = 磷矿, 王主贝德 = 顽主杯).
+- **Old section**: it was only an older ASR version of the transcript, with no manual additions or corrections, so nothing needed carrying over. Its reading "亏一个点多一点" (lost a bit over 1%) is cited in the ASR note as supporting evidence. There was no 挂载注 block.
+- **One bad snapshot dropped**: the pack's T2 snapshot labelled 上证指数 (000001) shows a close of 10.511, which is the price level of a single stock, not the index. The code most likely resolved to the wrong security, so I left it out and noted why. This is probably a bug in `build_pack.py`'s code handling, and other dates may have the same problem.
+- **Unresolved conflicts, both sides recorded (待核)**:
+  - 博汇股份: the screen shows -11.80%, but the md's limit-up table lists +19.99%.
+  - 同花顺热股: he said it pulled back about 40 points, but the screen works out to about -32.5%.
+  - 顽主杯 weekly figures: the OCR columns are scrambled, so the daily values can't be matched to dates.
+  - The chip position: there's no screen evidence of a 做T trade or of which instrument holds it.
+- **Information cutoff**: the section uses nothing after the 04-03 close. The one exception is the background for 华电辽能 and 大胜达, which I took from the 04-07 section. It describes what he said on 04-01, so it is still before 04-03.
+- **Data gaps**: there is no minute-level data for 04-03, so intraday prices come from the crosshair readings on screen.
+
+MD_OK 2026-04-03
+BATCH_DONE
+--- stderr ---

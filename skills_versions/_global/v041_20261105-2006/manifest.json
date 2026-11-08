@@ -1,0 +1,64 @@
+{
+ "skill": "_global",
+ "unit": "global",
+ "version": {
+  "v": 41,
+  "id": "v041_20261105-2006",
+  "ts": "2026-11-05T20:06:50",
+  "effective_from": "2026-11-05T20:06:04",
+  "unit": "global",
+  "version_hash": "f86945f50efdabada9851b0b818272676081ec66ab62c15c29045fc0ac419a35",
+  "cat_hash": {
+   "全局": "f86945f50efdabada9851b0b818272676081ec66ab62c15c29045fc0ac419a35"
+  },
+  "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "parent": "v040_20261102-1931",
+  "changed": {
+   "added": [],
+   "modified": [
+    "scripts/chain/run_chain.py"
+   ],
+   "removed": []
+  },
+  "changed_by_cat": {
+   "全局": [
+    "scripts/chain/run_chain.py"
+   ]
+  },
+  "data_changed": [],
+  "lines": {
+   "added": 2,
+   "removed": 1
+  },
+  "bytes_weight": 456160,
+  "why": "check-md 2026-11-05 20:06",
+  "code": null
+ },
+ "files": {
+  "scripts/dfcf/paper/params.yaml": {
+   "sha256": "8aa4869152ad179c30491f758a3d4d064f654341c5f32c67849480059173f1b0",
+   "bytes": 11680,
+   "lines": 166,
+   "mtime": "2026-10-20T23:10:29",
+   "cls": "全局",
+   "bulk": false
+  },
+  "scripts/claude_profile/chain_flags.txt": {
+   "sha256": "314531434db644a88383951f60a63a97940c72b3cc7ce047e61c393cf782c0ec",
+   "bytes": 30100,
+   "lines": 215,
+   "mtime": "2026-11-02T12:38:27",
+   "cls": "全局",
+   "bulk": false
+  },
+  "scripts/chain/run_chain.py": {
+   "sha256": "fdf70a01c2dcce9a59a3f28ed9afb6c4a7567b19bf87d013177440dc124a5a1e",
+   "bytes": 414380,
+   "lines": 6064,
+   "mtime": "2026-11-05T20:06:04",
+   "cls": "全局",
+   "bulk": false
+  }
+ },
+ "code": null
+}

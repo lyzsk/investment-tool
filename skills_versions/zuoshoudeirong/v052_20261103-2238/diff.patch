@@ -1,0 +1,20 @@
+--- v051_20261103-2107/persona/fingerprint.md
++++ v052_20261103-2238/persona/fingerprint.md
+@@ -1,5 +1,5 @@
+ # 做手德融(zuoshoudeirong) 交易指纹·机械层
+ 
+-> 生成: 2026-11-03T20:45:28 | 脚本: scripts/tzzb/mentor_fingerprint.py(零 token, 只读) | as-of: 全量
++> 生成: 2026-11-03T22:05:06 | 脚本: scripts/tzzb/mentor_fingerprint.py(零 token, 只读) | as-of: 全量
+ > 数据窗口: 2026-04-10 ~ 2026-10-30 | 成交腿 195 | 买入事件(日×票) 92, 其中新开仓 78 | 卖出事件 92
+ > 行情面板: 2025-06-03 ~ 2026-11-03(行情库 kline_day, 不复权价+交易所昨收) | 新开仓中有行情的占 99%
+--- v051_20261103-2107/persona/profile_index.md
++++ v052_20261103-2238/persona/profile_index.md
+@@ -1,6 +1,6 @@
+-# profile_index.md — zuoshoudeirong 导师画像目录(链改造 F; 生成于 2026-11-03 21:00)
++# profile_index.md — zuoshoudeirong 导师画像目录(链改造 F; 生成于 2026-11-03 22:02)
+ > 源: skills/zuoshoudeirong-skill/persona/profile.md sha12=627be9439eb3 · 150 行 · 22.6KB · 19 节(超长节按行切片≤6KB)
+ > 用途: 链驱动器开 `CHAIN_PROFILE_INDEX=1` 时, 按当前步把「适用步骤」含本步的节原文机械拼进 prompt(按 节+sha8 在当前 profile.md 重新定位, 改过的节跳过+告警); 其余节模型按行号补读。默认关闭=不读本文件。
+-> 标注来源: claude -p 标注 1/19 节($0.29, 50s); 节划分/行号/KB/sha8=机械。重跑: `scripts/venv/Scripts/python.exe -X utf8 scripts/md/gen_profile_index.py --skill zuoshoudeirong`(未变节复用标注)
++> 标注来源: 复用旧标注, 原标注=claude -p 标注 1/19 节($0.29, 50s); 节划分/行号/KB/sha8=机械。重跑: `scripts/venv/Scripts/python.exe -X utf8 scripts/md/gen_profile_index.py --skill zuoshoudeirong`(未变节复用标注)
+ > 各步注入量(全部适用节原文合计, 驱动器另有单步上限): 02 2.6KB / 03 5.8KB / 04 10.0KB / 05 8.0KB / 06 11.6KB
+ 

@@ -1,0 +1,23 @@
+exit=0 subtype=success cost=$0.6442789999999999 errors=[]
+--- result ---
+DISTILL_OK 2026-10-18
+
+**2026-10-18 (non-trading-day video, carried forward to the 10/19 pre-market section)**
+
+- **What the material is:** BV1f7m6YzEiY《给新手的科普（一）》 is a P/E tutorial originally published 2024-11-10 and re-uploaded on 10/18. It has no market calls, holdings, trades or stock names. It matches the 2024-11 "免费教学" beginner series already noted in profile.md.
+- **Checking pending rules:** none of the `[待验证]` rules L9–L25 apply, so I made no changes to rule status or "last verified" dates. Nothing was changed in `rules.md` or `cases.md`.
+- **`profile.md`:**
+  - Under 数据底座, I added a note that this video is a re-uploaded 2024 video and doesn't count toward the video or day totals. This follows how the misdated 2024 video BV1riBBYjEit was handled.
+  - At the end of 形势判断, I added his view on valuation, marked as one sample: P/E is only a reference ("不要把它当作神", "A股只看资金量"), and fast profit growth brings the P/E down over time. I marked it as background from 2024, not a 2026 trading rule, and didn't attach it to the decision chain. It points the same way as his 6/01 and 8/25 quotes.
+  - Added one line to the revision log.
+- **`language.md`:**
+  - Added 3 new catchphrases.
+  - Added 7 speech-to-text corrections (e.g. 适应率→市盈率, 负值/固执指标→估值指标, 买路→买入). Each is dated to the original 2024-11-10 video; "它那么强" is marked uncertain.
+  - Added one line to the revision log.
+- **Judgment call:** the md's two candidate rules went into the profile, not `rules.md` as a new L26. `rules.md` feeds the A-lubenyuan decision chain, and a 2024 beginner tutorial shouldn't drive 2026 trades.
+
+The working tree already had unrelated changes in `case_log/` and the two index files before this session; I left them alone.
+
+DISTILL_OK 2026-10-18
+BATCH_DONE
+--- stderr ---

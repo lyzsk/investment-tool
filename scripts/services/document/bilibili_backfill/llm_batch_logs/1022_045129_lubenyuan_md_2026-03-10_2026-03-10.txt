@@ -1,0 +1,31 @@
+exit=0 subtype=success cost=$1.312397 errors=[]
+--- result ---
+MD_OK 2026-03-10
+
+**Summary (1 day, 1 succeeded, 0 failed)**
+
+- **2026-03-10**: The video BV1woPdz4Evs was published at 09:57, so it falls in the 09:15–11:30 slot. Following the routing table, I created a new `## 早盘` section in `md/2026S1/2026-03-10.md` (inserted before `## 午评`) and added `### bilibili` and `#### 卢本圆复盘` under it. The format follows the anchor (the 10/21 section): header line, transcript quote block, ASR corrections, five bullets, and a closing HTML comment.
+- **Cross-check against the old section**: This day had no `## 早盘` or `#### 卢本圆复盘` section before, and no carried-over block with a 挂载注, so there was no manual addition to keep.
+- **Transcript**: All 8 paragraphs from the material pack are copied in word for word, and I checked each one is present in the md.
+- **Places where I didn't use the pack as-is**:
+  - All the T2 snapshots in the pack are discarded and their numbers were not used:
+    - "卢本圆(300692)" is the watermark, which the VLM read as a stock name.
+    - "SN(600549)" is a wrong code (600549 is 厦门钨业).
+    - The other three have no code.
+  - I identified the tickers from the OCR subtitles and slides, then checked them against the 3/9–3/11 daily K-lines:
+    - 长山 = 常山北明 (000158). His cost basis is 20.36; he cut the position from almost 20% to 10%.
+    - SN = 顺钠股份 (000533), with 韶能股份 kept as a possible alternative marked [?].
+    - YNKG = 豫能控股 (001896).
+  - The 8 stocks in his 持仓股 watchlist group on screen: all prices match the previous close in the daily data. 中青旅 and 特发信息 are marked [推断] (inferred).
+  - I changed the duration from the pack's "3.5 分钟" to "3 分 29 秒" to match the anchor format (209 seconds, checked in the downloads json).
+- **Not done (as instructed)**: no curl to markSummarized, and I did not run `sync_skills`, since no skill files changed.
+
+**Things I'm not sure about**:
+- SN is most likely 顺钠: the ASR heard "顺", it was on a 4-day limit-up streak, and the 3/11 video names 顺钠 as a power-sector benchmark. But 韶能 also hit limit-up on 3/9, so I can't rule it out completely.
+- I can't confirm that the "cs减仓 09:42" marker on the 常山 intraday chart is when he actually reduced the position.
+- I don't know what his "短线目标" (short-term target) is measured against.
+- The values on the sector K-line pages (4211.63 and similar) don't match any index for that day, so I left them out as misreads.
+
+MD_OK 2026-03-10
+BATCH_DONE
+--- stderr ---

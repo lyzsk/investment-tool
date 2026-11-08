@@ -15,7 +15,7 @@
 
 ## 2. 默认指标与参数
 
-| 指标 | 东财（quotekchart titleKeys + 计算代码） | 同花顺（klinecharts calcParams） | 我们 `scripts/quotes/indicators.mjs` |
+| 指标 | 东财（quotekchart titleKeys + 计算代码） | 同花顺（klinecharts calcParams） | 我们 `scripts/services/market/quotes/indicators.mjs` |
 |---|---|---|---|
 | 主图均线 | MA5/10/20/60（另算 30；量能 MA5/10） | MA 5,10,20,30,60 | MA5/10/20/60 ✅ |
 | EXPMA | 12, 50 | EMA 6,12,20 | — |

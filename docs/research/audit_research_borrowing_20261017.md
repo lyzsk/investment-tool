@@ -45,12 +45,12 @@
 | R2 | 03 "保留分歧"：不在聚合时抹掉分歧，改用软聚合 | arXiv 2609.29701 JSD 干预（弱~中，未核实）、Debate or Vote 2508.17536（未核实）、Krogh & Vedelsby 1994（理论，强） | 驱动器 `run_taoge_chain.py:425~800`（DEBATE_V2）；chain.md 的 03 三段 | 上线（追价闸关） | **调整** |
 | R3 | "LLM 偏空"→给空方打折的系数 k | 用户先验，加上 FINSABER、2609.29701 的"多轮讨论趋于保守"（证据不一致） | `run_taoge_chain.py:436~437`（`DEBATE_K_APPLY=False`，只记录不进决策，区间 [0.5,2]，先验 1.0） | 只测量 | **调整** |
 | R4 | 分歧→追价单打折（离散成几档的下注规模） | López de Prado 2018 第 10 章（中，不是 LLM 场景） | `CHAIN_DEBATE_GATE`、`_debate_gate` | 关 | **撤**（维持关） |
-| R5 | FinCon 式反思：回撤或连续偏离才触发，只改执行参数 | FinCon 2407.06567（C）、CLQT 记忆消融（未核实） | `scripts/dfcf/paper/reflect_trigger.py`；params `reflection_trigger`；`CHAIN_REFLECT_TRIGGER=1` | 上线 | **调整** |
+| R5 | FinCon 式反思：回撤或连续偏离才触发，只改执行参数 | FinCon 2407.06567（C）、CLQT 记忆消融（未核实） | `scripts/paperline/vendor/reflect_trigger.py`；params `reflection_trigger`；`CHAIN_REFLECT_TRIGGER=1` | 上线 | **调整** |
 | R6 | 07 复盘，把 case 回注到 04/06 | TradingAgents reflection、FinMem 分层记忆（C，FINSABER 已证伪其收益） | 07 步；reflect_trigger 注入 ≤3 条 07 case | 上线 | **调整** |
 | R7 | 每笔决策记日志→延迟结算→写反思→回注 | TradingAgents `memory/log.py`、`settlement.py`（C） | `decision_memory.py`、`settle_decisions.py`；`CHAIN_REFLECTION=0` | 关 | **撤**（保留记账，不进决策） |
-| R8 | 分层拟人度，加"延续基线" | MILA 2609.15727（B，80 人纸面盘，未核实）、Mimicking Finance（A，基金季度持仓） | `scripts/dfcf/paper/mimicry_score.py` | 上线 | **保留**（小调） |
+| R8 | 分层拟人度，加"延续基线" | MILA 2609.15727（B，80 人纸面盘，未核实）、Mimicking Finance（A，基金季度持仓） | `scripts/paperline/vendor/mimicry_score.py` | 上线 | **保留**（小调） |
 | R9 | 仓位、换手、持股数从账本机械算成硬约束 | CLQT 约束层（未核实）、ai-hedge-fund 确定性风控（D）、Mimicking Finance | `ledger_limits.py`；`CHAIN_LEDGER_CONSTRAINTS=1` | 上线 | **保留** |
-| R10 | 统计基线：正则逻辑回归 + 部分池化 + 马尔可夫延续偏移 | Mimicking Finance 思路；经验贝叶斯式收缩（经典） | `scripts/tzzb/mentor_model.py`；`--predict` 每天被 ledger_limits 调用并注入链；`--baseline-books` 影子账户**没有定时** | 半上线 | **调整** |
+| R10 | 统计基线：正则逻辑回归 + 部分池化 + 马尔可夫延续偏移 | Mimicking Finance 思路；经验贝叶斯式收缩（经典） | `scripts/services/mentor/tzzb/mentor_model.py`；`--predict` 每天被 ledger_limits 调用并注入链；`--baseline-books` 影子账户**没有定时** | 半上线 | **调整** |
 | R11 | 噪声带：同一配置重跑的离散度当排名门槛 | CLQT §7.7（B，未核实）、PBO | `noise_band.json`；`skill_weights.apply_noise_band`（B2）；mix_plans 的 η | 上线 | **调整** |
 | R12 | 样本少时权重向等权收缩 | DeMiguel 等 2009（强）、PBO（强） | `skill_weights.py`（λ=d/(d+20)）；mix_plans 的 Beta(5,5)、ex_k=10 | 上线 | **调整**（加强收缩） |
 | R13 | 真人业绩 P = 近 60 日收缩夏普 | 习惯做法；与选人调研 §4.4、§4.5 的结论相冲突 | `skill_weights.real_perf`（P∈[0.5,1.5]） | 上线 | **调整** |
@@ -60,16 +60,16 @@
 | R17 | 按真人收益相关性分簇 + 每簇设上限 | 集成多样性（Krogh-Vedelsby，强）、风险分散常识 | `mix_plans.corr_clusters`，簇上限 35% | 上线 | **保留** |
 | R18 | 独有贡献（类 MMC） | Numerai（A，非 LLM，几千个模型、多年数据） | TODO 二B-1 | 未上线 | **调整**（推迟，只报告） |
 | R19 | 导师×打法×市况"强项地图"，三级收缩，强项 ×1.5、弱项不跟 | 没有外部证据（自创，形式像经验贝叶斯） | `edge_map.py`；`mix_plans` 的 sw 模式；params `mix_sw` | 上线（A-mix-sw 已建账） | **撤**（降为只观察） |
-| R20 | 从成交反推挂单深度：首达概率 + 1/π 加权（IPW） | Handa & Schwartz 1996、Horvitz-Thompson、Vardi 1985、Lo-MacKinlay-Zhang 2002（方法是经典的；我们的验证很弱） | `scripts/tzzb/order_inference.py` → `persona/orders_inferred.json` → `price_rules.py` 的 k | 上线（经挂价规则） | **调整** |
+| R20 | 从成交反推挂单深度：首达概率 + 1/π 加权（IPW） | Handa & Schwartz 1996、Horvitz-Thompson、Vardi 1985、Lo-MacKinlay-Zhang 2002（方法是经典的；我们的验证很弱） | `scripts/services/mentor/tzzb/order_inference.py` → `persona/orders_inferred.json` → `price_rules.py` 的 k | 上线（经挂价规则） | **调整** |
 | R21 | 用分钟线 tick test 判主动/被动成交 | Lee & Ready 1991（中低；我们只有分钟线） | `order_inference.py`；`quality_hooks` 往 06 注入"真人挂法分布" | 上线 | **调整** |
 | R22 | LLM 不给价格，只选挂法，价格由规则算 | arXiv 2406.16964（LLM 预测时序无用，未核实）、Alpha Arena 创始人原话、FCLAgent | `price_rules.py`；`CHAIN_PRICE_RULES=1`（10/19 起） | 上线 | **调整**（方向保留） |
 | R23 | 改单：N 分钟没成交就向现价靠一半 | 用户牧原实盘里 94% 的改单是向现价靠（1 人） | `matcher.mjs` 的 `reprice=N` | 随 R22 上线 | **调整** |
 | R24 | 说做一致性：02/03 与 06 净方向是否同号 | CLQT Coherence 轴（未核实） | `CHAIN_CONSISTENCY=1` | 上线 | **保留** |
 | R25 | 盲审的"编造证据"项改成机械核对，LLM 审改成拟人审 | InvestLogicBench 2608.06108（事实锚定是短板，未核实） | 拟人审 + 票名/代码机械核对 | 上线 | **调整** |
-| R26 | 选人：Deflated Sharpe / PSR、榜单选样偏差、按风格分桶、配负例 | Bailey & López de Prado 2014（强）、Barber 等 2014、锦标赛冒险文献 | `real_trade_sources §4.7`；`scripts/tzzb/rank_screen.py`（报告 0 人过闸）；A3 实际是按日均收益做的决定 | 名义采纳，实际没落地 | **调整** |
+| R26 | 选人：Deflated Sharpe / PSR、榜单选样偏差、按风格分桶、配负例 | Bailey & López de Prado 2014（强）、Barber 等 2014、锦标赛冒险文献 | `real_trade_sources §4.7`；`scripts/services/mentor/tzzb/rank_screen.py`（报告 0 人过闸）；A3 实际是按日均收益做的决定 | 名义采纳，实际没落地 | **调整** |
 | R27 | Teachers-Students 类比：蒸馏和 07 = 梯度更新 | 用户 / E16 的类比（没有出处） | 每日 distill 改写 persona；`persona_versions.py` 只告警 | 上线 | **调整** |
 | R28 | as-of 回放防前视 | Look-Ahead-Bench、Profit Mirage、TradingAgents 的 `as_of` 过滤 | `rerun_day.py`、`PAPER_ASOF`：只防了行情和账本，**没防画像** | 上线 | **调整（Top1）** |
-| R29 | 导师登记表 = 唯一真源（本体 / 语义模型） | 公众号三篇（厂商软文 + 科普） | `scripts/lib/mentors.py` 和登记表 | 上线 | **保留** |
+| R29 | 导师登记表 = 唯一真源（本体 / 语义模型） | 公众号三篇（厂商软文 + 科普） | `scripts/utils/lib/mentors.py` 和登记表 | 上线 | **保留** |
 | R30 | 规则代码化，过了样本外门槛才进链（LLM 退到研究位） | Man AlphaGPT（A，未披露业绩）、RD-Agent(Q)、AlphaAgent（C） | TODO 三-11 远期 | 未做 | **保留**（远期方向） |
 | R31 | 时段预算 / T 法 / 相似市况 / 改单锁层 / 规则检查 | 部分借 CLQT、Mimicking Finance | `CHAIN_SLOT_BUDGET/T_PROFILE/SIMILAR_DAYS/OVERRIDE_LOCK/RULE_CHECK=0` | 关 | **保留**（维持关，按本文第三节的规矩再测） |
 | R32 | as-of 回放时隐去票名（blind prompt） | Glasserman & Lin 2309.17322、ai-hedge-fund | 第六节落实表**漏了建议 10** | 未做 | **保留**（列回待办） |

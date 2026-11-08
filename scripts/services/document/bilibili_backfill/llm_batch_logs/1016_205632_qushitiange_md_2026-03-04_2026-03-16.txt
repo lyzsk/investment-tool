@@ -1,0 +1,29 @@
+exit=0 subtype=success cost=$3.6835906000000005 errors=[]
+--- result ---
+MD_OK 2026-03-16
+MD_OK 2026-03-11
+MD_OK 2026-03-10
+MD_OK 2026-03-05
+MD_OK 2026-03-04
+
+All 5 days are written. In each file, the `#### 趋势天哥` section under `### bilibili` now holds the new content. The `#####` check returns 0 for every file, and the git diff shows only added lines inside that section. All 5 old sections were empty headings, so there were no manual fixes or `挂载注` (carried-over video) blocks to keep. I did not call markSummarized.
+
+**Pack problems I had to correct:**
+- **T2 codes on 03-11, 03-10, 03-05 and 03-04 are wrong.** The vision model (VLM) read whiteboard text as stock names and the pack attached real stock data to them: "TACO" on 03-10 got 002475, "中网" on 03-05 got 002792, "天然气石油航运" on 03-04 got 600028, and 03-11 got a string of "电力(…)" names. The OCR doesn't support any of them. I marked them as misreads, didn't use them, and did the same for the matching buy/sell points and "持仓" entries.
+- **Error-correction layer changes I reversed:**
+  - "伟达→纬达" (03-16, 03-11): the on-screen subtitles say 英伟达.
+  - "爆光→宝光" (03-16): the subtitles say 可插拔.
+  - Many ASR mishearings were fixed from the subtitles, e.g. CPU→CPO, 踏口→TACO, 空舱→空仓.
+
+**Where his claims don't match the md:**
+- **03-04:** he says the "三桶油秒跌停". The 桃哥 section in the same md also says 中国石油 hit limit-down, but the 16:34 telegram has it closing up 0.68%. So it hit the limit intraday and then recovered. He also calls oil and gas "跌幅前三", while the closing review says "油气股探底回升". I marked that one 待核.
+- **03-05:** the md's limit-up analysis names the company with the Jan–Feb revenue disclosure as "信维存储". The 3/3 telegram in the 03-04 md shows it is actually 佰维存储 (688525). I noted this in both sections.
+
+**Still marked [?] or 待核:**
+- 03-16: "Rubyne Angel 56" read as 576, "中版", and the bracketed note on the whiteboard.
+- 03-11: which second "新能源龙头" he meant (阳光电源 is possible but unconfirmed).
+- 03-10: what "400+缩量" refers to.
+- 03-04: the "愿意谈一谈" news item, which I couldn't find in that day's telegrams.
+
+BATCH_DONE
+--- stderr ---

@@ -1,0 +1,8 @@
+- 09:15 | A-lianghuaxiaohao | BUY | 600025 | 10.05 | 900 | day | 10.11 | cancel_below=9.9 | 链终裁: 触发10.05 失效:竞价高开>+2%(>10.31)撤单不追; 破9.90结构化撤销
+- 09:15 | A-lianghuaxiaohao | BUY | 300530 | 27.2 | 300 | day | 28.9 | cancel_below=24.08 | 链终裁: 触发27.2 失效:固态高位竞价≥2只核按钮(-5%以上)则pack整体撤销; 秒板/一字不给回踩=放弃不追
+- 09:15 | A-lianghuaxiaohao | BUY | 002805 | 18.5 | 400 | day | 19.44 | cancel_below=17.67 | 链终裁: 触发18.5 失效:同pack撤销条款; 秒板不给回踩=放弃
+- 09:15 | A-lianghuaxiaohao | BUY | 002733 | 19.75 | 400 | day | 20.78 | cancel_below=18.89 | 链终裁: 触发19.75 失效:同pack撤销条款; 秒板不给回踩=放弃
+- 09:15 | A-lianghuaxiaohao | BUY | 600026 | 22.9 | 400 | day | 23.49 | cancel_below=22.2 | 链终裁: 触发22.9 失效:布伦特周末回落至100下方且航运竞价无承接=撤
+- 09:15 | A-lianghuaxiaohao | BUY | 601975 | 4.7 | 1200 | day | 4.78 | cancel_below=4.5 | 链终裁: 触发4.7 失效:同航运撤单条款
+- 09:15 | A-lianghuaxiaohao | BUY | 600812 | 5.75 | 1400 | day | 6.03 | cancel_below=5.48 | 链终裁: 触发5.75 失效:医药梯队竞价掉队(贝瑞基因核按钮)=撤; 秒板不给回踩=放弃
+- 09:15 | A-lianghuaxiaohao | BUY | 300821 | 16.3 | 200 | day | 17.15 | cancel_below=15.3 | 链终裁: 触发16.3 失效:商品端(甲醇/PX)周末反转+化工竞价无承接=撤; 秒板不给回踩=放弃

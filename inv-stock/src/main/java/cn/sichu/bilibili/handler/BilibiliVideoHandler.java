@@ -33,9 +33,9 @@ public class BilibiliVideoHandler implements JobHandler {
 
     @Override
     public String execute(String params) {
-        /* 10/7 修: 10/2 域目录化迁入 scripts/bilibili/, 旧路径致 10/2 后视频发现全败 */
+        /* 10/7 修: 10/2 域目录化迁入 scripts/services/document/bilibili/, 旧路径致 10/2 后视频发现全败 */
         Path script =
-            Paths.get(projectConfig.getRootDir(), "scripts", "bilibili", "fetch_bilibili.mjs");
+            Paths.get(projectConfig.getRootDir(), "scripts", "services", "document", "bilibili", "fetch_bilibili.mjs");
         /* 多UP化: job 的 job_handler_param 透传给脚本(如 "--mid 550494308 --name 卢本圆复盘"),
            桃哥 job param 为空=默认(向后兼容); 脚本侧 --mid/--name 决定发现目标 */
         java.util.List<String> cmd = new java.util.ArrayList<>();

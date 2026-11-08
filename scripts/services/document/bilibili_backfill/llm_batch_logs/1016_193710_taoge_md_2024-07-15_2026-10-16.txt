@@ -1,0 +1,23 @@
+exit=0 subtype=success cost=$4.250085800000001 errors=[]
+--- result ---
+MD_OK 2026-10-16
+MD_OK 2026-04-24
+MD_FAIL 2024-07-15
+
+I wrote 2 of the 3 days; 2024-07-15 failed because it isn't a real day to fill. One correction: mid-session I printed a typo `MD_OK 2026-04-26`, which should read 2026-04-24. The lines above are the correct ones.
+
+- **2026-10-16** (BV1wNJ96MEFu, "药明康德跌停，尾盘gjd再护权重", published 16:14 that day): the section in `md/2026S4/2026-10-16.md` was empty, so there was nothing hand-added to keep. I fixed the transcription errors using the subtitles on screen (e.g. 破317 → 破3700, 精安 → 金安, 人东 → 仁东). Prices and timings are checked against that day's daily, minute and auction data.
+  - **Trades:** sold 国恩 at the open, which was the day's high (about +10.5% on yesterday's buy). Sold 星网 at the open, which was the day's low; it then rose 9%. Sold 金安 on a drop of 2–3%, and it closed -8%. Bought 仁东 and 远程 after each had two limit-down days, and followed 上工申贝 on its way to limit-up.
+  - **Holdings he didn't mention:** 云南锗业 and 江淮汽车 show as held on screen.
+  - **Conflicts left unresolved:** 国恩, 星网 and 金安 are still highlighted as held on screen even though he says he sold them. Both versions are written down and marked 待核.
+- **2026-04-24** (BV1Jho5BmEVa, "新易盛不及预期，国产芯片大涨", published 16:10 that day): this section was also empty.
+  - **Discarded:** the image model claimed a 天齐锂业 position (110 shares, cost 56). That frame is actually a sector heatmap, and the stock code doesn't belong to 天齐, so I left it out.
+  - **Price rescaling:** the snapshot prices in the material pack had drifted from later price adjustments (美诺华 and 新易盛 by about 1.40×, 588200 by about 3×). I rescaled them to the closing prices shown on screen; each factor is noted in the section.
+  - **Code fixed:** 美诺转债's code was missing in the pack; the on-screen watchlist shows 113618.
+  - **Trades:** added 中国电影 near -4%, sold 舍得 at the open, and sold 英维克 near -4% at the close (he says he should have sold at the open, at -1%). 美诺华 and 美诺转债 show as held but he didn't mention them.
+- **2024-07-15:** I didn't write anything. The video in that folder was published 2024-07-16 00:49 and is the same one removed from the 2026-09-21 file on 10/1 as a misfiled old video. `md/2024S3/` doesn't exist, and the workflow says not to create a missing md file. This is the 6th time this date has been resent. I added that count to my notes. The resends will keep happening until you decide how to stop them: either the batch's to-do check skips this folder, or it ignores dates before 2025.
+
+Both sections pass the no-`#####` format check, contain the summary heading exactly once, and were still in place when I re-read the files about 20 seconds later. I didn't call markSummarized because these are backfill dates.
+
+BATCH_DONE
+--- stderr ---

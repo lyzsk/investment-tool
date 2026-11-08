@@ -7,7 +7,7 @@
          ②续问轮: 同时对这 N 个会话 --resume, 问一道中等长度的题(模拟 09:20 竞价复核)
   每次调用用 stream-json 记: 首字时间(第一个 assistant 事件) / 总耗时 / 是否卡死(120 秒没首字) / 报错 / 花费 / 缓存读写
 产物: results/inv-stock/test/v3_concurrency_<时刻>.json + 打印汇总表
-用法: scripts/venv/Scripts/python.exe -X utf8 scripts/test/v3_concurrency_probe.py [--levels 4,6]
+用法: scripts/.venv/Scripts/python.exe -X utf8 scripts/test/v3_concurrency_probe.py [--levels 4,6]
 """
 import argparse
 import datetime as dt
@@ -21,7 +21,7 @@ import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT / "scripts" / "lib"), str(ROOT / "scripts" / "paper_line")]
+sys.path[:0] = [str(ROOT / "scripts" / "lib"), str(ROOT / "scripts" / "paperline")]
 import claude_call as CC   # noqa: E402
 
 CWD = r"C:\Users\admin\dev\_paper_line_cwd"
@@ -34,7 +34,7 @@ def material():
     for sk in ("bank", "nasdaq"):
         for f in sorted((ROOT / "skills" / f"{sk}-skill" / "persona").glob("*.md")):
             parts.append(f"# {sk} · {f.name}\n" + f.read_text(encoding="utf-8", errors="replace"))
-    parts.append((ROOT / "scripts" / "paper_line" / "catalog" / "data_catalog.md").read_text(encoding="utf-8"))
+    parts.append((ROOT / "scripts" / "paperline" / "catalog" / "data_catalog.md").read_text(encoding="utf-8"))
     md = sorted((ROOT / "md").glob("2026S4/2026-10-2*.md"))
     if md:
         parts.append(md[-1].read_text(encoding="utf-8", errors="replace")[:30000])
@@ -46,7 +46,7 @@ def call(args, text, rec):
     first, res, lines = None, None, []
     env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_MODEL"}
     cmd = CC.claude_exe() + ["-p", "--output-format", "stream-json", "--verbose", "--effort", "high", "--disallowedTools", "Bash,Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,Task",
-                             "--system-prompt", (ROOT / "scripts" / "paper_line" / "prompt" / "common.md").read_text(encoding="utf-8")] + args
+                             "--system-prompt", (ROOT / "scripts" / "paperline" / "prompt" / "common.md").read_text(encoding="utf-8")] + args
     try:
         p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, cwd=CWD, env=env, creationflags=NOWIN)
         p.stdin.write(text.encode("utf-8"))

@@ -1,0 +1,29 @@
+exit=0 subtype=success cost=$2.1399664000000005 errors=[]
+--- result ---
+MD_OK 2026-10-13
+BATCH_DONE
+
+MD_OK 2026-10-13
+
+I rewrote the `#### 股市 - 桃哥复盘` section of `md/2026S4/2026-10-13.md` (lines 345–405). The video is BV1jJWA68EcY, 「再次深v 低吸的爽了」, published 15:38, 2.3 minutes. Both the transcript and the vision data were complete, so it has the full layout: transcript quotes plus the six bullets. The old section was an empty skeleton, so there were no manual additions to carry over. I did not curl markSummarized.
+
+**What the video covers:**
+- **Bought:** three PCB stocks after a gap-down (兴森科技, 风华高科, 东材科技), 国芳集团 at its limit-down open, a low buy in 金迪克, and 江淮汽车 the moment its news hit at 9:42. 云南锗业 and 中国电影 are still held.
+- **Skipped on purpose:** 哈药 and 金健米业.
+- **Holdings on screen:** nine stocks have purple highlights. The only one he never mentions is 金安国纪.
+
+**Corrections and open points:**
+- **Transcript fixes:** on-screen subtitles fixed several speech-to-text errors: 新生=兴森, 国防=国芳, 经济=金健, 经济课=金迪克. The transcript's "最后拉到了-4" is really "+4", matching 金健's +4.68% close.
+- **Parts of his account that the price data contradicts** (left in the section, marked 待核):
+  - **江淮:** he says it hit the limit five minutes after the news. The 5-minute bars show the real move came about 25 minutes later, and the high of 24.20 never reached the 24.26 limit price.
+  - **金健:** he says it "hadn't opened yet" at 9:35. The 5-minute bars show it already at -3.38% by then, stronger than 国芳.
+  - **源杰科技:** his "opened off limit-down the next day" doesn't match the bars literally. The day after its 10/8 limit-down, 10/9 opened at -5.0%, dipped to -10.42% and closed -6.54%.
+- **Mislabeled screen data:** on the news page the vision model labelled the stock 凡拓数创, but the page is 江淮's 尊界 news, so I left 凡拓 out of the stock list. Its code readings for 中国电影 were also wrong; I used 600977.
+- **News after the video:** 兴森科技 posted a Q3 profit forecast of +204% to +227% at 16:08, after the video went up. I noted it as later information and kept it out of the reasoning about why he holds it.
+
+**Data I pulled:** I refreshed daily bars for 13 stocks and 3 indexes, and fetched 5-minute bars for 5 stocks (into `downloads/quotes/klt5/`). The technical snapshots are computed as of 10-13. Every on-screen closing price matched the daily bars.
+
+**Checks:** the section has 0 `#####` headings. Something else keeps appending to the end of the file (it looks like the 加红电报 job, every 5 minutes). I re-checked about a minute after writing and the section was intact.
+
+BATCH_DONE
+--- stderr ---

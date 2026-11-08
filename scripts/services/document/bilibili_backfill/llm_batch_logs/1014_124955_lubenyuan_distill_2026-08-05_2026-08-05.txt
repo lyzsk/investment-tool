@@ -1,0 +1,32 @@
+exit=0 subtype=success cost=$2.0800632 errors=[]
+--- result ---
+DISTILL_OK 2026-08-05
+
+BATCH_DONE
+
+DISTILL_OK 2026-08-05
+
+I distilled 2026-08-05 into the lubenyuan persona files. 8/05 is now the earliest video on record, replacing 8/06. It's a 10:17 morning video (BV1EiMr6uEtQ); I checked its publish date and it isn't a mislabeled old upload. I only used information up to 8/05. Wherever the 8/05 section cited the 8/06 md ("same view", "confirmed holding"), I left that out.
+
+- **Verification:** none. Every `[待验证]` rule (L9–L25) has its anchors after 8/05, and none has a time-bound prediction due by that date. No rule changed status.
+- **rules.md (no new rules):**
+  - **New earliest anchors:**
+    - L1: he holds no high-priced overseas hardware ("还没到时间"), and his 8/4 post says he was lucky not to have switched into it.
+    - L19: earliest full same-day buy-then-sell T: 顺钠 6,200 shares, bought at 12.60 and sold at 12.997, about +3.2%. I checked the prices against the 8/4 and 8/5 daily bars. Sample count goes from 15+ to 16+.
+    - L20: the first use of "锚定" (anchoring) moves to 8/05. For AI applications he names 传智教育 as the height leader and 蓝色光标 as the sentiment gauge. Count goes from 12 to 13.
+    - L23: "August is the robot catalyst window", with robots held as a low-position, event-driven position.
+  - **Anchors that don't add a sample:** L7 (the "account back to 3 million" claim, single source, account not named) and the L8 title. L9, L14 and L21 get stated-view-only anchors.
+  - **L25 (cross-event, weak):** the US draft restriction on Chinese optical modules. Removing the news doesn't change the outcome, since he already avoided hardware under L1. So it is not counted as a sample. I also recorded that buying 中际旭创 at the open on 8/5 would have gained about 7.7% intraday, as a counterexample.
+- **profile.md:** data base goes to 31 videos over 30 days. Added the 8/05 video format and the 顺钠 T to the trade timeline. Under market view I added three views from this day, one sample each:
+  - the restriction is a negotiating chip;
+  - hardware and domestic software/apps diverge under sanctions;
+  - extreme divergence across sectors makes position sizing come first.
+
+  The earliest same-day trade slip shown on screen is now 8/05. The end-of-video montage of old trade slips is recorded but not added to the trade timeline, because its prices weren't checked against daily bars.
+- **cases.md:** one new case: he avoided the optical-module selloff by not switching into hardware, and called it luck himself.
+- **language.md:** 9 new catchphrases and about 30 new transcription corrections. Five terms now have 8/05 as their first appearance, and 利欧 is confirmed from the chart page.
+
+Each file's revision log has a new line for this run. I re-checked the files after a delay and the changes were still there. I didn't touch the two index files, since the chain driver regenerates them.
+
+BATCH_DONE
+--- stderr ---

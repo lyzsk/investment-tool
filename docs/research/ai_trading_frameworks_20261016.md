@@ -2,7 +2,7 @@
 
 > 范围：只做调研，没有改任何代码。材料包括 arXiv 摘要和部分全文（CLQT、AI-Trader、AMA、Look-Ahead-Bench、InvestLogicBench、TradingAgents 用 curl 拉下全文 grep 过）、ai-hedge-fund v2 源码（README/VISION/signals）、新闻二手源。
 > 已在 `agents_compare_20261013.md` 里拆过 TradingAgents 和 evotraders 的源码细节，本文不重复，只引用其结论。
-> 我们自己的数字来自 `scripts/dfcf/paper/token_log.csv` 和 `results/*_chain/live-202610xx/` 的 contract，口径是 10/12~10/16 共 5 天、16 条链。成本是 `claude -p` 的账面 total_cost_usd，不是实付（实付要乘 gravitex 系数）。
+> 我们自己的数字来自 `scripts/paperline/vendor/token_log.csv` 和 `results/*_chain/live-202610xx/` 的 contract，口径是 10/12~10/16 共 5 天、16 条链。成本是 `claude -p` 的账面 total_cost_usd，不是实付（实付要乘 gravitex 系数）。
 
 ## 〇、先说结论（6 条）
 

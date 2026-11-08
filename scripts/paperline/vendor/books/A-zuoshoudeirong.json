@@ -1,0 +1,150 @@
+{
+ "source": "A-zuoshoudeirong",
+ "cash": 100000,
+ "positions": {},
+ "orders": [],
+ "trades": [],
+ "nav": [
+  {
+   "date": "2026-10-19",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0,
+   "restated": true
+  },
+  {
+   "date": "2026-10-20",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0
+  },
+  {
+   "date": "2026-10-21",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0
+  },
+  {
+   "date": "2026-10-22",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0
+  },
+  {
+   "date": "2026-10-23",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0
+  },
+  {
+   "date": "2026-10-26",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0
+  },
+  {
+   "date": "2026-10-27",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0
+  }
+ ],
+ "chain": [
+  {
+   "at": "2026-10-17T11:31:37.420Z",
+   "why": "init 10万",
+   "prev": "GENESIS",
+   "hash": "591cc3d308c1fb0c"
+  },
+  {
+   "at": "2026-10-19T07:05:00.250Z",
+   "why": "EOD 2026-10-19 nav=100000",
+   "prev": "591cc3d308c1fb0c",
+   "hash": "ee9503b5380f0b45"
+  },
+  {
+   "at": "2026-10-19T11:38:12.781Z",
+   "why": "EOD 2026-10-19 nav=100000 (restate, 旧值100000留痕 navRestated)",
+   "prev": "ee9503b5380f0b45",
+   "hash": "7cd84b1d7604a117"
+  },
+  {
+   "at": "2026-10-20T07:05:00.231Z",
+   "why": "EOD 2026-10-20 nav=100000",
+   "prev": "7cd84b1d7604a117",
+   "hash": "fd43cc0226ed2b16"
+  },
+  {
+   "at": "2026-10-21T07:05:00.494Z",
+   "why": "EOD 2026-10-21 nav=100000",
+   "prev": "fd43cc0226ed2b16",
+   "hash": "0d60bc5e9f3b0db7"
+  },
+  {
+   "at": "2026-10-22T07:05:00.245Z",
+   "why": "EOD 2026-10-22 nav=100000",
+   "prev": "0d60bc5e9f3b0db7",
+   "hash": "ff5f08f124bd6e1d"
+  },
+  {
+   "at": "2026-10-23T07:05:00.250Z",
+   "why": "EOD 2026-10-23 nav=100000",
+   "prev": "ff5f08f124bd6e1d",
+   "hash": "691c01edfb0a9a61"
+  },
+  {
+   "at": "2026-10-26T07:05:00.237Z",
+   "why": "EOD 2026-10-26 nav=100000",
+   "prev": "691c01edfb0a9a61",
+   "hash": "b96d71971e8401d3"
+  },
+  {
+   "at": "2026-10-27T07:05:00.253Z",
+   "why": "EOD 2026-10-27 nav=100000",
+   "prev": "b96d71971e8401d3",
+   "hash": "2368920ad021a730"
+  }
+ ],
+ "lastHash": "2368920ad021a730",
+ "navRestated": [
+  {
+   "date": "2026-10-19",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0,
+   "restatedAt": "2026-10-19T11:38:12.781Z"
+  }
+ ]
+}

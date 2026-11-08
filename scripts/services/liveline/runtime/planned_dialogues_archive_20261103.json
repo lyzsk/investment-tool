@@ -1,0 +1,97 @@
+{
+ "archived_at": "2026-11-03T20:40:42",
+ "source": "C:\\Users\\admin\\dev\\investment-tool\\scripts\\services\\liveline\\runtime\\planned_dialogues.json",
+ "tasks": [
+  {
+   "id": "0920_tudou_fuxin",
+   "date": "2026-11-03",
+   "time": "09:20:00",
+   "skill": "buchitudou0",
+   "code": "111012",
+   "question": "福新转债怎么看：给当前BS点位(可限价单或条件单)、条件、置信和失效点",
+   "stage": "auto",
+   "push": true,
+   "enabled": true
+  },
+  {
+   "id": "0930_liuyiqing_baiyang",
+   "date": "2026-11-03",
+   "time": "09:30:00",
+   "skill": "liuyiqing",
+   "code": "002696",
+   "question": "百洋股份怎么看：给当前BS点位(可限价单或条件单)、条件、置信和失效点",
+   "stage": "auto",
+   "push": true,
+   "enabled": true
+  },
+  {
+   "id": "0930_liuyiqing_xhcm",
+   "date": "2026-11-03",
+   "time": "09:30:00",
+   "skill": "liuyiqing",
+   "code": "600825",
+   "question": "新华传媒怎么看：给当前BS点位(可限价单或条件单)、条件、置信和失效点",
+   "stage": "auto",
+   "push": true,
+   "enabled": true
+  },
+  {
+   "id": "0924_tudou_cb_pair",
+   "date": "2026-11-02",
+   "time": "09:24:00",
+   "skill": "buchitudou0",
+   "code": "111024",
+   "compare_codes": [
+    "111012"
+   ],
+   "question": "澳弘转债和福新转债怎么看：准备怎么BS，什么条件下BS，引用两只近期妖债联动差异",
+   "stage": "auto",
+   "push": true,
+   "enabled": true
+  },
+  {
+   "id": "0924_liuyiqing_xinhua",
+   "date": "2026-11-02",
+   "time": "09:24:00",
+   "skill": "liuyiqing",
+   "code": "600785",
+   "question": "新华百货怎么看，准备怎么BS，什么条件下BS",
+   "stage": "auto",
+   "push": true,
+   "enabled": true
+  },
+  {
+   "id": "0931_zhiying_news",
+   "date": "2026-11-02",
+   "time": "09:31:00",
+   "skill": "zhiyingjuexin",
+   "code": "AUTO",
+   "question": "业绩、涨停分析或消息催化的持续性如何，准备B哪只股；必须区分一日消息和持续主线",
+   "stage": "auto",
+   "push": true,
+   "enabled": true
+  },
+  {
+   "id": "0935_liuyiqing_yang",
+   "date": "2026-11-02",
+   "time": "09:35:00",
+   "skill": "liuyiqing",
+   "code": "AUTO",
+   "question": "准备怎么操盘yang字辈：哪些股准备怎么BS，核心/跟风和失效条件是什么",
+   "stage": "auto",
+   "push": true,
+   "enabled": true
+  },
+  {
+   "id": "0940_taoge_dip",
+   "date": "2026-11-02",
+   "time": "09:40:00",
+   "skill": "taoge",
+   "code": "AUTO",
+   "question": "准备怎么低吸性价比高的股，博弈次日溢价和今日低吸差价；给候选、条件和失效点",
+   "stage": "auto",
+   "push": true,
+   "enabled": true
+  }
+ ]
+}

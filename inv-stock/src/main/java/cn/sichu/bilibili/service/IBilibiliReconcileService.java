@@ -22,7 +22,7 @@ public interface IBilibiliReconcileService {
     String reconcile() throws Exception;
 
     /**
-     * 补跑登记: 从 scripts/backfill_bilibili/ 的 UP 视频索引里取 [from, to] 内、库里没有且产物未齐的视频, 插 NEW 行(origin=BACKFILL), 最多 max 条;
+     * 补跑登记: 从 scripts/services/document/bilibili_backfill/ 的 UP 视频索引里取 [from, to] 内、库里没有且产物未齐的视频, 插 NEW 行(origin=BACKFILL), 最多 max 条;
      * 之后由 bilibiliBackfillHandler 限量下载+处理, sum/distill 仍走 backfill_bilibili.py --llm-batch(按天), 对账再把 DB 推进
      *
      * @author sichu huang

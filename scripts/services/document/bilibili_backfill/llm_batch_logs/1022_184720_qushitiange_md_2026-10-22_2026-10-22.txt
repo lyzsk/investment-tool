@@ -1,0 +1,34 @@
+exit=0 subtype=success cost=$1.1635886 errors=[]
+--- result ---
+MD_OK 2026-10-22
+
+I rewrote the whole `#### 趋势天哥` section in `md/2026S4/2026-10-22.md` (lines 771–800) for video BV1dvnm6jEpd, using the batch-rewrite branch. I did not curl markSummarized.
+
+- **Header:** the material pack had title, publish time and duration as [?], so I took them from `downloads/.../BV1dvnm6jEpd.json`: "A股17连跌！单波跌幅已达历史第二", published 17:43, 6 min 25 s.
+- **Old section:** it was an empty skeleton, with no manual notes and no carried-over video blocks, so nothing needed merging.
+- **Transcript block:** I checked it character by character against the txt after removing whitespace, and it matches. The section has 0 `#####` sub-headings, so the format check passes.
+- **Snapshots:** copied from the pack as-is. The pack had no code for 创业板指 or 沪深300 (left as [?]). I calculated their moving averages and 120-day position from the local price data and labelled them as not from the pack. On screen, 中际旭创's code was read as 300376, which doesn't match the master table's 300308, so it's marked [?]. 新易盛 isn't in the pack (the speech-to-text heard it as "一圣"), so I added it from the on-screen subtitles and left its snapshot blank.
+
+**What the price data shows about his numbers:**
+- **Matches:**
+  - 25.79% drop this wave.
+  - 27.60% drop in July.
+  - 41.17% drop since the June high, which also beats 2022's 39.65% when measured close to close.
+  - 4,999 stocks down vs 535 up.
+  - 沪深300 down 11 weeks in a row, counting this week, which isn't finished yet (only through Thursday).
+- **Overstated wording:**
+  - "连跌17天" (17 straight down days) actually includes 3 tiny up days (+0.01%, +0.09%, +0.22%).
+  - "幅度远超7月" (a far bigger drop than July) is wrong on size, 25.79% vs 27.60%. Only the speed claim holds.
+  - He measures this wave peak to trough but 2015 by its period change (53%).
+- **Couldn't check:**
+  - The 2015 figure, because local data starts in 2018.
+  - The Nasdaq crisis comparisons. The news screen says 41.9% / 40.6%, which doesn't match the local data on either measure, so it's marked as needing a check.
+  - Margin-call liquidations, because there's no margin-balance data.
+- **Not mentioned in the video:** total turnover rose by about ¥99.4 billion, so today was a big down day on rising volume. That's the mirror image of the "big up day on rising volume" he keeps waiting for.
+
+**New rules (one sample each, unverified):** avoid margin and leverage because forced selling can cascade; don't look for trades on days when the whole market falls; use historical rank to judge how big a drop is. I also added today as one more sample to three existing rules.
+
+I deleted the temporary draft file I'd written in `scripts/temp/`.
+
+BATCH_DONE
+--- stderr ---

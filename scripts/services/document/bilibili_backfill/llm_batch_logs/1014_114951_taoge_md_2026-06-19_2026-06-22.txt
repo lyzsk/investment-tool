@@ -1,0 +1,27 @@
+exit=0 subtype=success cost=$3.5949652000000003 errors=[]
+--- result ---
+BATCH_DONE
+
+MD_OK 2026-06-22
+MD_OK 2026-06-19
+
+I rewrote the 06-22 section in the latest format and added the 06-19 video to the same section. Both passed the format check (0 `#####` headings), the file hasn't been changed by anyone else since, and the git diff touches only this section of `md/2026S2/2026-06-22.md`. Both days are historical backfills, so I didn't run the markSummarized curl.
+
+- **2026-06-22** (BV1e97A6yEMW, 15:45, all materials present): I compared against the old section first. It was just an early raw transcript with no manual additions or fixes, so nothing needed keeping and the new version replaces it. I re-checked the transcript against the subtitles burned into the video. Notable fixes:
+  - **Wrong stock name:** the auto-correction step changed "波签" to "博迁", which is a different real stock (博迁新材). The subtitles and the order-book screen show it is 山东玻纤 (605006), so I restored the original wording and noted it.
+  - **Other subtitle fixes:** "富士" → "在-4加了一笔", "上百" → "上板", "红河科技" → 宏和科技, and similar.
+  - **Snapshots and holdings:** technical snapshots for the 9 highlighted holdings, plus 四方达, 广发证券 and 宏和科技, are calculated from daily bars as of 06-22 and scaled to the on-screen closing prices.
+  - **Unresolved:** he says he sold out of 沃格光电 ("先撤了"), but it is still highlighted as a holding on the closing watchlist. I listed both readings and flagged it.
+  - **Missing data:** 5-minute bars for 06-22 can no longer be fetched, so intraday prices come from on-screen cursor and order-book readings plus daily bars.
+- **2026-06-19** (BV139jB6BErK, Friday 17:57, all materials present): 06-19 was the Dragon Boat Festival holiday. He said the day before that the market would be closed, and there is no 06-19 md file. So I moved it to 06-22 and placed it before the 06-22 video, with a mount note explaining why. Its data is as of the 06-18 close.
+  - **Checks:** the 4–6 month returns table on screen matches the daily bars (STAR chip index 2561.38 → 4613.86, +80.1%).
+  - **Misread holdings:** the "holdings" the image model picked up are actually columns of that returns table, so I didn't use them.
+  - **06-22 block untouched:** a before/after comparison shows the 06-22 block is byte-identical.
+
+**Still uncertain:**
+- 风华's "褪样" and 中国电影's "刚抛低7": the subtitles there are incomplete, so these are marked for checking.
+- 06-22 buy prices: the 山东玻纤 buy price (about 21.06) rests on a single frame's buy-signal hint that happens to work out numerically. The 黄河旋风 and 中信建投 buy ranges are inferred.
+- 广发证券 snapshot: the price-adjusted data drifts from the screen (+10.36% vs +9.98%), so its indicators are only a rough guide.
+
+BATCH_DONE
+--- stderr ---

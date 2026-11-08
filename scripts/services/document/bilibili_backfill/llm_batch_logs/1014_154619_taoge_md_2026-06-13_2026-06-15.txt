@@ -1,0 +1,28 @@
+exit=0 subtype=success cost=$3.2874640000000004 errors=[]
+--- result ---
+MD_OK 2026-06-15
+MD_OK 2026-06-13
+
+Both days are written into `md/2026S2/2026-06-15.md`, in order. The format check (`#####` count in the section) is 0, and a re-check about 20 seconds later showed the file intact. No `markSummarized` call was made, since this is backfill.
+
+**2026-06-15 (BV1j7Jg6gEUz, full overwrite of the section)**
+- **Old section:** it held only an older transcript (seven quoted paragraphs). There were no manual additions or corrections to keep, so I rebuilt it from the current `results` transcript.
+- **Corrections:** the on-screen subtitles fixed many transcription errors (e.g. 腹八 → -8, 讨厌 → 躺赢, 立核心 → 利和兴, 获格 → 沃格). All are listed in the section's raw-ASR note.
+- **Holdings:** purple highlights show seven holdings: 东山精密, 风华高科, 利和兴, 中国软件, 国晟科技, 英诺赛科, 木林森. The video shows four trades:
+  - 沃格光电: a dip-buy order at -8% that never filled.
+  - 东山精密: bought instead of 沃格.
+  - 中国软件: bought half a position after Friday's limit-down and that evening's penalty notice.
+  - 木林森: chased at +7% or more on news of a 20% PCB price rise.
+- **Ignored vision data:** the model misread a 人气 heatmap page as a holdings page and made up position details, including two buy/sell points. I left all of it out.
+- **中国电影:** no purple highlight, not on the watchlist's first screen, and the 6/2 transcript says it was sold. I listed it as an observation with holding status pending (待核), not as a holding.
+- **Snapshots:** calculated as of 6/15. For 风华 and 中国电影 I rescaled the price history to match the on-screen close. 英诺赛科 is a Hong Kong stock with no daily data, so it has no snapshot.
+
+**2026-06-13 (BV1JpJj6cEpN, Saturday 01:28, moved to 6/15)**
+- Inserted before the 6/15 video with a mount note. The 6/15 block is unchanged; the file diff is a pure insertion.
+- The video only covers the SpaceX IPO, with no A-share stocks and no trades, so there are no snapshots. Its follow-on effect on A-share commercial-aerospace stocks (first limit-ups on 6/12, cooling by 6/15) comes from the md files, not from the video.
+- Still open: he says "up 20% from the open", which probably means from the IPO price. The "×1.64" figure in the rich-list image also can't be read from the OCR. Both are marked 待核.
+
+The original file mixes CRLF and LF line endings, and both writes kept them exactly as they were. The two drafts are kept in `scripts/temp/` as `taoge_0615_section.md` and `taoge_0613_block.md`.
+
+BATCH_DONE
+--- stderr ---

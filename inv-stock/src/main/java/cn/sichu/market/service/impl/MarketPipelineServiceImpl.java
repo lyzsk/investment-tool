@@ -91,13 +91,13 @@ public class MarketPipelineServiceImpl implements IMarketPipelineService {
             if (snapshotAvailable(day)) {
                 /* 脚本识别出的交易日≠day(源未更新)时报错退出, 防把昨日数据当今日入库 */
                 ProcessUtils.runChecked(command(rootDir, "node",
-                    Paths.get(rootDir, "scripts", "market", "collect_daily.mjs").toString(),
+                    Paths.get(rootDir, "scripts", "services", "market", "internal", "collect_daily.mjs").toString(),
                     "--expect", d), timeoutMin, "collect_daily.mjs");
                 steps.add("新浪快照采集");
             } else {
                 ProcessUtils.runChecked(
                     command(rootDir, ProcessUtils.venvPython(rootDir), "-X", "utf8",
-                        Paths.get(rootDir, "scripts", "market", "backfill_history.py").toString(),
+                        Paths.get(rootDir, "scripts", "services", "market", "internal", "backfill_history.py").toString(),
                         "--day", d), projectConfig.getMarket().getCatchUpTimeoutMin(),
                     "backfill_history.py --day");
                 steps.add("腾讯补采");
@@ -106,7 +106,7 @@ public class MarketPipelineServiceImpl implements IMarketPipelineService {
         /* 除权检测失败不挡日线入库(因子缺一天, 次日 factor_pending 机制会重试) */
         try {
             ProcessUtils.runChecked(command(rootDir, ProcessUtils.venvPython(rootDir), "-X", "utf8",
-                Paths.get(rootDir, "scripts", "market", "refresh_factors.py").toString(), "--date",
+                Paths.get(rootDir, "scripts", "services", "market", "internal", "refresh_factors.py").toString(), "--date",
                 d), timeoutMin, "refresh_factors.py");
         } catch (Exception e) {
             log.warn("除权检测失败(日线照常入库) {}: {}", d, e.getMessage());
@@ -118,7 +118,7 @@ public class MarketPipelineServiceImpl implements IMarketPipelineService {
             if (!Files.exists(dir.resolve("DONE_kline_minute"))) {
                 ProcessUtils.runChecked(
                     command(rootDir, ProcessUtils.venvPython(rootDir), "-X", "utf8",
-                        Paths.get(rootDir, "scripts", "market", "collect_minute.py").toString(),
+                        Paths.get(rootDir, "scripts", "services", "market", "internal", "collect_minute.py").toString(),
                         "--date", d), timeoutMin, "collect_minute.py");
             }
             result += "; " + marketImportService.importMinute(day);

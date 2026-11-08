@@ -1,0 +1,32 @@
+exit=0 subtype=success cost=$2.5237906000000003 errors=[]
+--- result ---
+MD_OK 2026-06-25
+
+BATCH_DONE
+
+MD_OK 2026-06-25
+
+**What was done for 2026-06-25 (BV1Sg7h6mEfC, published 16:17, 2.3 min):** the raw materials were complete (txt plus vision.json). I fully overwrote the `#### 股市 - 桃哥复盘` section in `md/2026S2/2026-06-25.md` using the 10-13 format: transcript blocks, an ASR-correction note, then six bullets (大盘, 操作, 提及个股, 画面增量, 持仓逆向, 规则沉淀). The check for `#####` sub-headings returns 0. I re-read the file 30 seconds after writing and the section was still there. I did not call markSummarized.
+
+**Comparison with the old section:**
+- The old section was a plain transcript in the old format.
+- Its only difference from the results txt is "美光的**业绩**" where the txt has "夜景". The burned-in subtitle OCR also reads "业绩", so the change is reproducible. It's recorded in the ASR note.
+- There was no other manual correction and no carried-over video block (挂载注), so nothing else needed keeping.
+
+**Main points in the synthesized section:**
+- **风华 timing:** he says it "still needs 2 more days of holding back" because of the 30-day severe-abnormal-move (严重异动) rule. I checked this against daily bars: counting back 30 trading days from 6/25 lands exactly on 5/14, the first of the two down days he points at on screen. The 1.91% trigger threshold shown on screen matches his "涨1.9".
+- **Spoken vs on-screen conflicts:** he says he sold 中信建投 when its limit-up broke ("炸板先撤"). He also says he sold 英维克 after it ran up about 7%. On screen at 15:41, both are still highlighted purple (the holdings marker). I listed both versions side by side and marked them unverified (待核) rather than picking one.
+- **Unmentioned holdings:** 沪电, 天孚, 京东方A and 利和兴 are held but never mentioned. 利和兴 itself triggered the 200% severe-abnormal-move rule that day.
+
+**Things to know:**
+- **Fetched data:** five codes had no local daily bars (利和兴, 长春高新, 利尔达, 太龙, 世华), so I fetched them with `kline.mjs` into `downloads/quotes/daily/`. Index bars went into a temp folder, which I deleted afterwards.
+- **Where some details come from:** for 风华, 中国电影, 中信建投 and 天孚, the adjusted daily prices drift slightly from the screen, so I scaled them to the on-screen close. There is no 5-minute data for that day. The exact time 中信建投 broke its limit-up therefore comes from the midday telegram ("4天2板").
+- **Not checked:**
+  - No vision files exist before 6/25, so I couldn't date when 沪电 or 利和兴 were first bought.
+  - I didn't read anything dated 6/26 or later, to avoid hindsight.
+  - None of the six rules has been checked against later price moves.
+- **Unrelated uncommitted changes:** `git diff` on this md shows about 700 extra lines (龙虎榜, 涨停分析, etc.) that were already uncommitted before this session. They aren't from this edit.
+
+MD_OK 2026-06-25
+BATCH_DONE
+--- stderr ---

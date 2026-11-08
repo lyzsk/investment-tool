@@ -1,0 +1,132 @@
+{
+ "skill": "nasdaq",
+ "unit": "skill",
+ "version": {
+  "v": 25,
+  "id": "v025_20261102-2217",
+  "ts": "2026-11-02T22:17:22",
+  "effective_from": "2026-11-02T22:02:44",
+  "unit": "skill",
+  "version_hash": "b04a94752c082fb78dec54f4f4886c7260cf99832ae5695d001561386de6f81f",
+  "cat_hash": {
+   "提示词": "2a99e95fa0f9ece3d7c550f8a6af8ab04b09a34fc7b208345a1953caf38079cd",
+   "数据": "e04fd20ab0548b7b730194a40d059b17e0374d0c08c0855c38b1c1de6723c32c",
+   "画像": "1a5928b17bda85abd9b2edb4e3ccb3115850107d38534f614d8c437e357252e5"
+  },
+  "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "parent": "v024_20261026-0001",
+  "changed": {
+   "added": [],
+   "modified": [
+    "persona/rules.md",
+    "persona/rules_index.md"
+   ],
+   "removed": []
+  },
+  "changed_by_cat": {
+   "画像": [
+    "persona/rules.md"
+   ],
+   "数据": [
+    "persona/rules_index.md"
+   ]
+  },
+  "data_changed": [],
+  "lines": {
+   "added": 30,
+   "removed": 29
+  },
+  "bytes_weight": 58573,
+  "why": "check-md 2026-11-02 22:17",
+  "code": {
+   "chain": "4091002c6a52",
+   "distill": "dd5218f45cb9"
+  }
+ },
+ "files": {
+  "persona/cases.md": {
+   "sha256": "403ac484fee60d847c815e050f267c48490632565a053958cc11bcff2aa132c7",
+   "bytes": 9560,
+   "lines": 64,
+   "mtime": "2026-10-25T00:21:12",
+   "cls": "画像",
+   "bulk": false
+  },
+  "persona/cases_index.md": {
+   "sha256": "f2f8ef405c3f2ecbf9c93e0070502fc15e7fabc9b311d2cee89c8e5beabab0e3",
+   "bytes": 704,
+   "lines": 8,
+   "mtime": "2026-10-26T00:00:26",
+   "cls": "数据",
+   "bulk": false
+  },
+  "persona/profile.md": {
+   "sha256": "671955cdd59197c2c51f019e1a9913d62e618bf350e19af9f6c0702543446d92",
+   "bytes": 3471,
+   "lines": 51,
+   "mtime": "2026-10-25T00:21:13",
+   "cls": "画像",
+   "bulk": false
+  },
+  "persona/profile_index.md": {
+   "sha256": "98124847c1ecdb460e58a27c91b8af78d7c18818c1336a25a10a6ac0251440b4",
+   "bytes": 1343,
+   "lines": 14,
+   "mtime": "2026-10-25T00:07:30",
+   "cls": "数据",
+   "bulk": false
+  },
+  "persona/rules.md": {
+   "sha256": "1e51f8e60282c784a3033a4c9c0a1b566fe3337e9d09718abe1716e10a6b4bf0",
+   "bytes": 30947,
+   "lines": 253,
+   "mtime": "2026-11-02T22:01:50",
+   "cls": "画像",
+   "bulk": false
+  },
+  "persona/rules_index.md": {
+   "sha256": "5e246c096761538045c51265b91e135c37eb30dadb3bb924935dbb2b0921f6ed",
+   "bytes": 10433,
+   "lines": 34,
+   "mtime": "2026-11-02T22:02:44",
+   "cls": "数据",
+   "bulk": false
+  },
+  "SKILL.md": {
+   "sha256": "bb4daa6a890cafda6978ed97d5b79ec2ba1c2704c4622b7119927f4c0d35b3c8",
+   "bytes": 1309,
+   "lines": 14,
+   "mtime": "2026-10-18T21:54:15",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "workflows/distill.md": {
+   "sha256": "4fc529343efe5a5cb1ea3eb031ab866a55bcdf569070014f0e8d22adc69052bf",
+   "bytes": 806,
+   "lines": 10,
+   "mtime": "2026-10-18T21:54:54",
+   "cls": "提示词",
+   "bulk": false
+  }
+ },
+ "code": {
+  "chain": "4091002c6a52",
+  "distill": "dd5218f45cb9",
+  "chain_files": {
+   "scripts/chain/run_chain.py": "1b1849bb46d8",
+   "skills/nasdaq-skill/workflows/chain.md": null,
+   "skills/nasdaq-skill/SKILL.md": "bb4daa6a890c",
+   "scripts/dfcf/paper/params.yaml": "8aa4869152ad"
+  },
+  "distill_files": {
+   "skills/nasdaq-skill/workflows/distill.md": "4fc529343efe",
+   "scripts/tzzb/distill_daily.py": "9dfdb56194b2",
+   "scripts/tzzb/llm_batch_tzzb.py": "ba6f85dc98e1",
+   "scripts/tzzb/mentor_fingerprint.py": "443cd320b2ac",
+   "scripts/backfill_bilibili/backfill_bilibili.py": "d0b25e098a56",
+   "scripts/md/gen_profile_index.py": "4cd7fadb2640",
+   "scripts/md/gen_rules_index.mjs": "d4bc9ea84022",
+   "scripts/md/check_md_daily.py": "0d7ae6051582"
+  }
+ }
+}

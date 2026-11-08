@@ -7,8 +7,9 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / "knowledge"), str(ROOT / "live" / "v2")]
+SCRIPTS = Path(__file__).resolve().parents[1]
+ROOT = SCRIPTS.parent
+sys.path[:0] = [str(SCRIPTS / "ontology" / "knowledge"), str(SCRIPTS / "services" / "liveline" / "runtime")]
 from dimensions import unknown  # noqa: E402
 from epistemics import verified  # noqa: E402
 from mentor_consult import build_pack, consult, stage_for  # noqa: E402
@@ -68,11 +69,9 @@ class ConsultTest(unittest.TestCase):
             store.close()
 
     def test_stage_windows_and_slow_standalone(self):
-        self.assertEqual(stage_for("09:15:00"), "fast_slow")
-        self.assertEqual(stage_for("09:14:59"), "slow")
-        self.assertEqual(stage_for("10:29:59"), "fast_slow")
-        self.assertEqual(stage_for("10:30:00"), "slow")
-        self.assertEqual(stage_for("09:14:59"), "slow")
+        # 11/5 用户令：不再分 fast/slow，所有窗口都跑完整版
+        for t in ("09:15:00", "09:14:59", "10:29:59", "10:30:00", "13:00:00"):
+            self.assertEqual(stage_for(t), "slow")
         calls = []
 
         def fake(prompt, **kw):
@@ -93,7 +92,8 @@ class ConsultTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             store = KnowledgeStore(Path(tmp) / "empty.db")
             r = consult(store, "buchitudou0", "600785", "会怎么做", "2026-10-30", "09:30:00", Path(tmp), pack_builder=pack_builder)
-            self.assertEqual(r["status"], "pending_context")
+            # 11/7 后 build_pack 会用最近完成日补建；缺情境时仍是 pending_context，不伪造
+            self.assertIn(r["status"], ("pending_context", "dry"))
             self.assertFalse(r["executed"])
             store.close()
 

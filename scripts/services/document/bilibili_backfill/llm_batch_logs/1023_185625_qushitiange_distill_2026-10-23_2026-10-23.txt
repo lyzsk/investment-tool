@@ -1,0 +1,36 @@
+exit=0 subtype=success cost=$1.9323400000000002 errors=[]
+--- result ---
+DISTILL_OK 2026-10-23
+
+DISTILL_OK 2026-10-23
+
+**2026-10-23 · 趋势天哥 (BV1jfnt6FE6Z, the "转折兑现" video: a big right-side bullish candle plus banks catching up on the decline)**
+
+I made no commits. All persona changes were edited in place, with no file rewritten. Only data dated on or before 10-23 was used.
+
+**Checking the rules, `rules.md`**
+- **Confirmed again, 1 (A5):** label is now `[md 验证 2026-10-23]`, sample 16→17. ETF turnover burst right at the afternoon open (159915: 4.31 billion yuan from 13:00 to 13:30), and ChiNext went from -3.21% to +4.16%. I checked this against minute data from a separate source.
+- **Falsified, 1 (A24, "上证 3700 is the ETF defense line"):** label is now `[已证伪 2026-10-22]`. On 10-22 the Shanghai index closed at 3658, below 3700, even though 510300 turnover jumped to 14.63 billion yuan. On 10-23 it closed at 3690, still below. **The 10-22 run missed this check, so I recorded it now.**
+- **Counterexamples, 2 (labels kept):**
+  - A14: the 10-22 call was "defend, buy only after the selloff runs its course", and the market rose 4.16% the next day.
+  - B2: the 10-20 call was "robots will be among the biggest losers within two days". By the third day it was the opposite: 37 robot stocks hit the daily limit.
+- **A23 criterion corrected:** on 10-20 I had inferred that banks only "catch up on the decline" if they fall in step with the index. That inference is now marked `[已失效-口径修正]`. On 10-23 he counted banks falling sharply while the index rallied as the catch-up, so his criterion is simply that banks really fall and stay down.
+- **Still unverified:** A1, A20, A22 and A23 got new evidence only, because a rule can't count as confirmed from the creator's own same-day statement. A20's "external force breaks the trend" side appeared for the first time, but whether the trend actually turned is still unconfirmed. A4, A6, A8, A11, A12, A18, B6 and D2 were not triggered.
+- **Evidence added to already-confirmed rules:** A13, A15 (first positive case), A17 (heavyweights' coordinated midday announcements as the turning-point catalyst) and A19 (after the big candle he still waits to see if it "holds").
+- **New rules: none.** Each new finding fit an existing rule, so it went there as evidence instead.
+
+**Case cards, `cases.md`:** 3 new cards: [误判] robots, [踏空-待后验] defend/buy-later, [误判] 3700. The 10-08→10-09 case also gets follow-up ⑥.
+
+**Other files**
+- `profile.md`: video log and positioning stance updated (sample 124→125). The trading-volume panel habit goes 45→46, and the news-screenshot habit goes 60→61.
+- `language.md`: added the ASR misspellings block for 10-23: 10 new variants and 7 repeats.
+- I regenerated `rules_index.md` and `cases_index.md`. `profile_index.md` is left for the nightly chain to update.
+
+**Where I'm not confident**
+1. A5's confirmation happened at the same time as the midday heavyweight announcements, so I can't tell which one caused the rally.
+2. The A14 counterexample and the positive evidence for A15, A19 and A20 all depend on next week (10-26 to 10-30). It matters whether ChiNext holds the 10-23 low of 2494 or close of 2684, and whether turnover stays near 2 trillion yuan.
+3. A24 was built from a question he asked, not a firm claim, so its confidence was low to begin with.
+4. Two readings of the A23 correction both fit what he said on 10-20.
+
+BATCH_DONE
+--- stderr ---

@@ -96,7 +96,7 @@ public class KlineInboxServiceImpl implements IKlineInboxService {
         String rootDir = projectConfig.getRootDir();
         List<String> cmd = new ArrayList<>(
             Arrays.asList(ProcessUtils.condaPython(rootDir), "-X", "utf8",
-                Paths.get(rootDir, "scripts", "kline_study", "kline_inbox.py").toString(), "--all"));
+                Paths.get(rootDir, "scripts", "services", "kline", "internal", "kline_inbox.py").toString(), "--all"));
         if (StringUtils.isNotEmpty(date)) {
             cmd.addAll(Arrays.asList("--day", date.trim()));
         }

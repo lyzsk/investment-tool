@@ -1,0 +1,28 @@
+exit=0 subtype=success cost=$1.6935149999999999 errors=[]
+--- result ---
+MD_OK 2026-03-18
+
+I wrote the 2026-03-18 `#### 卢本圆复盘` section in `md/2026S1/2026-03-18.md`, lines 13–59, 48 lines added. Nothing else in the file changed.
+
+- **Where it goes:** the video went up at 10:41:54 Beijing time, which I checked against the `pubdate` in downloads json. Under the five-anchor routing rule that time gets a new `## 早盘` section before `## 午评`, holding `### bilibili` → `#### 卢本圆复盘`. The file had no 卢本圆 section, no 早盘 section and no carried-over (挂载注) block before, so there was nothing manual to keep.
+- **Source material:** the pack.md transcript is copied word for word (all 8 paragraphs match the pack exactly) and there are no `#####` headings. The pack's stock names were mostly wrong, so I took stocks and positions from the original OCR and the burned-in subtitles instead:
+  - "航电 600247" turned out to be a stock delisted in 2021.
+  - "同花顺" and "中航光电" were actually the 航天电子 and 雷科防务 screens.
+  - T1/T3 were empty.
+- **What the section now says:**
+  - 雷科 was bought this morning at a cost of 13.59.
+  - 特发 is a base position at a cost of 14.93. On 3/11 he sold 15,000 shares at 17.67.
+  - 航天电子 went through two trading rounds: 4,100 shares sold at 28.46 on 1/22, and a reduction on 2/25 that left his cost a bit above 23.
+  - There's a seven-row "3月11日尾盘" holdings table with no stock names. I matched each row's price to the market-wide 3/11 closes, and every row hit exactly one of his known holdings: 中文在线, 三博脑科, 东方财富, 常山北明, 航天电子, 中青旅 and 特发信息. Each row's numbers also add up.
+  - The on-screen prices for 1/22, 2/25, 3/11, 3/17 and 3/18 all match the daily klines.
+- **Still marked [?] (uncertain):**
+  - The +17,037 "当日参考盈亏" on screen doesn't agree with the "小一万" he says out loud.
+  - The comment saying "打满了 / 仓位99.1%" is only partly readable.
+  - The dynamic says "上周一", but 3/11 was a Wednesday.
+  - I can't tell which position the extra "15700" in the table belongs to.
+- **Kept out of the body:** today's closing prices and everything after 10:41 are only in the trailing HTML comment, for distill to check later.
+
+As instructed, I did not curl markSummarized.
+
+BATCH_DONE
+--- stderr ---

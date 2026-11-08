@@ -1,0 +1,33 @@
+exit=0 subtype=success cost=$4.183555199999999 errors=[]
+--- result ---
+DISTILL_OK 2026-08-05
+DISTILL_OK 2026-08-04
+DISTILL_OK 2026-08-03
+
+All three days are done (08-05 → 08-04 → 08-03, newest first). These dates come before the persona's earliest content date (08-06), so this was backward-extension backfill. Notes went into `rules.md`, `profile.md` and `language.md`, each with dated quotes as evidence, and each file has three new revision-log entries. Nothing new went into `cases.md`, since none of the three days had a misjudgment, missed move or self-critique.
+
+**Verification of [待验证] rules: zero on all three days.** Every rule's earliest anchor was later than the target date, so none could be checked. Each new 8/5, 8/4 or 8/3 anchor opens a next-day check, but doing it means a separate re-run of 08-06, 08-05 and 08-04, which this batch did not do. One thing to watch on that re-run: on 8/3 he said volume could not support a rebound and to stay out, and on 8/4 ChiNext rose 5.64% on heavier volume. That looks like a counterexample for A1 and A14.
+
+**What was added (no new rules):**
+
+| Day | Rules | profile / language |
+|---|---|---|
+| 08-05 | A2 (sample 10→11) and A13 (7→8). A7: the FCC policy thread's first day moves to 8/5, with a four-part check of whether the ban could actually happen; same event, so no new sample. The 8/10 "first day" label was wrong (the rumour spread on the evening of 8/4) and is removed. A17 gets a boundary note: in his own words, a hit to optical modules only spreads to other sectors in a weak market. | New profile candidate "how far bad news spreads = market temperature"; 19 transcription-error entries; new phrase entry: a home-computer/network-cable analogy |
+| 08-04 | A1 (15→16), A19 (4→5): one big up day can't confirm a bottom, watch the next two days' pullback. A21 (6→7): cloud-provider order backlogs mean the A-share suppliers (PCB, optical modules, liquid cooling, power) benefit most. A21 also gets a boundary note: on the same day he read long-term contracts in memory chips as capping price growth. | New profile candidate "rebound quality from the intraday shape"; seven profile items push their earliest date to 8/4 |
+| 08-03 | A1 (16→17), A8 (5→6, conditions for switching from tech to small caps), A11 (8→9, a "上轨" (upper band) variant), A14 (9→10). A20 gets an early-history anchor but no sample increase, because it lacks the outside-force and global-comparison parts. | 3m43s video, the shortest in the persona; 5 transcription-error entries |
+
+**Things I'm unsure about and need your call:**
+1. **A2 heading:** the 8/5 and 8/7 anchors are both strong up days, which strains A2's heading about weak rebounds. Should it become "no upgrade until a reversal pattern appears"?
+2. **A21 scope:** the 8/4 anchor is about order backlogs, not forward guidance. Does that fit A21's "forward guidance" scope?
+3. **8/3 anchor count:** one 3m43s video produced four anchors, which may be over-splitting. Also, A11's "upper band" isn't the annual or half-year moving average, and A14's "个股普跌" (broad stock decline) clashes with that day's 4005 stocks up.
+4. **Unverified readings:** several on-screen readings depend on OCR alignment, and two numbers conflict with other sources. On 8/4 he said the morning session had 90 billion more volume, but the midday report shows 4.4 billion less. He also said the backlog totalled "2.5 trillion USD", while the subtitle and the four figures add up to 2.3 trillion; I used 2.3.
+
+**As-of handling:** the md sections' rule-summary bullets contain notes pointing to later dates; I ignored all of them. Telegram quotes stop at the target date. A few appear after the video was published and are used only to confirm a fact.
+
+**Not done:**
+- **Stale index files:** `rules_index.md` and `profile_index.md` still show the old sample counts (e.g. A1 sample 15). I left them for whatever job regenerates them; `gen_rules_index.mjs` and `gen_profile_index.py` in `scripts/md/` look like the generators.
+- **Temporary scripts:** the editing scripts are in `scripts/temp/qstg_distill_080{3,4,5}/` and can be deleted.
+- **Not committed:** nothing is committed.
+
+BATCH_DONE
+--- stderr ---

@@ -110,7 +110,7 @@ public class BilibiliVideoServiceImpl extends ServiceImpl<BilibiliVideoMapper, B
         /* 0=无venv 1=仅CPU 2=全配 */
         int cap = detectCapability();
         if (cap == 0) {
-            return "未检测到 scripts/venv, 处理全部跳过(下载不受影响; 安装见 README Quick Start: "
+            return "未检测到 scripts/.venv (兼容旧 scripts/venv), 处理全部跳过(下载不受影响; 安装见 README Quick Start: "
                 + "pip install -r scripts/requirements-taoge.txt)";
         }
         reclaimStale("PROCESSING", LocalDateTime.now().minusMinutes(90), "DOWNLOADED");
@@ -125,7 +125,7 @@ public class BilibiliVideoServiceImpl extends ServiceImpl<BilibiliVideoMapper, B
             /* 显存闸(事故教训): 拉视觉进程前查空闲显存, <17G(模型 15G+余量)本轮不拉新视频
                ——这同时挡住 32B/另一 job 的 process_video 正在跑的情况(串行化) */
             if (cap == 2) {
-                /* 10/17 晚 审计② Q-8: 先看全机 GPU 锁(scripts/lib/gpu_lock.py, downloads/_gpu/gpu.lock)——有活着的进程持有
+                /* 10/17 晚 审计② Q-8: 先看全机 GPU 锁(scripts/utils/lib/gpu_lock.py, downloads/_gpu/gpu.lock)——有活着的进程持有
                    或急停(STOP)=本轮不认领, 不耗重试次数; "先查显存再启动"有竞态(别的进程还在 CPU 上做 ASR, 显存看着是空的) */
                 String gpuBusy = gpuLockBusy();
                 if (gpuBusy != null) {
@@ -268,8 +268,11 @@ public class BilibiliVideoServiceImpl extends ServiceImpl<BilibiliVideoMapper, B
     }
 
     private Path venvPython() {
-        Path venvPy = Paths.get(projectConfig.getRootDir())
-            .resolve(Paths.get("scripts", "venv", "Scripts", "python.exe"));
+        Path root = Paths.get(projectConfig.getRootDir());
+        Path venvPy = root.resolve(Paths.get("scripts", ".venv", "Scripts", "python.exe"));
+        if (!Files.isRegularFile(venvPy)) {
+            venvPy = root.resolve(Paths.get("scripts", "venv", "Scripts", "python.exe"));
+        }
         return Files.isRegularFile(venvPy) ? venvPy : null;
     }
 
@@ -358,7 +361,7 @@ public class BilibiliVideoServiceImpl extends ServiceImpl<BilibiliVideoMapper, B
     }
 
     /**
-     * 跑 scripts/ 下的 python 脚本: 优先 scripts/venv/Scripts/python.exe(无则 PATH python),
+     * 跑 scripts/ 下的 python 脚本: 优先 scripts/.venv/Scripts/python.exe(无则 PATH python),
      * 超时 60min(视觉 7B 单视频 ~15-20min, 留余量)
      */
     private void runPython(String scriptName, String... args) throws Exception {

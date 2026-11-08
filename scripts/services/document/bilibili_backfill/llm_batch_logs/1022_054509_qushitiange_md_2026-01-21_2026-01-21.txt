@@ -1,0 +1,26 @@
+exit=0 subtype=success cost=$1.4160852000000002 errors=[]
+--- result ---
+MD_OK 2026-01-21
+
+The 2026-01-21 `#### 趋势天哥` section in `md/2026S1/2026-01-21.md` has been rebuilt from the material pack, using the batch-rewrite branch. The format check passes (0 `#####` lines), and I did not curl `markSummarized`.
+
+- **Old section:** it was an empty skeleton, so there was no manual content to keep and no carried-over "挂载注" blocks.
+- **Video:** "ETF再创天量成交！科技股全线反弹，调整结束了吗？", 17:49, 4 min 30 s. His main points: wide-base ETFs hit record volume, which he reads as cooling and selling, so he says to reduce positions. The AI chain rebounded on price hikes now spreading from GPUs to CPUs. Earnings forecasts are the current main theme.
+- **Checked against the database:**
+  - Confirmed: 50ETF 169.0亿 matches his "160多亿". 512100 was at an all-time high of 182.3亿. All three wide-base indices rose intraday and then fell back.
+  - Didn't match:
+    - He put 沪深300ETF at "将近150多亿", but 510300 traded 232.1亿. The ETFs near 150亿 were 159919, 510330 and 510310.
+    - The database has 510050 trading 249.1亿 on 2015-07-06, so "历史天量" holds per the CLS telegram but not per the database.
+    - He said small caps were weak ("更是不行"), but 中证1000 closed +0.79%, the strongest of the three.
+- **Pack T2 snapshots:**
+  - Discarded as bad matches from the vision model:
+    - 中星 was the handwritten whiteboard note "量：50 160亿" read as a stock name.
+    - 中望龙 doesn't exist as a name; 688012 is 中微公司.
+    - 索菱 matched only on closing price and is marked [?].
+  - 中金黄金 and 贵州茅台 snapshots are copied as-is as references only; the on-screen price frames for both are not used.
+- **Corrected one ASR fix:** `correct.log` had changed 归光 to 贵广, but the hard subtitle reads 硅光, so the section uses 硅光.
+
+This video is now the earliest sample for this channel. The 1/22 section still says "本线最早一期样本", which is out of date; I didn't change it because it was outside this batch.
+
+BATCH_DONE
+--- stderr ---

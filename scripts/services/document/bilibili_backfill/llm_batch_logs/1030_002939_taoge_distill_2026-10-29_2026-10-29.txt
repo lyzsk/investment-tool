@@ -1,0 +1,18 @@
+exit=0 subtype=success cost=$4.2277640000000005 errors=[]
+--- result ---
+DISTILL_OK 2026-10-29
+
+2026-10-29 蒸馏完成：
+- 待验证规则：本日无兑现或证伪条件，零核销。
+- 新增 **C31**：三季报披露尾声，未披露票及时走以防尾盘抢跑。
+- **B80**：记录南方路机次日兑现反例，样本数维持 7。
+- **C5**：补充中韩半导体 ETF 零轴贪持有的违反样本。
+- **A5/A20/B50**：分别补充财报倒计时、外盘修复边界、业绩雷资金反应注记。
+- **cases.md**：新增神操作、学费案例各 1 条。
+- **language.md**：新增“资金原谅/不原谅”比喻及 ASR 指纹。
+- **profile.md**：无新行为模式，未修改。
+- `git diff --check` 通过。
+
+BATCH_DONE
+--- stderr ---
+[claude-code:unrecognized_model] {"model":"kimi-k3.1-pro[1m]","query_source":"sdk"}

@@ -1,6 +1,6 @@
 # tzzb 实盘比赛本地索引（2026-10-25 生成；零网络，读本地已拉的榜单）
 
-> 脚本 `scripts/tzzb/contest_index.py`；榜单原文件 `downloads/tzzb/_ranks/<比赛key>.json`（`scripts/tzzb/rank_screen.py fetch-rank` 拉）；比赛 key 清单 `scripts/tzzb/match_keys.json`。
+> 脚本 `scripts/services/mentor/tzzb/contest_index.py`；榜单原文件 `downloads/tzzb/_ranks/<比赛key>.json`（`scripts/services/mentor/tzzb/rank_screen.py fetch-rank` 拉）；比赛 key 清单 `scripts/services/mentor/tzzb/match_keys.json`。
 > 选手主页 = 同花顺投资账本网页，点开能看他的持仓 / 调仓 / 净值。**榜单是拉取那天的快照，不是今天的**（见每场的拉取时间）。
 
 | 比赛 key | 来源 | 本地文件 | 拉取时间 | 人数 |

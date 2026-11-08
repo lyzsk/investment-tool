@@ -1,6 +1,6 @@
 # 10/22 新 paper 事故时间线（09:00 → 09:56）
 
-> 只读调查，数据截至 09:56。来源：`results/_live/2026-10-22/se_*/events.jsonl`、`versions/*/timing.json`、`state.json`、`scripts/lib/claude_cost.csv`（今天 se-chain 共 441 次 API 调用）、`downloads/market/2026-10-22/book_snap.jsonl`（最新价 09:55）。
+> 只读调查，数据截至 09:56。来源：`results/_live/2026-10-22/se_*/events.jsonl`、`versions/*/timing.json`、`state.json`、`scripts/utils/lib/claude_cost.csv`（今天 se-chain 共 441 次 API 调用）、`downloads/market/2026-10-22/book_snap.jsonl`（最新价 09:55）。
 > 统计脚本：`scripts/temp/inc1022/{dump,stats,pnl,wd}.py`，原始逐条输出 `scripts/temp/inc1022/dump.txt`。
 > 记法：步骤格 = `耗时s/首字s`；首字 -1 = 整段零字节（"卡死"）；✗ = 该步失败。**02/03/05 失败链会降级继续；只有 04、06 失败整条作废**（数据可证：多条 02 或 03 ✗ 的链结果仍为 ok）。
 
@@ -24,7 +24,7 @@
 | 09:15 | "重定失败"分支第 2 次起推微信告警 | 交接口径；events 里失败消息都是"未推微信"（第 1 次不推，符合口径） |
 | 09:21–09:24 | 副作用：low 竞价链总预算被挤（多条总耗时正好 165.0 秒封顶），06 只剩 11–17 秒或卡死 → 只有刘忆青（09:23:40）、@sonnet_low（09:23:33）、@toolcall（09:23:59）的竞价正式版落地；芷影/星见野/keepband/@low/repeat/nolimit 在 09:24:59、sonnet_high 在 09:24:57 按 09:00 草稿挂单 | events "竞价单按草稿挂出" ✔ |
 | 09:43 | 用户裁决：停 7 个变体和 low 影子，只跑 4 条 high | 7 个变体的最后事件都在 09:41–09:42，之后没有新链 ✔ |
-| 09:49 | `scripts/lib/claude_api.py` 改完（mtime 09:49）：全局并发闸 `API_MAX_INFLIGHT`（默认 8，跨进程文件锁，排队时间不算本步时限）＋首字看门狗（无内容事件即断开重发一次） | 文件 :57、:164 注释 ✔；各步看门狗秒数 75/50/60/30/70、04 截断≥400 字照用、06 先找 json 否则 06_finish、06 保底 60 秒、14:51 错峰 8 秒——按交接口径，未逐行核实 |
+| 09:49 | `scripts/utils/lib/claude_api.py` 改完（mtime 09:49）：全局并发闸 `API_MAX_INFLIGHT`（默认 8，跨进程文件锁，排队时间不算本步时限）＋首字看门狗（无内容事件即断开重发一次） | 文件 :57、:164 注释 ✔；各步看门狗秒数 75/50/60/30/70、04 截断≥400 字照用、06 先找 json 否则 06_finish、06 保底 60 秒、14:51 错峰 8 秒——按交接口径，未逐行核实 |
 | 09:50:12 / 09:53:23 / 09:53:31 | 芷影 / 星见野 / 刘忆青依次"续跑恢复"加载新代码；土豆没重启（10:00 收盘） | events ✔ |
 
 ## 三、每条 paper 时间线

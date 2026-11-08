@@ -1,0 +1,120 @@
+{
+ "source": "A-mix-lhb",
+ "cash": 100000,
+ "positions": {},
+ "orders": [],
+ "trades": [],
+ "nav": [
+  {
+   "date": "2026-10-16",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0,
+   "restated": true
+  },
+  {
+   "date": "2026-10-19",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0,
+   "restated": true
+  },
+  {
+   "date": "2026-10-20",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0
+  },
+  {
+   "date": "2026-10-21",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0
+  }
+ ],
+ "chain": [
+  {
+   "at": "2026-10-16T11:39:18.112Z",
+   "why": "init 10万(mix_plans)",
+   "prev": "GENESIS",
+   "hash": "591cc3d308c1fb0c"
+  },
+  {
+   "at": "2026-10-16T13:26:01.588Z",
+   "why": "EOD 2026-10-16 nav=100000",
+   "prev": "591cc3d308c1fb0c",
+   "hash": "ee9503b5380f0b45"
+  },
+  {
+   "at": "2026-10-17T11:17:16.933Z",
+   "why": "EOD 2026-10-16 nav=100000 (restate, 旧值100000留痕 navRestated)",
+   "prev": "ee9503b5380f0b45",
+   "hash": "7cd84b1d7604a117"
+  },
+  {
+   "at": "2026-10-19T07:05:00.259Z",
+   "why": "EOD 2026-10-19 nav=100000",
+   "prev": "7cd84b1d7604a117",
+   "hash": "fd43cc0226ed2b16"
+  },
+  {
+   "at": "2026-10-19T11:38:12.787Z",
+   "why": "EOD 2026-10-19 nav=100000 (restate, 旧值100000留痕 navRestated)",
+   "prev": "fd43cc0226ed2b16",
+   "hash": "0d60bc5e9f3b0db7"
+  },
+  {
+   "at": "2026-10-20T07:05:00.239Z",
+   "why": "EOD 2026-10-20 nav=100000",
+   "prev": "0d60bc5e9f3b0db7",
+   "hash": "ff5f08f124bd6e1d"
+  },
+  {
+   "at": "2026-10-21T07:05:00.501Z",
+   "why": "EOD 2026-10-21 nav=100000",
+   "prev": "ff5f08f124bd6e1d",
+   "hash": "691c01edfb0a9a61"
+  }
+ ],
+ "lastHash": "691c01edfb0a9a61",
+ "navRestated": [
+  {
+   "date": "2026-10-16",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0,
+   "restatedAt": "2026-10-17T11:17:16.933Z"
+  },
+  {
+   "date": "2026-10-19",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0,
+   "restatedAt": "2026-10-19T11:38:12.787Z"
+  }
+ ]
+}

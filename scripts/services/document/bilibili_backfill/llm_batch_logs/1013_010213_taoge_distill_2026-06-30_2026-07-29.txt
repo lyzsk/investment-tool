@@ -1,0 +1,34 @@
+exit=0 subtype=success cost=$3.3971454 errors=[]
+--- result ---
+DISTILL_OK 2026-06-30
+
+BATCH_DONE
+
+DISTILL_OK 2026-07-29
+DISTILL_OK 2026-06-30
+
+Both days are distilled into `skills/taoge-skill/persona/`. I ran them one at a time, 7/29 then 6/30, and each used only material up to its own date. Neither day had been distilled before. Neither day adds a new rule, and every edit has an evidence anchor and a line in the file's revision log.
+
+**2026-07-29** (Korean index hit circuit breakers intraday; A-shares panicked, then most stocks closed up)
+- **Pending-rule check:** none of the pending rules born on or before 7/29 met its check condition. B58 doesn't apply because this wasn't a split day: 4,253 stocks rose and 1,215 fell.
+- **B42, note added (sample count unchanged):** he bought 科创芯片ETF in two tranches at -3 and -6 and said outright that it was a bet on Korea rebounding. Same day, he said smaller-cap stocks are less affected by overseas markets, and large-cap tech is the main loss source in the 千万组 contest group.
+- **B55, note added (sample count unchanged):** he ranked index tools by volatility (微盘股 > 中证2000 > 中证1000/500) and joked "强烈建议发一个中证3000".
+- **profile.md:** a note under §2.6 that he praised C长鑫's swing but didn't buy it; a 2015 crash row in §5 (he used it as the yardstick for how fast Korea fell); a second 千万组 contest-group sample.
+- **language.md:** a batch of speech-recognition errors (e.g. 刺青股 = 次新股, 李在铭的旧事 = 李在明的救市).
+- **cases.md:** nothing to file, only a log line.
+
+**2026-06-30** (half-year close; 科创芯片 +36.75% for June vs 中证白酒 -14.89%)
+- **A11, sample count 3→4:** he repeated the tech-up / 老登-down seesaw on a 3.2-trillion-volume day. He also added that 老登 "没多少血能吸了", which he gave as the reason tech will chop next month.
+- **Pending rules:** none confirmed or refuted. A13, B66 and C17 got same-direction notes. C20 got a note recording a bad outcome: 兴业科技 missed the limit-up close by one cent and he held overnight. Next day it hit limit-down and he couldn't sell. He hadn't added to the position after the failed close, so the rule's own claim was never tested.
+- **B10, note added:** 风华高科 missed the abnormal-move price limit by 0.01, then opened locked limit-down after a clarification notice. He only placed his sell once the sell-side queue thickened. This is the real-trade case of his "压不住就吃跌停" warning.
+- **B80, pre-history note:** he bought 山东玻纤 at the limit-down price and gained 4.35%, but passed on 百合花, which went from limit-down to limit-up.
+- **cases.md, new [误判] case:** the two one-cent misses on 6/29 (风华 / 兴业) that both ended limit-down on 6/30.
+- **profile.md:** a 588200 premature-sale example ("稳如老狗") added under §2.3.
+- **language.md:** another batch of speech-recognition errors. One correction to note: the auto-correction layer had turned 山东玻纤 into "博迁", and the on-screen subtitle shows the correct name.
+
+**Points I'm not sure about:**
+- The 7/29 cost of ≈1.140 / 1.104 is my calculation from the -3 / -6 levels he named. It is not his actual fill price.
+- The 6/30 md says rule ④ (heavy buying on the drop, trimming the next day) has 2 samples. I counted it as 1, because 6/29 and 6/30 are the same trade chain.
+- On 6/30, 风华 still shows as held on screen (purple highlight) even though he said he sold. Partial sale and an unrefreshed highlight are both possible, and I kept both readings.
+- `rules_index.md` was not regenerated. Per its header, it refreshes on the next chain run, so A11's status there is stale until then.
+--- stderr ---

@@ -1,0 +1,30 @@
+exit=0 subtype=success cost=$2.6442318 errors=[]
+--- result ---
+MD_OK 2026-06-29
+MD_OK 2026-06-26
+MD_OK 2026-06-25
+
+I wrote the `#### 趋势天哥` section for all three days, one day at a time. I followed `workflows/sum.md` and copied the format of the latest synthesized section (06-30). Each section has five parts: market tone, today's trades, stocks mentioned, screen-only extras, and rules. A re-check 45 seconds after writing found all three files still intact: one section each, five bullets, and no `#####` headings. I did not call markSummarized.
+
+- **Old sections:** all three days only had the empty heading. There was no hand-added content and no carried-over video block (挂载注) to keep, so each was a straight overwrite.
+- **2026-06-29** (BV1stKQ6qEkx, 18:14 · 7 分 28 秒): covers 长鑫 listing and the Korean investment wave, which he reads as good for semiconductor equipment, materials and cleanrooms; fund style drift hurting 光模块/PCB; and his view that July is decided by earnings. Code 688825 comes from security_basic, which shows it listed on 07-27, so his "登陆A股 in July" call came true. The VLM "持仓快照" was actually a fund top-holdings table, so I did not count it as a position.
+- **2026-06-26** (BV17U756mEAD, 17:38 · 6 分 12 秒): Apple's price rise drove a broad selloff, with 创业板 down 4.07%. Other points: the memory-cycle squeeze story, Micron's gross margin going from −32.7% to 84.9%, and his read of "narrative, not a real negative". The rumour that Nvidia asked for a 10% price cut on optical modules and PCBs does not appear in the md telegrams for the days around then, so it is marked (待核).
+- **2026-06-25** (BV11B7866E6p, 17:28 · 6 分 11 秒): Micron's earnings beat, the 16 long-term contracts, and a market where most stocks fall while a few rise. His claim that 创业板 is "making new highs" checks out in kline_day: the close of 4371.99 beats the 06-22 high. His figure of $28.2B net profit has no on-screen support, so it is marked (待核).
+
+**Correction-layer mis-edits (hard subtitles take priority; worth fixing in the correction dictionary):**
+- 06-29: 买价→麦加. The subtitle says 买家.
+- 06-26: 压价→亚钾. The subtitle says 压价.
+- 06-25: 三星SK海利市→三星海力士. This wrongly deleted "SK".
+
+The quote blocks keep the transcript wording as spoken; the bullets note each fix.
+
+**Things I'm not sure of (marked [?] in the text):**
+- 06-26: the OCR can't tell which of two bars is the 3–5% drop and which is the 0–3% drop. That means I can't confirm his "over 50% of stocks fell more than 3%"; the real share is either 48% or 56%.
+- 06-25: two things can't be pinned down. The Micron capacity lock-in figures read 20% and 33%, but the OCR doesn't show which is DRAM and which is NAND. The weighting table is titled 恒生科技 while he was talking about 恒生指数.
+- Every rule is marked 样本1 (one sample, unverified). Some cite what happened in later sessions as a check. For example, 06-25's "hard earnings keep a rally going" rule notes that A-shares fell 4% the very next day.
+
+MD_OK 2026-06-29
+MD_OK 2026-06-26
+MD_OK 2026-06-25
+BATCH_DONE
+--- stderr ---

@@ -1,0 +1,36 @@
+exit=0 subtype=success cost=$7.125408400000001 errors=[]
+--- result ---
+MD_OK 2026-05-11
+MD_OK 2026-05-08
+MD_OK 2026-05-07
+MD_OK 2026-05-06
+MD_OK 2026-04-30
+
+All 5 days were rewritten one at a time, in order, in the latest format (copied from the 10-15 section). In each file the `#### 股市 - 桃哥复盘` section was replaced as a whole. It has the five bullets directly with no `#####` subheadings (format check returns 0), plus a closing HTML note. I did not call markSummarized.
+
+**Checks on every day**
+- **Publish dates:** I checked each video's pubdate in the downloads json. All 5 match their folder date, so no old videos were filed under the wrong day.
+- **Old sections:** all 5 were plain transcripts from an older ASR run. None had manual additions or corrections to keep, and none had a "挂载注" carried-over video block.
+- **Prices:** checked against `kline_day` unadjusted daily bars. Technical snapshots were copied from the material pack. Snapshots the pack lacked were calculated with the same method as the pack.
+
+**Findings worth knowing**
+- **Exact buy prices from the screen:** the on-screen 同花顺 label "买入后上涨 X%" lets me work back to the buy price. It gives \*ST东智 at 2.36 on 5/8 and 科蓝软件 at 8.97 on 5/7. These are now marked "画面确认". I saved this method to memory.
+- **ASR missed a whole sentence on 5/8:** the subtitles read "你像这个洲际油气啊", which is not in the transcript. I added it in the ASR note.
+- **Correction layer made words worse:** 伟达→纬达 on 5/7 (should be 英伟达), and 每轮→梅轮 on 4/30. Both are flagged in the ASR notes. 5/6 has no correct.log, so its corrections rely mainly on subtitle OCR.
+- **4/30 scoring table:** the screen showed his 2025-08-05 chip scoring table, with 百傲化学 at 79 and 芯源微 at 85. VLM had misread it as a holdings list.
+- **5/8 闻泰 wording:** he says "否定" (adverse opinion), but the screen shows "无法表示意见" (disclaimer of opinion). Both are shown side by side.
+- **Pre-adjusted vs actual prices:** for 588200 and 美诺华 the pack's pre-adjusted prices are on a different scale from that day's actual prices. I noted this, and the day's prices use actual values.
+- **No look-ahead in the text:** nothing after each day is cited in its section. The 5/8 statement that he bought 亿晶 on 5/7 went only into the 5/7 closing HTML note, for distill to check.
+
+**Things to watch**
+- I made one cross-day edit: the 05-11 东智 cost line now cites the 2.36 buy price confirmed on screen on 5/8.
+- I overwrote an existing file, `scripts/temp/replace_taoge_section.py`, without reading it first. It was a temp script from an earlier session, not tracked by git, so it can't be recovered. After that, every file I created was new: `bars_peek.py`, `ocr_subs.py`, `snap.py` and the `*_1016b.md` drafts.
+- Things I couldn't pin down are marked 待核 in the sections. Examples: what 超网名单 refers to on 5/11, and the single-frame 百傲 B point at 20.74 on 4/30.
+
+MD_OK 2026-05-11
+MD_OK 2026-05-08
+MD_OK 2026-05-07
+MD_OK 2026-05-06
+MD_OK 2026-04-30
+BATCH_DONE
+--- stderr ---

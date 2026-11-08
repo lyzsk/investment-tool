@@ -1,0 +1,34 @@
+exit=0 subtype=success cost=$0.9212682000000001 errors=[]
+--- result ---
+MD_OK 2026-10-27
+
+BATCH_DONE
+
+---
+
+MD_OK 2026-10-27
+
+The `#### 趋势天哥` section in `md/2026S4/2026-10-27.md` (line 910) has been rewritten for BV14HxT6aEBT (A股尾盘加速大跌，5000家个股再度重挫). The format check passed with 0 `#####` headings. I did not curl markSummarized.
+
+- **Old section:** It was an empty skeleton. There were no manual additions to keep and no carried-over blocks with a 挂载注.
+- **Header:** The pack had `[?]` for title, time and length. I filled them from the pendingSummary row: published 18:08, 329 s (5 分 29 秒).
+- **The pack's T2 snapshot was wrong, so I didn't copy it.** The end-of-video attention list (富国中证500ETF 512630, 中航工业 000052, 隆基股份 601012, 索菲亚, ST中绒) came from VLM misreads:
+  - In those frames the OCR shows only the "MAXHUB" watermark.
+  - The codes don't match the names: 512630 is 卫星ETF广发 and 000052 is the 50基本 index.
+  - 隆基 closed at 11.45 in the library, not 74.59.
+  
+  I replaced the T2 items with what is actually on screen: the 创业板指 intraday chart (code filled in as 399006), the Asia-Pacific and US index pages, the sector gainer and loser lists, and 中信证券's profit bar chart.
+- **What checks out against the library and the md:**
+  - 创业板 opened +0.89% and closed -3.41%, at the day's low of 2548.15.
+  - Advancers peaked at 3774 around 09:35; the close was 606 up and 4922 down.
+  - The late-session ETF support didn't come: 510300's share of turnover after 14:30 fell from 40% to 27%, and its price fell instead of holding.
+  - Turnover shrank by 1478亿.
+- **Where his wording is off:**
+  - He said only "两三个" sectors were up; the screen shows at least 6.
+  - "CRO 跌四个点以上" holds only for 泰格医药 (-4.57%).
+  - 恒生 was also down at -0.73%.
+- **Can't be verified locally:** the "26次高开 26次创新低" statistic, 中信证券's "三季度环比下滑40%多 / 主因自营", and Korea's close (the screenshot shows +3.09%, which isn't the closing level).
+- **规则沉淀:** 10/23's "右侧大阳线" signal failed on its second day. Several existing rules gained a sample each, and 4 new single-sample rules were added.
+
+BATCH_DONE
+--- stderr ---

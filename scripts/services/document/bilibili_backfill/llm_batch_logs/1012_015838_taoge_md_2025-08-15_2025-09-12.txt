@@ -1,0 +1,40 @@
+exit=0
+--- stdout ---
+MD_OK 2025-09-12
+MD_OK 2025-09-05
+MD_OK 2025-08-29
+MD_OK 2025-08-22
+MD_OK 2025-08-15
+BATCH_DONE
+
+All 5 days are rewritten in the 10-09 format. Each video's publish date was checked against the downloads json, and none were misfiled. I did not call markSummarized.
+
+Checks run on each day's md, done again about 20 seconds after the last write:
+- **Format:** one `#### 股市 - 桃哥复盘` section and zero `#####` sub-headings.
+- **No rollback:** my HTML marker is still in each file, and no write was silently rolled back.
+- **Scope:** `git diff` shows changes only inside the taoge section. The 2025-08-05.md change in the diff is not from this session.
+
+**Old sections:** none of them had manual additions or corrections that the results couldn't reproduce, so nothing needed carrying over with a source note. Several of their claims were wrong and are now corrected:
+- **09-05 board layout:** the old section said "no pages, two-column list". The re-run visual data shows a self-made table with ten sector groups.
+- **08-15 OCR:** the old section said the OCR was unreadable. It is readable now, and it gives a "2-year limit-up count" column plus customer labels. One label shows the transcript's "给通信提供" means 奥飞数据 supplies Tencent.
+- **08-29 limit-up count:** the old section put "31 limit-ups" on 三川智慧. By OCR row order it more likely belongs to 华阳新材, so I recorded both readings.
+
+**Things to look at:**
+- **Correction-layer errors:** the transcript correction layer broke words that were already right in five places:
+  - 伟达→纬达, nine times, turning 英伟达 into 英纬达
+  - 无矿→五矿 (should be 无框电机)
+  - 锐地→瑞迪 (should be 绿的谐波)
+  - 还有广乘→海油工程 (should be 广晟有色)
+  - 纳克→纳科 (the screen shows 钢研纳克)
+
+  Each one is flagged in that day's transcript note.
+- **Fake holdings from frame analysis:** on these table-only videos the frame analysis invented holdings and buy points. The worst case is an 08-22 frame showing "中芯国际 100 shares, cost 68.5", which OCR shows is the sector board. I discarded all of these.
+- **08-22, SMIC (中芯国际):** the creator says aloud that they hold SMIC, so it gets a holdings analysis. One phrase, "高费了一些票", could mean they sold some on the rally. I recorded both readings and dropped the old rule "doesn't take profit on big up days" until that's resolved.
+- **08-29, 云南锗业:** the creator says it hit "3 limit-ups last week". The daily data and md show 2 (08-19 and 08-20), and the section says so.
+- **08-15 snapshots:** the video went out at 01:42, before the open, so the price snapshots use the 08-14 close.
+- **Missing price data:** about half of the stocks named have no local daily price file, so they're listed without a snapshot.
+- **No future information:** I kept references to later dates out of all five sections, so the next distill step can't pick up information from after each day.
+
+I also added these new correction-layer errors and the fake-holdings pattern to the existing memory note on the correction layer.
+
+--- stderr ---

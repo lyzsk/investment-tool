@@ -1,0 +1,18 @@
+{"t": "09:15:02", "kind": "重定", "why": "开盘前首版策略", "n": 0}
+{"t": "09:31:50", "kind": "续跑恢复", "ver": 1, "n_re": 0, "n_all": 1, "last_re": "09:15:02", "capped": false, "flips_seen": [], "interrupted": null, "fired": 0}
+{"t": "09:49:19", "kind": "重定", "why": "本链成交 BUY600900", "n": 0}
+{"t": "09:49:19", "kind": "事实包", "ok": true, "src": "scripts/dfcf/paper/facts/2026-10-21/0935/facts.md", "note": "复用最近一份"}
+{"t": "09:56:30", "kind": "重定失败", "errors": ["claude 报错 rc=1 subtype=success: API Error: Connection dropped (ECONNRESET)", "result 里无 ```json 代码块"]}
+{"t": "10:04:18", "kind": "续跑恢复", "ver": 1, "n_re": 0, "n_all": 2, "last_re": "09:49:19", "capped": false, "flips_seen": ["09:53"], "interrupted": null, "fired": 1}
+{"t": "10:04:34", "kind": "重定", "why": "手动: 上次重定(成交后)遇 API 断连失败, 新持仓没有对应策略, 补定一次", "n": 0}
+{"t": "10:04:34", "kind": "事实包", "ok": true, "src": "scripts/dfcf/paper/facts/2026-10-21/1000/facts.md", "note": "复用最近一份"}
+{"t": "10:09:11", "kind": "重定", "why": "开盘实况 震荡→偏弱", "n": 1}
+{"t": "10:09:11", "kind": "事实包", "ok": true, "src": "scripts/dfcf/paper/facts/2026-10-21/1000/facts.md", "note": "复用最近一份"}
+{"t": "10:30:37", "kind": "续跑恢复", "ver": 3, "n_re": 1, "n_all": 4, "last_re": "10:09:11", "capped": false, "flips_seen": ["09:53", "10:06", "10:09"], "interrupted": null, "fired": 0}
+{"t": "11:09:12", "kind": "重定", "why": "心跳 60 分钟", "n": 2}
+{"t": "11:09:12", "kind": "事实包", "ok": true, "src": "scripts/dfcf/paper/facts/2026-10-21/1048/facts.md", "note": "复用最近一份"}
+{"t": "12:05:50", "kind": "续跑恢复", "ver": 4, "n_re": 2, "n_all": 5, "last_re": "11:09:12", "capped": false, "flips_seen": ["09:53", "10:06", "10:09"], "interrupted": null, "fired": 0}
+{"t": "13:39:12", "kind": "重定", "why": "心跳 60 分钟", "n": 3}
+{"t": "13:40:12", "kind": "事实包", "ok": true, "src": "scripts/dfcf/paper/facts/2026-10-21/1127/facts.md", "note": "slot 1339 60s 内没做完(后台继续)"}
+{"t": "14:39:13", "kind": "重定", "why": "心跳 60 分钟", "n": 4}
+{"t": "14:40:13", "kind": "事实包", "ok": true, "src": "scripts/dfcf/paper/facts/2026-10-21/1339/facts.md", "note": "slot 1439 60s 内没做完(后台继续)"}

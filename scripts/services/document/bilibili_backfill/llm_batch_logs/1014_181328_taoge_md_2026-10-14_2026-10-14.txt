@@ -1,0 +1,30 @@
+exit=0 subtype=success cost=$2.5032868000000006 errors=[]
+--- result ---
+MD_OK 2026-10-14
+
+BATCH_DONE
+
+MD_OK 2026-10-14
+
+I rewrote the whole 桃哥 section in `md/2026S4/2026-10-14.md`. It has the 1.8-minute video "缩量回踩，量能再创年内新低" (BV1repC6EEs3), with both the transcript and the screen data. The section has no `#####` subheadings, as the format check requires. The old section was an empty skeleton, so there was no manual content to keep. I did not call markSummarized, since this is a backfill date.
+
+- **Market:** 上证 fell 0.88% and 创业板 fell 3.10%, which gave back all of 10/13's V-shaped rebound. Turnover was 1.41万亿, down 2615亿 from the day before.
+- **His trades:**
+  - 国芳: sold at the open as an arbitrage trade, avoiding the close at -4.55%.
+  - 金迪克: did not sell on the +1.89% open; sold most of it around -2.5%.
+  - 兴森, 风华, 东材 (PCB): he admits he held them too long ("格局过头"). Each gave back 3.8 to 5.4 points from the day's high.
+  - *ST皇庭: early dip-buy that only bounced 2 to 3 points.
+  - 中国电影: wanted to add but didn't, and is waiting for a down day.
+- **Not bought:** 果麦文化 got the most screen time; he only said it looked good value.
+- **Rules drawn from the day:** five, each marked as a single example still to be confirmed. One is that arbitrage positions should be sold at the next open. The section also records the counter-evidence to his "10月定低点" call: 创业板 closed only 6 points above 10/13's low.
+
+Things in the section that need your check:
+- **Correction-layer error:** it changed "金迪克" to "金帝科". Subtitle OCR and the screen both show 金迪克, so the section uses 金迪克. The correction layer's rule should probably be fixed.
+- **Two conflicts between what he says and the screen:** he says he sold 国芳, but it is still highlighted as a holding. He says he bought *ST皇庭, but it is not highlighted. I listed both versions side by side and flagged them for checking.
+- **Single-source claims:** I couldn't find 龙版's regulatory letter (口述 "监督盘", subtitle OCR "监督函") in the md telegrams. His "中报" was really a Q3 profit preview, and only 兴森's appears in the md.
+- **Earlier holdings not mentioned:** 江淮, 云南锗业 and 金安国纪 were not on the top of his watchlist screen. 江淮 fell 8.62% and broke the 21.50 low from 10/13, which was the line the 10/13 section treated as the news being disproven.
+
+Supporting files: I refreshed daily data for 18 stocks/indices and 5-minute bars for 5 stocks in `downloads/quotes/`. The section draft is kept at `scripts/temp/taoge_1014_section.md`.
+
+BATCH_DONE
+--- stderr ---

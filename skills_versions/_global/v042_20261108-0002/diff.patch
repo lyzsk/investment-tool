@@ -1,0 +1,1108 @@
+--- v041_20261105-2006/scripts/paperline/vendor/params.yaml
++++ v042_20261108-0002/scripts/paperline/vendor/params.yaml
+@@ -0,0 +1,166 @@
++# params.yaml — paper 策略参数(我们的策略, 非 persona; 2026-10-05 建, B6 小件)
++# 消费方: run_chain.py(v06 仓位复检读 cap_single)/06 prompt 引用; 修改后无需改代码
++# 立法源: docs/TODO.md §E「仓位参数」; 语料实证=regime 仓位制(桃哥 rules A1/A2)
++
++# ---- 股票线(taoge) ----
++stock:
++  base_state: 地量防守          # 当前 regime 基准态(02 步判定偏离时按 regime 表调)
++  max_total_position: 0.30      # 基准态总仓上限(3成); 市况转强放宽, 主跌强制极低仓
++  cap_single: 0.15              # 单票上限(1.5成 nav)——驱动器 v06 机械复检口径
++  min_cash_reserve: 0.40        # 现金留存下限(4成)
++  regime:
++    有主线: { max_total_position: 0.60, cap_single: 0.20 }
++    无主线退潮: { max_total_position: 0.15, cap_single: 0.10 }
++    普跌: { max_total_position: 0.05, cap_single: 0.05 }
++
++# ---- 转债线(cb, A-cb 二期; 10/3 用户立法: 全仓单票+日内机械出) ----
++cb:
++  max_total_position: 1.00      # 全仓单票进
++  take_profit_ladder: 0.03      # 梯子目标 +3%
++  trail_sentinel: true          # 回落哨兵(高点回落 X% 即出, X 先用 1.5 观察再调)
++  eod_force_exit: true          # 尾盘必走(不隔夜)
++  # 妖债秒单打法(严牌类)=A-cb 疆界, C-cb 不越界(账本层由 plans source 区分)
++
++# ---- 撮合仿真(matchter.mjs CONFIG 为准, 此处只做口径声明) ----
++sim:
++  price_cage: true              # 价格笼子 ±2%(连续竞价申报口径, 10/4 已落地 matcher)
++  conservative_fill: true       # 触及≠成交, 买价须被现价击穿
++
++# ---- 首跑期测试下限(2026-10-07 晚定稿: 分层制, Claude 裁) ----
++# 目的: 防空仓白测; 效力=覆盖 stock.regime 总仓上限与 no_trade, 单票上限照旧
++# 实证: tzzb 榜单头部 position_rate 0.93-1.0 满仓文化(尾部亏货也满仓→满仓非alpha, 选股才是)
++test_floor:
++  min_total_position: 0.40        # 真人拟人链(taoge/天哥/卢本圆): 参与度线, 保 regime 防守空间
++  min_total_position_tzzb: 0.80   # tzzb 系(A-cb/A-tzzb 聚合): 满仓文化线
++
++# ---- 动态仓位(2026-10-13 用户定: 按各导师真实持仓习惯学, 动态上限+动态下限, 替代上面固定的 15% 单票 / 40% 下限) ----
++# 数据: downloads/tzzb/<导师>/day_positions.json 最近 window 个有记录的交易日(收盘口径, 剔逆回购); tzzb 每晚抓取后自动变 = 动态
++# 单票上限 = 每日最大单票仓位的 cap_pct 分位(取整到 5%, 夹在 [cap_min, 1]); 总仓下限 = 每日收盘总仓的 floor_pct 分位(取整到 5%, ≤ floor_max)
++# 下限为 0(导师常空仓收盘)时: 不设最低买入, 但"纯观望=违规"不变——不买也须给进场条件单
++# 无账本的链(B站 UP/对照组)用 default_*; 土豆(转债 T+0, 收盘只剩逆回购, 收盘口径不适用)维持全仓 1.0 + test_floor.min_total_position_tzzb
++dynamic_position:
++  enabled: true
++  window: 120
++  cap_pct: 0.75
++  floor_pct: 0.25
++  cap_min: 0.25
++  floor_max: 0.80
++  default_cap: 0.25          # 用户 10/13: "一般 25% 开一仓"
++  default_floor: 0.40
++  # 10/15 晚用户定"真·动态下限": 下限跟导师近期实际仓位走(原=120 日收盘总仓 P25 固定值, 导师这周空仓链还被逼 80% 仓)
++  floor_recent_days: 5        # 取导师最近 N 个有记录交易日的收盘总仓中位数
++  floor_recent_factor: 0.8    # × 系数(留出择时余地), 再 × 02 立场系数(多 1/中立 0.5/空 0), 封顶 floor_max
++  soft_floor: true            # 软约束: 没有本导师风格的候选就不凑满(记日志), 禁止拿银行/宽基等导师不碰的票凑仓; 对照组 control 仍硬约束(基准)
++
++# ---- 盘中子链零 token 触发闸 A(2026-10-14 晚; 开关 chain_flags.txt CHAIN_SUBCHAIN_GATE; 消费方 run_chain.py gate_decide) ----
++# 子链开跑前机械判断, 自上一个已跑 slot 以来下列都不成立 → 跳过本 slot(写 06 维持产物+run_meta skipped, 不调 claude):
++#   a 本链账本有新成交/止损/挂单失效(撤单工具单的自失效不算)   b 持仓/挂单/0915 候选任一现价变动 ≥ min(price_move_pct, 近 amp_window 日振幅中位 × amp_half_factor)
++#   c 上证/创业板指数变动 ≥ index_move_pt 个百分点             d 新加红电报命中持仓/候选票名或代码/02 方向关键词      e 本 slot ∈ force_slots(强制跑)
++# 另: 无上一已跑 slot / 上一已跑 slot 没出 06 / 取数失败 → 一律照跑(fail-open)
++subchain_gate:
++  price_move_pct: 1.5
++  amp_half_factor: 0.5
++  amp_window: 30
++  index_move_pt: 0.8
++  force_slots: ["1000", "1455"]
++  min_force_share: 0.05      # 10/16 晚 A13③: 导师真人该时段成交占比低于此值, 强制 slot 不强制(异动触发照常); 数据 slot_activity.json
++  esc_rerun_max_elapsed_s: 900    # 修④: 子链 ESCALATE 后本 slot 重跑一次的时间预算(进程已跑秒数超过则不重跑直接 exit 3; Java 子链超时 40min)
++
++# ---- 反思回注 FinCon 式触发(2026-10-16 晚, TODO 二B-6; 开关 chain_flags.txt CHAIN_REFLECT_TRIGGER; 计算 reflect_trigger.py --date D → reflection/<D>.json) ----
++# 只在"持续偏离/回撤"时才往 04/06 注入执行参数+case 提示(≤max_cases 条, 取自本链 07 复盘), 画像/规则文件不动; 未触发=不注入
++reflection_trigger:
++  streak_days: 3            # 拟人偏差: 同一维度同一偏向连续 N 个配对日(交不交易/方向/标的/仓位/时段)
++  release_days: 2           # 已触发项连续 N 日不再偏离/回到线内 → 解除
++  max_lag_days: 3           # 真人账本最新配对日落后运行日超过 N 个交易日 → 拟人触发作废(数据陈旧)
++  pos_gap: 0.30             # 仓位偏离: |链收盘总仓 − 真人收盘总仓| > 此值(双方封顶 100%)
++  board_min_overlap: 0.34   # 标的偏离: 足迹市场板块(主板/创业/科创/北交/ST/ETF/转债)分布重合度 < 此值
++  dd_window: 5              # 回撤窗口(交易日)
++  dd_abs: -0.05             # 窗口内峰值→今日回撤 ≤ -5% 触发
++  dd_rel_ctrl: -0.05        # 10/18 R5: 窗口收益 − 对照组同窗收益 ≤ -5% 触发(原 -3% ≈ 5 日噪声 1.2σ, 约 10% 误触发; -5% ≈ 2σ)
++  dd_rel_real: -0.05        # 10/18 R5: 或 窗口收益 − 导师真人同窗收益 ≤ -5% 触发
++  dd_abs_trigger: false     # 10/18 R5: 绝对回撤只报告不触发(大盘跌的那部分不该让链减仓)
++  sys_rate: 0.5             # 10/18 R5: 某维度全体链触发率 > 50% = 系统性偏差, 不逐链注入, 只记录
++  dd_size_factor: 0.5       # 回撤触发时注入的执行参数: 新开仓单票规模 × 此系数
++  max_cases: 3              # 每链注入 case 条数上限
++  case_lookback_days: 10    # case 取本链近 N 个自然日的 07 复盘
++  stale_days: 10            # 驱动器只认运行日前 N 个自然日内最近一份 reflection/<日>.json
++
++# ---- paper skill 权重(scripts/paperline/vendor/skill_weights.py; 10/16 晚: 超参数从代码挪到这里, 改了下次计算即生效) ----
++# 类比深度学习: 这些是"超参数"(人定); 每天算出来的各链权重是"学到的权重"(写 weights/<日>.json)
++skill_weights:
++  shrink_days: 60        # 向等权收缩的强度: λ=天数/(天数+shrink_days), 天数少→接近等权; 10/18 审计④ R12 用户批 20→60(第 60 天才拉开一半, 证据攒多少信多少)
++  floor: 0.03            # 每链保底权重(≈探索率 ε: 不淘汰, 永远留一点)
++  perf_window: 60        # 导师真人业绩用近 N 个交易日(≈评估窗口/batch)
++  perf_shrink: 20        # 真人夏普收缩: ×n/(n+perf_shrink)
++  perf_slope: 0.25       # 真人业绩 P = 1 + slope×clip(收缩夏普, ±perf_clip)
++  perf_clip: 2.0
++  temperature: null      # 10/18 R15 撤: 恒按原始分线性归一(不要再填数字)
++  perf_mode: rank        # 10/18 R13 用户定: 真人业绩按近 rank_window 日收益排名加减分, 第 1 名 +rank_window/rank_div, 末名 −同值, 中间线性; sharpe=旧口径(只报告)
++  rank_window: 30
++  rank_div: 100
++
++# ---- 分层拟人度阈值(scripts/paperline/vendor/mimicry_score.py; 10/16 晚: 原写死在脚本, 挪到这里并支持按导师动态) ----
++# mode: auto=按该导师自己近 lookback_days 个有记录交易日的分布算(夹在 lo~hi 内), 样本不足/算不出 → 回落 fixed; mode: fixed=一律用 fixed
++# 每位导师实际用的阈值(及来源 auto/回落原因)写进 mimicry/*.json 的 pairs.<链>.thresholds 与报告"阈值"表
++mimicry:
++  lookback_days: 120
++  eps_dir:            # L2 方向阈值: 当日净仓位变化(去价格漂移)超过它才算净加/净减
++    mode: auto
++    fixed: 0.05
++    pct: 20           # auto = 该导师"有动作日" |净仓位变化| 的 P20
++    lo: 0.01
++    hi: 0.10
++    min_n: 8          # 有动作日少于此 → 回落 fixed
++  min_w:              # 实质持仓门槛: 低于它=碎仓/观察仓, 不进持仓集合/只数/板块足迹(总仓照算)
++    mode: auto
++    fixed: 0.02
++    pct: 10           # auto = 该导师非零持仓占比的 P10
++    lo: 0.003
++    hi: 0.05
++    min_n: 20
++  tp_bins:            # L4 总仓分档边界(空/轻/半/重/满); auto 时总仓先封顶 100%(融资导师的 >100% 不推高分档)
++    mode: auto
++    fixed: [0.05, 0.35, 0.65, 0.95]
++    pcts: [20, 40, 60, 80]   # auto = 该导师收盘总仓分布的这几个分位(等频五档); 相邻边界差 < min_gap(如恒满仓) → 回落 fixed
++    min_gap: 0.05
++    min_n: 20
++  min_rank:           # 配对天数少于此 → "不足以排序"
++    mode: auto
++    fixed: 20
++    active_days: 10   # auto = 期望攒够这么多"真人有交易"的配对日所需天数 = ceil(active_days / 该导师交易日占比)
++    lo: 10
++    hi: 40
++
++# ---- A-mix-sw 扬长避短混合账本的导师强项地图(scripts/paperline/vendor/edge_map.py; 10/17 建) ----
++mix_sw:
++  min_n: 20            # 格子最少样本, 少于此不砍也不放大
++  cut_mean: -0.005     # 收缩后期望 ≤ 此值且 t ≤ -t_min → 混合账本不跟
++  boost_mean: 0.005    # 收缩后期望 ≥ 此值且 t ≥ t_min → 加权
++  t_min: 1.0
++  k_cell: 20           # 格子向"该导师该打法"收缩强度
++  k_play: 30           # 打法向"该导师整体"收缩强度
++  k_mentor: 50         # 导师向"全体导师"收缩强度
++  fee_pct: 0.0015      # 每笔扣费(买卖合计近似)
++  temp_bins: [40, 80]  # 情绪温度: 昨日涨停家数 <40 冷 / <80 温 / 其余热
++  real_weight:         # 真人 vs 链证据权重(用户 10/17: 要 params 动态)
++    mode: auto         # auto: 链权重 = 链样本数/(链样本数+chain_k), 样本越多链越重; fixed: 用 real_fixed
++    chain_k: 60
++    real_fixed: 0.7
++# A-mix-sw 合成参数(mix_plans.py; 10/17 晚)
++  boost_mult: 1.5      # 落在导师强项格子的看好单, 金额权重 ×1.5(上限仍受单票/簇上限约束)
++  dd_gate: 0.10        # 混合账本从高点回撤 ≥10% → 新开仓金额 ×dd_mult
++  dd_mult: 0.5
++
++# 10/17 晚: 每日 tzzb 蒸馏每个 claude 会话最多几位导师(人数多时自动多开会话, 串行跑)
++distill:
++  per_session: 6
++
++# ---- 10/20 晚 市况改造 R4(用户批; 消费方 mix_plans.evidence_lean, 开关 MIX_REGIME_R4): 02 因子表各因子权重 ----
++# 亚洲盘实时最高(10/20 误判根因: 链没看 A50 / 小纳指 当日过程); 相似市况最低(外盘历史还没回补, R6 做完再调)
++regime_evidence_weights:
++  外围过程: 1.0
++  亚洲盘实时: 1.5
++  多指数对比: 1.0
++  T-1结构: 1.0
++  开盘情景: 1.0
++  相似市况: 0.5
+--- v041_20261105-2006/scripts/utils/llm/chain_flags.txt
++++ v042_20261108-0002/scripts/utils/llm/chain_flags.txt
+@@ -0,0 +1,215 @@
++# 决策链开关(10/13 建; 改完下次跑链生效, 不用重启应用; 环境变量 =0/=1 优先)
++# G: 04/05/06 去冗余(10/13 晚用户拍板上线)
++CHAIN_COMPACT=1
++# F: 导师画像按目录+按步骤注入(10/13 晚用户拍板上线)
++CHAIN_PROFILE_INDEX=1
++# 工具调用留痕(攒样本用; 实盘暂不开)
++CHAIN_TRACE_TOOLS=0
++# 反思回注(10/14 §3-A 第 6 条): 06 出单记决策日志 + 04/06 注入本链已结算反思; 只对白名单 skill 生效(逗号分隔, *=全部, 空=无)
++# 结算/反思= scripts/dfcf/paper/settle_decisions.py(收盘后跑); 先只在对照组试
++CHAIN_REFLECTION=0   # 10/16 审计#10: 原只开给对照组=对照组和导师链口径不一致无法归因; 先全关, 要开就全开
++CHAIN_REFLECTION_SKILLS=
++# 10/14 晚 盘中子链修复(§3-A; 驱动器 run_chain.py; selftest 强制全关; 全关=逐字节旧行为, 证明见 scripts/temp/subfix_1014/identity_check.py)
++# ① 总仓下限只约束主动减仓: 止损/保护线/失效离场卖单(06 action exit_kind=stop|protect|invalid)放行且不受 05 批准集约束
++CHAIN_FIX_FLOOR_EXIT=1
++# ② contract 把决定交用户(交用户/待用户/用户裁…)=回炉(末次放行)
++CHAIN_FIX_NO_DEFER=1
++# ④ 子链 ESCALATE(02 市况变 / 06 escalate)=本 slot 带"市况已重判"重跑 02→04→06 一次; 仍升级=单照发+exit 3; 预算 params.yaml subchain_gate.esc_rerun_max_elapsed_s
++CHAIN_FIX_ESC_RERUN=1
++# ⑤ 子链 04/06 注入 0915-05 批准名单+持仓+挂单, v04 校验候选 ⊆ 名单(末次机械剔除)
++CHAIN_FIX_SUB_APPROVED=0   # 10/16 用户令: 名单闸对任何人都不该存在(子链改为自带 05 风控)
++# 06 actions 空 ⇒ holds 或 no_trade_reason 二选一(末次放行)
++CHAIN_FIX_HOLDS=1
++# 零 token 触发闸 A(阈值 params.yaml subchain_gate; fail-open; 10/13~14 回算只会跳过 ~2%)
++CHAIN_SUBCHAIN_GATE=1
++# 子链合并 D(02/04/06 一次调用+分块 resume); 回放验收见 docs/TODO.md §3-A
++CHAIN_SUBCHAIN_MERGE=1
++# 10/14 夜 §3-A6 0915 降本三改造(驱动器 run_chain.py; 只管 0915 全链+非转债链; 全关=逐字节旧行为, 证明见 scripts/temp/a6_1014/identity_check.py)
++# 1 材料内联: 每步模板要读的文件由驱动器原文附进 prompt(保留 Read)
++CHAIN_INLINE_CTX=1   # 10/17 ① 沙盒验证后开(docs/research/live_ready_20261017.md: 串链 0/33 会话; 回炉/拟人审/成本见报告)
++# 2 共用开头(需 1): facts.md+01_market+通用规范=同 slot 全链共享首会话, 各步 --fork-session 分叉
++CHAIN_SHARED_PREFIX=1   # 10/17 ① 沙盒验证后开(docs/research/live_ready_20261017.md: 串链 0/33 会话; 回炉/拟人审/成本见报告)
++# 3 A6 主会话(需 1): 02→04→06 同会话 --resume; 03/05/盲审独立会话, 产物已附回注
++CHAIN_MAIN_SESSION=1   # 10/17 ① 沙盒验证后开(docs/research/live_ready_20261017.md: 串链 0/33 会话; 回炉/拟人审/成本见报告)
++# 10/16 晚 持有期改造(02 outlook/04 持有期+论点回看/07 多日核对+know-how/拟人偏差; 驱动器 run_chain.py; 0=不注入, 新字段仍只在出现时校验)
++CHAIN_HORIZON=1
++
++# 10/16 晚 03 保留分歧版(DEBATE_V2, 全部链+对照组): 追价折扣闸先关(折扣系数是拍的, 且会让开盘型导师更不像), 只注入分歧摘要; 想开改 1
++CHAIN_DEBATE_GATE=0   # 10/18 用户定: 先攒数据——每链 debate.json 照记分歧系数/追价上限(闸开时会怎么折), 不生效
++
++# 10/16 晚 言行一致性机械检查(TODO 三-3 第一期 + B7 引用核对): 噪声带实验(A10)跑完后再开, 免得实验中途换代码
++CHAIN_CONSISTENCY=1   # 10/17 ① 沙盒验证后开(docs/research/live_ready_20261017.md: 串链 0/33 会话; 回炉/拟人审/成本见报告)
++
++# 10/16 晚 TODO 二B-6 反思回注 FinCon 式触发: 收盘后 reflect_trigger.py 判"拟人偏差连续3日同维度/回撤超阈"(params.yaml reflection_trigger)→reflection/<日>.json, 开=04/06 注入触发链的执行参数+≤3条07 case(不改画像/规则); 噪声带实验(scripts/temp/noise_20261016)跑完再开
++CHAIN_REFLECT_TRIGGER=1   # 10/17 ① 沙盒验证后开(docs/research/live_ready_20261017.md: 串链 0/33 会话; 回炉/拟人审/成本见报告)
++
++# 10/16 晚 TODO 三-2+A2①③ 账本统计硬约束(持股只数/本日新开仓/近5日换手=真人近60日P80, 低频导师"导师不动链也不动", 恒满仓单票型放宽单票上限, 交易成本进约束块)+04 本导师候选池(指纹池+联动扩展, 池外预算=越池比例)+02/04/06 统计基线建议(06 可写 override → paper/overrides/<日>.jsonl); 机械层 scripts/dfcf/paper/ledger_limits.py; 噪声带实验(scripts/temp/noise_20261016)跑完再开
++CHAIN_LEDGER_CONSTRAINTS=1   # 10/17 ① 沙盒验证后开; 同日修: 低频导师不动闸关着时满仓型硬下限退回软约束(星见野被逼压银行案)
++
++# 10/17 ② 决策质量新功能(机械层 scripts/dfcf/paper/quality_hooks.py; 报告 docs/research/quality_features_20261017.md; 全部默认 0, 关=逐字节旧行为)
++# 2b 挂价交给规则: 06 只选挂法(追价/低吸/排板/开盘), 价格按导师去偏挂单深度(orders_inferred.json)+快照算; 低吸单 matcher reprice=N 分钟未成交向现价靠一半
++CHAIN_PRICE_RULES=1   # 10/17 晚: A4 沙盒(10/16 复现)成交率 37%→61%、仓位差 38%→28%、拟人度不降 → 主会话先定开(用户授权先定, 之后复核)
++# 2c 出手时段跟真人走: 04/06 注入时段分布(slot_profile/<日>.json); 0915 立即生效新开仓 ≤ 0915 份额×典型日新开仓额(软闸回炉一次)
++CHAIN_SLOT_BUDGET=0   # 10/18 用户定: 先攒数据——关着也跑影子模式(quality 日志 shadow=true, 不回炉)
++# 2e T 法画像: 04/06 注入(t_profile/<日>.json); "不学T"导师(antoo 等负期望)禁同票日内回转(软闸回炉一次); "执行T"导师子链按其 T 法
++CHAIN_T_PROFILE=1   # 10/18 用户定开(沙盒 ab1 成交率 27%→38%、仓位差 67%→58% 四组最好; ab3 与基线持平, 用户仍要开)
++# 2f 相似市况: 0915 主链 02/04 注入最相似 3 天 + 之后几天 + 导师当时怎么做(similar_days/<日>.json)
++CHAIN_SIMILAR_DAYS=1   # 10/18 用户定开(沙盒 ab1 成交率 27%→38%、仓位差 67%→58% 四组最好; ab3 与基线持平, 用户仍要开)
++# override 锁层: overrides/locks.json(override_stats.py 收盘后算: 近 20 日改基线净负)锁住的层 06 必须接受基线; 需 CHAIN_LEDGER_CONSTRAINTS=1
++CHAIN_OVERRIDE_LOCK=0   # 10/18 用户定: 先攒数据——关着也跑影子模式(quality 日志 shadow=true, 不回炉)
++# 三-3 第二期: 引用规则方向与动作相符 + 机械触发规则漏用(rule_tags/<导师>.json; 软闸回炉一次)
++CHAIN_RULE_CHECK=1   # 10/18 用户定开(沙盒 ab1 成交率 27%→38%、仓位差 67%→58% 四组最好; ab3 与基线持平, 用户仍要开)
++
++# 10/18 自动记忆开关(全部自动化 claude -p: 决策链+claude_call 系; 环境变量 =0/=1 优先, 否则读本行; 默认 0=现状记忆照常)
++#   开=子进程注入官方环境变量 CLAUDE_CODE_DISABLE_AUTO_MEMORY=1: 不读也不写项目记忆目录(223 笔记/MEMORY.md 26KB 不再进上下文,
++#   链间不串味/回放读不到未来笔记/省 token; 全局 ~/.claude/CLAUDE.md 与用户 rules 不受影响; 由主会话在沙盒的天与天之间切换, 别在盘中改)
++CLAUDE_NO_AUTOMEMORY=1
++
++# 10/18 用户批(仓位太轻): 新开仓 >= 导师单票习惯 75% + 失效线至少半个日振幅(自动放宽); 10/15 沙盒跑完后改 1(沙盒中途改会让组间不可比)
++CHAIN_SIZE_RULES=1   # 10/18 16:00 沙盒 new 组跑完后开: 花费不增($242 vs 基线 $251)、回炉不增(70 vs 71); 集中型导师仓位上来, 单日噪声大, 周一起看
++
++# 10/18 用户批(省 token): 每步素材包/工作方式约定; 沙盒跑完后改 1
++CHAIN_STEP_PACK=1   # 10/18 晚查因后开: 0915 输入 -16%、工具调用 -24%(超出噪声带), 每天约省 $5~7; 盘中子链没覆盖(占全天 64%), 子链版另起开关再测
++
++# 10/18 晚 均线 / 三态 / 风险仓位(用户定"周三 10/21 接, 先备好"; 关 = 与之前逐字节一致)
++CHAIN_REGIME_FACTS=0   # facts 加「关注票状态」节(三态 / 箱体 / EMA / 止损候选; facts.mjs)
++CHAIN_RISK_SIZE=0      # 06 买单按 1% 风险倒推建议股数 + ¼凯利上限, 只记账不拦单(quality_hooks._post_risk)
++MIX_REGIME=0           # A-mix-sw 按该票三态 × 导师在该状态的历史期望加权(mix_plans.regime_mult)
++T_DECIDE_READ=1   # 10/19 决策T 可用 Read 按资料索引行号捞 facts 原文(0 = 只给索引不给工具)
++CHAIN_MENTOR_HOLD_FACTS=1   # 10/19 用户定打开: 各导师小节加本人 T-1 真实持仓 + 近 5 个操作日买卖过的票(带现价); 每条链只看自己导师的(slim_facts 切小节), 跟不跟由 skill 裁决
++CHAIN_SUB_PACK=1   # 10/19 晚(用户令现在做): 盘中子链 sub3 合并调用加工作方式约定 + 附 rules_index / paper_state / cand_snap 原文; 估每天省 $15~30, 看 10/20 token_log 子链行
++CHAIN_TIANGE_MARKET=1   # 10/19 用户定: 趋势天哥 T-1 盘后评盘当市况参考进 facts 公共节(全链可见); 次日收盘后核销准不准
++CHAIN_DECISION_LOG=1   # 10/19 晚: 全链 06 每单落决策日志, 收盘后 T+1/T+3 机械结算(零 token); 反思回注仍看 CHAIN_REFLECTION
++# 10/19 晚 TODO 二-13 市场拓扑: 04/06 注入持仓+候选的关联票(行业/前3邻居昨日涨跌/期货)+一句同向背离思考提示; 只参考不改规则; 子链不注入
++CHAIN_TOPOLOGY=1   # 用户 10/19 定"今晚做然后上线"
++# 10/20 用户定"多指数面板今天肯定要做": collect_panel.py 07:30~15:05 每分钟采 日经/KOSPI/A50连续/小纳指连续/上证/中证2000/国证2000/创业板/恒生科技(盘后实测通过); 关=--ensure 不拉起
++PANEL_COLLECT=1
++
++CHAIN_FLOOR_RELAX=1   # 10/20 晚用户批: 硬下限导师连续空仓 < 真人最长空仓段 → 软下限 + 新开仓须引方向=买且情境成立的规则; 超了恢复硬下限
++T_EVENT=1   # 10/20 晚用户批 TODO 一-2: 决策T 事件驱动(先纳指 A-dndq): t_event.py 每分钟算 7 个触发条件, 触发才调模型; 开 = A-dndq 只跑 0915 固定时段, 收口 14:50
++CHAIN_REGIME_EVIDENCE=1   # 10/20 晚用户批 市况改造 R1: 02 必填 evidence 因子表(6 因子), stance 与因子多数方向相反 → 回炉一次(末次放行)
++MIX_REGIME_R4=1   # 10/20 晚用户批 市况改造 R4: mix 市况结构标签改用对照组最新 02(不再按导师链计票), 各链 02 因子表加权方向分一并记录
++MATCH_PATH=1   # 10/20 晚用户批 想法 C: matcher --once 读 3 秒盘口价格路径撮合(特殊情况 1~11 处理见 matcher.mjs pathEvent 注释); 盘口缺票退回单快照
++CHAIN_ATTRIBUTION=1   # 10/20 晚用户批 ④: 07 注入归因推导链(attribution.py 现算) + contract root_causes 必答(软闸回炉一次)
++CHAIN_PACK07=1   # 10/21 凌晨用户批: 07 素材包(pack07.py): 当日行情 / 导师腿 / 引用规则 + 相似规则 / cases 错题 / lessons / 多日结算 / 知识库目录, 包头覆盖表; 公用部分落盘 results/_pack07/<日>/ 增量
++EVENT_CHAIN_SKILLS=   # 10/21 08:15 用户澄清: 旧 paper 全停(土豆例外), 事件触发子链不上线(空=全关); 机制留着备用, 开=填链名
++MIX_OFF=A-mix,A-mix-lhb,A-mix-sw   # 10/21 12:2x 用户令停: 三本从建账起从未出过单(准入要 ≥2 链共识且含高权重链, 高权重链恰是很少交易的链), 只留 A-mix-eq; 零 token, 账本保留
++EXEC_FLEET=0   # 10/21 晚用户令: 10/22 起 15 位导师全部用新 paper(策略执行器), check md 每 5 分钟 exec_fleet_v2.py --ensure 拉起; 0 = 全停
++EXEC_FLEET_SKILLS=zhiyingjuexin,xingjianye,liuyiqing,buchitudou0   # 10/21 23:5x 用户改: 只跑前 3(芷影 / 星见野 / 刘忆青) + 土豆竞价测试; 10/21 晚用户加: 土豆只做竞价测试(EXEC_AUC_TEST_SKILLS); 10/21 晚用户定: 只开近 60 日日均收益率前 5; 原注释: 空 = mentors.active_ids() 全体(已去掉 paper_excluded 和对照组); 要只跑几条就写逗号分隔
++EXEC_GENESIS=2026-10-22   # 10/21 晚用户令: 这天起执行器 10 万现金从 0 开始, 之后每天接前一交易日模拟账收盘状态; 旧 paper 账目归档在 scripts/dfcf/paper/_archive/20261021_oldpaper/
++# 10/21 晚: 策略执行器只有这些链推微信(逗号分隔, * = 全推; 其余只落盘 results/_live/<日>/se_<链>/)
++EXEC_PUSH_SKILLS=
++# 10/21 晚用户定: 执行器心跳 = max(导师真人日内决策间隔 P75, 时段下限 5/10/15/30/10/5 分钟), 无上限; 0 = 全体固定 60
++EXEC_HB_DYNAMIC=1
++# 纯心跳触发占不占每日重定上限(0 = 不占)
++EXEC_HB_COUNTED=0
++# 10/21 晚: 1 = 执行器每次触发跑 01→06 串行链(chain_steps.py, 直连 API, 3 分钟内); 0 = 旧的单次 claude -p(默认, 明天开不开等用户定)
++EXEC_CHAIN=1
++# 10/21 晚(★1-D): 这个时刻(HH:MM)之后不再发起新的重定
++EXEC_LAST_CHAIN=14:51   # paper line 用的固定值; live line 10/25 起动态(PAPER_LAST_CHAIN=auto, 见下); 10/21 晚用户令: 尾盘竞价 15:00 前出最终结果倒推(high 15 条并发最慢 494 秒 → 14:51:16 前开跑); 之后不再发起新链
++# 10/21 晚(★1-G): 每条链当天模型花费到这个美元数推一条告警(照跑不停); 0 = 不告警
++EXEC_COST_ALERT=0   # 10/21 晚用户令: 花费提醒去掉(0 = 不告警)
++# 10/21 晚用户定(★12): 09:00 high 出草稿(竞价单不挂) → 09:21:00 low 出竞价正式版(落地即挂、冻结到 09:25) → 随即 high 重跑; 盘中一律 high
++EXEC_FIRST=09:00:00
++EXEC_FIRST_EFFORT=high
++EXEC_AUC_AT=09:21:00
++EXEC_AUC_EFFORT=high   # 10/22 09:4x 用户令: 只跑 high(原 low)
++EXEC_EFFORT=high
++# 每次触发用同一份 01 再跑一条陪跑链(只落盘不执行, 实验 1: low vs high); 空 = 不跑
++EXEC_SHADOW_EFFORT=   # 10/22 09:4x 用户令: 不做 low 对比, low 影子停
++# 指数事件(θ 0.35)/ 剪刀差(国证2000 − 上证)只记日志不叫链(实验 5)
++EXEC_LOG_EVENTS=1
++# 10/21 晚用户令: 这些链只做竞价测试 —— EXEC_AUC_TEST_AT 用同一份 01 同时跑 low(正式) + high(影子), 两条落地就收盘, 不进连续竞价
++EXEC_AUC_TEST_SKILLS=buchitudou0
++EXEC_AUC_TEST_AT=09:24:01
++EXEC_AUC_TEST_END=10:00   # 10/22 08:1x 用户令: 土豆进程跑到 10:00 后才算结束(竞价测完接连续竞价, 10:00 等在跑那轮落地再收盘, 不强平); 空 = 竞价测完就收盘
++# 10/21 晚: 尾盘竞价版固定这个时刻必跑一版(effort 按 EXEC_EFFORT), 规则进 14:57~15:00 尾盘竞价, 15:00:03 一次撮合
++EXEC_TAIL_AT=14:51:00
++# 10/21 晚用户令: 芷影再加一个对照 —— effort 全 high、每步不限时长(自然结束)、跑到 11:30 收盘(独立模拟账 10 万, 目录 se_zhiyingjuexin@nolimit)
++EXEC_FLEET_VARIANTS=   # 10/22 09:4x 用户令: 只做 high, 7 个芷影变体全停(原值见 scripts/temp/chain_flags_before_highonly_*.txt)   # repeat = 同配置再跑一份(噪声); low = 全天 low 真成交; sonnet_low / sonnet_high = 换 Sonnet 5.5; toolcall = 对照 C: 模型可调 lookup 查料; keepband = 对照: 停触发期间"出区间"照样叫链(其余同芷影正式版, 不跑陪跑链)
++EXEC_NOLIMIT_END=11:30
++# 10/21 晚用户令: 满仓 / 现金买不起 1 手 → 停这条 paper 的事件触发(固定时刻的版本照跑); 0 = 关
++EXEC_FULL_PAUSE=1
++EXEC_POOL_EXTRA=   # 10/22 08:4x 用户令只加当天(灵康药业 603669 + 灵康转债 113610), 10/22 晚清空; 空 = 不加
++API_MAX_INFLIGHT=8   # 10/22 09:4x 用户令: 全进程直连 API 在途请求上限(claude_api.py 跨进程文件锁; 0 = 不限)
++# ---- paper v3(10/22 晚建, 10/23 起; scripts/paper_line/, 8 本账见 lines.json) ----
++LIVE_RUNTIME=v2   # v2=只跑 v2，旧 orchestrator/ensure/09:17 v1例行硬关闭，机械组件由 live/v2/runtime.py 独立管理；v1=恢复旧实盘线调度
++PAPER_FLEET=0   # 11/2 用户令：只跑 live v2，旧 v1 orchestrator 立即停用；0 = PaperLineFleet / check md 不再拉起旧链
++PAPER_LINES=   # 空 = lines.json 全部账本(10/23 起 11 本); 填线号逗号分隔 = 只跑这几本
++PAPER_EFFORT=high
++PAPER_FIRST=09:00:00   # 启动会话时刻, 第 i 本 + 20 秒错峰
++PAPER_AUC_AT=09:20:00   # 竞价复核(04→06, 跳过 05), 10/22 按 v2 high 耗时倒推最慢 09:24:24 落地
++PAPER_TAIL_AT=14:51:00   # 尾盘版, 第 i 本 + 8 秒错峰
++PAPER_BAND_HOLD_S=60   # 出 band 持续满 N 秒才算触发(去开盘尖刺; 10/22 芷影出区间 6 次用光上限)
++PAPER_CAP_FROM=10:30   # 10/22 晚用户令: 自由触发(出区间 / 翻转)10:30 前不计上限, 10:30 起才计(上限 12)
++PAPER_CAP_K=5   # 10/22 23:3x 用户令上限改回动态: ceil(K × 导师近 20 个交易日日均出手) 夹在 [MIN, MAX]; 决策 T 线固定 PAPER_CAP_DT
++PAPER_CAP_MIN=6
++PAPER_CAP_MAX=20
++PAPER_CAP_DT=8
++PAPER_MAX_INFLIGHT=auto   # 10/23 用户令: 理论最大并发 13(11 本各 1 条链 + 芷影 03 两个分叉), 上限取高一点防特殊 bug = 全部同花顺导师 skill + 3 位 B 站 UP skill 的个数(现 25 + 3 = 28, 随导师增加自动变); 填数字 = 固定值
++PAPER_SIGMA_DYNAMIC=1   # 10/23 01:2x 用户令: 防超频去抖按票的噪声单位 σ = max(近 5 日日内振幅中位, 近 30 分钟 5 分钟振幅中位) 动态定; 0 = 退回固定 PAPER_BAND_HOLD_S 秒
++PAPER_BAND_M=0.1   # 出区间: 越过边沿 ≥ 0.1σ 才开始计时(零 token 验证 results/inv-stock/test/cooldown_validate.md: 噪声 −55%, 漏掉有意义 +1~2)
++PAPER_BAND_BASE=15   # 出区间: 持续 clamp(15 × σ% / 3%, 30, 180) 秒才算
++PAPER_WAKE_R=0.15   # 叫醒条件重新待命: 价格退到价位另一侧 ≥ 0.15σ 并待满 30 秒(10/23 用户在 0.1~0.15 间让我定: 噪声 −70%, 抓到"二次突破" 47%; 0.1→0.15 每少 1 个行情少 17 次噪声、再往上收益递减; 五套口径一致)
++PAPER_TMO_MIN=600   # 每轮超时 = clamp(K × 本线今天这一步最长耗时, MIN, MAX) 秒, 启动轮 = MAX; 只防真挂死, 关键时段不缩短(竞价有草稿兜底)
++PAPER_TMO_K=3
++PAPER_TMO_MAX=1800
++PAPER_PUSH_LINES=tudou,liuyiqing,zhiying,zhiying_03,bank   # 10/23 用户令: 土豆 / 刘忆青 / 芷影三本主线 + 芷影带 03 + 中行决策T 出现挂单推微信(挂单变了才推, 盘前版 / 竞价版必推, 成交照推); 空 = 都不推(告警除外)
++PAPER_CACHE_TTL=1h   # 10/23 00:5x 实测中转站支持 1 小时提示缓存(5 分钟档: 叫醒间隔 >5 分钟就整段重写 33 万 token ≈ $1.7/次; 彩排 9 分钟 $51); 空 = 默认 5 分钟
++PAPER_KEEPALIVE_MIN=0   # 10/29 凌晨: 关保温(10/28 保温 5 次 4 次缓存已失效 = 整段重写 $9.7; 烧 token 后保温是净亏); 原 50   # 双保险(用户令): 一本账空闲满 50 分钟(09:30~14:50)发一句短话续缓存, 约 $0.1~0.2/次(午休 90 分钟中间续一次); 0 = 不保温
++PAPER_SHARED_META=1   # 10/29 收盘后真调: 中转站按会话号分流上游, 不同会话逐字相同也 0 命中(7/7) → 总控给全部账本钉同一个会话号(元数据 + 请求头, 每天一个), 0 = 关
++PAPER_WARM_FORK=1   # 10/29: 盘前首跑先建当天预热会话(第一条 = 共享开头), 各线 --fork-session 分叉再发本线材料 → 第 2 条线起首轮读到共享开头(实测 2/2); 0 = 退回各线新建会话
++PAPER_03_MODE=one   # 10/24 用户批: 03 多空一次调用写两面(主会话里, 缓存共用); fork = 10/22 版两个独立分叉(10/23 带 03 那本 $157 vs 不带 $32)
++PAPER_05=mech   # 10/24 用户批: 05 = 机械风控(导师近 5/10/20 日动态新开上限 + 当日亏损暂停 + 单票上限, 执行器强制剔单; 阈值在 scripts/live/harness.yaml risk05); model = 旧的模型 05
++PAPER_GATE04=1   # 10/24 用户批: 04 内容闸(必填 depth 深度 / 广度字段 + market_risk、E 编号真实、负样本不当依据、确定性用词带出处), 不过打回一次; 0 = 关
++# ---- 实盘线(10/24 用户定, 10/26 起替代 paper v3; 逻辑 scripts/paper_line/live.py, 留下名单 scripts/paper_line/keep.py) ----
++LIVE_LINE=1   # 10/24 晚打开(你定周一跑实盘线);  1 = 总控按 results/_live/<日>/selected_mentors.json 动态生成线(入选导师 + 2 位 UP 桃哥 / 卢本圆, 趋势天哥不成线, 线号 live_<skill>), 不读 lines.json / PAPER_LINES
++LIVE_FIRST=08:59:00   # 10/29 凌晨用户令: 让 08:30 切 gravitex 之后才开跑(进程 08:31 起, 02 共用 08:51, 首跑 08:59); 原 08:55   # 10/26 用户令提前 5 分钟(原 09:00 赶 09:12 汇总太紧); 10/25 用户定: 第 1 条线盘前首跑(只为写热共享开头缓存), 它第一轮回来后其余线一起跑(LIVE_BOOT_GROUP=99); 总控 08:28 拉起先出名单 + 事实包 + 02 共用
++LIVE_BOOT_GROUP=99   # 10/25 用户定: 第 1 条回来后其余全部一起放行(原 3 = 每组 3 条); 省钱的大头是第 1 条写缓存 + 02 共用
++LIVE_BOOT_WAIT=240   # 每组最多等几秒(超时照放)
++LIVE_DIGEST_AT=09:10:00   # 10/29 用户定 09:10;  # 10/29: 首跑 08:59 起要 5.4~7.9 分钟(10/28 实测), 09:00 推一条都没落地, 09:08 基本齐; 原 09:12   # 盘前各版没全落地也在这时推盘前汇总(一条微信)
++LIVE_KEEP_AT=09:19:00   # 这时起只有留下的线叫模型(竞价复核起); 其余休眠: 不叫模型 / 不保温, 已挂的单照样撮合; keep.py 随时加回 / 收束
++LIVE_DEFAULT_KEEP=all   # 用户到 LIVE_KEEP_AT 还没挑 = 留下入选导师前 N 位(all = 全留)
++LIVE_PUSH=1   # 留下的线出新挂单 / 成交推微信(0 = 只推盘前汇总和告警)
++LIVE_AUC_SKIP=0   # 10/25 用户: 漏叫一次的代价 > 多叫一次 → 09:20 竞价复核同 paper v3 照样叫模型(代码先对照盘前情景, 结果附在叫醒原因里); 1 = 全部落在情景内就不叫模型、直接挂计划里的竞价单
++LIVE_03=1   # 10/25 用户定: live line 每条线跑 03(盘前首跑 + 09:25 后每次叫醒; 竞价复核不跑), 一次调用写空方 + 多方(PAPER_03_MODE=one), 04 要回应空方最有力的一条; 0 = 不跑
++PUSH_BUS=1   # 10/25 用户批: 实盘线挂单 / 成交 / 告警 + 分时信号进合并推送总线(scripts/hermes/push_bus.py; 总控拉起 dispatcher): 同一条线新版顶掉没发出去的旧版, 攒批窗口按剩余微信额度动态 10~60 秒, 两次发送 ≥31 秒; 0 = 照旧逐条直接发
++PAPER_INC=1   # 10/25 用户认可(第 1 招): 盘中叫醒只发增量 —— 事实包小节和已发过的一字不差就不重发; 候选池只列 持仓 / 当前策略票 / 新进池 / 涨跌变动 ≥ 本票振幅中位一半的行; 0 = 回到每次全量
++NIGHTLY_RECALC=1   # 10/25 用户批: 强势股次日 / 事件本体 / 规律回测 / 计划核销 / 样例库 / 规则体检 / 来源检查 / U 节核销 / 电报统计 / 下一交易日信号参数和盘前名单 挪到夜间重算(Quartz sys_job 214 每天 04:00 + 215 兜底 05/06/07 点, handler nightlyRecalcHandler 判昨天是否交易日); 0 = 回到晚间 22 点后轮次里算
++TG_TAG_PUSH=0   # 10/25 用户: 电报点名 J(推送 / 盘前汇总里标 ⚠电报HH:MM·动作)周一先不上, 周一看推送不再密集的话周二改 1; A/B/D/G/H 照常
++PAPER_LAST_CHAIN=auto   # 10/25 用户: 尾盘闸动态 —— 最晚开链 = PAPER_CLOSE_DEADLINE − 本线今天链耗时 P90 − 30 秒(夹在 14:45~14:57); 15:00 前出的单都进尾盘集合竞价; 写 --fixed 回到 EXEC_LAST_CHAIN 固定值
++PAPER_CLOSE_DEADLINE=14:59:45   # 尾盘竞价最晚落单时刻(15:00 撮合前留 15 秒)
++LIVE_OWN_BOOK=buchitudou0   # 10/25 用户: 这些 skill 不跟你的真实持仓, 自己的账接着跑(第一天本钱 = 你的总资产, 全现金); 土豆只做转债 ｜10/28 当天临时改, 收盘已还原
++LIVE_STOP_AFTER=   # 10/28 晚用户令: 土豆线放开全天做(原 buchitudou0@10:00:00); 格式 skill@时刻, 逗号分隔; 空 = 不停
++OLD_PAPER=0   # 10/25 用户令: 旧 paper v1 / v2(导师链报告 / 拟人度 / 权重 / 混合账本 / 决策结算 / 真人对照 / 统计基线 / 做T / 时段周检)每晚不再跑, 脚本归档到 C:/Users/admin/dev/_archive/investment-tool-paper-old-20261025/
++BOOT_MAX_KB=auto   # 10/25 起超上限先压必查只数、最后才压 skill(周五 paper line 没压 skill); 盘前首跑材料上限 KB; auto = 上下文 × 0.95 − 近 5 天会话一天增长 P90, 按实测 token/KB 换算(pack.boot_budget_kb); 数字 = 固定; 0 = 不限(桃哥全量 2.7MB 会超上下文); 超了逐级省: skill 常驻版 → skill 大节只给路径 → 必查全量 60/30/10 只
++CONTEXT_TOKENS=1000000   # 会话上下文上限(算盘前首跑预算用)
++T_BOOKS=0   # 10/25 用户令: 中行 / 纳指 机械T、决策T(A-dbank/A-dndq/t_event)、波段T、拿着不T对照全部停; 1 = 恢复(check md 里 t_bot / t_decide / t_swing / t_event)
++PAPER_NOON_RESET=0   # 10/25 午休换会话(上下文第 ② 招, 单线真调回放测过: 换会话那版 262 秒 / $3.5); 用户定周一先关, 看实盘上午会话涨多大、午后叫醒明显变贵变慢再开
++LIVE_SCALE_TO_MENTOR=1   # 10/25 晚用户令: live 拟人线起点 = 你的持仓结构, 总仓位等比例缩放到导师 T-1 收盘仓位(防仓位不同走不同分支); UP 线 / 土豆自己的账不缩放 ｜10/28 当天临时改, 收盘已还原
++LIVE_AUC_FORCE=1   # 10/25 晚用户令: 实盘线竞价决定买 → 一律按 09:25 开盘价成交, 限价 vs 开盘价差记 results/_live/auc_force.jsonl 供以后优化竞价挂单
++LIVE_OPEN_GUARD_PCT=3   # 10/25 晚用户令: 全天守卫(零 token, 每 3 秒) —— 普通限价单价格偏离现价 ≥3%(卖低于现价 / 买高于现价 = 一碰就按市价成交)→ 自动改条件单(卖: 日内最高回落 0.8×振幅; 买: 日内最低反弹 0.5×振幅); 不拦条件单 / 竞价单 / 炸板接 / now:true
++LIVE_GUARD_WAKE=0   # 守卫改单后是否叫醒模型重判(1 = 叫, 多花一次链; 用户 10/25 定 0 token)
++PAPER_DEFAULT_REQ=1   # 10/25 晚用户批 B: 04 每只持仓 / 建加的票写 default(格 / 默认动作 / 偏离 / 依据), 偏离要引更窄的规则; 只记录不打回
++PAPER_STYLE=1   # 10/26 01:xx 用户令: 06 选挂法(style + ratio, 规则出价格和数量; 人工价要标 "人工价": true); 0 = 关
++PAPER_ASK=1   # 10/25 晚: 04 必答 ask(代码代查 Q1..), 只记录不打回
++LIVE_BOARD_WAKE=1   # 10/26 用户批: 必查池 / 持仓 / 有挂单的票 首次封板 / 炸板 / 回封 → 叫醒这条线(必判, 不占上限); 0 = 关
++LIVE_BOARD_FAST=1   # 10/26 用户批: 板事件先只跑 06 快裁(沿用上一版 04), 同时排队整链重审; 0 = 板事件直接整链
++LIVE_BOARD_CD=180   # 同票板事件冷却秒数(期间新事件只记最新板态, 并进下一次)
++LIVE_BOARD_OPEN_S=18   # 开板持续多少秒算炸板(同 signals S4a)
++SIG_POOL=1   # 10/28 改名(原 SIG_VISION; 「视野票」→「盯盘池」用户 10/27 定) · 10/26 20:1x 用户: 股票推送少 → 盘口池里不在盯盘名单的股票也出强势 / 板类信号(视野票, 普通通道 + 动态冷却); 0 = 只盯名单
++SIG_WX=1   # 10/27 11:36 用户裁决: 分时信号(含股票)不能关, 恢复 1; 重复乱码的根因按修法 A+B 处理(gateway 机械回"额度已补" + 推送卡记成系统通知). 历史: 10/27 10:4x 改 cb = 只推转债行(用户嫌转债推少; 股票分时信号仍不推, 等 hermes 规则验证 2 次再改 1); 10:1x 用户令止血: 分时信号重复 30+ 遍乱码 → 不推微信(只落 push_queue 队列文件), 成交 / 挂单 / 叫醒 / 盯盘卡照推; 根因修好前别改回 1
++LIVE_ONLY=zhiyingjuexin,liuyiqing,buchitudou0,taoge   # 10/27 晚用户令: 10/28 起停做手德融, 只跑这 4 条(芷影 / 刘忆青 / 土豆 / 桃哥); 原: 10/26 20:2x 用户令: 10/27 起只跑这 5 条(去掉卢本圆), 从盘前首跑开始; 空 = 按选人规则(入选导师 + 桃哥 / 卢本圆)
++EXEC_INTENT_TABLE=1   # 10/26 晚用户批: 06 只写意图(必须走 / 想走 / 冲高卖 / 低吸 / 打板 / 必须买), 执行器按落单那一刻盘面选挂法(executor._intent_expand 选型表 v2); 0 = 模型自己选挂法
++EXEC_REBOUND_DEADLINE_MIN=60   # 选型表 急跌 → 反抽卖 那一半: 多少分钟没反抽到点按买一卖
++EXEC_NO_AVG_DOWN=1   # 10/26 22:0x 用户原则(market-skill U24): 浮亏持仓票盘中补仓 → 等反转(日内最低反弹 max(1.5%, 0.5×振幅)), 14:50 没反转就尾盘补; 0 = 关
++EXPECT_FORCE=固态电池   # 10/26 22:2x 用户: 导师判断明日看的题材, 明日备案里单列个股预案 + 套利债(逗号分隔; 用完清空)
++ZIBEI_FORCE=yang,百,九   # 10/27 用户点名的字辈(yang = 洋/阳/羊; 百 = 百货百字辈; 九 = 上海九百/九牧王); watch_seed.py 必列, 其余自动挑
++PAPER_DIGEST_PUSH=0   # 10/27 用户令: 现在不跑 paper line, 【paper 日报】(matcher --eod 15:05 自动 daily_digest --send)不推微信; 1 = 恢复推送
++OLD_PAPER_SETTLE=0   # 10/27 晚用户令: 旧 paper(A 线账本)每天 15:05 收盘结算(Java paperEodHandler → matcher.mjs --eod)停掉, 脚本直接返回成功; 1 = 恢复; --restate 手动补算不受影响
++OLD_PAPER_MATCH=0   # 10/27 23:0x 用户令: 旧 paper 盘中撮合 matcher --once 停(Java paperMatchHandler 照常调, 脚本直接返回); 1=恢复
++AUCTION_PUSH=1   # 10/28: 09:25:45 竞价结果推送(scripts/live/auction_push.py; signals.py 里调, 一天一次); 0=关
++MORNING_KLINE=1   # 10/28: 盘前首跑收尾 → 持仓 K 线预测(scen_v2) + 主情景图 + 明日预案要点推微信(scripts/kline_study/morning_push.py); 0=关
++LIVE_ROT_MODE=off   # 10/30 用户令: live line 不允许任何项目内 key 切换; off = 不用 rotation.txt / 不叠加 --settings, 统一跟随 C:/Users/admin/dev/dev-notes/others/key-switcher 下 auto-switcher-kimi 管理的默认 settings(只允许自己的 kimi-code 订阅 / kimi-api 按量 key, gravitex 禁用)
++LIVE_HARD_MAX_VERSIONS=30   # 10/29 凌晨(切 kimi 烧 token): 每条线每天总版本数硬上限(含必判; 首版 / 尾盘版不算); 10/28 刘忆青 68 版 / 芷影 67 / 桃哥 61; 0 = 不限
++LIVE_MODEL=   # 10/30 用户令: live line 模型 / key 都跟随 auto-switcher-kimi 管理的默认 settings, 不再由总控覆盖; 非空 = CLAUDE_MODEL_OVERRIDE(目前禁用)
+--- v041_20261105-2006/scripts/chain/run_chain.py
++++ v042_20261108-0002/scripts/chain/run_chain.py
+@@ -17,11 +17,11 @@
+ import argparse, json, os, re, shutil, subprocess, sys, time
+ sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "claude_profile"))
+-import rotation  # 10/11 多 key 轮换(scripts/claude_profile/rotation.py)
++import rotation  # 10/11 多 key 轮换(scripts/utils/llm/rotation.py)
+ 
+ def _cap_single():
+-    """B6(10/5): 单票仓位上限从 scripts/dfcf/paper/params.yaml 读(stock.cap_single), 缺文件/无 yaml 库回退 0.15"""
++    """B6(10/5): 单票仓位上限从 scripts/paperline/vendor/params.yaml 读(stock.cap_single), 缺文件/无 yaml 库回退 0.15"""
+     try:
+         import yaml  # anaconda 自带; 无则回退
+-        cfg = yaml.safe_load((ROOT / "scripts/dfcf/paper/params.yaml").read_text(encoding="utf-8"))
++        cfg = yaml.safe_load((ROOT / "scripts/paperline/vendor/params.yaml").read_text(encoding="utf-8"))
+         v = float(cfg["stock"]["cap_single"])
+         return v if 0 < v <= 1 else 0.15
+@@ -37,5 +37,5 @@
+ ROOT = Path(__file__).resolve().parents[2]
+ CAP_SINGLE = _cap_single()  # B6: params.yaml 驱动, 见 _cap_single
+-sys.path.insert(0, str(ROOT / "scripts" / "lib"))
++sys.path.insert(0, str(ROOT / "scripts" / "utils" / "lib"))
+ import mentors as MENTORS  # noqa: E402  10/17 二B-4: 导师登记表(全体链名单唯一真源)
+ 
+@@ -44,5 +44,5 @@
+     try:
+         import yaml
+-        cfg = yaml.safe_load((ROOT / "scripts/dfcf/paper/params.yaml").read_text(encoding="utf-8"))
++        cfg = yaml.safe_load((ROOT / "scripts/paperline/vendor/params.yaml").read_text(encoding="utf-8"))
+         tf = cfg.get("test_floor", {})
+         a = float(tf.get("min_total_position", 0))
+@@ -53,7 +53,7 @@
+ TEST_FLOOR, TEST_FLOOR_TZZB = _test_floor()
+ CHAIN_MD = ROOT / "skills/taoge-skill/workflows/chain.md"
+-PAPER = ROOT / "scripts/dfcf/paper"
++PAPER = ROOT / "scripts/paperline/vendor"
+ TOKEN_LOG = Path(os.environ["PAPER_TOKEN_LOG"]) if os.environ.get("PAPER_TOKEN_LOG") else PAPER / "token_log.csv"  # 10/12: env 覆盖=A/B 回放另记
+-# 10/13 链改造 F/G 开关(10/13 晚用户拍板 G+F 上线): 默认值读 scripts/claude_profile/chain_flags.txt(一行一个 名=0/1, 改文件下次跑链生效, 不用重启应用),
++# 10/13 链改造 F/G 开关(10/13 晚用户拍板 G+F 上线): 默认值读 scripts/utils/llm/chain_flags.txt(一行一个 名=0/1, 改文件下次跑链生效, 不用重启应用),
+ # 环境变量优先(=1 强开, =0 强关; 回放对照用)。文件缺失=全关=改造前行为。
+ #   CHAIN_COMPACT       G: 04/05/06 改用 chain.md 的 04c/05c/06c 精简模板(模型只写推理+contract), 人看表由驱动器从 contract 渲染
+@@ -91,5 +91,5 @@
+ # 新 contract 字段(02 outlook / 04 hold_days·exit_plan·thesis_check / 07 lessons·多日核对)一律可选: 有就校验格式, 没有不拦(开关开时只 WARN; 07 lessons 缺=软回炉一次)
+ HORIZON = _flag("CHAIN_HORIZON")
+-# 10/16 晚 TODO 三-2+A2①③ 账本统计硬约束/本导师候选池/统计基线建议(机械层 scripts/dfcf/paper/ledger_limits.py; 驱动器侧 ledger_prepare/ledger_block/_ledger_v04/_ledger_v06):
++# 10/16 晚 TODO 三-2+A2①③ 账本统计硬约束/本导师候选池/统计基线建议(机械层 scripts/paperline/vendor/ledger_limits.py; 驱动器侧 ledger_prepare/ledger_block/_ledger_v04/_ledger_v06):
+ # 关=不 import 该模块、prompt 与校验逐字节不变(selftest _selftest_ledger 覆盖); 噪声带实验(scripts/temp/noise_20261016)跑完再开
+ LEDGER = _flag("CHAIN_LEDGER_CONSTRAINTS")
+@@ -97,5 +97,5 @@
+ #   CLAUDE_CODE_DISABLE_AUTO_MEMORY=1(Claude Code 官方变量), 项目记忆目录不再读也不再写; 只关自动记忆一项, 全局 CLAUDE.md 等不受影响)
+ NO_AUTOMEMORY = _flag("CLAUDE_NO_AUTOMEMORY")
+-# 10/17 ② 决策质量新功能(TODO 三-2b/2c/2e/2f + override 锁层 + 三-3 第二期; 机械层 scripts/dfcf/paper/quality_hooks.py; 全部默认 0, 关=不 import、逐字节旧行为)
++# 10/17 ② 决策质量新功能(TODO 三-2b/2c/2e/2f + override 锁层 + 三-3 第二期; 机械层 scripts/paperline/vendor/quality_hooks.py; 全部默认 0, 关=不 import、逐字节旧行为)
+ QF = {k: _flag(k) for k in ("CHAIN_PRICE_RULES", "CHAIN_SLOT_BUDGET", "CHAIN_T_PROFILE", "CHAIN_SIMILAR_DAYS", "CHAIN_OVERRIDE_LOCK", "CHAIN_RULE_CHECK", "CHAIN_RISK_SIZE")}   # 10/18 晚 +RISK_SIZE(周三开)
+ # 10/18 用户批(仓位太轻, docs/research/position_light_20261018.md): ①tzzb 导师链新开仓买单 ≥ 导师单票习惯(真人单票最大仓位中位)的 75%, 拆小单=回炉
+@@ -146,5 +146,5 @@
+ ASOF_NOTE = ("[as-of 回放声明·最高优先级] 本链为历史回放: 视当前时刻为 {date_dash} 09:15 盘前, 本链生效日=当日 {date_dash}"
+              "(不是系统真实日期, 禁止推算成其他生效日)。禁止读取或引用 {date_dash} 09:15 之后才可能知道的任何信息: "
+-             "md/ 下 {date_dash} 及更晚日期的文件、results/ 下其他日期目录、scripts/dfcf/paper/ 下的实盘账本与 plans。"
++             "md/ 下 {date_dash} 及更晚日期的文件、results/ 下其他日期目录、scripts/paperline/vendor/ 下的实盘账本与 plans。"
+              "前一交易日 md 中'【核销 T+1】'之类事后补记行(会引用 {date_dash} 及以后的行情)一律忽略。"
+              "价格锚以 facts.txt/cand_snap.md 为准(=前一交易日收盘口径)。\n\n")
+@@ -152,5 +152,5 @@
+ ASOF_NOTE_SUB = ("[as-of 回放声明·最高优先级] 本链为历史回放: 视当前时刻为 {date_dash} {hm} 盘中(slot {slot}), 本链生效日=当日 {date_dash}"
+                  "(不是系统真实日期, 禁止推算成其他生效日)。禁止读取或引用 {date_dash} {hm} 之后才可能知道的任何信息: "
+-                 "md/ 下 {date_dash} 及更晚日期的文件、results/ 下除本 run_dir 以外的任何目录(尤其 live-*)、scripts/dfcf/paper/ 下的实盘账本与 plans。"
++                 "md/ 下 {date_dash} 及更晚日期的文件、results/ 下除本 run_dir 以外的任何目录(尤其 live-*)、scripts/paperline/vendor/ 下的实盘账本与 plans。"
+                  "盘中价格以 facts.txt(本 slot 实时快照)为准; cand_snap.md 是前一交易日收盘口径(只作前收/板限锚)。\n\n")
+ MAX_RETRY = 2
+@@ -227,5 +227,5 @@
+ }
+ # 10/17 二B-4: 其余链(趋势天哥/卢本圆 10/7; tzzb 导师 10/7 晚起陆续; 对照组 10/11 persona 恒空=裸模型基准)一律走 _up_cfg 工厂,
+-# 名单与顺序读导师登记表(scripts/lib/mentors.py; 加导师=登记表加一行, 这里不用再改)
++# 名单与顺序读导师登记表(scripts/utils/lib/mentors.py; 加导师=登记表加一行, 这里不用再改)
+ SKILL_CFG.update({m: _up_cfg(m) for m in MENTORS.ids() if m not in SKILL_CFG})
+ def apply_skill(name):
+@@ -580,6 +580,6 @@
+         return {}
+     beg = datetime.fromordinal(datetime.strptime(min(dates), "%Y-%m-%d").toordinal() - 20).strftime("%Y%m%d")
+-    py = ROOT / "scripts" / "venv" / "Scripts" / "python.exe"
+-    r = subprocess.run([str(py if py.exists() else sys.executable), "-X", "utf8", str(ROOT / "scripts" / "quotes" / "kline_db.py"), "sh000001", "--beg", beg],
++    py = ROOT / "scripts" / ".venv" / "Scripts" / "python.exe"
++    r = subprocess.run([str(py if py.exists() else sys.executable), "-X", "utf8", str(ROOT / "scripts" / "services" / "market" / "quotes" / "kline_db.py"), "sh000001", "--beg", beg],
+                        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=90,
+                        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+@@ -1479,5 +1479,5 @@
+         return build_facts(date_dash, slot)
+     try:
+-        r = subprocess.run(["node", "scripts/dfcf/paper/facts.mjs", "--slot", slot, "--date", date_dash],
++        r = subprocess.run(["node", "scripts/paperline/vendor/facts.mjs", "--slot", slot, "--date", date_dash],
+                            cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+     finally:
+@@ -1518,5 +1518,5 @@
+     try:
+         import yaml
+-        cfg = yaml.safe_load((ROOT / "scripts/dfcf/paper/params.yaml").read_text(encoding="utf-8"))
++        cfg = yaml.safe_load((ROOT / "scripts/paperline/vendor/params.yaml").read_text(encoding="utf-8"))
+         return {k: float(v.get("max_total_position", 0)) for k, v in (cfg["stock"].get("regime") or {}).items()}
+     except Exception:
+@@ -1549,5 +1549,5 @@
+     try:
+         import yaml
+-        cfg = (yaml.safe_load((ROOT / "scripts/dfcf/paper/params.yaml").read_text(encoding="utf-8")) or {}).get("dynamic_position") or {}
++        cfg = (yaml.safe_load((ROOT / "scripts/paperline/vendor/params.yaml").read_text(encoding="utf-8")) or {}).get("dynamic_position") or {}
+     except Exception:
+         cfg = {}
+@@ -1607,5 +1607,5 @@
+     if LEDGER and SKILL_NAME in TZZB_LEDGERS:   # 10/16 晚用户: 满仓型导师"每天都有票做" → 收盘总仓中位 ≥80% 的导师在账本约束模式下改硬下限
+         try:                                     # (软下限时链只有三到五成仓; 候选池保证凑仓用的是本导师风格的票, 不再拿银行/宽基凑)
+-            if float((json.loads((ROOT / "scripts" / "tzzb" / "mentor_scope.json").read_text(encoding="utf-8")).get(SKILL_NAME) or {}).get("total_pos_med") or 0) >= 0.8:
++            if float((json.loads((ROOT / "scripts" / "services" / "mentor" / "tzzb" / "mentor_scope.json").read_text(encoding="utf-8")).get(SKILL_NAME) or {}).get("total_pos_med") or 0) >= 0.8:
+                 return False
+         except (OSError, ValueError, TypeError):
+@@ -1613,5 +1613,5 @@
+     try:
+         import yaml
+-        return bool(((yaml.safe_load((ROOT / "scripts/dfcf/paper/params.yaml").read_text(encoding="utf-8")) or {}).get("dynamic_position") or {}).get("soft_floor"))
++        return bool(((yaml.safe_load((ROOT / "scripts/paperline/vendor/params.yaml").read_text(encoding="utf-8")) or {}).get("dynamic_position") or {}).get("soft_floor"))
+     except Exception:
+         return False
+@@ -1667,5 +1667,5 @@
+ 
+ def mimic_block(ctx):
+-    """拟人审注入块: 导师真实成交统计(scripts/tzzb/mentor_scope.json + day_positions 近 5 日) + 本单机械统计(驱动器算, 模型不自己换算)。
++    """拟人审注入块: 导师真实成交统计(scripts/services/mentor/tzzb/mentor_scope.json + day_positions 近 5 日) + 本单机械统计(驱动器算, 模型不自己换算)。
+     失败=只给能给的部分(fail-open, 不中止链)"""
+     if not mimic_on():
+@@ -1674,5 +1674,5 @@
+     sc = None
+     try:
+-        sc = json.loads((ROOT / "scripts" / "tzzb" / "mentor_scope.json").read_text(encoding="utf-8")).get(SKILL_NAME)
++        sc = json.loads((ROOT / "scripts" / "services" / "mentor" / "tzzb" / "mentor_scope.json").read_text(encoding="utf-8")).get(SKILL_NAME)
+     except (OSError, ValueError):
+         pass
+@@ -1696,5 +1696,5 @@
+         if SKILL_NAME in MENTORS.ids("UP"):   # 10/16 晚用户纠正: B站 UP 有核销/画面 BS 点 → md「今日操作」机械统计
+             try:
+-                sys.path.insert(0, str(ROOT / "scripts" / "bilibili"))
++                sys.path.insert(0, str(ROOT / "scripts" / "services" / "document" / "bilibili"))
+                 import up_ops_stats
+                 up = up_ops_stats.up_scope(SKILL_NAME, ASOF)
+@@ -1882,5 +1882,5 @@
+ 
+ # ---------- 10/16 晚 TODO 三-2 + A2①③: 账本统计硬约束 / 本导师候选池 / 统计基线建议(开关 CHAIN_LEDGER_CONSTRAINTS; 关=以下全不生效) ----------
+-# 参数全由 scripts/dfcf/paper/ledger_limits.py 从真人账本机械算(近 60 个记录日 P80, as-of 只用链日之前); B站 UP/对照组无账本=跳过; 土豆有账本(持股只数维度跳过)
++# 参数全由 scripts/paperline/vendor/ledger_limits.py 从真人账本机械算(近 60 个记录日 P80, as-of 只用链日之前); B站 UP/对照组无账本=跳过; 土豆有账本(持股只数维度跳过)
+ # 06 硬约束(持股只数/本日新开仓/近 5 日换手/低频导师"导师不动链也不动")超了回炉, 末次放行记 PAPER_DATA/ledger/<日>.jsonl; 0915 首笔(先小仓试错型)软约束回炉一次
+ # 04 候选池(指纹池 Top-N + 联动扩展; 池外预算=ceil(越池比例×候选数)≥1; 指纹不清晰=只用打法约束); 02/04/06 注入 baseline_suggestion; 06 可选 override → PAPER_DATA/overrides/<日>.jsonl
+@@ -1986,5 +1986,5 @@
+         return None
+     try:
+-        sys.path.insert(0, str(ROOT / "scripts" / "dfcf" / "paper"))
++        sys.path.insert(0, str(ROOT / "scripts" / "paperline" / "vendor"))
+         import rule_tags as _RT
+         tags = (_RT.load(SKILL_NAME) or {}).get("rules") or {}
+@@ -2131,5 +2131,5 @@
+ VALIDATORS["06"] = _ledger_wrap(VALIDATORS["06"], "06")
+ 
+-# ---------- 10/17 ② 决策质量新功能(机械层 scripts/dfcf/paper/quality_hooks.py + price_rules/slot_profile/t_profile/similar_days/override_stats/rule_tags) ----------
++# ---------- 10/17 ② 决策质量新功能(机械层 scripts/paperline/vendor/quality_hooks.py + price_rules/slot_profile/t_profile/similar_days/override_stats/rule_tags) ----------
+ # 开关见 QF(chain_flags.txt, 全部默认 0); 全关=不 import、prompt/校验/plans 逐字节旧行为(selftest _selftest_quality 覆盖); 任何异常 fail-open
+ def _qh():
+@@ -2181,5 +2181,5 @@
+     try:
+         import yaml
+-        cfg = (yaml.safe_load((ROOT / "scripts/dfcf/paper/params.yaml").read_text(encoding="utf-8")) or {}).get("subchain_gate") or {}
++        cfg = (yaml.safe_load((ROOT / "scripts/paperline/vendor/params.yaml").read_text(encoding="utf-8")) or {}).get("subchain_gate") or {}
+     except Exception:
+         cfg = {}
+@@ -2230,5 +2230,8 @@
+     try:
+         req = urllib.request.Request("https://qt.gtimg.cn/q=" + ",".join(syms), headers={"Referer": "https://gu.qq.com/"})
+-        raw = urllib.request.urlopen(req, timeout=8).read().decode("gbk", errors="replace")
++        from pathlib import Path
++        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utils" / "lib"))
++        from req_guard import gfetch
++        raw = gfetch(req.full_url, headers=dict(req.headers), timeout=8).text("gbk")
+     except Exception as e:  # noqa: BLE001
+         print(f"WARN: 触发闸腾讯批量取数失败: {e}")
+@@ -2324,7 +2327,7 @@
+ 
+ def _slot_share(slot):
+-    """导师真人成交落在该 slot 窗口(到下一 slot)的占比(scripts/dfcf/paper/slot_activity.json, 由 fills_rt 统计); 无数据=None"""
+-    try:
+-        return (json.loads((ROOT / "scripts" / "dfcf" / "paper" / "slot_activity.json").read_text(encoding="utf-8")).get(SKILL_NAME) or {}).get(slot)
++    """导师真人成交落在该 slot 窗口(到下一 slot)的占比(scripts/paperline/vendor/slot_activity.json, 由 fills_rt 统计); 无数据=None"""
++    try:
++        return (json.loads((ROOT / "scripts" / "paperline" / "vendor" / "slot_activity.json").read_text(encoding="utf-8")).get(SKILL_NAME) or {}).get(slot)
+     except (OSError, ValueError):
+         return None
+@@ -2459,5 +2462,5 @@
+     # f 开盘实况市况结论变了(10/20 晚用户批: open_live.py 09:31~10:30 机械判定; 上一已跑 slot 时刻的结论 vs 现在)
+     try:
+-        sys.path.insert(0, str(ROOT / "scripts" / "market"))
++        sys.path.insert(0, str(ROOT / "scripts" / "services" / "market" / "internal"))
+         import open_live as _OL
+         t0 = datetime.fromisoformat(last[1]).strftime("%H%M")
+@@ -2531,5 +2534,5 @@
+ # 10/11 全局并发闸: 跨进程最多 N 个 claude -p 同时跑(9:15 曾 14 链齐发, 额度窗口被瞬间打满); 槽=文件锁, 持有进程死亡即回收
+ # 10/12 用户令: 每条链各自串行=一条车道, 15 条链(14 skill+对照)同时各占一条 → 默认 15(6 时 9 条链排队, 0915 拖 2h+)
+-# 切回订阅制时 15 并发吃不消: 改 scripts/claude_profile/max_concurrency.txt 一个数字即可(下次链运行生效, 不用重启应用); 环境变量优先
++# 切回订阅制时 15 并发吃不消: 改 scripts/utils/llm/max_concurrency.txt 一个数字即可(下次链运行生效, 不用重启应用); 环境变量优先
+ def _max_concurrency():
+     if os.environ.get("CLAUDE_MAX_CONCURRENCY"):
+@@ -2539,5 +2542,5 @@
+         v = f.read_text(encoding="utf-8").split()[0]
+         if v.lower() == "auto":   # 10/17 晚用户定: 车道数 = 链数(一条链同一时刻最多占 1 条车道 → 永不排队)
+-            sys.path.insert(0, str(ROOT / "scripts" / "lib"))
++            sys.path.insert(0, str(ROOT / "scripts" / "utils" / "lib"))
+             import mentors as _M   # noqa: PLC0415
+             return max(1, len(_M.ids()))
+@@ -2565,8 +2568,8 @@
+ # 10/14 §3-A 第 6 条 决策日志+延迟结算+反思回注(默认关; 关=驱动器行为逐字节不变): CHAIN_REFLECTION=1 且 skill ∈ CHAIN_REFLECTION_SKILLS
+ # (逗号白名单, '*'=全部, 缺省/空=无) 时: 06 出单后每个 action 落 decisions/<skill>.jsonl; 04/06 prompt 末尾注入本链已结算反思。
+-# 结算/反思由 scripts/dfcf/paper/settle_decisions.py 收盘后跑; 读写逻辑在 scripts/dfcf/paper/decision_memory.py(仅开启时懒加载)
++# 结算/反思由 scripts/paperline/vendor/settle_decisions.py 收盘后跑; 读写逻辑在 scripts/paperline/vendor/decision_memory.py(仅开启时懒加载)
+ REFLECT = _flag("CHAIN_REFLECTION")
+ DECISION_LOG = _flag("CHAIN_DECISION_LOG")   # 10/19 晚: 决策日志 + 延迟结算对全链开(零 token), 和反思回注(花 token、改 prompt)分开
+-# 10/16 晚 TODO 二B-6 反思回注 FinCon 式触发(CHAIN_REFLECT_TRIGGER, 默认关; 关=逐字节旧行为): 收盘后 scripts/dfcf/paper/reflect_trigger.py --date D
++# 10/16 晚 TODO 二B-6 反思回注 FinCon 式触发(CHAIN_REFLECT_TRIGGER, 默认关; 关=逐字节旧行为): 收盘后 scripts/paperline/vendor/reflect_trigger.py --date D
+ # 机械判"拟人偏差连续 N 日同维度偏离导师真人 / 账户回撤超阈"(阈值 params.yaml reflection_trigger) → reflection/<D>.json;
+ # 开启时 04/06 prompt 末尾(紧随已结算反思块)注入"运行日之前最近一份"里本链的 inject 原文(只含执行参数 + ≤3 条 07 case, 不改画像/规则); 本链未触发=不注入
+@@ -2657,5 +2660,5 @@
+     """10/7 晚修正(用户令: 模仿 k3 cruise_loop 语义): window 错误=顺延不跳过——
+     无限顺延(每次 45min)直到窗口重置, 不设次数上限, 欠账永远留账不丢。
+-    10/11: 本机有 scripts/claude_profile/rotation.txt 时多 key 轮换——撞窗先切下一套立即重试, 全部耗尽才顺延
++    10/11: 本机有 scripts/utils/llm/rotation.txt 时多 key 轮换——撞窗先切下一套立即重试, 全部耗尽才顺延
+     10/13: trace=(jsonl 路径, 元信息) 且 CHAIN_TRACE_TOOLS=1 时走 stream-json 并落工具调用; 否则与原来完全相同"""
+     traced = bool(TRACE_TOOLS and trace)
+@@ -2747,5 +2750,5 @@
+ 
+ def log_retry(run_dir, date, slot, step, attempt, reason):
+-    """10/12: 回炉原因 → run_dir/retry_log.jsonl + 全局 scripts/dfcf/paper/retry_log.jsonl(按 skill 汇总统计用) + stdout"""
++    """10/12: 回炉原因 → run_dir/retry_log.jsonl + 全局 scripts/paperline/vendor/retry_log.jsonl(按 skill 汇总统计用) + stdout"""
+     rec = {"ts": datetime.now().isoformat(timespec="seconds"), "skill": SKILL_NAME, "date": date, "slot": slot,
+            "step": step, "attempt": attempt, "reason": str(reason)[:500], "asof": bool(ASOF)}  # 10/12: 回放行可滤
+@@ -2768,5 +2771,5 @@
+         return {}
+     js, md = run_dir / "cand_snap.json", run_dir / "cand_snap.md"
+-    r = subprocess.run(["node", "scripts/dfcf/paper/snapshot.mjs", "--codes", ",".join(codes),
++    r = subprocess.run(["node", "scripts/paperline/vendor/snapshot.mjs", "--codes", ",".join(codes),
+                         "--json", str(js), "--md", str(md)] + (["--asof", ASOF] if ASOF else []),
+                        cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+@@ -2782,5 +2785,5 @@
+     if not ASOF and md.exists():   # 10/20 晚 想法 B(用户批: 只给信息不设闸): 每只候选附一句 3 秒盘口分时(as-of 回放不加, 防看到未来)
+         try:
+-            sys.path.insert(0, str(ROOT / "scripts" / "lib"))
++            sys.path.insert(0, str(ROOT / "scripts" / "utils" / "lib"))
+             import ctx_index as _CI
+             dd = datetime.now().strftime("%Y-%m-%d")
+@@ -2858,5 +2861,5 @@
+     print(f"plans 落 {len(lines)} 行 → {f}")
+     # 机械衔接: 立即喂账本(import 行级哈希幂等, 重复喂=跳过; 盘中 MatchHandler 只跑 --once 不碰 import)
+-    r = subprocess.run(["node", "scripts/dfcf/paper/matcher.mjs", "--import", str(f)],
++    r = subprocess.run(["node", "scripts/paperline/vendor/matcher.mjs", "--import", str(f)],
+                        cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+     tail = (r.stdout or "").strip().splitlines()
+@@ -3211,5 +3214,5 @@
+     pack = None
+     try:
+-        sys.path.insert(0, str(ROOT / "scripts" / "md"))
++        sys.path.insert(0, str(ROOT / "scripts" / "services" / "document" / "md"))
+         import gen_profile_index as gpi
+         idx = gpi.read_index(pdir / "profile_index.md")
+@@ -3563,5 +3566,5 @@
+ 
+ def _norm_leg_op(t):
+-    """tzzb 逐笔腿方向归一(与 scripts/tzzb/mentor_scope.py norm_op 同款): 1=买 2=卖"""
++    """tzzb 逐笔腿方向归一(与 scripts/services/mentor/tzzb/mentor_scope.py norm_op 同款): 1=买 2=卖"""
+     if t.get("op") in ("1", "2"):
+         return t["op"]
+@@ -3653,5 +3656,5 @@
+ 
+ def tudou_t0_block(step, ctx):
+-    """10/18 土豆选债规则(scripts/tzzb/model_out/reports/tudou_select_20261018.md): 他 09:25 竞价买的那只 ≈ T-1 全市场转债成交额第一,
++    """10/18 土豆选债规则(scripts/services/mentor/tzzb/model_out/reports/tudou_select_20261018.md): 他 09:25 竞价买的那只 ≈ T-1 全市场转债成交额第一,
+     103 天 top1 60% / top3 88%(时间外 68% / 95%); 机械算好前 3 名注入 0915 链 04/06, 配合 op=竞价T。非土豆 / 子链 / 缺数据 = 空串"""
+     if SKILL_NAME != "buchitudou0" or step not in ("04", "06") or ctx.get("sub"):
+@@ -3803,5 +3806,5 @@
+         return ""
+     try:
+-        sys.path.insert(0, str(ROOT / "scripts" / "market"))
++        sys.path.insert(0, str(ROOT / "scripts" / "services" / "market" / "internal"))
+         import topology as TOPO
+         held = list(((ctx.get("book") or {}).get("positions") or {}).keys())
+@@ -4195,5 +4198,5 @@
+     # B3: 每轮起跑前重建 rules_index(rules.md 可能刚被 distill 改过, 索引不许 stale; 失败=用旧索引不致命)
+     # as-of: 编排脚本每日建一次, 并发链不重复写(防竞写)
+-    r = subprocess.run(["node", "scripts/md/gen_rules_index.mjs", "--skill", SKILL_NAME], cwd=ROOT,  # 10/11: 原不带 --skill=只建 taoge 且 15 进程同写
++    r = subprocess.run(["node", "scripts/services/document/md/gen_rules_index.mjs", "--skill", SKILL_NAME], cwd=ROOT,  # 10/11: 原不带 --skill=只建 taoge 且 15 进程同写
+                        capture_output=True, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)) if not ASOF else None
+     if r is not None and r.returncode != 0:
+@@ -4239,5 +4242,5 @@
+         if step == "07" and SKILL_NAME != "control":   # 10/17 用户定: 链自己的 T 成绩回灌 07(零 token; 失败=不注入)
+             try:
+-                sys.path.insert(0, str(ROOT / "scripts" / "dfcf" / "paper"))
++                sys.path.insert(0, str(ROOT / "scripts" / "paperline" / "vendor"))
+                 import chain_t_stats as _CT   # noqa: PLC0415
+                 p_ += _CT.block_07(SKILL_NAME, ctx.get("book") or {}, date_dash)
+@@ -4246,5 +4249,5 @@
+         if step == "07" and ATTRIBUTION:   # 10/20 晚 ④ 归因推导链(用户批): 机械算好的逐票盈亏 / 检测项 / 反事实 / 跨链汇总 + 必答 root_causes
+             try:
+-                sys.path.insert(0, str(ROOT / "scripts" / "dfcf" / "paper"))
++                sys.path.insert(0, str(ROOT / "scripts" / "paperline" / "vendor"))
+                 import attribution as _AT   # noqa: PLC0415
+                 p_ += _AT.block_07(SKILL_NAME, date_dash)
+@@ -4253,5 +4256,5 @@
+         if step == "07" and _flag("CHAIN_PACK07"):   # 10/21 凌晨用户批: 07 素材包(当日行情 / 导师腿 / 规则 + 相似规则 / cases 错题 / lessons / 多日结算 / 知识库目录, 包头覆盖表)
+             try:
+-                sys.path.insert(0, str(ROOT / "scripts" / "dfcf" / "paper"))
++                sys.path.insert(0, str(ROOT / "scripts" / "paperline" / "vendor"))
+                 import pack07 as _P7   # noqa: PLC0415
+                 p_ += _P7.block_07(SKILL_NAME, date_dash)
+@@ -4634,5 +4637,5 @@
+         pf = run_dir / "pool_proposals.json"
+         pf.write_text(json.dumps(props, ensure_ascii=False), encoding="utf-8")
+-        r = subprocess.run(["node", "scripts/dfcf/paper/pool_merge.mjs", "--file", str(pf)],
++        r = subprocess.run(["node", "scripts/paperline/vendor/pool_merge.mjs", "--file", str(pf)],
+                            cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+         tail = (r.stdout or "").strip().splitlines()
+@@ -5833,5 +5836,5 @@
+     COMPACT = False
+     # F: 假画像+假索引 → 按步注入/失配节跳过/persona_sections 校验
+-    sys.path.insert(0, str(ROOT / "scripts" / "md"))
++    sys.path.insert(0, str(ROOT / "scripts" / "services" / "document" / "md"))
+     import gen_profile_index as gpi
+     pd = tmp / "persona"
+@@ -6036,5 +6039,5 @@
+         PAPER_DATA, ASOF = Path(a.asof).resolve(), date_dash
+         if not (PAPER_DATA / "books").is_dir():
+-            sys.exit(f"沙盒无 books/: {PAPER_DATA}(先 PAPER_ROOT=<沙盒> node scripts/dfcf/paper/matcher.mjs --init)")
++            sys.exit(f"沙盒无 books/: {PAPER_DATA}(先 PAPER_ROOT=<沙盒> node scripts/paperline/vendor/matcher.mjs --init)")
+         os.environ["PAPER_ROOT"], os.environ["PAPER_ASOF"] = str(PAPER_DATA), date_dash
+         global PERSONA_REL
+--- v041_20261105-2006/scripts/claude_profile/chain_flags.txt
++++ v042_20261108-0002/scripts/claude_profile/chain_flags.txt
+@@ -1,215 +0,0 @@
+-# 决策链开关(10/13 建; 改完下次跑链生效, 不用重启应用; 环境变量 =0/=1 优先)
+-# G: 04/05/06 去冗余(10/13 晚用户拍板上线)
+-CHAIN_COMPACT=1
+-# F: 导师画像按目录+按步骤注入(10/13 晚用户拍板上线)
+-CHAIN_PROFILE_INDEX=1
+-# 工具调用留痕(攒样本用; 实盘暂不开)
+-CHAIN_TRACE_TOOLS=0
+-# 反思回注(10/14 §3-A 第 6 条): 06 出单记决策日志 + 04/06 注入本链已结算反思; 只对白名单 skill 生效(逗号分隔, *=全部, 空=无)
+-# 结算/反思= scripts/dfcf/paper/settle_decisions.py(收盘后跑); 先只在对照组试
+-CHAIN_REFLECTION=0   # 10/16 审计#10: 原只开给对照组=对照组和导师链口径不一致无法归因; 先全关, 要开就全开
+-CHAIN_REFLECTION_SKILLS=control
+-# 10/14 晚 盘中子链修复(§3-A; 驱动器 run_chain.py; selftest 强制全关; 全关=逐字节旧行为, 证明见 scripts/temp/subfix_1014/identity_check.py)
+-# ① 总仓下限只约束主动减仓: 止损/保护线/失效离场卖单(06 action exit_kind=stop|protect|invalid)放行且不受 05 批准集约束
+-CHAIN_FIX_FLOOR_EXIT=1
+-# ② contract 把决定交用户(交用户/待用户/用户裁…)=回炉(末次放行)
+-CHAIN_FIX_NO_DEFER=1
+-# ④ 子链 ESCALATE(02 市况变 / 06 escalate)=本 slot 带"市况已重判"重跑 02→04→06 一次; 仍升级=单照发+exit 3; 预算 params.yaml subchain_gate.esc_rerun_max_elapsed_s
+-CHAIN_FIX_ESC_RERUN=1
+-# ⑤ 子链 04/06 注入 0915-05 批准名单+持仓+挂单, v04 校验候选 ⊆ 名单(末次机械剔除)
+-CHAIN_FIX_SUB_APPROVED=0   # 10/16 用户令: 名单闸对任何人都不该存在(子链改为自带 05 风控)
+-# 06 actions 空 ⇒ holds 或 no_trade_reason 二选一(末次放行)
+-CHAIN_FIX_HOLDS=1
+-# 零 token 触发闸 A(阈值 params.yaml subchain_gate; fail-open; 10/13~14 回算只会跳过 ~2%)
+-CHAIN_SUBCHAIN_GATE=1
+-# 子链合并 D(02/04/06 一次调用+分块 resume); 回放验收见 docs/TODO.md §3-A
+-CHAIN_SUBCHAIN_MERGE=1
+-# 10/14 夜 §3-A6 0915 降本三改造(驱动器 run_chain.py; 只管 0915 全链+非转债链; 全关=逐字节旧行为, 证明见 scripts/temp/a6_1014/identity_check.py)
+-# 1 材料内联: 每步模板要读的文件由驱动器原文附进 prompt(保留 Read)
+-CHAIN_INLINE_CTX=1   # 10/17 ① 沙盒验证后开(docs/research/live_ready_20261017.md: 串链 0/33 会话; 回炉/拟人审/成本见报告)
+-# 2 共用开头(需 1): facts.md+01_market+通用规范=同 slot 全链共享首会话, 各步 --fork-session 分叉
+-CHAIN_SHARED_PREFIX=1   # 10/17 ① 沙盒验证后开(docs/research/live_ready_20261017.md: 串链 0/33 会话; 回炉/拟人审/成本见报告)
+-# 3 A6 主会话(需 1): 02→04→06 同会话 --resume; 03/05/盲审独立会话, 产物已附回注
+-CHAIN_MAIN_SESSION=1   # 10/17 ① 沙盒验证后开(docs/research/live_ready_20261017.md: 串链 0/33 会话; 回炉/拟人审/成本见报告)
+-# 10/16 晚 持有期改造(02 outlook/04 持有期+论点回看/07 多日核对+know-how/拟人偏差; 驱动器 run_chain.py; 0=不注入, 新字段仍只在出现时校验)
+-CHAIN_HORIZON=1
+-
+-# 10/16 晚 03 保留分歧版(DEBATE_V2, 全部链+对照组): 追价折扣闸先关(折扣系数是拍的, 且会让开盘型导师更不像), 只注入分歧摘要; 想开改 1
+-CHAIN_DEBATE_GATE=0   # 10/18 用户定: 先攒数据——每链 debate.json 照记分歧系数/追价上限(闸开时会怎么折), 不生效
+-
+-# 10/16 晚 言行一致性机械检查(TODO 三-3 第一期 + B7 引用核对): 噪声带实验(A10)跑完后再开, 免得实验中途换代码
+-CHAIN_CONSISTENCY=1   # 10/17 ① 沙盒验证后开(docs/research/live_ready_20261017.md: 串链 0/33 会话; 回炉/拟人审/成本见报告)
+-
+-# 10/16 晚 TODO 二B-6 反思回注 FinCon 式触发: 收盘后 reflect_trigger.py 判"拟人偏差连续3日同维度/回撤超阈"(params.yaml reflection_trigger)→reflection/<日>.json, 开=04/06 注入触发链的执行参数+≤3条07 case(不改画像/规则); 噪声带实验(scripts/temp/noise_20261016)跑完再开
+-CHAIN_REFLECT_TRIGGER=1   # 10/17 ① 沙盒验证后开(docs/research/live_ready_20261017.md: 串链 0/33 会话; 回炉/拟人审/成本见报告)
+-
+-# 10/16 晚 TODO 三-2+A2①③ 账本统计硬约束(持股只数/本日新开仓/近5日换手=真人近60日P80, 低频导师"导师不动链也不动", 恒满仓单票型放宽单票上限, 交易成本进约束块)+04 本导师候选池(指纹池+联动扩展, 池外预算=越池比例)+02/04/06 统计基线建议(06 可写 override → paper/overrides/<日>.jsonl); 机械层 scripts/dfcf/paper/ledger_limits.py; 噪声带实验(scripts/temp/noise_20261016)跑完再开
+-CHAIN_LEDGER_CONSTRAINTS=1   # 10/17 ① 沙盒验证后开; 同日修: 低频导师不动闸关着时满仓型硬下限退回软约束(星见野被逼压银行案)
+-
+-# 10/17 ② 决策质量新功能(机械层 scripts/dfcf/paper/quality_hooks.py; 报告 docs/research/quality_features_20261017.md; 全部默认 0, 关=逐字节旧行为)
+-# 2b 挂价交给规则: 06 只选挂法(追价/低吸/排板/开盘), 价格按导师去偏挂单深度(orders_inferred.json)+快照算; 低吸单 matcher reprice=N 分钟未成交向现价靠一半
+-CHAIN_PRICE_RULES=1   # 10/17 晚: A4 沙盒(10/16 复现)成交率 37%→61%、仓位差 38%→28%、拟人度不降 → 主会话先定开(用户授权先定, 之后复核)
+-# 2c 出手时段跟真人走: 04/06 注入时段分布(slot_profile/<日>.json); 0915 立即生效新开仓 ≤ 0915 份额×典型日新开仓额(软闸回炉一次)
+-CHAIN_SLOT_BUDGET=0   # 10/18 用户定: 先攒数据——关着也跑影子模式(quality 日志 shadow=true, 不回炉)
+-# 2e T 法画像: 04/06 注入(t_profile/<日>.json); "不学T"导师(antoo 等负期望)禁同票日内回转(软闸回炉一次); "执行T"导师子链按其 T 法
+-CHAIN_T_PROFILE=1   # 10/18 用户定开(沙盒 ab1 成交率 27%→38%、仓位差 67%→58% 四组最好; ab3 与基线持平, 用户仍要开)
+-# 2f 相似市况: 0915 主链 02/04 注入最相似 3 天 + 之后几天 + 导师当时怎么做(similar_days/<日>.json)
+-CHAIN_SIMILAR_DAYS=1   # 10/18 用户定开(沙盒 ab1 成交率 27%→38%、仓位差 67%→58% 四组最好; ab3 与基线持平, 用户仍要开)
+-# override 锁层: overrides/locks.json(override_stats.py 收盘后算: 近 20 日改基线净负)锁住的层 06 必须接受基线; 需 CHAIN_LEDGER_CONSTRAINTS=1
+-CHAIN_OVERRIDE_LOCK=0   # 10/18 用户定: 先攒数据——关着也跑影子模式(quality 日志 shadow=true, 不回炉)
+-# 三-3 第二期: 引用规则方向与动作相符 + 机械触发规则漏用(rule_tags/<导师>.json; 软闸回炉一次)
+-CHAIN_RULE_CHECK=1   # 10/18 用户定开(沙盒 ab1 成交率 27%→38%、仓位差 67%→58% 四组最好; ab3 与基线持平, 用户仍要开)
+-
+-# 10/18 自动记忆开关(全部自动化 claude -p: 决策链+claude_call 系; 环境变量 =0/=1 优先, 否则读本行; 默认 0=现状记忆照常)
+-#   开=子进程注入官方环境变量 CLAUDE_CODE_DISABLE_AUTO_MEMORY=1: 不读也不写项目记忆目录(223 笔记/MEMORY.md 26KB 不再进上下文,
+-#   链间不串味/回放读不到未来笔记/省 token; 全局 ~/.claude/CLAUDE.md 与用户 rules 不受影响; 由主会话在沙盒的天与天之间切换, 别在盘中改)
+-CLAUDE_NO_AUTOMEMORY=1
+-
+-# 10/18 用户批(仓位太轻): 新开仓 >= 导师单票习惯 75% + 失效线至少半个日振幅(自动放宽); 10/15 沙盒跑完后改 1(沙盒中途改会让组间不可比)
+-CHAIN_SIZE_RULES=1   # 10/18 16:00 沙盒 new 组跑完后开: 花费不增($242 vs 基线 $251)、回炉不增(70 vs 71); 集中型导师仓位上来, 单日噪声大, 周一起看
+-
+-# 10/18 用户批(省 token): 每步素材包/工作方式约定; 沙盒跑完后改 1
+-CHAIN_STEP_PACK=1   # 10/18 晚查因后开: 0915 输入 -16%、工具调用 -24%(超出噪声带), 每天约省 $5~7; 盘中子链没覆盖(占全天 64%), 子链版另起开关再测
+-
+-# 10/18 晚 均线 / 三态 / 风险仓位(用户定"周三 10/21 接, 先备好"; 关 = 与之前逐字节一致)
+-CHAIN_REGIME_FACTS=0   # facts 加「关注票状态」节(三态 / 箱体 / EMA / 止损候选; facts.mjs)
+-CHAIN_RISK_SIZE=0      # 06 买单按 1% 风险倒推建议股数 + ¼凯利上限, 只记账不拦单(quality_hooks._post_risk)
+-MIX_REGIME=0           # A-mix-sw 按该票三态 × 导师在该状态的历史期望加权(mix_plans.regime_mult)
+-T_DECIDE_READ=1   # 10/19 决策T 可用 Read 按资料索引行号捞 facts 原文(0 = 只给索引不给工具)
+-CHAIN_MENTOR_HOLD_FACTS=1   # 10/19 用户定打开: 各导师小节加本人 T-1 真实持仓 + 近 5 个操作日买卖过的票(带现价); 每条链只看自己导师的(slim_facts 切小节), 跟不跟由 skill 裁决
+-CHAIN_SUB_PACK=1   # 10/19 晚(用户令现在做): 盘中子链 sub3 合并调用加工作方式约定 + 附 rules_index / paper_state / cand_snap 原文; 估每天省 $15~30, 看 10/20 token_log 子链行
+-CHAIN_TIANGE_MARKET=1   # 10/19 用户定: 趋势天哥 T-1 盘后评盘当市况参考进 facts 公共节(全链可见); 次日收盘后核销准不准
+-CHAIN_DECISION_LOG=1   # 10/19 晚: 全链 06 每单落决策日志, 收盘后 T+1/T+3 机械结算(零 token); 反思回注仍看 CHAIN_REFLECTION
+-# 10/19 晚 TODO 二-13 市场拓扑: 04/06 注入持仓+候选的关联票(行业/前3邻居昨日涨跌/期货)+一句同向背离思考提示; 只参考不改规则; 子链不注入
+-CHAIN_TOPOLOGY=1   # 用户 10/19 定"今晚做然后上线"
+-# 10/20 用户定"多指数面板今天肯定要做": collect_panel.py 07:30~15:05 每分钟采 日经/KOSPI/A50连续/小纳指连续/上证/中证2000/国证2000/创业板/恒生科技(盘后实测通过); 关=--ensure 不拉起
+-PANEL_COLLECT=1
+-
+-CHAIN_FLOOR_RELAX=1   # 10/20 晚用户批: 硬下限导师连续空仓 < 真人最长空仓段 → 软下限 + 新开仓须引方向=买且情境成立的规则; 超了恢复硬下限
+-T_EVENT=1   # 10/20 晚用户批 TODO 一-2: 决策T 事件驱动(先纳指 A-dndq): t_event.py 每分钟算 7 个触发条件, 触发才调模型; 开 = A-dndq 只跑 0915 固定时段, 收口 14:50
+-CHAIN_REGIME_EVIDENCE=1   # 10/20 晚用户批 市况改造 R1: 02 必填 evidence 因子表(6 因子), stance 与因子多数方向相反 → 回炉一次(末次放行)
+-MIX_REGIME_R4=1   # 10/20 晚用户批 市况改造 R4: mix 市况结构标签改用对照组最新 02(不再按导师链计票), 各链 02 因子表加权方向分一并记录
+-MATCH_PATH=1   # 10/20 晚用户批 想法 C: matcher --once 读 3 秒盘口价格路径撮合(特殊情况 1~11 处理见 matcher.mjs pathEvent 注释); 盘口缺票退回单快照
+-CHAIN_ATTRIBUTION=1   # 10/20 晚用户批 ④: 07 注入归因推导链(attribution.py 现算) + contract root_causes 必答(软闸回炉一次)
+-CHAIN_PACK07=1   # 10/21 凌晨用户批: 07 素材包(pack07.py): 当日行情 / 导师腿 / 引用规则 + 相似规则 / cases 错题 / lessons / 多日结算 / 知识库目录, 包头覆盖表; 公用部分落盘 results/_pack07/<日>/ 增量
+-EVENT_CHAIN_SKILLS=   # 10/21 08:15 用户澄清: 旧 paper 全停(土豆例外), 事件触发子链不上线(空=全关); 机制留着备用, 开=填链名
+-MIX_OFF=A-mix,A-mix-lhb,A-mix-sw   # 10/21 12:2x 用户令停: 三本从建账起从未出过单(准入要 ≥2 链共识且含高权重链, 高权重链恰是很少交易的链), 只留 A-mix-eq; 零 token, 账本保留
+-EXEC_FLEET=0   # 10/21 晚用户令: 10/22 起 15 位导师全部用新 paper(策略执行器), check md 每 5 分钟 exec_fleet_v2.py --ensure 拉起; 0 = 全停
+-EXEC_FLEET_SKILLS=zhiyingjuexin,xingjianye,liuyiqing,buchitudou0   # 10/21 23:5x 用户改: 只跑前 3(芷影 / 星见野 / 刘忆青) + 土豆竞价测试; 10/21 晚用户加: 土豆只做竞价测试(EXEC_AUC_TEST_SKILLS); 10/21 晚用户定: 只开近 60 日日均收益率前 5; 原注释: 空 = mentors.active_ids() 全体(已去掉 paper_excluded 和对照组); 要只跑几条就写逗号分隔
+-EXEC_GENESIS=2026-10-22   # 10/21 晚用户令: 这天起执行器 10 万现金从 0 开始, 之后每天接前一交易日模拟账收盘状态; 旧 paper 账目归档在 scripts/dfcf/paper/_archive/20261021_oldpaper/
+-# 10/21 晚: 策略执行器只有这些链推微信(逗号分隔, * = 全推; 其余只落盘 results/_live/<日>/se_<链>/)
+-EXEC_PUSH_SKILLS=
+-# 10/21 晚用户定: 执行器心跳 = max(导师真人日内决策间隔 P75, 时段下限 5/10/15/30/10/5 分钟), 无上限; 0 = 全体固定 60
+-EXEC_HB_DYNAMIC=1
+-# 纯心跳触发占不占每日重定上限(0 = 不占)
+-EXEC_HB_COUNTED=0
+-# 10/21 晚: 1 = 执行器每次触发跑 01→06 串行链(chain_steps.py, 直连 API, 3 分钟内); 0 = 旧的单次 claude -p(默认, 明天开不开等用户定)
+-EXEC_CHAIN=1
+-# 10/21 晚(★1-D): 这个时刻(HH:MM)之后不再发起新的重定
+-EXEC_LAST_CHAIN=14:51   # paper line 用的固定值; live line 10/25 起动态(PAPER_LAST_CHAIN=auto, 见下); 10/21 晚用户令: 尾盘竞价 15:00 前出最终结果倒推(high 15 条并发最慢 494 秒 → 14:51:16 前开跑); 之后不再发起新链
+-# 10/21 晚(★1-G): 每条链当天模型花费到这个美元数推一条告警(照跑不停); 0 = 不告警
+-EXEC_COST_ALERT=0   # 10/21 晚用户令: 花费提醒去掉(0 = 不告警)
+-# 10/21 晚用户定(★12): 09:00 high 出草稿(竞价单不挂) → 09:21:00 low 出竞价正式版(落地即挂、冻结到 09:25) → 随即 high 重跑; 盘中一律 high
+-EXEC_FIRST=09:00:00
+-EXEC_FIRST_EFFORT=high
+-EXEC_AUC_AT=09:21:00
+-EXEC_AUC_EFFORT=high   # 10/22 09:4x 用户令: 只跑 high(原 low)
+-EXEC_EFFORT=high
+-# 每次触发用同一份 01 再跑一条陪跑链(只落盘不执行, 实验 1: low vs high); 空 = 不跑
+-EXEC_SHADOW_EFFORT=   # 10/22 09:4x 用户令: 不做 low 对比, low 影子停
+-# 指数事件(θ 0.35)/ 剪刀差(国证2000 − 上证)只记日志不叫链(实验 5)
+-EXEC_LOG_EVENTS=1
+-# 10/21 晚用户令: 这些链只做竞价测试 —— EXEC_AUC_TEST_AT 用同一份 01 同时跑 low(正式) + high(影子), 两条落地就收盘, 不进连续竞价
+-EXEC_AUC_TEST_SKILLS=buchitudou0
+-EXEC_AUC_TEST_AT=09:24:01
+-EXEC_AUC_TEST_END=10:00   # 10/22 08:1x 用户令: 土豆进程跑到 10:00 后才算结束(竞价测完接连续竞价, 10:00 等在跑那轮落地再收盘, 不强平); 空 = 竞价测完就收盘
+-# 10/21 晚: 尾盘竞价版固定这个时刻必跑一版(effort 按 EXEC_EFFORT), 规则进 14:57~15:00 尾盘竞价, 15:00:03 一次撮合
+-EXEC_TAIL_AT=14:51:00
+-# 10/21 晚用户令: 芷影再加一个对照 —— effort 全 high、每步不限时长(自然结束)、跑到 11:30 收盘(独立模拟账 10 万, 目录 se_zhiyingjuexin@nolimit)
+-EXEC_FLEET_VARIANTS=   # 10/22 09:4x 用户令: 只做 high, 7 个芷影变体全停(原值见 scripts/temp/chain_flags_before_highonly_*.txt)   # repeat = 同配置再跑一份(噪声); low = 全天 low 真成交; sonnet_low / sonnet_high = 换 Sonnet 5.5; toolcall = 对照 C: 模型可调 lookup 查料; keepband = 对照: 停触发期间"出区间"照样叫链(其余同芷影正式版, 不跑陪跑链)
+-EXEC_NOLIMIT_END=11:30
+-# 10/21 晚用户令: 满仓 / 现金买不起 1 手 → 停这条 paper 的事件触发(固定时刻的版本照跑); 0 = 关
+-EXEC_FULL_PAUSE=1
+-EXEC_POOL_EXTRA=   # 10/22 08:4x 用户令只加当天(灵康药业 603669 + 灵康转债 113610), 10/22 晚清空; 空 = 不加
+-API_MAX_INFLIGHT=8   # 10/22 09:4x 用户令: 全进程直连 API 在途请求上限(claude_api.py 跨进程文件锁; 0 = 不限)
+-# ---- paper v3(10/22 晚建, 10/23 起; scripts/paper_line/, 8 本账见 lines.json) ----
+-LIVE_RUNTIME=v2   # v2=只跑 v2，旧 orchestrator/ensure/09:17 v1例行硬关闭，机械组件由 live/v2/runtime.py 独立管理；v1=恢复旧实盘线调度
+-PAPER_FLEET=0   # 11/2 用户令：只跑 live v2，旧 v1 orchestrator 立即停用；0 = PaperLineFleet / check md 不再拉起旧链
+-PAPER_LINES=   # 空 = lines.json 全部账本(10/23 起 11 本); 填线号逗号分隔 = 只跑这几本
+-PAPER_EFFORT=high
+-PAPER_FIRST=09:00:00   # 启动会话时刻, 第 i 本 + 20 秒错峰
+-PAPER_AUC_AT=09:20:00   # 竞价复核(04→06, 跳过 05), 10/22 按 v2 high 耗时倒推最慢 09:24:24 落地
+-PAPER_TAIL_AT=14:51:00   # 尾盘版, 第 i 本 + 8 秒错峰
+-PAPER_BAND_HOLD_S=60   # 出 band 持续满 N 秒才算触发(去开盘尖刺; 10/22 芷影出区间 6 次用光上限)
+-PAPER_CAP_FROM=10:30   # 10/22 晚用户令: 自由触发(出区间 / 翻转)10:30 前不计上限, 10:30 起才计(上限 12)
+-PAPER_CAP_K=5   # 10/22 23:3x 用户令上限改回动态: ceil(K × 导师近 20 个交易日日均出手) 夹在 [MIN, MAX]; 决策 T 线固定 PAPER_CAP_DT
+-PAPER_CAP_MIN=6
+-PAPER_CAP_MAX=20
+-PAPER_CAP_DT=8
+-PAPER_MAX_INFLIGHT=auto   # 10/23 用户令: 理论最大并发 13(11 本各 1 条链 + 芷影 03 两个分叉), 上限取高一点防特殊 bug = 全部同花顺导师 skill + 3 位 B 站 UP skill 的个数(现 25 + 3 = 28, 随导师增加自动变); 填数字 = 固定值
+-PAPER_SIGMA_DYNAMIC=1   # 10/23 01:2x 用户令: 防超频去抖按票的噪声单位 σ = max(近 5 日日内振幅中位, 近 30 分钟 5 分钟振幅中位) 动态定; 0 = 退回固定 PAPER_BAND_HOLD_S 秒
+-PAPER_BAND_M=0.1   # 出区间: 越过边沿 ≥ 0.1σ 才开始计时(零 token 验证 results/inv-stock/test/cooldown_validate.md: 噪声 −55%, 漏掉有意义 +1~2)
+-PAPER_BAND_BASE=15   # 出区间: 持续 clamp(15 × σ% / 3%, 30, 180) 秒才算
+-PAPER_WAKE_R=0.15   # 叫醒条件重新待命: 价格退到价位另一侧 ≥ 0.15σ 并待满 30 秒(10/23 用户在 0.1~0.15 间让我定: 噪声 −70%, 抓到"二次突破" 47%; 0.1→0.15 每少 1 个行情少 17 次噪声、再往上收益递减; 五套口径一致)
+-PAPER_TMO_MIN=600   # 每轮超时 = clamp(K × 本线今天这一步最长耗时, MIN, MAX) 秒, 启动轮 = MAX; 只防真挂死, 关键时段不缩短(竞价有草稿兜底)
+-PAPER_TMO_K=3
+-PAPER_TMO_MAX=1800
+-PAPER_PUSH_LINES=tudou,liuyiqing,zhiying,zhiying_03,bank   # 10/23 用户令: 土豆 / 刘忆青 / 芷影三本主线 + 芷影带 03 + 中行决策T 出现挂单推微信(挂单变了才推, 盘前版 / 竞价版必推, 成交照推); 空 = 都不推(告警除外)
+-PAPER_CACHE_TTL=1h   # 10/23 00:5x 实测中转站支持 1 小时提示缓存(5 分钟档: 叫醒间隔 >5 分钟就整段重写 33 万 token ≈ $1.7/次; 彩排 9 分钟 $51); 空 = 默认 5 分钟
+-PAPER_KEEPALIVE_MIN=0   # 10/29 凌晨: 关保温(10/28 保温 5 次 4 次缓存已失效 = 整段重写 $9.7; 烧 token 后保温是净亏); 原 50   # 双保险(用户令): 一本账空闲满 50 分钟(09:30~14:50)发一句短话续缓存, 约 $0.1~0.2/次(午休 90 分钟中间续一次); 0 = 不保温
+-PAPER_SHARED_META=1   # 10/29 收盘后真调: 中转站按会话号分流上游, 不同会话逐字相同也 0 命中(7/7) → 总控给全部账本钉同一个会话号(元数据 + 请求头, 每天一个), 0 = 关
+-PAPER_WARM_FORK=1   # 10/29: 盘前首跑先建当天预热会话(第一条 = 共享开头), 各线 --fork-session 分叉再发本线材料 → 第 2 条线起首轮读到共享开头(实测 2/2); 0 = 退回各线新建会话
+-PAPER_03_MODE=one   # 10/24 用户批: 03 多空一次调用写两面(主会话里, 缓存共用); fork = 10/22 版两个独立分叉(10/23 带 03 那本 $157 vs 不带 $32)
+-PAPER_05=mech   # 10/24 用户批: 05 = 机械风控(导师近 5/10/20 日动态新开上限 + 当日亏损暂停 + 单票上限, 执行器强制剔单; 阈值在 scripts/live/harness.yaml risk05); model = 旧的模型 05
+-PAPER_GATE04=1   # 10/24 用户批: 04 内容闸(必填 depth 深度 / 广度字段 + market_risk、E 编号真实、负样本不当依据、确定性用词带出处), 不过打回一次; 0 = 关
+-# ---- 实盘线(10/24 用户定, 10/26 起替代 paper v3; 逻辑 scripts/paper_line/live.py, 留下名单 scripts/paper_line/keep.py) ----
+-LIVE_LINE=1   # 10/24 晚打开(你定周一跑实盘线);  1 = 总控按 results/_live/<日>/selected_mentors.json 动态生成线(入选导师 + 2 位 UP 桃哥 / 卢本圆, 趋势天哥不成线, 线号 live_<skill>), 不读 lines.json / PAPER_LINES
+-LIVE_FIRST=08:59:00   # 10/29 凌晨用户令: 让 08:30 切 gravitex 之后才开跑(进程 08:31 起, 02 共用 08:51, 首跑 08:59); 原 08:55   # 10/26 用户令提前 5 分钟(原 09:00 赶 09:12 汇总太紧); 10/25 用户定: 第 1 条线盘前首跑(只为写热共享开头缓存), 它第一轮回来后其余线一起跑(LIVE_BOOT_GROUP=99); 总控 08:28 拉起先出名单 + 事实包 + 02 共用
+-LIVE_BOOT_GROUP=99   # 10/25 用户定: 第 1 条回来后其余全部一起放行(原 3 = 每组 3 条); 省钱的大头是第 1 条写缓存 + 02 共用
+-LIVE_BOOT_WAIT=240   # 每组最多等几秒(超时照放)
+-LIVE_DIGEST_AT=09:10:00   # 10/29 用户定 09:10;  # 10/29: 首跑 08:59 起要 5.4~7.9 分钟(10/28 实测), 09:00 推一条都没落地, 09:08 基本齐; 原 09:12   # 盘前各版没全落地也在这时推盘前汇总(一条微信)
+-LIVE_KEEP_AT=09:19:00   # 这时起只有留下的线叫模型(竞价复核起); 其余休眠: 不叫模型 / 不保温, 已挂的单照样撮合; keep.py 随时加回 / 收束
+-LIVE_DEFAULT_KEEP=all   # 用户到 LIVE_KEEP_AT 还没挑 = 留下入选导师前 N 位(all = 全留)
+-LIVE_PUSH=1   # 留下的线出新挂单 / 成交推微信(0 = 只推盘前汇总和告警)
+-LIVE_AUC_SKIP=0   # 10/25 用户: 漏叫一次的代价 > 多叫一次 → 09:20 竞价复核同 paper v3 照样叫模型(代码先对照盘前情景, 结果附在叫醒原因里); 1 = 全部落在情景内就不叫模型、直接挂计划里的竞价单
+-LIVE_03=1   # 10/25 用户定: live line 每条线跑 03(盘前首跑 + 09:25 后每次叫醒; 竞价复核不跑), 一次调用写空方 + 多方(PAPER_03_MODE=one), 04 要回应空方最有力的一条; 0 = 不跑
+-PUSH_BUS=1   # 10/25 用户批: 实盘线挂单 / 成交 / 告警 + 分时信号进合并推送总线(scripts/hermes/push_bus.py; 总控拉起 dispatcher): 同一条线新版顶掉没发出去的旧版, 攒批窗口按剩余微信额度动态 10~60 秒, 两次发送 ≥31 秒; 0 = 照旧逐条直接发
+-PAPER_INC=1   # 10/25 用户认可(第 1 招): 盘中叫醒只发增量 —— 事实包小节和已发过的一字不差就不重发; 候选池只列 持仓 / 当前策略票 / 新进池 / 涨跌变动 ≥ 本票振幅中位一半的行; 0 = 回到每次全量
+-NIGHTLY_RECALC=1   # 10/25 用户批: 强势股次日 / 事件本体 / 规律回测 / 计划核销 / 样例库 / 规则体检 / 来源检查 / U 节核销 / 电报统计 / 下一交易日信号参数和盘前名单 挪到夜间重算(Quartz sys_job 214 每天 04:00 + 215 兜底 05/06/07 点, handler nightlyRecalcHandler 判昨天是否交易日); 0 = 回到晚间 22 点后轮次里算
+-TG_TAG_PUSH=0   # 10/25 用户: 电报点名 J(推送 / 盘前汇总里标 ⚠电报HH:MM·动作)周一先不上, 周一看推送不再密集的话周二改 1; A/B/D/G/H 照常
+-PAPER_LAST_CHAIN=auto   # 10/25 用户: 尾盘闸动态 —— 最晚开链 = PAPER_CLOSE_DEADLINE − 本线今天链耗时 P90 − 30 秒(夹在 14:45~14:57); 15:00 前出的单都进尾盘集合竞价; 写 --fixed 回到 EXEC_LAST_CHAIN 固定值
+-PAPER_CLOSE_DEADLINE=14:59:45   # 尾盘竞价最晚落单时刻(15:00 撮合前留 15 秒)
+-LIVE_OWN_BOOK=buchitudou0   # 10/25 用户: 这些 skill 不跟你的真实持仓, 自己的账接着跑(第一天本钱 = 你的总资产, 全现金); 土豆只做转债 ｜10/28 当天临时改, 收盘已还原
+-LIVE_STOP_AFTER=   # 10/28 晚用户令: 土豆线放开全天做(原 buchitudou0@10:00:00); 格式 skill@时刻, 逗号分隔; 空 = 不停
+-OLD_PAPER=0   # 10/25 用户令: 旧 paper v1 / v2(导师链报告 / 拟人度 / 权重 / 混合账本 / 决策结算 / 真人对照 / 统计基线 / 做T / 时段周检)每晚不再跑, 脚本归档到 C:/Users/admin/dev/_archive/investment-tool-paper-old-20261025/
+-BOOT_MAX_KB=auto   # 10/25 起超上限先压必查只数、最后才压 skill(周五 paper line 没压 skill); 盘前首跑材料上限 KB; auto = 上下文 × 0.95 − 近 5 天会话一天增长 P90, 按实测 token/KB 换算(pack.boot_budget_kb); 数字 = 固定; 0 = 不限(桃哥全量 2.7MB 会超上下文); 超了逐级省: skill 常驻版 → skill 大节只给路径 → 必查全量 60/30/10 只
+-CONTEXT_TOKENS=1000000   # 会话上下文上限(算盘前首跑预算用)
+-T_BOOKS=0   # 10/25 用户令: 中行 / 纳指 机械T、决策T(A-dbank/A-dndq/t_event)、波段T、拿着不T对照全部停; 1 = 恢复(check md 里 t_bot / t_decide / t_swing / t_event)
+-PAPER_NOON_RESET=0   # 10/25 午休换会话(上下文第 ② 招, 单线真调回放测过: 换会话那版 262 秒 / $3.5); 用户定周一先关, 看实盘上午会话涨多大、午后叫醒明显变贵变慢再开
+-LIVE_SCALE_TO_MENTOR=1   # 10/25 晚用户令: live 拟人线起点 = 你的持仓结构, 总仓位等比例缩放到导师 T-1 收盘仓位(防仓位不同走不同分支); UP 线 / 土豆自己的账不缩放 ｜10/28 当天临时改, 收盘已还原
+-LIVE_AUC_FORCE=1   # 10/25 晚用户令: 实盘线竞价决定买 → 一律按 09:25 开盘价成交, 限价 vs 开盘价差记 results/_live/auc_force.jsonl 供以后优化竞价挂单
+-LIVE_OPEN_GUARD_PCT=3   # 10/25 晚用户令: 全天守卫(零 token, 每 3 秒) —— 普通限价单价格偏离现价 ≥3%(卖低于现价 / 买高于现价 = 一碰就按市价成交)→ 自动改条件单(卖: 日内最高回落 0.8×振幅; 买: 日内最低反弹 0.5×振幅); 不拦条件单 / 竞价单 / 炸板接 / now:true
+-LIVE_GUARD_WAKE=0   # 守卫改单后是否叫醒模型重判(1 = 叫, 多花一次链; 用户 10/25 定 0 token)
+-PAPER_DEFAULT_REQ=1   # 10/25 晚用户批 B: 04 每只持仓 / 建加的票写 default(格 / 默认动作 / 偏离 / 依据), 偏离要引更窄的规则; 只记录不打回
+-PAPER_STYLE=1   # 10/26 01:xx 用户令: 06 选挂法(style + ratio, 规则出价格和数量; 人工价要标 "人工价": true); 0 = 关
+-PAPER_ASK=1   # 10/25 晚: 04 必答 ask(代码代查 Q1..), 只记录不打回
+-LIVE_BOARD_WAKE=1   # 10/26 用户批: 必查池 / 持仓 / 有挂单的票 首次封板 / 炸板 / 回封 → 叫醒这条线(必判, 不占上限); 0 = 关
+-LIVE_BOARD_FAST=1   # 10/26 用户批: 板事件先只跑 06 快裁(沿用上一版 04), 同时排队整链重审; 0 = 板事件直接整链
+-LIVE_BOARD_CD=180   # 同票板事件冷却秒数(期间新事件只记最新板态, 并进下一次)
+-LIVE_BOARD_OPEN_S=18   # 开板持续多少秒算炸板(同 signals S4a)
+-SIG_POOL=1   # 10/28 改名(原 SIG_VISION; 「视野票」→「盯盘池」用户 10/27 定) · 10/26 20:1x 用户: 股票推送少 → 盘口池里不在盯盘名单的股票也出强势 / 板类信号(视野票, 普通通道 + 动态冷却); 0 = 只盯名单
+-SIG_WX=1   # 10/27 11:36 用户裁决: 分时信号(含股票)不能关, 恢复 1; 重复乱码的根因按修法 A+B 处理(gateway 机械回"额度已补" + 推送卡记成系统通知). 历史: 10/27 10:4x 改 cb = 只推转债行(用户嫌转债推少; 股票分时信号仍不推, 等 hermes 规则验证 2 次再改 1); 10:1x 用户令止血: 分时信号重复 30+ 遍乱码 → 不推微信(只落 push_queue 队列文件), 成交 / 挂单 / 叫醒 / 盯盘卡照推; 根因修好前别改回 1
+-LIVE_ONLY=zhiyingjuexin,liuyiqing,buchitudou0,taoge   # 10/27 晚用户令: 10/28 起停做手德融, 只跑这 4 条(芷影 / 刘忆青 / 土豆 / 桃哥); 原: 10/26 20:2x 用户令: 10/27 起只跑这 5 条(去掉卢本圆), 从盘前首跑开始; 空 = 按选人规则(入选导师 + 桃哥 / 卢本圆)
+-EXEC_INTENT_TABLE=1   # 10/26 晚用户批: 06 只写意图(必须走 / 想走 / 冲高卖 / 低吸 / 打板 / 必须买), 执行器按落单那一刻盘面选挂法(executor._intent_expand 选型表 v2); 0 = 模型自己选挂法
+-EXEC_REBOUND_DEADLINE_MIN=60   # 选型表 急跌 → 反抽卖 那一半: 多少分钟没反抽到点按买一卖
+-EXEC_NO_AVG_DOWN=1   # 10/26 22:0x 用户原则(market-skill U24): 浮亏持仓票盘中补仓 → 等反转(日内最低反弹 max(1.5%, 0.5×振幅)), 14:50 没反转就尾盘补; 0 = 关
+-EXPECT_FORCE=固态电池   # 10/26 22:2x 用户: 导师判断明日看的题材, 明日备案里单列个股预案 + 套利债(逗号分隔; 用完清空)
+-ZIBEI_FORCE=yang,百,九   # 10/27 用户点名的字辈(yang = 洋/阳/羊; 百 = 百货百字辈; 九 = 上海九百/九牧王); watch_seed.py 必列, 其余自动挑
+-PAPER_DIGEST_PUSH=0   # 10/27 用户令: 现在不跑 paper line, 【paper 日报】(matcher --eod 15:05 自动 daily_digest --send)不推微信; 1 = 恢复推送
+-OLD_PAPER_SETTLE=0   # 10/27 晚用户令: 旧 paper(A 线账本)每天 15:05 收盘结算(Java paperEodHandler → matcher.mjs --eod)停掉, 脚本直接返回成功; 1 = 恢复; --restate 手动补算不受影响
+-OLD_PAPER_MATCH=0   # 10/27 23:0x 用户令: 旧 paper 盘中撮合 matcher --once 停(Java paperMatchHandler 照常调, 脚本直接返回); 1=恢复
+-AUCTION_PUSH=1   # 10/28: 09:25:45 竞价结果推送(scripts/live/auction_push.py; signals.py 里调, 一天一次); 0=关
+-MORNING_KLINE=1   # 10/28: 盘前首跑收尾 → 持仓 K 线预测(scen_v2) + 主情景图 + 明日预案要点推微信(scripts/kline_study/morning_push.py); 0=关
+-LIVE_ROT_MODE=off   # 10/30 用户令: live line 不允许任何项目内 key 切换; off = 不用 rotation.txt / 不叠加 --settings, 统一跟随 C:/Users/admin/dev/dev-notes/others/key-switcher 下 auto-switcher-kimi 管理的默认 settings(只允许自己的 kimi-code 订阅 / kimi-api 按量 key, gravitex 禁用)
+-LIVE_HARD_MAX_VERSIONS=30   # 10/29 凌晨(切 kimi 烧 token): 每条线每天总版本数硬上限(含必判; 首版 / 尾盘版不算); 10/28 刘忆青 68 版 / 芷影 67 / 桃哥 61; 0 = 不限
+-LIVE_MODEL=   # 10/30 用户令: live line 模型 / key 都跟随 auto-switcher-kimi 管理的默认 settings, 不再由总控覆盖; 非空 = CLAUDE_MODEL_OVERRIDE(目前禁用)
+--- v041_20261105-2006/scripts/dfcf/paper/params.yaml
++++ v042_20261108-0002/scripts/dfcf/paper/params.yaml
+@@ -1,166 +0,0 @@
+-# params.yaml — paper 策略参数(我们的策略, 非 persona; 2026-10-05 建, B6 小件)
+-# 消费方: run_chain.py(v06 仓位复检读 cap_single)/06 prompt 引用; 修改后无需改代码
+-# 立法源: docs/TODO.md §E「仓位参数」; 语料实证=regime 仓位制(桃哥 rules A1/A2)
+-
+-# ---- 股票线(taoge) ----
+-stock:
+-  base_state: 地量防守          # 当前 regime 基准态(02 步判定偏离时按 regime 表调)
+-  max_total_position: 0.30      # 基准态总仓上限(3成); 市况转强放宽, 主跌强制极低仓
+-  cap_single: 0.15              # 单票上限(1.5成 nav)——驱动器 v06 机械复检口径
+-  min_cash_reserve: 0.40        # 现金留存下限(4成)
+-  regime:
+-    有主线: { max_total_position: 0.60, cap_single: 0.20 }
+-    无主线退潮: { max_total_position: 0.15, cap_single: 0.10 }
+-    普跌: { max_total_position: 0.05, cap_single: 0.05 }
+-
+-# ---- 转债线(cb, A-cb 二期; 10/3 用户立法: 全仓单票+日内机械出) ----
+-cb:
+-  max_total_position: 1.00      # 全仓单票进
+-  take_profit_ladder: 0.03      # 梯子目标 +3%
+-  trail_sentinel: true          # 回落哨兵(高点回落 X% 即出, X 先用 1.5 观察再调)
+-  eod_force_exit: true          # 尾盘必走(不隔夜)
+-  # 妖债秒单打法(严牌类)=A-cb 疆界, C-cb 不越界(账本层由 plans source 区分)
+-
+-# ---- 撮合仿真(matchter.mjs CONFIG 为准, 此处只做口径声明) ----
+-sim:
+-  price_cage: true              # 价格笼子 ±2%(连续竞价申报口径, 10/4 已落地 matcher)
+-  conservative_fill: true       # 触及≠成交, 买价须被现价击穿
+-
+-# ---- 首跑期测试下限(2026-10-07 晚定稿: 分层制, Claude 裁) ----
+-# 目的: 防空仓白测; 效力=覆盖 stock.regime 总仓上限与 no_trade, 单票上限照旧
+-# 实证: tzzb 榜单头部 position_rate 0.93-1.0 满仓文化(尾部亏货也满仓→满仓非alpha, 选股才是)
+-test_floor:
+-  min_total_position: 0.40        # 真人拟人链(taoge/天哥/卢本圆): 参与度线, 保 regime 防守空间
+-  min_total_position_tzzb: 0.80   # tzzb 系(A-cb/A-tzzb 聚合): 满仓文化线
+-
+-# ---- 动态仓位(2026-10-13 用户定: 按各导师真实持仓习惯学, 动态上限+动态下限, 替代上面固定的 15% 单票 / 40% 下限) ----
+-# 数据: downloads/tzzb/<导师>/day_positions.json 最近 window 个有记录的交易日(收盘口径, 剔逆回购); tzzb 每晚抓取后自动变 = 动态
+-# 单票上限 = 每日最大单票仓位的 cap_pct 分位(取整到 5%, 夹在 [cap_min, 1]); 总仓下限 = 每日收盘总仓的 floor_pct 分位(取整到 5%, ≤ floor_max)
+-# 下限为 0(导师常空仓收盘)时: 不设最低买入, 但"纯观望=违规"不变——不买也须给进场条件单
+-# 无账本的链(B站 UP/对照组)用 default_*; 土豆(转债 T+0, 收盘只剩逆回购, 收盘口径不适用)维持全仓 1.0 + test_floor.min_total_position_tzzb
+-dynamic_position:
+-  enabled: true
+-  window: 120
+-  cap_pct: 0.75
+-  floor_pct: 0.25
+-  cap_min: 0.25
+-  floor_max: 0.80
+-  default_cap: 0.25          # 用户 10/13: "一般 25% 开一仓"
+-  default_floor: 0.40
+-  # 10/15 晚用户定"真·动态下限": 下限跟导师近期实际仓位走(原=120 日收盘总仓 P25 固定值, 导师这周空仓链还被逼 80% 仓)
+-  floor_recent_days: 5        # 取导师最近 N 个有记录交易日的收盘总仓中位数
+-  floor_recent_factor: 0.8    # × 系数(留出择时余地), 再 × 02 立场系数(多 1/中立 0.5/空 0), 封顶 floor_max
+-  soft_floor: true            # 软约束: 没有本导师风格的候选就不凑满(记日志), 禁止拿银行/宽基等导师不碰的票凑仓; 对照组 control 仍硬约束(基准)
+-
+-# ---- 盘中子链零 token 触发闸 A(2026-10-14 晚; 开关 chain_flags.txt CHAIN_SUBCHAIN_GATE; 消费方 run_chain.py gate_decide) ----
+-# 子链开跑前机械判断, 自上一个已跑 slot 以来下列都不成立 → 跳过本 slot(写 06 维持产物+run_meta skipped, 不调 claude):
+-#   a 本链账本有新成交/止损/挂单失效(撤单工具单的自失效不算)   b 持仓/挂单/0915 候选任一现价变动 ≥ min(price_move_pct, 近 amp_window 日振幅中位 × amp_half_factor)
+-#   c 上证/创业板指数变动 ≥ index_move_pt 个百分点             d 新加红电报命中持仓/候选票名或代码/02 方向关键词      e 本 slot ∈ force_slots(强制跑)
+-# 另: 无上一已跑 slot / 上一已跑 slot 没出 06 / 取数失败 → 一律照跑(fail-open)
+-subchain_gate:
+-  price_move_pct: 1.5
+-  amp_half_factor: 0.5
+-  amp_window: 30
+-  index_move_pt: 0.8
+-  force_slots: ["1000", "1455"]
+-  min_force_share: 0.05      # 10/16 晚 A13③: 导师真人该时段成交占比低于此值, 强制 slot 不强制(异动触发照常); 数据 slot_activity.json
+-  esc_rerun_max_elapsed_s: 900    # 修④: 子链 ESCALATE 后本 slot 重跑一次的时间预算(进程已跑秒数超过则不重跑直接 exit 3; Java 子链超时 40min)
+-
+-# ---- 反思回注 FinCon 式触发(2026-10-16 晚, TODO 二B-6; 开关 chain_flags.txt CHAIN_REFLECT_TRIGGER; 计算 reflect_trigger.py --date D → reflection/<D>.json) ----
+-# 只在"持续偏离/回撤"时才往 04/06 注入执行参数+case 提示(≤max_cases 条, 取自本链 07 复盘), 画像/规则文件不动; 未触发=不注入
+-reflection_trigger:
+-  streak_days: 3            # 拟人偏差: 同一维度同一偏向连续 N 个配对日(交不交易/方向/标的/仓位/时段)
+-  release_days: 2           # 已触发项连续 N 日不再偏离/回到线内 → 解除
+-  max_lag_days: 3           # 真人账本最新配对日落后运行日超过 N 个交易日 → 拟人触发作废(数据陈旧)
+-  pos_gap: 0.30             # 仓位偏离: |链收盘总仓 − 真人收盘总仓| > 此值(双方封顶 100%)
+-  board_min_overlap: 0.34   # 标的偏离: 足迹市场板块(主板/创业/科创/北交/ST/ETF/转债)分布重合度 < 此值
+-  dd_window: 5              # 回撤窗口(交易日)
+-  dd_abs: -0.05             # 窗口内峰值→今日回撤 ≤ -5% 触发
+-  dd_rel_ctrl: -0.05        # 10/18 R5: 窗口收益 − 对照组同窗收益 ≤ -5% 触发(原 -3% ≈ 5 日噪声 1.2σ, 约 10% 误触发; -5% ≈ 2σ)
+-  dd_rel_real: -0.05        # 10/18 R5: 或 窗口收益 − 导师真人同窗收益 ≤ -5% 触发
+-  dd_abs_trigger: false     # 10/18 R5: 绝对回撤只报告不触发(大盘跌的那部分不该让链减仓)
+-  sys_rate: 0.5             # 10/18 R5: 某维度全体链触发率 > 50% = 系统性偏差, 不逐链注入, 只记录
+-  dd_size_factor: 0.5       # 回撤触发时注入的执行参数: 新开仓单票规模 × 此系数
+-  max_cases: 3              # 每链注入 case 条数上限
+-  case_lookback_days: 10    # case 取本链近 N 个自然日的 07 复盘
+-  stale_days: 10            # 驱动器只认运行日前 N 个自然日内最近一份 reflection/<日>.json
+-
+-# ---- paper skill 权重(scripts/dfcf/paper/skill_weights.py; 10/16 晚: 超参数从代码挪到这里, 改了下次计算即生效) ----
+-# 类比深度学习: 这些是"超参数"(人定); 每天算出来的各链权重是"学到的权重"(写 weights/<日>.json)
+-skill_weights:
+-  shrink_days: 60        # 向等权收缩的强度: λ=天数/(天数+shrink_days), 天数少→接近等权; 10/18 审计④ R12 用户批 20→60(第 60 天才拉开一半, 证据攒多少信多少)
+-  floor: 0.03            # 每链保底权重(≈探索率 ε: 不淘汰, 永远留一点)
+-  perf_window: 60        # 导师真人业绩用近 N 个交易日(≈评估窗口/batch)
+-  perf_shrink: 20        # 真人夏普收缩: ×n/(n+perf_shrink)
+-  perf_slope: 0.25       # 真人业绩 P = 1 + slope×clip(收缩夏普, ±perf_clip)
+-  perf_clip: 2.0
+-  temperature: null      # 10/18 R15 撤: 恒按原始分线性归一(不要再填数字)
+-  perf_mode: rank        # 10/18 R13 用户定: 真人业绩按近 rank_window 日收益排名加减分, 第 1 名 +rank_window/rank_div, 末名 −同值, 中间线性; sharpe=旧口径(只报告)
+-  rank_window: 30
+-  rank_div: 100
+-
+-# ---- 分层拟人度阈值(scripts/dfcf/paper/mimicry_score.py; 10/16 晚: 原写死在脚本, 挪到这里并支持按导师动态) ----
+-# mode: auto=按该导师自己近 lookback_days 个有记录交易日的分布算(夹在 lo~hi 内), 样本不足/算不出 → 回落 fixed; mode: fixed=一律用 fixed
+-# 每位导师实际用的阈值(及来源 auto/回落原因)写进 mimicry/*.json 的 pairs.<链>.thresholds 与报告"阈值"表
+-mimicry:
+-  lookback_days: 120
+-  eps_dir:            # L2 方向阈值: 当日净仓位变化(去价格漂移)超过它才算净加/净减
+-    mode: auto
+-    fixed: 0.05
+-    pct: 20           # auto = 该导师"有动作日" |净仓位变化| 的 P20
+-    lo: 0.01
+-    hi: 0.10
+-    min_n: 8          # 有动作日少于此 → 回落 fixed
+-  min_w:              # 实质持仓门槛: 低于它=碎仓/观察仓, 不进持仓集合/只数/板块足迹(总仓照算)
+-    mode: auto
+-    fixed: 0.02
+-    pct: 10           # auto = 该导师非零持仓占比的 P10
+-    lo: 0.003
+-    hi: 0.05
+-    min_n: 20
+-  tp_bins:            # L4 总仓分档边界(空/轻/半/重/满); auto 时总仓先封顶 100%(融资导师的 >100% 不推高分档)
+-    mode: auto
+-    fixed: [0.05, 0.35, 0.65, 0.95]
+-    pcts: [20, 40, 60, 80]   # auto = 该导师收盘总仓分布的这几个分位(等频五档); 相邻边界差 < min_gap(如恒满仓) → 回落 fixed
+-    min_gap: 0.05
+-    min_n: 20
+-  min_rank:           # 配对天数少于此 → "不足以排序"
+-    mode: auto
+-    fixed: 20
+-    active_days: 10   # auto = 期望攒够这么多"真人有交易"的配对日所需天数 = ceil(active_days / 该导师交易日占比)
+-    lo: 10
+-    hi: 40
+-
+-# ---- A-mix-sw 扬长避短混合账本的导师强项地图(scripts/dfcf/paper/edge_map.py; 10/17 建) ----
+-mix_sw:
+-  min_n: 20            # 格子最少样本, 少于此不砍也不放大
+-  cut_mean: -0.005     # 收缩后期望 ≤ 此值且 t ≤ -t_min → 混合账本不跟
+-  boost_mean: 0.005    # 收缩后期望 ≥ 此值且 t ≥ t_min → 加权
+-  t_min: 1.0
+-  k_cell: 20           # 格子向"该导师该打法"收缩强度
+-  k_play: 30           # 打法向"该导师整体"收缩强度
+-  k_mentor: 50         # 导师向"全体导师"收缩强度
+-  fee_pct: 0.0015      # 每笔扣费(买卖合计近似)
+-  temp_bins: [40, 80]  # 情绪温度: 昨日涨停家数 <40 冷 / <80 温 / 其余热
+-  real_weight:         # 真人 vs 链证据权重(用户 10/17: 要 params 动态)
+-    mode: auto         # auto: 链权重 = 链样本数/(链样本数+chain_k), 样本越多链越重; fixed: 用 real_fixed
+-    chain_k: 60
+-    real_fixed: 0.7
+-# A-mix-sw 合成参数(mix_plans.py; 10/17 晚)
+-  boost_mult: 1.5      # 落在导师强项格子的看好单, 金额权重 ×1.5(上限仍受单票/簇上限约束)
+-  dd_gate: 0.10        # 混合账本从高点回撤 ≥10% → 新开仓金额 ×dd_mult
+-  dd_mult: 0.5
+-
+-# 10/17 晚: 每日 tzzb 蒸馏每个 claude 会话最多几位导师(人数多时自动多开会话, 串行跑)
+-distill:
+-  per_session: 6
+-
+-# ---- 10/20 晚 市况改造 R4(用户批; 消费方 mix_plans.evidence_lean, 开关 MIX_REGIME_R4): 02 因子表各因子权重 ----
+-# 亚洲盘实时最高(10/20 误判根因: 链没看 A50 / 小纳指 当日过程); 相似市况最低(外盘历史还没回补, R6 做完再调)
+-regime_evidence_weights:
+-  外围过程: 1.0
+-  亚洲盘实时: 1.5
+-  多指数对比: 1.0
+-  T-1结构: 1.0
+-  开盘情景: 1.0
+-  相似市况: 0.5

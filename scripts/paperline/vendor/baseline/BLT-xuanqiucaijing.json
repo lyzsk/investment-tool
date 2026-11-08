@@ -1,0 +1,690 @@
+{
+ "source": "BLT-xuanqiucaijing",
+ "kind": "baseline",
+ "ledger": "xuanqiucaijing",
+ "name": "宣秋财经",
+ "generated_at": "2026-10-23T19:48:36",
+ "since": "2026-10-08",
+ "until": "2026-10-23",
+ "note": "基线虚拟账户(统计模型/延续/常数出 L1·L2·L4 + fingerprint 池按打法挑票), 不进 books/、不进 matcher SOURCES; 开盘撮合保守口径见 mentor_model.py",
+ "layer_choice": {
+  "L1": "延续",
+  "L1_n": 39,
+  "L2": "常数",
+  "L2_n": 39,
+  "L4": "常数",
+  "L3": "常数",
+  "size": "常数"
+ },
+ "eval_used": "scripts\\tzzb\\model_out\\eval_2026-10-17.json",
+ "config": {
+  "initCash": 100000.0,
+  "feeRate": 0.00025,
+  "minFee": 5.0,
+  "stampTax": 0.0005
+ },
+ "cash": 24918.57,
+ "positions": {
+  "688806": {
+   "qty": 1400,
+   "cost": 31.1198,
+   "since": "2026-10-12"
+  },
+  "301697": {
+   "qty": 1200,
+   "cost": 28.134,
+   "since": "2026-10-13"
+  }
+ },
+ "orders": [
+  {
+   "date": "2026-10-08",
+   "side": "BUY",
+   "code": "301689",
+   "amount": 49000.0,
+   "why": "建仓对齐: 目标总仓 98%(账户从未持仓) | 打法 涨停回调(按打法) 池分 12.748",
+   "status": "filled",
+   "price": 76.058,
+   "qty": 600
+  },
+  {
+   "date": "2026-10-08",
+   "side": "BUY",
+   "code": "301218",
+   "amount": 49000.0,
+   "why": "建仓对齐: 目标总仓 98%(账户从未持仓) | 打法 趋势跟随(按打法) 池分 13.963",
+   "status": "filled",
+   "price": 70.64,
+   "qty": 600
+  },
+  {
+   "date": "2026-10-09",
+   "side": "SELL",
+   "code": "301689",
+   "qty": 600,
+   "why": "换股: 卖持有最久",
+   "status": "filled",
+   "price": 70.523
+  },
+  {
+   "date": "2026-10-09",
+   "side": "BUY",
+   "code": "301583",
+   "amount": 43320.0,
+   "why": "换股: 等额买入新票 | 打法 涨停回调(按打法) 池分 12.737",
+   "status": "filled",
+   "price": 114.356,
+   "qty": 300
+  },
+  {
+   "date": "2026-10-12",
+   "side": "SELL",
+   "code": "301218",
+   "qty": 600,
+   "why": "换股: 卖持有最久",
+   "status": "filled",
+   "price": 75.581
+  },
+  {
+   "date": "2026-10-12",
+   "side": "BUY",
+   "code": "688806",
+   "amount": 45432.0,
+   "why": "换股: 等额买入新票 | 打法 涨停回调(按打法) 池分 12.005",
+   "status": "filled",
+   "price": 31.112,
+   "qty": 1400
+  },
+  {
+   "date": "2026-10-13",
+   "side": "SELL",
+   "code": "301583",
+   "qty": 300,
+   "why": "换股: 卖持有最久",
+   "status": "filled",
+   "price": 123.448
+  },
+  {
+   "date": "2026-10-13",
+   "side": "BUY",
+   "code": "301697",
+   "amount": 35385.0,
+   "why": "换股: 等额买入新票 | 打法 涨停回调(按打法) 池分 11.163",
+   "status": "filled",
+   "price": 28.127,
+   "qty": 1200
+  }
+ ],
+ "trades": [
+  {
+   "id": "2026-10-08-BLT-xuanqiucaijing-001",
+   "side": "BUY",
+   "code": "301689",
+   "price": 76.058,
+   "qty": 600,
+   "fee": 11.41,
+   "why": "建仓对齐: 目标总仓 98%(账户从未持仓) | 打法 涨停回调(按打法) 池分 12.748 | 导师典型买点日内位置 0.69"
+  },
+  {
+   "id": "2026-10-08-BLT-xuanqiucaijing-002",
+   "side": "BUY",
+   "code": "301218",
+   "price": 70.64,
+   "qty": 600,
+   "fee": 10.6,
+   "why": "建仓对齐: 目标总仓 98%(账户从未持仓) | 打法 趋势跟随(按打法) 池分 13.963 | 导师典型买点日内位置 0.69"
+  },
+  {
+   "id": "2026-10-09-BLT-xuanqiucaijing-003",
+   "side": "SELL",
+   "code": "301689",
+   "price": 70.523,
+   "qty": 600,
+   "fee": 31.74,
+   "why": "换股: 卖持有最久 | 导师典型卖点日内位置 0.62"
+  },
+  {
+   "id": "2026-10-09-BLT-xuanqiucaijing-004",
+   "side": "BUY",
+   "code": "301583",
+   "price": 114.356,
+   "qty": 300,
+   "fee": 8.58,
+   "why": "换股: 等额买入新票 | 打法 涨停回调(按打法) 池分 12.737 | 导师典型买点日内位置 0.69"
+  },
+  {
+   "id": "2026-10-12-BLT-xuanqiucaijing-005",
+   "side": "SELL",
+   "code": "301218",
+   "price": 75.581,
+   "qty": 600,
+   "fee": 34.01,
+   "why": "换股: 卖持有最久 | 导师典型卖点日内位置 0.62"
+  },
+  {
+   "id": "2026-10-12-BLT-xuanqiucaijing-006",
+   "side": "BUY",
+   "code": "688806",
+   "price": 31.112,
+   "qty": 1400,
+   "fee": 10.89,
+   "why": "换股: 等额买入新票 | 打法 涨停回调(按打法) 池分 12.005 | 导师典型买点日内位置 0.69"
+  },
+  {
+   "id": "2026-10-13-BLT-xuanqiucaijing-007",
+   "side": "SELL",
+   "code": "301583",
+   "price": 123.448,
+   "qty": 300,
+   "fee": 27.78,
+   "why": "换股: 卖持有最久 | 导师典型卖点日内位置 0.62"
+  },
+  {
+   "id": "2026-10-13-BLT-xuanqiucaijing-008",
+   "side": "BUY",
+   "code": "301697",
+   "price": 28.127,
+   "qty": 1200,
+   "fee": 8.44,
+   "why": "换股: 等额买入新票 | 打法 涨停回调(按打法) 池分 11.163 | 导师典型买点日内位置 0.69"
+  }
+ ],
+ "nav": [
+  {
+   "date": "2026-10-08",
+   "cash": 11959.2,
+   "mv": 84120.0,
+   "nav": 96079.2,
+   "filled": 2,
+   "orders": 2
+  },
+  {
+   "date": "2026-10-09",
+   "cash": 19925.88,
+   "mv": 79629.0,
+   "nav": 99554.88,
+   "filled": 2,
+   "orders": 2
+  },
+  {
+   "date": "2026-10-12",
+   "cash": 21672.78,
+   "mv": 74977.0,
+   "nav": 96649.78,
+   "filled": 2,
+   "orders": 2
+  },
+  {
+   "date": "2026-10-13",
+   "cash": 24918.57,
+   "mv": 72712.0,
+   "nav": 97630.57,
+   "filled": 2,
+   "orders": 2
+  },
+  {
+   "date": "2026-10-14",
+   "cash": 24918.57,
+   "mv": 65642.0,
+   "nav": 90560.57,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-15",
+   "cash": 24918.57,
+   "mv": 62470.0,
+   "nav": 87388.57,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-16",
+   "cash": 24918.57,
+   "mv": 60104.0,
+   "nav": 85022.57,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-19",
+   "cash": 24918.57,
+   "mv": 59576.0,
+   "nav": 84494.57,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-20",
+   "cash": 24918.57,
+   "mv": 60356.0,
+   "nav": 85274.57,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-21",
+   "cash": 24918.57,
+   "mv": 60136.0,
+   "nav": 85054.57,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-22",
+   "cash": 24918.57,
+   "mv": 57462.0,
+   "nav": 82380.57,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-23",
+   "cash": 24918.57,
+   "mv": 59850.0,
+   "nav": 84768.57,
+   "filled": 0,
+   "orders": 0
+  }
+ ],
+ "daily": [
+  {
+   "date": "2026-10-08",
+   "orders": [
+    {
+     "side": "BUY",
+     "code": "301689",
+     "name": "电科思仪",
+     "play": "涨停回调",
+     "how": "按打法",
+     "filled": true,
+     "price": 76.058,
+     "qty": 600
+    },
+    {
+     "side": "BUY",
+     "code": "301218",
+     "name": "华是科技",
+     "play": "趋势跟随",
+     "how": "按打法",
+     "filled": true,
+     "price": 70.64,
+     "qty": 600
+    }
+   ],
+   "stale": 0,
+   "state_day": "2026-09-30",
+   "p_trade": 0.905,
+   "p_dir_given_trade": [
+    0.31,
+    0.607,
+    0.083
+   ],
+   "decision": {
+    "trade": true,
+    "dir": 0,
+    "tp_hat": 2.21665,
+    "tp_target_cap": 0.98,
+    "tp_final": 2.2953,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "常数",
+     "L4": "常数"
+    },
+    "add_step": 0.1398970158413741,
+    "red_step": 0.0629985673748078,
+    "n_new": 2
+   },
+   "tp_acct_prev": 0.0,
+   "sizing": {
+    "single_size": 0.516,
+    "k": 2,
+    "top_play": "追涨"
+   }
+  },
+  {
+   "date": "2026-10-09",
+   "orders": [
+    {
+     "side": "SELL",
+     "code": "301689",
+     "filled": true,
+     "why": "换股: 卖持有最久",
+     "price": 70.523,
+     "qty": 600
+    },
+    {
+     "side": "BUY",
+     "code": "301583",
+     "name": "托伦斯",
+     "play": "涨停回调",
+     "how": "按打法",
+     "filled": true,
+     "price": 114.356,
+     "qty": 300
+    }
+   ],
+   "stale": 0,
+   "state_day": "2026-10-08",
+   "p_trade": 0.857,
+   "p_dir_given_trade": [
+    0.248,
+    0.729,
+    0.023
+   ],
+   "decision": {
+    "trade": true,
+    "dir": 0,
+    "tp_hat": 2.2135,
+    "tp_target_cap": 0.98,
+    "tp_final": 2.1581,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "常数",
+     "L4": "常数"
+    },
+    "add_step": 0.1398970158413741,
+    "red_step": 0.0629985673748078,
+    "n_new": 2
+   },
+   "tp_acct_prev": 0.876,
+   "sizing": {
+    "single_size": 0.516,
+    "k": 1,
+    "top_play": "追涨"
+   }
+  },
+  {
+   "date": "2026-10-12",
+   "orders": [
+    {
+     "side": "SELL",
+     "code": "301218",
+     "filled": true,
+     "why": "换股: 卖持有最久",
+     "price": 75.581,
+     "qty": 600
+    },
+    {
+     "side": "BUY",
+     "code": "688806",
+     "name": "泰诺麦博",
+     "play": "涨停回调",
+     "how": "按打法",
+     "filled": true,
+     "price": 31.112,
+     "qty": 1400
+    }
+   ],
+   "stale": 0,
+   "state_day": "2026-10-09",
+   "p_trade": 0.889,
+   "p_dir_given_trade": [
+    0.3,
+    0.666,
+    0.035
+   ],
+   "decision": {
+    "trade": true,
+    "dir": 0,
+    "tp_hat": 2.20525,
+    "tp_target_cap": 0.98,
+    "tp_final": 2.1382,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "常数",
+     "L4": "常数"
+    },
+    "add_step": 0.1398970158413741,
+    "red_step": 0.0629985673748078,
+    "n_new": 2
+   },
+   "tp_acct_prev": 0.8,
+   "sizing": {
+    "single_size": 0.516,
+    "k": 1,
+    "top_play": "追涨"
+   }
+  },
+  {
+   "date": "2026-10-13",
+   "orders": [
+    {
+     "side": "SELL",
+     "code": "301583",
+     "filled": true,
+     "why": "换股: 卖持有最久",
+     "price": 123.448,
+     "qty": 300
+    },
+    {
+     "side": "BUY",
+     "code": "301697",
+     "name": "贝特利",
+     "play": "涨停回调",
+     "how": "按打法",
+     "filled": true,
+     "price": 28.127,
+     "qty": 1200
+    }
+   ],
+   "stale": 0,
+   "state_day": "2026-10-12",
+   "p_trade": 0.917,
+   "p_dir_given_trade": [
+    0.125,
+    0.847,
+    0.028
+   ],
+   "decision": {
+    "trade": true,
+    "dir": 0,
+    "tp_hat": 2.2135,
+    "tp_target_cap": 0.98,
+    "tp_final": 2.241,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "常数",
+     "L4": "常数"
+    },
+    "add_step": 0.1398970158413741,
+    "red_step": 0.0629985673748078,
+    "n_new": 2
+   },
+   "tp_acct_prev": 0.776,
+   "sizing": {
+    "single_size": 0.516,
+    "k": 1,
+    "top_play": "追涨"
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-13",
+   "p_trade": 0.245,
+   "p_dir_given_trade": [
+    0.756,
+    0.151,
+    0.093
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 2.20525,
+    "tp_target_cap": 0.98,
+    "tp_final": 2.1856,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "常数",
+     "L4": "常数"
+    },
+    "add_step": 0.1398970158413741,
+    "red_step": 0.0629985673748078,
+    "n_new": 2
+   },
+   "tp_acct_prev": 0.745
+  },
+  {
+   "date": "2026-10-15",
+   "orders": [],
+   "stale": 1,
+   "state_day": "2026-10-13",
+   "p_trade": 0.224,
+   "p_dir_given_trade": [
+    0.55,
+    0.381,
+    0.068
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 2.20525,
+    "tp_target_cap": 0.98,
+    "tp_final": 2.1856,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "常数",
+     "L4": "常数"
+    },
+    "add_step": 0.1398970158413741,
+    "red_step": 0.0629985673748078,
+    "n_new": 2
+   },
+   "tp_acct_prev": 0.725
+  },
+  {
+   "date": "2026-10-16",
+   "orders": [],
+   "stale": 2,
+   "state_day": "2026-10-13",
+   "p_trade": 0.208,
+   "p_dir_given_trade": [
+    0.408,
+    0.558,
+    0.035
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 2.20525,
+    "tp_target_cap": 0.98,
+    "tp_final": 2.1856,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "常数",
+     "L4": "常数"
+    },
+    "add_step": 0.1398970158413741,
+    "red_step": 0.0629985673748078,
+    "n_new": 2
+   },
+   "tp_acct_prev": 0.715
+  },
+  {
+   "date": "2026-10-19",
+   "orders": [],
+   "stale": 3,
+   "state_day": "2026-10-13",
+   "p_trade": 0.189,
+   "p_dir_given_trade": [
+    0.718,
+    0.21,
+    0.072
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 2.20525,
+    "tp_target_cap": 0.98,
+    "tp_final": 2.1856,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "常数",
+     "L4": "常数"
+    },
+    "add_step": 0.1398970158413741,
+    "red_step": 0.0629985673748078,
+    "n_new": 2
+   },
+   "tp_acct_prev": 0.707
+  },
+  {
+   "date": "2026-10-20",
+   "orders": [],
+   "stale": 4,
+   "state_day": "2026-10-13",
+   "p_trade": 0.238,
+   "p_dir_given_trade": [
+    0.639,
+    0.285,
+    0.076
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 2.20525,
+    "tp_target_cap": 0.98,
+    "tp_final": 2.1856,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "常数",
+     "L4": "常数"
+    },
+    "add_step": 0.1398970158413741,
+    "red_step": 0.0629985673748078,
+    "n_new": 2
+   },
+   "tp_acct_prev": 0.705
+  },
+  {
+   "date": "2026-10-21",
+   "orders": [],
+   "stale": 5,
+   "state_day": "2026-10-13",
+   "p_trade": 0.227,
+   "p_dir_given_trade": [
+    0.826,
+    0.068,
+    0.106
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 2.20525,
+    "tp_target_cap": 0.98,
+    "tp_final": 2.1856,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "常数",
+     "L4": "常数"
+    },
+    "add_step": 0.1398970158413741,
+    "red_step": 0.0629985673748078,
+    "n_new": 2
+   },
+   "tp_acct_prev": 0.708
+  },
+  {
+   "date": "2026-10-22",
+   "orders": [],
+   "note": "无导师 D-1 状态(滞后>5 交易日), 不出单"
+  },
+  {
+   "date": "2026-10-23",
+   "orders": [],
+   "note": "无导师 D-1 状态(滞后>5 交易日), 不出单"
+  }
+ ]
+}

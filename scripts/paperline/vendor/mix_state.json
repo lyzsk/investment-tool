@@ -1,0 +1,1195 @@
+{
+ "version": 1,
+ "params": {
+  "prior_a": 5,
+  "prior_b": 5,
+  "ex_k": 10,
+  "ex_scale": 0.5,
+  "eta": 0.2,
+  "ex_clip": 5.0,
+  "floor": 0.03,
+  "cluster_cap": 0.35,
+  "cap_base": 0.25,
+  "cap_lo": 0.08,
+  "cap_hi": 0.45,
+  "high_topk": 3,
+  "high_mult": 1.5,
+  "sim_penalty": 0.5,
+  "lasa_mult": 0.5,
+  "vol_win": 10,
+  "T_days": 10,
+  "prior_lo": 0.8,
+  "prior_hi": 1.2,
+  "mentor_win": 60,
+  "mentor_stale_days": 10,
+  "corr_win": 120,
+  "corr_min_n": 40,
+  "corr_min_paper": 20,
+  "corr_thr": 0.5,
+  "sw_prior_lo": 0.5,
+  "sw_prior_hi": 2.0,
+  "deadzone_k": 2.0,
+  "ex_sigma0": 1.09
+ },
+ "days": {
+  "2026-10-19": {
+   "weights": {
+    "regime": "无主线退潮",
+    "votes": {
+     "无主线退潮": 11,
+     "有主线": 4
+    },
+    "T": 1.0,
+    "hedge_from": null,
+    "w": {
+     "A-taoge": 0.03838,
+     "A-qushitiange": 0.05425,
+     "A-lubenyuan": 0.03538,
+     "A-cb": 0.03901,
+     "A-liuyiqing": 0.04373,
+     "A-lianghuaxiaohao": 0.04194,
+     "A-a658": 0.03321,
+     "A-bianbenling": 0.03644,
+     "A-xingjianye": 0.05095,
+     "A-daxingdaxingdadangxing": 0.04529,
+     "A-gaogailvfuli": 0.05079,
+     "A-xuanqiucaijing": 0.04455,
+     "A-stzhilang": 0.03984,
+     "A-chong5000w": 0.04421,
+     "A-antoo": 0.04288,
+     "A-zhiyingjuexin": 0.04824,
+     "A-zjwzlclf": 0.04442,
+     "A-ynw01": 0.04442,
+     "A-wudaokongfang": 0.04442,
+     "A-anlizhuohuo": 0.04442,
+     "A-zuoshoudeirong": 0.04442,
+     "A-hanxiao": 0.04442,
+     "A-meiyuelu": 0.04442
+    },
+    "caps": {
+     "A-taoge": 0.1125,
+     "A-qushitiange": 0.2843,
+     "A-lubenyuan": 0.2264,
+     "A-cb": 0.1149,
+     "A-liuyiqing": 0.1359,
+     "A-lianghuaxiaohao": 0.246,
+     "A-a658": 0.1395,
+     "A-bianbenling": 0.1817,
+     "A-xingjianye": 0.0988,
+     "A-daxingdaxingdadangxing": 0.45,
+     "A-gaogailvfuli": 0.214,
+     "A-xuanqiucaijing": 0.1793,
+     "A-stzhilang": 0.1557,
+     "A-chong5000w": 0.45,
+     "A-antoo": 0.2091,
+     "A-zhiyingjuexin": 0.242,
+     "A-zjwzlclf": 0.2532,
+     "A-ynw01": 0.2532,
+     "A-wudaokongfang": 0.2532,
+     "A-anlizhuohuo": 0.2532,
+     "A-zuoshoudeirong": 0.2532,
+     "A-hanxiao": 0.2532,
+     "A-meiyuelu": 0.2532
+    },
+    "high": [
+     "A-gaogailvfuli",
+     "A-qushitiange",
+     "A-xingjianye"
+    ],
+    "parts": {
+     "A-taoge": {
+      "p": 0.4667,
+      "ex_shr": -0.1994,
+      "prior": 1.031,
+      "score": 0.8817,
+      "risk": 0.476,
+      "fit": 0.945,
+      "cap": 0.1125
+     },
+     "A-qushitiange": {
+      "p": 0.5455,
+      "ex_shr": 0.1809,
+      "prior": 1.031,
+      "score": 1.2464,
+      "risk": 1.03,
+      "fit": 1.105,
+      "cap": 0.2843
+     },
+     "A-lubenyuan": {
+      "p": 0.375,
+      "ex_shr": 0.0752,
+      "prior": 1.031,
+      "score": 0.8127,
+      "risk": 1.193,
+      "fit": 0.76,
+      "cap": 0.2264
+     },
+     "A-cb": {
+      "p": 0.5,
+      "ex_shr": -0.3531,
+      "prior": 1.056,
+      "score": 0.8962,
+      "risk": 0.454,
+      "fit": 1.013,
+      "cap": 0.1149
+     },
+     "A-liuyiqing": {
+      "p": 0.5,
+      "ex_shr": -0.1337,
+      "prior": 1.061,
+      "score": 1.0045,
+      "risk": 0.537,
+      "fit": 1.013,
+      "cap": 0.1359
+     },
+     "A-lianghuaxiaohao": {
+      "p": 0.5,
+      "ex_shr": -0.0687,
+      "prior": 0.985,
+      "score": 0.9634,
+      "risk": 0.972,
+      "fit": 1.013,
+      "cap": 0.246
+     },
+     "A-a658": {
+      "p": 0.5,
+      "ex_shr": -0.4299,
+      "prior": 0.934,
+      "score": 0.7629,
+      "risk": 0.551,
+      "fit": 1.013,
+      "cap": 0.1395
+     },
+     "A-bianbenling": {
+      "p": 0.4615,
+      "ex_shr": -0.0842,
+      "prior": 0.934,
+      "score": 0.8371,
+      "risk": 0.777,
+      "fit": 0.935,
+      "cap": 0.1817
+     },
+     "A-xingjianye": {
+      "p": 0.5,
+      "ex_shr": 0.2699,
+      "prior": 1.01,
+      "score": 1.1705,
+      "risk": 0.39,
+      "fit": 1.013,
+      "cap": 0.0988
+     },
+     "A-daxingdaxingdadangxing": {
+      "p": 0.4667,
+      "ex_shr": 0.1543,
+      "prior": 1.019,
+      "score": 1.0405,
+      "risk": 2.087,
+      "fit": 0.945,
+      "cap": 0.45
+     },
+     "A-gaogailvfuli": {
+      "p": 0.5833,
+      "ex_shr": -0.0173,
+      "prior": 0.996,
+      "score": 1.1667,
+      "risk": 0.725,
+      "fit": 1.181,
+      "cap": 0.214
+     },
+     "A-xuanqiucaijing": {
+      "p": 0.5455,
+      "ex_shr": -0.0553,
+      "prior": 0.952,
+      "score": 1.0235,
+      "risk": 0.649,
+      "fit": 1.105,
+      "cap": 0.1793
+     },
+     "A-stzhilang": {
+      "p": 0.4118,
+      "ex_shr": 0.2358,
+      "prior": 0.975,
+      "score": 0.9152,
+      "risk": 0.747,
+      "fit": 0.834,
+      "cap": 0.1557
+     },
+     "A-chong5000w": {
+      "p": 0.5,
+      "ex_shr": 0.1177,
+      "prior": 0.945,
+      "score": 1.0155,
+      "risk": 3.632,
+      "fit": 1.013,
+      "cap": 0.45
+     },
+     "A-antoo": {
+      "p": 0.5,
+      "ex_shr": 0.0039,
+      "prior": 0.971,
+      "score": 0.985,
+      "risk": 0.826,
+      "fit": 1.013,
+      "cap": 0.2091
+     },
+     "A-zhiyingjuexin": {
+      "p": 0.5,
+      "ex_shr": 0.1467,
+      "prior": 1.017,
+      "score": 1.1081,
+      "risk": 0.956,
+      "fit": 1.013,
+      "cap": 0.242
+     },
+     "A-zjwzlclf": {
+      "p": 0.5,
+      "ex_shr": 0.0,
+      "prior": 1.008,
+      "score": 1.0204,
+      "risk": 1.0,
+      "fit": 1.013,
+      "cap": 0.2532
+     },
+     "A-ynw01": {
+      "p": 0.5,
+      "ex_shr": 0.0,
+      "prior": 1.008,
+      "score": 1.0204,
+      "risk": 1.0,
+      "fit": 1.013,
+      "cap": 0.2532
+     },
+     "A-wudaokongfang": {
+      "p": 0.5,
+      "ex_shr": 0.0,
+      "prior": 1.008,
+      "score": 1.0204,
+      "risk": 1.0,
+      "fit": 1.013,
+      "cap": 0.2532
+     },
+     "A-anlizhuohuo": {
+      "p": 0.5,
+      "ex_shr": 0.0,
+      "prior": 1.008,
+      "score": 1.0204,
+      "risk": 1.0,
+      "fit": 1.013,
+      "cap": 0.2532
+     },
+     "A-zuoshoudeirong": {
+      "p": 0.5,
+      "ex_shr": 0.0,
+      "prior": 1.008,
+      "score": 1.0204,
+      "risk": 1.0,
+      "fit": 1.013,
+      "cap": 0.2532
+     },
+     "A-hanxiao": {
+      "p": 0.5,
+      "ex_shr": 0.0,
+      "prior": 1.008,
+      "score": 1.0204,
+      "risk": 1.0,
+      "fit": 1.013,
+      "cap": 0.2532
+     },
+     "A-meiyuelu": {
+      "p": 0.5,
+      "ex_shr": 0.0,
+      "prior": 1.008,
+      "score": 1.0204,
+      "risk": 1.0,
+      "fit": 1.013,
+      "cap": 0.2532
+     }
+    },
+    "at": "2026-10-19T14:50:00"
+   },
+   "learn": {
+    "at": "2026-10-19T15:25:00",
+    "eq_mean_pp": -1.2534,
+    "ex_pp": {
+     "A-taoge": 0.6052,
+     "A-qushitiange": 1.2534,
+     "A-lubenyuan": 0.8618,
+     "A-cb": 1.2534,
+     "A-liuyiqing": 1.1241,
+     "A-lianghuaxiaohao": -0.8782,
+     "A-a658": -5.0,
+     "A-bianbenling": 1.0033,
+     "A-xingjianye": -0.3091,
+     "A-daxingdaxingdadangxing": -5.0,
+     "A-gaogailvfuli": 1.289,
+     "A-xuanqiucaijing": 1.9652,
+     "A-stzhilang": 1.2394,
+     "A-chong5000w": 2.5189,
+     "A-antoo": 1.1208,
+     "A-zhiyingjuexin": -2.0339,
+     "A-zjwzlclf": 1.2534,
+     "A-ynw01": 1.2534,
+     "A-wudaokongfang": 1.0504,
+     "A-anlizhuohuo": 0.0198,
+     "A-zuoshoudeirong": 1.2534,
+     "A-hanxiao": 1.2534,
+     "A-meiyuelu": 1.5403
+    },
+    "sigma_pp": null,
+    "deadzone_pp": 2.18,
+    "h_before": {
+     "A-taoge": 0.043478,
+     "A-qushitiange": 0.043478,
+     "A-lubenyuan": 0.043478,
+     "A-cb": 0.043478,
+     "A-liuyiqing": 0.043478,
+     "A-lianghuaxiaohao": 0.043478,
+     "A-a658": 0.043478,
+     "A-bianbenling": 0.043478,
+     "A-xingjianye": 0.043478,
+     "A-daxingdaxingdadangxing": 0.043478,
+     "A-gaogailvfuli": 0.043478,
+     "A-xuanqiucaijing": 0.043478,
+     "A-stzhilang": 0.043478,
+     "A-chong5000w": 0.043478,
+     "A-antoo": 0.043478,
+     "A-zhiyingjuexin": 0.043478,
+     "A-zjwzlclf": 0.043478,
+     "A-ynw01": 0.043478,
+     "A-wudaokongfang": 0.043478,
+     "A-anlizhuohuo": 0.043478,
+     "A-zuoshoudeirong": 0.043478,
+     "A-hanxiao": 0.043478,
+     "A-meiyuelu": 0.043478
+    },
+    "h_after": {
+     "A-taoge": 0.044616,
+     "A-qushitiange": 0.044616,
+     "A-lubenyuan": 0.044616,
+     "A-cb": 0.044616,
+     "A-liuyiqing": 0.044616,
+     "A-lianghuaxiaohao": 0.044616,
+     "A-a658": 0.03,
+     "A-bianbenling": 0.044616,
+     "A-xingjianye": 0.044616,
+     "A-daxingdaxingdadangxing": 0.03,
+     "A-gaogailvfuli": 0.044616,
+     "A-xuanqiucaijing": 0.044616,
+     "A-stzhilang": 0.044616,
+     "A-chong5000w": 0.047686,
+     "A-antoo": 0.044616,
+     "A-zhiyingjuexin": 0.044616,
+     "A-zjwzlclf": 0.044616,
+     "A-ynw01": 0.044616,
+     "A-wudaokongfang": 0.044616,
+     "A-anlizhuohuo": 0.044616,
+     "A-zuoshoudeirong": 0.044616,
+     "A-hanxiao": 0.044616,
+     "A-meiyuelu": 0.044616
+    },
+    "missing": []
+   }
+  },
+  "2026-10-20": {
+   "weights": {
+    "regime": "无主线退潮",
+    "votes": {
+     "无主线退潮": 10,
+     "有主线": 5
+    },
+    "T": 1.0,
+    "hedge_from": "2026-10-19",
+    "w": {
+     "A-taoge": 0.0613,
+     "A-qushitiange": 0.08739,
+     "A-lubenyuan": 0.05648,
+     "A-cb": 0.06455,
+     "A-liuyiqing": 0.06784,
+     "A-lianghuaxiaohao": 0.06375,
+     "A-a658": 0.0362,
+     "A-xingjianye": 0.07919,
+     "A-stzhilang": 0.0639,
+     "A-antoo": 0.06598,
+     "A-zhiyingjuexin": 0.07093,
+     "A-wudaokongfang": 0.07034,
+     "A-anlizhuohuo": 0.06773,
+     "A-hanxiao": 0.07185,
+     "A-meiyuelu": 0.07258
+    },
+    "caps": {
+     "A-taoge": 0.1684,
+     "A-qushitiange": 0.4241,
+     "A-lubenyuan": 0.3371,
+     "A-cb": 0.1676,
+     "A-liuyiqing": 0.2035,
+     "A-lianghuaxiaohao": 0.2947,
+     "A-a658": 0.199,
+     "A-xingjianye": 0.1318,
+     "A-stzhilang": 0.2326,
+     "A-antoo": 0.3121,
+     "A-zhiyingjuexin": 0.216,
+     "A-wudaokongfang": 0.2569,
+     "A-anlizhuohuo": 0.2569,
+     "A-hanxiao": 0.2569,
+     "A-meiyuelu": 0.2569
+    },
+    "high": [
+     "A-meiyuelu",
+     "A-qushitiange",
+     "A-xingjianye"
+    ],
+    "parts": {
+     "A-taoge": {
+      "p": 0.4667,
+      "ex_shr": -0.2287,
+      "prior": 1.028,
+      "score": 0.8791,
+      "risk": 0.702,
+      "fit": 0.959,
+      "cap": 0.1684
+     },
+     "A-qushitiange": {
+      "p": 0.5455,
+      "ex_shr": 0.1683,
+      "prior": 1.028,
+      "score": 1.2531,
+      "risk": 1.513,
+      "fit": 1.121,
+      "cap": 0.4241
+     },
+     "A-lubenyuan": {
+      "p": 0.375,
+      "ex_shr": 0.0446,
+      "prior": 1.028,
+      "score": 0.8099,
+      "risk": 1.75,
+      "fit": 0.771,
+      "cap": 0.3371
+     },
+     "A-cb": {
+      "p": 0.5,
+      "ex_shr": -0.3324,
+      "prior": 1.064,
+      "score": 0.9257,
+      "risk": 0.652,
+      "fit": 1.028,
+      "cap": 0.1676
+     },
+     "A-liuyiqing": {
+      "p": 0.5,
+      "ex_shr": -0.1348,
+      "prior": 1.013,
+      "score": 0.9728,
+      "risk": 0.792,
+      "fit": 1.028,
+      "cap": 0.2035
+     },
+     "A-lianghuaxiaohao": {
+      "p": 0.5,
+      "ex_shr": -0.199,
+      "prior": 0.983,
+      "score": 0.9141,
+      "risk": 1.147,
+      "fit": 1.028,
+      "cap": 0.2947
+     },
+     "A-a658": {
+      "p": 0.5,
+      "ex_shr": -0.4043,
+      "prior": 0.92,
+      "score": 0.772,
+      "risk": 0.774,
+      "fit": 1.028,
+      "cap": 0.199
+     },
+     "A-xingjianye": {
+      "p": 0.5,
+      "ex_shr": 0.1541,
+      "prior": 1.023,
+      "score": 1.1356,
+      "risk": 0.513,
+      "fit": 1.028,
+      "cap": 0.1318
+     },
+     "A-stzhilang": {
+      "p": 0.4118,
+      "ex_shr": 0.2188,
+      "prior": 0.971,
+      "score": 0.9164,
+      "risk": 1.099,
+      "fit": 0.846,
+      "cap": 0.2326
+     },
+     "A-antoo": {
+      "p": 0.5,
+      "ex_shr": -0.004,
+      "prior": 0.923,
+      "score": 0.9462,
+      "risk": 1.215,
+      "fit": 1.028,
+      "cap": 0.3121
+     },
+     "A-zhiyingjuexin": {
+      "p": 0.5,
+      "ex_shr": -0.0692,
+      "prior": 1.025,
+      "score": 1.0171,
+      "risk": 0.841,
+      "fit": 1.028,
+      "cap": 0.216
+     },
+     "A-wudaokongfang": {
+      "p": 0.5,
+      "ex_shr": -0.0204,
+      "prior": 0.992,
+      "score": 1.0087,
+      "risk": 1.0,
+      "fit": 1.028,
+      "cap": 0.2569
+     },
+     "A-anlizhuohuo": {
+      "p": 0.5,
+      "ex_shr": -0.1141,
+      "prior": 1.001,
+      "score": 0.9713,
+      "risk": 1.0,
+      "fit": 1.028,
+      "cap": 0.2569
+     },
+     "A-hanxiao": {
+      "p": 0.5,
+      "ex_shr": -0.0019,
+      "prior": 1.004,
+      "score": 1.0304,
+      "risk": 1.0,
+      "fit": 1.028,
+      "cap": 0.2569
+     },
+     "A-meiyuelu": {
+      "p": 0.5,
+      "ex_shr": 0.0241,
+      "prior": 1.001,
+      "score": 1.0408,
+      "risk": 1.0,
+      "fit": 1.028,
+      "cap": 0.2569
+     }
+    },
+    "at": "2026-10-20T14:50:00"
+   },
+   "learn": {
+    "at": "2026-10-20T15:25:00",
+    "eq_mean_pp": 0.0724,
+    "ex_pp": {
+     "A-taoge": 0.2021,
+     "A-qushitiange": -0.0724,
+     "A-lubenyuan": -0.1224,
+     "A-cb": -0.0955,
+     "A-liuyiqing": 0.1372,
+     "A-lianghuaxiaohao": -1.532,
+     "A-a658": -1.8527,
+     "A-xingjianye": -1.3486,
+     "A-stzhilang": 2.0212,
+     "A-antoo": 1.925,
+     "A-zhiyingjuexin": 1.5237,
+     "A-wudaokongfang": -0.2624,
+     "A-anlizhuohuo": -0.4976,
+     "A-hanxiao": -0.0724,
+     "A-meiyuelu": 0.0469
+    },
+    "sigma_pp": null,
+    "deadzone_pp": 2.18,
+    "h_before": {
+     "A-taoge": 0.068155,
+     "A-qushitiange": 0.068155,
+     "A-lubenyuan": 0.068155,
+     "A-cb": 0.068155,
+     "A-liuyiqing": 0.068155,
+     "A-lianghuaxiaohao": 0.068155,
+     "A-a658": 0.045828,
+     "A-xingjianye": 0.068155,
+     "A-stzhilang": 0.068155,
+     "A-antoo": 0.068155,
+     "A-zhiyingjuexin": 0.068155,
+     "A-wudaokongfang": 0.068155,
+     "A-anlizhuohuo": 0.068155,
+     "A-hanxiao": 0.068155,
+     "A-meiyuelu": 0.068155
+    },
+    "h_after": {
+     "A-taoge": 0.068155,
+     "A-qushitiange": 0.068155,
+     "A-lubenyuan": 0.068155,
+     "A-cb": 0.068155,
+     "A-liuyiqing": 0.068155,
+     "A-lianghuaxiaohao": 0.068155,
+     "A-a658": 0.045828,
+     "A-xingjianye": 0.068155,
+     "A-stzhilang": 0.068155,
+     "A-antoo": 0.068155,
+     "A-zhiyingjuexin": 0.068155,
+     "A-wudaokongfang": 0.068155,
+     "A-anlizhuohuo": 0.068155,
+     "A-hanxiao": 0.068155,
+     "A-meiyuelu": 0.068155
+    },
+    "missing": []
+   }
+  },
+  "2026-10-21": {
+   "weights": {
+    "regime": "有主线",
+    "votes": {
+     "无主线退潮": 3,
+     "有主线": 5,
+     "_口径": "对照组缺, 退回计票",
+     "_因子方向分": 0.062
+    },
+    "T": 1.0,
+    "hedge_from": "2026-10-20",
+    "w": {
+     "A-taoge": 0.06502,
+     "A-qushitiange": 0.08261,
+     "A-lubenyuan": 0.06553,
+     "A-cb": 0.05163,
+     "A-liuyiqing": 0.07543,
+     "A-lianghuaxiaohao": 0.06454,
+     "A-a658": 0.03375,
+     "A-xingjianye": 0.09808,
+     "A-stzhilang": 0.08424,
+     "A-antoo": 0.0637,
+     "A-zhiyingjuexin": 0.06842,
+     "A-wudaokongfang": 0.05784,
+     "A-anlizhuohuo": 0.05596,
+     "A-hanxiao": 0.06626,
+     "A-meiyuelu": 0.06699
+    },
+    "caps": {
+     "A-taoge": 0.1862,
+     "A-qushitiange": 0.4311,
+     "A-lubenyuan": 0.4196,
+     "A-cb": 0.1394,
+     "A-liuyiqing": 0.24,
+     "A-lianghuaxiaohao": 0.3365,
+     "A-a658": 0.207,
+     "A-xingjianye": 0.1741,
+     "A-stzhilang": 0.2612,
+     "A-antoo": 0.2307,
+     "A-zhiyingjuexin": 0.1834,
+     "A-wudaokongfang": 0.2156,
+     "A-anlizhuohuo": 0.2156,
+     "A-hanxiao": 0.2371,
+     "A-meiyuelu": 0.2371
+    },
+    "high": [
+     "A-qushitiange",
+     "A-stzhilang",
+     "A-xingjianye"
+    ],
+    "parts": {
+     "A-taoge": {
+      "p": 0.5294,
+      "ex_shr": -0.1743,
+      "prior": 1.036,
+      "score": 0.954,
+      "risk": 0.742,
+      "fit": 1.004,
+      "cap": 0.1862
+     },
+     "A-qushitiange": {
+      "p": 0.5625,
+      "ex_shr": 0.1832,
+      "prior": 1.036,
+      "score": 1.212,
+      "risk": 1.616,
+      "fit": 1.067,
+      "cap": 0.4311
+     },
+     "A-lubenyuan": {
+      "p": 0.4737,
+      "ex_shr": 0.064,
+      "prior": 1.036,
+      "score": 0.9615,
+      "risk": 1.868,
+      "fit": 0.899,
+      "cap": 0.4196
+     },
+     "A-cb": {
+      "p": 0.4286,
+      "ex_shr": -0.2893,
+      "prior": 1.077,
+      "score": 0.7576,
+      "risk": 0.686,
+      "fit": 0.813,
+      "cap": 0.1394
+     },
+     "A-liuyiqing": {
+      "p": 0.6,
+      "ex_shr": -0.0897,
+      "prior": 1.017,
+      "score": 1.1067,
+      "risk": 0.843,
+      "fit": 1.138,
+      "cap": 0.24
+     },
+     "A-lianghuaxiaohao": {
+      "p": 0.6,
+      "ex_shr": -0.2483,
+      "prior": 0.942,
+      "score": 0.9469,
+      "risk": 1.183,
+      "fit": 1.138,
+      "cap": 0.3365
+     },
+     "A-a658": {
+      "p": 0.5333,
+      "ex_shr": -0.4604,
+      "prior": 0.916,
+      "score": 0.7365,
+      "risk": 0.819,
+      "fit": 1.012,
+      "cap": 0.207
+     },
+     "A-xingjianye": {
+      "p": 0.7083,
+      "ex_shr": 0.0948,
+      "prior": 1.021,
+      "score": 1.4391,
+      "risk": 0.518,
+      "fit": 1.344,
+      "cap": 0.1741
+     },
+     "A-stzhilang": {
+      "p": 0.5625,
+      "ex_shr": 0.354,
+      "prior": 0.97,
+      "score": 1.236,
+      "risk": 0.979,
+      "fit": 1.067,
+      "cap": 0.2612
+     },
+     "A-antoo": {
+      "p": 0.5,
+      "ex_shr": 0.1386,
+      "prior": 0.919,
+      "score": 0.9346,
+      "risk": 0.973,
+      "fit": 0.948,
+      "cap": 0.2307
+     },
+     "A-zhiyingjuexin": {
+      "p": 0.5,
+      "ex_shr": 0.0536,
+      "prior": 1.03,
+      "score": 1.0039,
+      "risk": 0.773,
+      "fit": 0.948,
+      "cap": 0.1834
+     },
+     "A-wudaokongfang": {
+      "p": 0.4545,
+      "ex_shr": 0.0007,
+      "prior": 0.984,
+      "score": 0.8487,
+      "risk": 1.0,
+      "fit": 0.862,
+      "cap": 0.2156
+     },
+     "A-anlizhuohuo": {
+      "p": 0.4545,
+      "ex_shr": -0.1048,
+      "prior": 1.003,
+      "score": 0.821,
+      "risk": 1.0,
+      "fit": 0.862,
+      "cap": 0.2156
+     },
+     "A-hanxiao": {
+      "p": 0.5,
+      "ex_shr": 0.0335,
+      "prior": 1.008,
+      "score": 0.9721,
+      "risk": 1.0,
+      "fit": 0.948,
+      "cap": 0.2371
+     },
+     "A-meiyuelu": {
+      "p": 0.5,
+      "ex_shr": 0.0673,
+      "prior": 1.002,
+      "score": 0.9828,
+      "risk": 1.0,
+      "fit": 0.948,
+      "cap": 0.2371
+     }
+    },
+    "at": "2026-10-21T10:15:01"
+   },
+   "learn": {
+    "at": "2026-10-21T15:25:00",
+    "eq_mean_pp": -0.3208,
+    "ex_pp": {
+     "A-taoge": 0.4473,
+     "A-qushitiange": 0.3208,
+     "A-lubenyuan": 0.3208,
+     "A-cb": 0.2969,
+     "A-liuyiqing": 2.6744,
+     "A-lianghuaxiaohao": -1.058,
+     "A-a658": -4.0322,
+     "A-xingjianye": 0.7518,
+     "A-stzhilang": -0.0153,
+     "A-antoo": -0.4689,
+     "A-zhiyingjuexin": 0.3208,
+     "A-wudaokongfang": 0.3208,
+     "A-anlizhuohuo": -0.3258,
+     "A-hanxiao": 0.3208,
+     "A-meiyuelu": 0.1256
+    },
+    "sigma_pp": null,
+    "deadzone_pp": 2.18,
+    "h_before": {
+     "A-taoge": 0.068155,
+     "A-qushitiange": 0.068155,
+     "A-lubenyuan": 0.068155,
+     "A-cb": 0.068155,
+     "A-liuyiqing": 0.068155,
+     "A-lianghuaxiaohao": 0.068155,
+     "A-a658": 0.045828,
+     "A-xingjianye": 0.068155,
+     "A-stzhilang": 0.068155,
+     "A-antoo": 0.068155,
+     "A-zhiyingjuexin": 0.068155,
+     "A-wudaokongfang": 0.068155,
+     "A-anlizhuohuo": 0.068155,
+     "A-hanxiao": 0.068155,
+     "A-meiyuelu": 0.068155
+    },
+    "h_after": {
+     "A-taoge": 0.068643,
+     "A-qushitiange": 0.068643,
+     "A-lubenyuan": 0.068643,
+     "A-cb": 0.068643,
+     "A-liuyiqing": 0.075776,
+     "A-lianghuaxiaohao": 0.068643,
+     "A-a658": 0.031867,
+     "A-xingjianye": 0.068643,
+     "A-stzhilang": 0.068643,
+     "A-antoo": 0.068643,
+     "A-zhiyingjuexin": 0.068643,
+     "A-wudaokongfang": 0.068643,
+     "A-anlizhuohuo": 0.068643,
+     "A-hanxiao": 0.068643,
+     "A-meiyuelu": 0.068643
+    },
+    "missing": []
+   }
+  },
+  "2026-10-22": {
+   "weights": {
+    "regime": "有主线",
+    "votes": {
+     "有主线": 1,
+     "_口径": "对照组缺, 退回计票",
+     "_因子方向分": -0.583
+    },
+    "T": 1.0,
+    "hedge_from": "2026-10-21",
+    "w": {
+     "A-taoge": 0.06761,
+     "A-qushitiange": 0.08475,
+     "A-lubenyuan": 0.06746,
+     "A-cb": 0.05871,
+     "A-liuyiqing": 0.08,
+     "A-lianghuaxiaohao": 0.062,
+     "A-a658": 0.03102,
+     "A-xingjianye": 0.08,
+     "A-stzhilang": 0.08,
+     "A-antoo": 0.06799,
+     "A-zhiyingjuexin": 0.07086,
+     "A-wudaokongfang": 0.05875,
+     "A-anlizhuohuo": 0.05424,
+     "A-hanxiao": 0.06824,
+     "A-meiyuelu": 0.06839
+    },
+    "caps": {
+     "A-taoge": 0.08,
+     "A-qushitiange": 0.1329,
+     "A-lubenyuan": 0.129,
+     "A-cb": 0.08,
+     "A-liuyiqing": 0.08,
+     "A-lianghuaxiaohao": 0.1017,
+     "A-a658": 0.08,
+     "A-xingjianye": 0.08,
+     "A-stzhilang": 0.08,
+     "A-antoo": 0.08,
+     "A-zhiyingjuexin": 0.08,
+     "A-wudaokongfang": 0.45,
+     "A-anlizhuohuo": 0.1688,
+     "A-hanxiao": 0.45,
+     "A-meiyuelu": 0.3169
+    },
+    "high": [
+     "A-liuyiqing",
+     "A-qushitiange",
+     "A-xingjianye"
+    ],
+    "parts": {
+     "A-taoge": {
+      "p": 0.5294,
+      "ex_shr": -0.1274,
+      "prior": 1.045,
+      "score": 0.9727,
+      "risk": 0.23,
+      "fit": 0.992,
+      "cap": 0.08
+     },
+     "A-qushitiange": {
+      "p": 0.5625,
+      "ex_shr": 0.2032,
+      "prior": 1.045,
+      "score": 1.2193,
+      "risk": 0.504,
+      "fit": 1.054,
+      "cap": 0.1329
+     },
+     "A-lubenyuan": {
+      "p": 0.4737,
+      "ex_shr": 0.0905,
+      "prior": 1.045,
+      "score": 0.9705,
+      "risk": 0.581,
+      "fit": 0.887,
+      "cap": 0.129
+     },
+     "A-cb": {
+      "p": 0.4667,
+      "ex_shr": -0.2445,
+      "prior": 1.092,
+      "score": 0.8446,
+      "risk": 0.212,
+      "fit": 0.874,
+      "cap": 0.08
+     },
+     "A-liuyiqing": {
+      "p": 0.6154,
+      "ex_shr": 0.0762,
+      "prior": 1.03,
+      "score": 1.2339,
+      "risk": 0.222,
+      "fit": 1.153,
+      "cap": 0.08
+     },
+     "A-lianghuaxiaohao": {
+      "p": 0.6,
+      "ex_shr": -0.281,
+      "prior": 0.913,
+      "score": 0.892,
+      "risk": 0.362,
+      "fit": 1.124,
+      "cap": 0.1017
+     },
+     "A-a658": {
+      "p": 0.5333,
+      "ex_shr": -0.6465,
+      "prior": 0.898,
+      "score": 0.6496,
+      "risk": 0.202,
+      "fit": 0.999,
+      "cap": 0.08
+     },
+     "A-xingjianye": {
+      "p": 0.7083,
+      "ex_shr": 0.1436,
+      "prior": 1.05,
+      "score": 1.4967,
+      "risk": 0.162,
+      "fit": 1.327,
+      "cap": 0.08
+     },
+     "A-stzhilang": {
+      "p": 0.5625,
+      "ex_shr": 0.3458,
+      "prior": 0.981,
+      "score": 1.2286,
+      "risk": 0.3,
+      "fit": 1.054,
+      "cap": 0.08
+     },
+     "A-antoo": {
+      "p": 0.5455,
+      "ex_shr": 0.1172,
+      "prior": 0.903,
+      "score": 0.9782,
+      "risk": 0.298,
+      "fit": 1.022,
+      "cap": 0.08
+     },
+     "A-zhiyingjuexin": {
+      "p": 0.5,
+      "ex_shr": 0.0808,
+      "prior": 1.045,
+      "score": 1.0194,
+      "risk": 0.241,
+      "fit": 0.937,
+      "cap": 0.08
+     },
+     "A-wudaokongfang": {
+      "p": 0.4545,
+      "ex_shr": 0.0424,
+      "prior": 0.972,
+      "score": 0.8452,
+      "risk": 2.915,
+      "fit": 0.852,
+      "cap": 0.45
+     },
+     "A-anlizhuohuo": {
+      "p": 0.4545,
+      "ex_shr": -0.1047,
+      "prior": 0.966,
+      "score": 0.7804,
+      "risk": 0.793,
+      "fit": 0.852,
+      "cap": 0.1688
+     },
+     "A-hanxiao": {
+      "p": 0.5,
+      "ex_shr": 0.0726,
+      "prior": 1.011,
+      "score": 0.9818,
+      "risk": 6.625,
+      "fit": 0.937,
+      "cap": 0.45
+     },
+     "A-meiyuelu": {
+      "p": 0.5,
+      "ex_shr": 0.0888,
+      "prior": 1.005,
+      "score": 0.9839,
+      "risk": 1.353,
+      "fit": 0.937,
+      "cap": 0.3169
+     }
+    },
+    "at": "2026-10-22T10:45:02"
+   },
+   "learn": {
+    "at": "2026-10-22T15:25:00",
+    "eq_mean_pp": -2.3264,
+    "ex_pp": {
+     "A-taoge": 1.2213,
+     "A-qushitiange": 2.3264,
+     "A-lubenyuan": 2.3264,
+     "A-cb": 2.3264,
+     "A-liuyiqing": -3.8053,
+     "A-lianghuaxiaohao": 0.0271,
+     "A-a658": -2.6995,
+     "A-xingjianye": -2.5063,
+     "A-stzhilang": 0.4154,
+     "A-antoo": -4.1209,
+     "A-zhiyingjuexin": -0.0914,
+     "A-wudaokongfang": 2.3264,
+     "A-anlizhuohuo": -2.4387,
+     "A-hanxiao": 2.3264,
+     "A-meiyuelu": 2.3663
+    },
+    "sigma_pp": null,
+    "deadzone_pp": 2.18,
+    "h_before": {
+     "A-taoge": 0.068643,
+     "A-qushitiange": 0.068643,
+     "A-lubenyuan": 0.068643,
+     "A-cb": 0.068643,
+     "A-liuyiqing": 0.075776,
+     "A-lianghuaxiaohao": 0.068643,
+     "A-a658": 0.031867,
+     "A-xingjianye": 0.068643,
+     "A-stzhilang": 0.068643,
+     "A-antoo": 0.068643,
+     "A-zhiyingjuexin": 0.068643,
+     "A-wudaokongfang": 0.068643,
+     "A-anlizhuohuo": 0.068643,
+     "A-hanxiao": 0.068643,
+     "A-meiyuelu": 0.068643
+    },
+    "h_after": {
+     "A-taoge": 0.071593,
+     "A-qushitiange": 0.07372,
+     "A-lubenyuan": 0.07372,
+     "A-cb": 0.07372,
+     "A-liuyiqing": 0.0571,
+     "A-lianghuaxiaohao": 0.071593,
+     "A-a658": 0.03,
+     "A-xingjianye": 0.06707,
+     "A-stzhilang": 0.071593,
+     "A-antoo": 0.048562,
+     "A-zhiyingjuexin": 0.071593,
+     "A-wudaokongfang": 0.07372,
+     "A-anlizhuohuo": 0.067983,
+     "A-hanxiao": 0.07372,
+     "A-meiyuelu": 0.074311
+    },
+    "missing": []
+   }
+  },
+  "2026-10-23": {
+   "learn": {
+    "at": "2026-10-23T15:25:00",
+    "eq_mean_pp": 0.1495,
+    "ex_pp": {
+     "A-taoge": 0.9041,
+     "A-qushitiange": -0.1495,
+     "A-lubenyuan": -0.1495,
+     "A-cb": -0.1495,
+     "A-liuyiqing": -2.3658,
+     "A-lianghuaxiaohao": 3.32,
+     "A-a658": 2.5846,
+     "A-xingjianye": 3.0065,
+     "A-stzhilang": -0.6079,
+     "A-antoo": -2.766,
+     "A-zhiyingjuexin": -2.6764,
+     "A-wudaokongfang": -0.1495,
+     "A-anlizhuohuo": 0.5469,
+     "A-hanxiao": -0.1495,
+     "A-meiyuelu": -1.1988
+    },
+    "sigma_pp": null,
+    "deadzone_pp": 2.18,
+    "h_before": {
+     "A-taoge": 0.071593,
+     "A-qushitiange": 0.07372,
+     "A-lubenyuan": 0.07372,
+     "A-cb": 0.07372,
+     "A-liuyiqing": 0.0571,
+     "A-lianghuaxiaohao": 0.071593,
+     "A-a658": 0.03,
+     "A-xingjianye": 0.06707,
+     "A-stzhilang": 0.071593,
+     "A-antoo": 0.048562,
+     "A-zhiyingjuexin": 0.071593,
+     "A-wudaokongfang": 0.07372,
+     "A-anlizhuohuo": 0.067983,
+     "A-hanxiao": 0.07372,
+     "A-meiyuelu": 0.074311
+    },
+    "h_after": {
+     "A-taoge": 0.070279,
+     "A-qushitiange": 0.072367,
+     "A-lubenyuan": 0.072367,
+     "A-cb": 0.072367,
+     "A-liuyiqing": 0.054008,
+     "A-lianghuaxiaohao": 0.088277,
+     "A-a658": 0.031932,
+     "A-xingjianye": 0.077674,
+     "A-stzhilang": 0.070279,
+     "A-antoo": 0.042399,
+     "A-zhiyingjuexin": 0.063637,
+     "A-wudaokongfang": 0.072367,
+     "A-anlizhuohuo": 0.066735,
+     "A-hanxiao": 0.072367,
+     "A-meiyuelu": 0.072947
+    },
+    "missing": []
+   }
+  }
+ }
+}

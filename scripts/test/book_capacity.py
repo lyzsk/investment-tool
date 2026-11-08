@@ -6,7 +6,7 @@
        任何一档出现 403 / 456 / 返回空 / 返回只数不齐 → 立刻停、记阈值、不再加压(防把盘中在用的源测封);
        之后在最后一个通过档上测"拆两个请求 串行 / 并发"。
 只读: 不改 collect_book.py / chain_flags, 不写行情目录; 结果 results/inv-stock/test/book_capacity_<日>.json + 打印
-用法: scripts/venv/Scripts/python.exe -X utf8 scripts/test/book_capacity.py [--date 2026-10-23] [--secs 300]
+用法: scripts/.venv/Scripts/python.exe -X utf8 scripts/test/book_capacity.py [--date 2026-10-23] [--secs 300]
 """
 import argparse
 import concurrent.futures as cf

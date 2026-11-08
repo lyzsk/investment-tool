@@ -1,0 +1,20 @@
+exit=0 subtype=success cost=$2.6537360000000008 errors=[]
+--- result ---
+MD_OK 2026-07-23
+MD_OK 2026-07-22
+MD_OK 2026-07-21
+
+All three days are done. Each `#### 趋势天哥` section was a 2-line empty skeleton under `### bilibili`, so there was nothing hand-added to keep, and no 挂载注 carry-over blocks. Each is now fully rewritten in the 10-13 anchor format: title link, publish time and length, the transcript as a quote block, then 大盘/今日操作/提及个股/画面增量/规则沉淀. I checked each section about 45 seconds after writing: still there, no `#####` lines, the diff is insertions only, and the files weren't changed again. I did not call markSummarized. These are backfill dates with no DB rows.
+
+- **07-23** (BV1QKgQ6xE3Y, 17:51, 5 分 21 秒): a low-volume day (2.2万亿) after the big drop. The market isn't trading on logic yet, and Google's capex increase did little for A-shares. His guess that 科创50 fell because traders were avoiding the 长鑫 IPO was partly confirmed when the listing date (07-27) was announced at 19:02 that evening. Whether that was the cause is still only his guess. He said the backlog was "514亿美元", but the screen shows 5140亿, so I used the screen figure.
+- **07-22** (BV1BJgC61EBF, 17:56, 6 分 18 秒): the afternoon slide came from Korea giving back its gains and ETFs not buying; his line is liquidity first, fundamentals later. He said 中际旭创's fund holdings "reached 2,600亿", but the on-screen Q2 top-10 table shows 1662.53亿. I marked this 待核.
+- **07-21** (BV1hZKh6xEXM, 17:48, 5 分 44 秒): a V-shaped rebound (创业板 +7.05%, 科创50 +10.73%), which he compares to the 2025-04-07/04-09 rebound. He thinks the hardest part is probably over. Later sections show it didn't hold: 07-22 fell again and 07-28 dropped -7.35%.
+
+Things I deliberately left out or flagged:
+- **Misread frames:** the VLM mistook three things for his own positions or trades: an interview screenshot (07-23), the fund holdings table (07-22), and a chart label at an old low (07-21). I excluded all three.
+- **Unreliable limit-up tables:** the 07-21 and 07-23 `## 涨停分析` tables contradict that day's CLS telegrams (likely copied from another day), so I didn't cite them. The 07-23 one is a new case not yet in the known-bad list.
+- **Unverifiable claim:** his "lowest in 100 days" volume claim can't be checked, because the May–June 收评 turnover data in md is empty.
+- **Line endings:** the new sections use LF line endings, matching the already-rewritten 07-24.
+
+BATCH_DONE
+--- stderr ---

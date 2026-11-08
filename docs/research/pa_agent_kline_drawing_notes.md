@@ -1,7 +1,7 @@
 # PA_Agent 的 K 线画法：学习笔记，以及我们的衔接式续画（2026-10-26 晚）
 
 > 参考仓库 `C:\Users\admin\dev\PA_Agent-main` 只读学习：没在它的目录里运行任何东西，也没装它的依赖。试验都在 anaconda base 里用我们自己的代码做，试验脚本在 `scripts/temp/draw_trial_1026/`。
-> 产物：`scripts/kline_study/draw_stitch.py`；样图在 `results/kline/_draw_trial/`（3 只票 9 张截图 × 4 个情景 = 36 张）和 `_draw_trial/_all/`（10/26 收件箱全量冒烟）。
+> 产物：`scripts/services/kline/internal/draw_stitch.py`；样图在 `results/kline/_draw_trial/`（3 只票 9 张截图 × 4 个情景 = 36 张）和 `_draw_trial/_all/`（10/26 收件箱全量冒烟）。
 
 ## 一、PA_Agent 怎么画 K 线（读过的文件）
 

@@ -1,0 +1,74 @@
+{
+ "skill": "_global",
+ "unit": "global",
+ "version": {
+  "v": 42,
+  "id": "v042_20261108-0002",
+  "ts": "2026-11-08T00:02:42",
+  "effective_from": "2026-11-07T18:07:15",
+  "unit": "global",
+  "version_hash": "4eba0ff627118cc14ff67d76aca774b1c0123ab1043c4cd00eb1dfcb0a78ca8e",
+  "cat_hash": {
+   "全局": "4eba0ff627118cc14ff67d76aca774b1c0123ab1043c4cd00eb1dfcb0a78ca8e"
+  },
+  "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "parent": "v041_20261105-2006",
+  "changed": {
+   "added": [
+    "scripts/paperline/vendor/params.yaml",
+    "scripts/utils/llm/chain_flags.txt"
+   ],
+   "modified": [
+    "scripts/chain/run_chain.py"
+   ],
+   "removed": [
+    "scripts/claude_profile/chain_flags.txt",
+    "scripts/dfcf/paper/params.yaml"
+   ]
+  },
+  "changed_by_cat": {
+   "全局": [
+    "scripts/paperline/vendor/params.yaml",
+    "scripts/utils/llm/chain_flags.txt",
+    "scripts/chain/run_chain.py",
+    "scripts/claude_profile/chain_flags.txt",
+    "scripts/dfcf/paper/params.yaml"
+   ]
+  },
+  "data_changed": [],
+  "lines": {
+   "added": 434,
+   "removed": 431
+  },
+  "bytes_weight": 456783,
+  "why": "check-md 2026-11-06 00:02",
+  "code": null
+ },
+ "files": {
+  "scripts/paperline/vendor/params.yaml": {
+   "sha256": "58b89a0d0de5f187131298846fb8ac3f0ba18bbbbc22f832bfbccd402b470f45",
+   "bytes": 11698,
+   "lines": 166,
+   "mtime": "2026-11-07T11:46:46",
+   "cls": "全局",
+   "bulk": false
+  },
+  "scripts/utils/llm/chain_flags.txt": {
+   "sha256": "13b1f7bb92e9922cc675277dc6c8092b76f102ac249935f3a03fb72ed92f9654",
+   "bytes": 30093,
+   "lines": 215,
+   "mtime": "2026-11-07T16:53:39",
+   "cls": "全局",
+   "bulk": false
+  },
+  "scripts/chain/run_chain.py": {
+   "sha256": "cdf15376d20488a6ed2e325c50038b8785575cc950e0c7dbdfb62d98df4cf63b",
+   "bytes": 414992,
+   "lines": 6067,
+   "mtime": "2026-11-07T18:07:15",
+   "cls": "全局",
+   "bulk": false
+  }
+ },
+ "code": null
+}

@@ -1,0 +1,40 @@
+exit=0 subtype=success cost=$5.7627448 errors=[]
+--- result ---
+MD_OK 2026-05-28
+MD_OK 2026-05-27
+MD_OK 2026-05-26
+MD_OK 2026-05-25
+MD_OK 2026-05-21
+
+All five days were rewritten in the 10/15 anchor format. Each `#### 股市 - 桃哥复盘` section was replaced whole, and nothing outside it changed (checked byte-for-byte against backups, CRLF line endings kept). Every section passes the check: no `#####` headings and the 6 required bullets. I re-checked all five files about 75 seconds later and nothing had rolled them back. Following your rules, I did not call markSummarized and made no git commits.
+
+**Checks before writing**
+- **Upload dates:** I checked every video's upload date in the download json against its target day, and all five match (no misfiled old videos).
+- **Old sections:** each old section was only a transcript from a different speech-to-text run, with no manual additions to carry over. I used a few of its readings as supporting evidence and marked them "旧稿作". None of the five days had a "挂载注" carry-over block.
+- **Raw material:** the material packs were the main source. I checked prices against raw daily bars from the market DB and the day's md (close review, limit-up table, 龙虎榜, telegrams), and used the burned-in subtitles to fix speech-to-text errors.
+
+**Things I corrected or dropped**
+- **Correction layer made wrong edits:**
+  - 05-27: 红夕→泓禧 should be 虹吸; 碗壳→万科A should be 白酒板块, so 万科A also had to come out of the pack's T3 list.
+  - 05-21: 收绿→首旅 should be 收绿 (subtitle confirms).
+- **Meaning flipped:** on 05-26 the transcript says the other half of 闻泰 was "没买"; the subtitle says "没卖", so I went with the subtitle.
+- **Fake "holdings" pages:** five pages the vision model read as holdings were something else. Their prices don't match the daily bars, so I left them out and noted it in each section:
+  - 05-28: the serious-abnormal-movement warning page.
+  - 05-26: an ETF holdings-weight page (沪硅 1.82 / 中芯 8.6 are index weights in %).
+  - 05-25: a scoring table (长电 "75" is a score).
+  - 05-21: a 中天科技 page with nonsense numbers.
+  - 05-27 had no holdings page at all.
+- **Pack bug:** on 05-21 the material pack's "上证指数 (000001)" snapshot is actually 平安银行's daily data. I dropped it and used the index bars from the DB instead. The pack builder will repeat this on any day where 000001 shows up.
+- **05-28 timing error:** I first wrote that the 5/27 国晟 buy-back happened near the close. The 5/27 subtitle shows it was in the morning, and I fixed it.
+- **No look-ahead:** I removed three references in 05-26 to what happened on 5/27, so earlier days don't cite later outcomes. I also corrected 闻泰's consecutive limit-down count to 11 in the 05-26 and 05-28 sections.
+
+**Weak points in the evidence**
+- There is no intraday minute data for May, so most exact buy and sell prices are inferred and marked "推断".
+- 中国电影 as a holding on 05-21 rests on a single chart shown while he says "手里的票"; I marked it medium confidence.
+- I could not decode a few speech-to-text phrases and marked them 待核: "鑫多多的" and "烂本" (05-26), "偏文件" (05-21), "虚空买" (05-27).
+- The 05-25 龙虎榜 labels 甬矽转债 as "可转债上市首日", but it has daily data back to 2025-07, so the label looks wrong.
+
+I added these new failure types to the existing 桃哥 correction-layer note in memory.
+
+BATCH_DONE
+--- stderr ---

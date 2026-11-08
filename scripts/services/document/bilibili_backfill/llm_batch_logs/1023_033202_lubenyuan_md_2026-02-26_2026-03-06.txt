@@ -1,0 +1,45 @@
+exit=0 subtype=success cost=$17.5924466 errors=[]
+--- result ---
+MD_OK 2026-02-26
+
+BATCH_DONE
+
+MD_OK 2026-03-06
+MD_OK 2026-03-05
+MD_OK 2026-03-02
+MD_OK 2026-02-27
+MD_OK 2026-02-26
+
+All five days have a new `#### 卢本圆复盘` section, done one day at a time in the order you gave. The diffs only add lines (217 in total), and each file now has exactly one 卢本圆 section and no `#####` headings. None of the five files had an earlier 卢本圆 section or any 挂载注 video blocks, so there was nothing to merge or keep. I did not call markSummarized, and I did not touch `results/` or `downloads/`.
+
+**Where each section went** (I checked each publish time against the downloads json pubdate converted to Beijing time):
+
+| Date | Video | Published | Placed in |
+|---|---|---|---|
+| 03-06 | BV1TTPWz6ETU | 11:18 | new `## 早盘` before `## 午评` |
+| 03-05 | BV1UGPzzHEdn | 11:17 | new `## 早盘` |
+| 03-02 | BV113PGzMEo6 | 10:22 | new `## 早盘` |
+| 02-27 | BV1VbAmzSEfr | 11:42 | after `## 午间涨停分析`, before `## 收评` (the 11:30–13:00 slot) |
+| 02-26 | BV1d2fYBKEtS | 10:28 | new `## 早盘` |
+
+These early-2026 videos were all posted during trading hours, not as the 8 a.m. morning reports in the current profile. That is why four of them went into a newly created `## 早盘` section.
+
+**Where the packs were wrong and how I fixed it:** I used the pack transcripts as given. But the stock codes and snapshot sections in all five packs were largely mismatched, so I did not copy them. Instead I worked out the codes from the on-screen subtitles and code fragments, and checked every on-screen price against the daily kline (previous close plus the change). Each case is noted in the section's ending HTML comment. The main ones:
+- **Wrong stocks:** 博脑科 was matched to 002923 instead of 301293, 上证指数 to 平安银行, and 利欧 to 002136 instead of 002131. Watermarks were read as stocks (卢本圆 = 300246).
+- **02-27 holdings:** the pack's holdings snapshot and buy/sell points came from fans' screenshots in the comment area. They are not his trades, so I left them out.
+- **Misread buy points:** "B点 70.77 / 18.14" was the previous-close line on the chart, not a buy marker.
+- **Bad fixes in the correction log:** 寒中→汉钟 should be 盘中, and 光仙→光线 should be 光纤.
+
+**Real trade records I recovered:** the 02-26 screen shows two fills. He sold 航天电子 4400 shares at 25.82 at 09:56:17, and bought 3400 shares at 32.58 eight seconds later. That second fill matches his "切了十万多" into 中文在线 (about 11.08 万).
+
+**Codes I worked out myself (marked "推断" in the text):** HD = 杭电股份, ziyq = 洲际油气, JL = 巨力索具, hm = 海马汽车, cx = 澄星股份. Each one fits the kline for that day, for example 杭电's limit-down-to-limit-up day on 3/4 and 洲际's one-price limit-up on 3/2.
+
+**Still open, marked [?] in the text:**
+- 02-27: whether 特发 was actually sold under his "below the zero axis means stop-loss" rule. The 03-02 video still shows him holding it, but he never says.
+- 03-02: what "从9块钱做T做到6块" about 利欧 means.
+- 02-27: what the short-term account target is.
+
+**Possible duplicates in distill:** each section's 规则沉淀 includes the next days' closing prices for later checking. Most rules are "样本1", but several repeat across days, such as reading which stocks lead a sector's sentiment and acting on preset conditions. distill should check whether these are the same rule counted more than once.
+
+BATCH_DONE
+--- stderr ---

@@ -1,0 +1,48 @@
+exit=0 subtype=success cost=$2.9326462 errors=[]
+--- result ---
+DISTILL_OK 2026-02-24
+DISTILL_OK 2026-02-10
+
+I ran the distill workflow for both days, 02-24 first. Verification found nothing to settle on either day: every pending rule's evidence is dated after the target day, so none qualified. No new rules were created, and no new case cards were filed. All edits are local changes plus one revision-log line per file.
+
+**2026-02-24 (cutoff 02-24; the "后验" part of the md section and anything dated later was not used)**
+- **rules.md**
+  - A1 (volume gate) went from 36 to 37 samples: heavy morning volume that didn't build in the afternoon, so volume decides whether the move continues. Counted as a loose fit.
+  - A3 (classify by fund motive) went from 17 to 18 samples: compute leasing was speculative money and sold off, while the buildout side barely fell. Counted as a loose fit.
+- **profile.md**
+  - Holiday-segment framework 9→10 ("the first day's direction after Spring Festival gets traded for at least a few days").
+  - Upstream price-rise reading 9→10 (makers switching capacity to AI-grade e-glass cloth squeezes the traditional grade, so prices rise).
+  - Position×expectation reaction 1→2 (over-hyped holiday themes sell off once the good news lands).
+  - HALO split 4 samples (US hardware up, software down).
+  - Publishing and disclosure stats now cover 112 episodes.
+- **language.md**
+  - New ASR typo block for 02-24 (30 entries).
+  - Four existing phrasing entries got their earliest example: "预判你的预判", self-continuity, seasonal opener, idiom judgments.
+
+**2026-02-10 (cutoff 02-10; the 02-24 anchors written just before were also excluded)**
+- **rules.md**
+  - A4 (pre-holiday low volume ≠ bearish) went from 6 to 7 samples. Counted as a loose fit: the index was flat that day rather than falling.
+  - D1 gets a **boundary observation that adds no sample**: on a low-volume but not weak pre-holiday day, he said holding through the holiday was fine and gave no position-control advice. This points the same way as the existing 04-30 observation.
+- **profile.md**
+  - Holiday-segment framework 10→11.
+  - US-market mapping 22→23 (oversubscribed big-tech fundraising, so overseas compute spending speeds up).
+  - HALO split 4→5 (AI weakens the moat of film/TV companies).
+  - New single-anchor candidate: "when a new app blows up, pick the layer nobody disputes (compute)", inserted at L97.
+  - Stats now cover 113 episodes.
+- **language.md**
+  - New ASR typo block for 02-10 (17 entries).
+  - Seasonal opener 8→9; two-choice opening question 1→2.
+
+**Uncertain points**
+- On 02-24 he called volume "a bit low" while the md says volume was up 219.4 billion yuan (2194 亿) on the day. I inferred he meant the morning pace faded; that's my reading, not his words.
+- One phrase in the transcript (the robots going "全部停停") can't be made out, so I judged the size of the robot sell-off from the robot ETF opening higher and closing lower.
+- The two claims about Oracle's 120-billion-plus (1200 多亿) subscription and OpenAI's 100-billion (1000 亿) raise have no matching item in the md, so they are unchecked.
+
+**Needs your call**
+- HALO now has 5 samples. Should it be promoted into rules.md?
+- Should D1 (pre-holiday position discipline) be limited to "low-volume, weak pre-holiday days"? Two days now point that way: 04-30 and 02-10.
+
+`rules_index.md` and `profile_index.md` were not regenerated, so the sample counts and line numbers there are stale.
+
+BATCH_DONE
+--- stderr ---

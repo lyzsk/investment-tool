@@ -1,0 +1,12 @@
+exit=0 subtype=success cost=$6.5529925 errors=[]
+--- result ---
+DISTILL_OK 2026-11-03
+- `rules.md`：核销 D2（样本 2，禁令复现；实际爆仓仍未证实）；A19 再核销至样本 23；补 A20/A14 锚及 A25/A26 观察；新增 A28「跌速/累计跌幅不直接推出跌透」。其余待验证规则未触发。
+- `cases.md`：新增 A28 单样本案例卡；补 D2 后验。
+- `profile.md`：发稿与操作披露更新至样本 132；历史分位定位法更新至样本 30。
+- `language.md`：补 2026-11-03 ASR 异写与校注，未硬凑新口头禅。
+- `git diff --check` 通过，无空白错误。
+
+BATCH_DONE
+--- stderr ---
+[claude-code:unrecognized_model] {"model":"kimi-k3.1-pro[1m]","query_source":"sdk"}

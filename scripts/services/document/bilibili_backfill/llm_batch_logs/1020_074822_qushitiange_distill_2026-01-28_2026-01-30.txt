@@ -1,0 +1,56 @@
+exit=0 subtype=success cost=$2.5817894 errors=[]
+--- result ---
+DISTILL_OK 2026-01-28
+
+BATCH_DONE
+
+DISTILL_OK 2026-01-30
+DISTILL_OK 2026-01-28
+
+Both days are done. Neither day had any 核销: every `[待验证]` rule was created on or after 10-07 and all its evidence is dated later, so none were eligible. No new rules and no new cases. Everything else went in as extra evidence on existing entries, marked 偏宽 (counted on a loose fit) where it didn't match the rule exactly.
+
+**2026-01-30** (冰火两重天: precious metals limit-down wave vs AI hardware leading the market)
+- **rules.md**: 5 new anchors, each now that rule's earliest evidence.
+  - A5 9→10: 宽基 50/300 "全天没动手"
+  - A13 19→20: precious metals limit-down vs AI hardware rally
+  - A16 14→15: tech keeps rising = trend before the holiday; tech rotates = no main line
+  - A17 7→8: 光模块 leaders pulled 创业板 from -1.48% to +1.27% intraday
+  - A21 15→16: 台积电 guidance → market looking at 2026 earnings
+- **profile.md**:
+  - Publishing/disclosure stats now 116 期.
+  - "AI 硬件反弹领涨" 3→4.
+  - New single-sample candidate: "杠杆品种巨震→对应板块跌停锁死流动性".
+- **language.md**:
+  - New ASR block, 13 entries.
+  - 口头禅 107→108.
+  - The "买对了就是牛市/买错了就是熊市" phrase 1→2. It was previously "待复现"; 01-30 is the repeat.
+  - 成语/重词 29→30 (冰火两重天 / 一根筋).
+
+**2026-01-28** (50/300 ETF record volume as the "紧箍咒", precious metals in an acceleration phase)
+- **rules.md**: 4 new anchors, each now that rule's earliest evidence.
+  - A5 10→11: ETF record-volume selling = 压盘
+  - A12 8→9: global consensus on the chain vs A 股 still lying flat → catch-up
+  - A21 16→17: 阿斯麦 orders beat + 台积电 capex accelerating
+  - B4 44→45: stocks that already reported in the 年报 preview window keep getting bought
+- **profile.md**:
+  - Stats now 117 期.
+  - AI 通胀主线 11→12.
+  - "涨速过快降激进度" 6→7 (hold if you have chips, don't chase if you don't).
+  - "行情阶段换分析变量" 1→2, so it moves from 单锚备查 to 升格待复核.
+- **language.md**:
+  - New ASR block, 23 entries.
+  - 口头禅 →109.
+  - 拟声 "框框框" 2→3. This time it describes buying, the reverse of the existing entry.
+  - 成语/重词 →31 (紧箍咒).
+
+**Where the fit is shaky**
+- "50300" is my reading of the context as the 上证 50 / 沪深 300 ETFs, and he never names who is selling.
+- On 01-30 the precious-metals drop was driven by foreign futures, not money rotating into tech. A13 only matches as two extremes on the same day.
+- A21's 01-30 evidence is single-year guidance, not the multi-year outlook the rule describes.
+- A12's 01-28 comparison is by industry chain, not by index, and the foreign gains can't be checked.
+- B4's 01-28 evidence is from 年报 season, not the 三季报 window the rule is about.
+
+I didn't use the md sections' "后验" parts or anything dated after each cutoff. On 01-28 that includes the 01-30 anchors I'd just written. I didn't regenerate `rules_index.md` or `profile_index.md`, and nothing is committed.
+
+BATCH_DONE
+--- stderr ---

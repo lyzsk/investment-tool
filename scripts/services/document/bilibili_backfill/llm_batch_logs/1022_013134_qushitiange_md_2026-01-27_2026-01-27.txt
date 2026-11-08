@@ -1,0 +1,23 @@
+exit=0 subtype=success cost=$0.881446 errors=[]
+--- result ---
+MD_OK 2026-01-27
+
+I rewrote the `#### 趋势天哥` section in `md/2026S1/2026-01-27.md` from video BV15A63BHEch (title "Clawdbot硅谷爆火！AI硬件半导体贵金属大涨！", posted 17:41, 5 分 50 秒). The `#####` check returns 0, and the 桃哥 and 同花顺投资账本 sections next to it are unchanged.
+
+- **Old section:** it was an empty skeleton, so there was nothing added by hand to keep and no carried-over video block.
+- **Source material:** I used the material pack. The video has no market screens, only a whiteboard plus burned-in subtitles. I fixed the speech-to-text errors against those subtitles (Chadboard→Clawdbot, 一中天→易中天, 光摸块→光模块 and others), marking each as subtitle-confirmed or my own inference. Two items are still marked [?] (跑带嘛, and the whiteboard text OCR could not read).
+- **His figures checked against the data:**
+  - 创业板: intraday low −1.26%, close +0.71%. Matches the telegraph feed (down over 1% at 09:48, up over 1% at 13:48).
+  - 易中天 (中际旭创, 新易盛, 天孚通信 together) rose +4.37%, +2.73% and +7.20%.
+  - "3700多家下跌" is about 250 too high. The 收评 says over 3,400 fell, and the distribution table counts 3,466.
+- **Can't be checked:**
+  - His "尾盘大批量卖单": there is no minute data for January. I estimated ETF turnover as volume × close because the daily `amount` field is 0. On that estimate 510300 traded about 20.4 billion yuan, the lowest of the five days around it.
+  - His mentions of Kimi, DeepSeek R2, 元宝 and Clawdbot: none of them appear in the day's telegraph feed.
+- **Not discussed in the video:** the title says "贵金属大涨", but he never talks about precious metals. I recorded the day's moves from the 收评 instead.
+- **Rules:** I added 5 new single-example rules, each marked 样本1 待验证 and cross-referenced to A5, A13, A17, A21 and B5. Merging them into the existing rules is left to distill.
+
+Per your instructions I did not call markSummarized, and I made no git commit.
+
+MD_OK 2026-01-27
+BATCH_DONE
+--- stderr ---

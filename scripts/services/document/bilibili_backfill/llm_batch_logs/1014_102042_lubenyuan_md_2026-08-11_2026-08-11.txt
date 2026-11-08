@@ -1,0 +1,25 @@
+exit=0 subtype=success cost=$2.8818202399999997 errors=[]
+--- result ---
+MD_OK 2026-08-11
+
+BATCH_DONE
+
+MD_OK 2026-08-11
+
+I wrote the 卢本圆 summary for 2026-08-11 (`BV1JQuv6oE3F`) into `md/2026S3/2026-08-11.md`. The day's file only gained the new block (55 lines added, nothing else changed), and a re-check 20 seconds after writing found no rollback.
+
+- **Where it went**: the video was published at 11:02 Beijing time (from the publish timestamp in the downloads json), so it falls in the 09:15–11:30 slot. I created a new `## 早盘` section before `## 午评`, holding `### bilibili` and `#### 卢本圆复盘`, in the same layout as the 8/13 section.
+- **Old section**: the day had no 卢本圆 section, no 早盘 section and no carried-over video blocks, so there was nothing hand-added to keep. I did not curl markSummarized.
+- **Real 2026 video, not mislabeled**: on 8/11, 立新能源 (001258) had a low of 13.10, a limit-down price of 13.03 and closed limit-up at 15.93. That matches the "伪地天" in the transcript.
+- **Price checks**: I checked every on-screen price against the daily bars, which use 8/10 as the previous close. The old trade slips shown in the video (1/29 神剑股份→粤万年青, 4/17 and 4/29 粤万年青, 7/29 顺钠股份→绿的谐波) all fall inside those days' price ranges. Closing prices are only in the closing HTML comment, for later scoring, and stay out of the body.
+- **Content**: his holdings are 顺钠股份 (+33%), 粤万年青 (held and traded in and out, about 9万 profit), 中文在线 (next T point 29–30, the same as he says on 8/13) and 超捷股份 (down that day by about 1.19万; position 7.4%, he is not touching it). His US-market view that money is moving from hardware to software, first stated on 8/4, still holds. The section lists 7 rule entries. One has 2 samples; the other 6 have one each and are marked "待验证".
+
+**Open items, all marked 待核 in the section:**
+- The title says "下午：机器人拉起来了", but the video went up at 11:02 and nothing in it shows a robot-stock rally. The title may have been changed after publishing.
+- The direction of the 7/29 顺钠 sale (11.82×20000) rests on a single frame showing "卖出".
+- I couldn't confirm that "三bo" is 三博脑科 or that "DZ（航天）" is 航天电子.
+- "持仓8只都在涨" in the transcript most likely refers to his 8/4 holdings, not 8/11.
+- His "昨天提的百花" refers to an 8/10 video. Its files are already in `results/` but it has not been summarized into the md yet.
+
+BATCH_DONE
+--- stderr ---

@@ -1,0 +1,33 @@
+exit=0 subtype=success cost=$3.9053796000000016 errors=[]
+--- result ---
+DISTILL_OK 2026-10-22
+DISTILL_OK 2026-04-02
+
+DISTILL_OK 2026-10-22
+DISTILL_OK 2026-04-02
+
+Both days are distilled. I edited only the four persona files and committed nothing.
+
+**One problem I found and fixed:** 10-22 had already been distilled once today, but only the log line in `rules.md` was actually saved. None of the rule changes it described were in the files (B91 was still 待验证, C26 was still 样本2, and profile, cases and language had nothing for that day). I redid the day from scratch and replaced that orphaned log line with an accurate one. I didn't count anything twice.
+
+**2026-10-22** (信息截止 10/22)
+- **Verified (1):** B91 待验证 → md 验证 2026-10-22, partly confirmed. He sold 闽东 at the open the day after buying it. His stated reason was C26 rather than "it opened low, so there's a cushion". It's the same trade, so the sample count stays the same.
+- **Sample +1:** C26 goes from 样本2 to 样本3, the first case where he acted on it by selling at the open. A25 goes from 样本3 to 样本4 and is marked "下沿反例1": he read the ETF volume as 国家队护盘 again, but 3674/3700 broke and didn't recover.
+- **Notes:** B42 (added to the 创业板 index position around 2600, his second add into the decline), A5 (Q3 earnings window: "最后的6天…等11月反弹"), A21 (second day of a large-cap -12%, but volume was up and he still blamed earnings), C28 (chased 华岭 after 华天 hit limit-up, planning to sell the next day).
+- **Profile / cases / language:** profile §2.2 gets a chasing exception and §2.4 a second add to a losing index position. Cases gets a 神操作 for 闽东 selling at the open, plus a follow-up line on the 保隆 学费 case. Language gets a batch of ASR corrections.
+- No new rules.
+
+**2026-04-02** (信息截止 4/2)
+- **Verified:** none, and no samples added.
+- **New rule B94** (single sample, 待验证): "午后拉板 → 晚间同花顺热榜第一 → 次日有资金接". He bought 雪人 on a tip before it hit the hot list, so the list was his reason to hold, not his reason to buy. There's a matching 神操作 case card.
+- **Notes:** C5 (588200 box trading: add at 3850, sell at 3950; 中国电影 sold half, waiting for an earnings drop to buy back), A5 (holiday gap risk around 清明, but he didn't reduce positions), C30 前史注记⑤ (集友: whether to keep a stock after its limit-up streak broke was judged by volume, alongside his "sell when it breaks the limit" rule).
+- **Profile / language:** profile §5 gets a second use for the 4.7 tariff memory. Language §1 gets the "金毛" (= Trump) nickname, plus a batch of ASR corrections.
+
+**Uncertain points:**
+- All entry and exit prices are inferred; he never gave actual fill prices for 闽东, 华岭 or 588200.
+- Counting the 闽东 verification as only "partly" confirmed is my call.
+- The "四川系买热搜" behind B94 is his own guess, and that rule rests on a single sample.
+- I didn't regenerate `rules_index.md`, `cases_index.md` or `profile_index.md`, which still lack B94 and the new case. The nightly script should pick them up.
+
+BATCH_DONE
+--- stderr ---

@@ -1,0 +1,30 @@
+exit=0 subtype=success cost=$1.5936494 errors=[]
+--- result ---
+MD_OK 2026-07-28
+MD_OK 2026-07-27
+MD_OK 2026-07-24
+
+All three days are done, one at a time in the order you gave. I didn't call markSummarized because these are backfill dates.
+
+- **What was replaced:** the 趋势天哥 section in each md was an empty skeleton. There was nothing hand-added and no carried-over video block, so nothing had to be kept. The diff only adds lines to those three sections; nothing else in the files changed.
+- **Format:** each section follows the 10-13 layout. The quoted transcript is left exactly as transcribed. The facts are given with the hard-subtitle correction, and the raw transcription error is noted next to it.
+- **Checks:**
+  - No `#####` headings in any section, and each file has exactly one `#### 趋势天哥`.
+  - I checked again after about 45 seconds: modified times and line counts hadn't changed, so nothing was rolled back.
+- **Where the video and the source disagree** (recorded in the sections):
+  - **07-28:** he said China would "mass-produce lithography machines", but the Reuters piece on screen only says China "began developing DUV tools in-house". I used the screen's wording.
+  - **07-27:**
+    - **SK figures:** he said the $750bn deal was SK Hynix and NVIDIA. The 财联社 text on screen says it is SK Group with several US companies including NVIDIA. SK–NVIDIA is a separate deal of over $500bn.
+    - **2GW project:** the 2GW AI factory is being built by SK Telecom, not SK Hynix.
+    - **Misread holdings:** the vision model read the market-cap ranking table as a holdings screen. I didn't use that.
+  - **07-24:**
+    - **Changxin estimate:** his 20x-PE estimate was 2.5–3 trillion yuan; the actual value on listing day (07-27) was 3.28 trillion, recorded in the section as a check.
+    - **"Second time this month":** his "second 5,000-decliner day this month" can't be confirmed exactly from the md 收评 data.
+    - **Limit-up overlap:** 6 of the 20 limit-down names on screen appear in the 07-23 limit-up list.
+- **Rule entries:** all are marked "样本1, 待验证" (one sample, unverified). Where a nearby day (07-29, 07-30, or 10/8–10/12) shows the same pattern or contradicts it, that day is linked.
+
+MD_OK 2026-07-28
+MD_OK 2026-07-27
+MD_OK 2026-07-24
+BATCH_DONE
+--- stderr ---

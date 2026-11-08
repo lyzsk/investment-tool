@@ -1,0 +1,32 @@
+exit=0 subtype=success cost=$1.4625228 errors=[]
+--- result ---
+DISTILL_OK 2026-04-09
+
+DISTILL_OK 2026-04-09
+
+I distilled 2026-04-09 into the four persona files: one new rule, four notes on existing rules, one case, one profile quote and a batch of transcription fixes. Only material dated on or before 04-09 was used; later facts already in the rule files (for example the 04-10 notes on Meinuohua and China Film) weren't cited.
+
+**Write-offs (step one):** none of the [待验证] rules hit a verification condition that day, and no existing rule gained a sample.
+- B66 is the closest: he dip-bought a hot stock (Meinuohua) and it closed up, but he never used the word "容错率" and he warned about tomorrow the same day. Logged as a same-direction note with that tension.
+- B13, B23, B34, C2 and C10 didn't apply that day.
+
+**Changes by file:**
+- **rules.md**
+  - New rule **B92**: when a well-known hot-money seat has been buying a top-popularity limit-up streak stock, he dip-buys around -3% on the day it breaks the limit and splits. The same day he listed three reasons tomorrow would be hard: record volume, lots of holders sitting on gains, and the stock already ranked first by popularity. So it's a one-day trade on whether buyers hold up, not a position. Single sample, waiting for verification, created 04-09.
+  - **B57**: same-family note on Laplace, bought around -11% after the Tesla order clarification, about +5% by the close. No new sample, because it was a same-day drop on a theme stock rather than a share-sale announcement.
+  - **B66**: same-direction note with tension, cross-referenced to B92.
+  - **C5**: China Film only dipped about 1.8% intraday, not deep enough for him to buy back; he's still waiting for a real pit.
+  - **A24**: pre-birth note on chips being strong on a broadly falling day ("一股牛劲停不下来"). Not counted as a sample, since chips are his long-held conviction rather than a new theme being stress-tested.
+  - Revision log line added.
+- **cases.md**: new [误判] case: he skipped Shengyang because it hadn't fallen enough, and it hit limit-up in the afternoon. Same case covers picking Laplace over Maiwei that day, which left about 3 points on the table.
+- **profile.md**: §2.2 gains the Shengyang quote as a "dip threshold" version of his habit of waiting for a deeper price. Revision log line added. No new pattern in how often he trades or how he describes position size.
+- **language.md**: about 13 speech-to-text fixes added, including 鑫多多, 长飞光纤 and 涨停板. The 04-09 date was added to the "评论区置顶" list in §6. No new catchphrases.
+
+**The day's four proposed rules from the md section:** only one became a new rule (B92). The other three became notes on existing rules (B57, C5) or a profile quote, so I didn't create duplicate rules. I dropped "pick the stock that fell furthest in the group" because he only compared rebounds after the close, and nobody can tell mid-session which one has bottomed.
+
+**Open points:**
+- Whether he bought Meinuohua shares or its convertible bond on 04-09 is still unresolved.
+- The edits are uncommitted. `rules_index.md` also shows a diff, but that was already there before this session; I didn't regenerate it, so B92 isn't in the index yet.
+
+BATCH_DONE
+--- stderr ---

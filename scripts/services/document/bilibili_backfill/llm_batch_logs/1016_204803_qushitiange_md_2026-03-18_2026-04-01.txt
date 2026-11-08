@@ -1,0 +1,30 @@
+exit=0 subtype=success cost=$3.4292808000000004 errors=[]
+--- result ---
+MD_OK 2026-03-18
+
+BATCH_DONE
+
+MD_OK 2026-04-01
+MD_OK 2026-03-30
+MD_OK 2026-03-25
+MD_OK 2026-03-24
+MD_OK 2026-03-18
+
+All 5 days are done, one at a time, newest first. Each day replaced the whole `#### 趋势天哥` section, using the 10-15 section's format. I re-checked each file after a delay: there is one section header per file, no `#####` lines, and the quoted transcript matches the pack text exactly. I did not curl markSummarized.
+
+- **Old sections:** all 5 were empty placeholders. There were no manual additions or 挂载注 blocks to keep.
+- **Wrong stocks in the packs, not used:**
+  - 04-01: "创新奥拉 (002919)" is the VLM misreading the subtitle "创新药拉了一波"; 002919 is actually 名臣健康.
+  - 03-24: "taco (002475)" is the handwritten "TACO" on the board, matched to 立讯精密 by mistake.
+  - 03-25: codes like 600700 and 002759, all showing -14%, are misread board numbers.
+- **Error-correction step (纠错层) got these wrong:** on 04-01 and 03-24 it changed "董王→东望" (should be 懂王, i.e. Trump); on 03-18 it changed "伟达→纬达". I noted the correct words inline.
+- **Burned-in subtitles fixed important words:** on 03-24, "每在…4.5" is actually "美债 4.5". The subtitles also contain two lines the speech-to-text dropped, such as "四月份年报一季报给你炸个雷". On 03-25, the drops were 22% / 14% (the transcript had 2% / 10%).
+- **Facts checked against telegrams in the same md file:**
+  - 04-01: the 拉普拉斯/特斯拉 order story was denied by the company at 12:33. The video doesn't mention the denial.
+  - 03-30: "a big aluminium company with strong earnings" is inferred to be 天山铝业 002532, marked 待核.
+  - Not found in the telegrams, marked 待核: the 03-25 market-regulator "外卖大战" report and the 03-18 Reuters H200 report.
+- **Rules:** every day is marked "样本1, 待验证", and nothing cites later dates, so these old days don't use information from after them.
+- **Unclear handwritten board text** (e.g. "9215", "7150") is marked [?].
+
+BATCH_DONE
+--- stderr ---

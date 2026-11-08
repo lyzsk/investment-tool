@@ -1,0 +1,29 @@
+exit=0 subtype=success cost=$1.2501998 errors=[]
+--- result ---
+MD_OK 2026-10-29
+
+I rewrote the `#### 趋势天哥` 小节 in `md/2026S4/2026-10-29.md` using the batch-rewrite branch (one day, done in order). The old 小节 was an empty skeleton, so there were no manual additions or 挂载注 blocks to keep. The format check passed: 0 `#####` headings in the 小节, and the boundaries are correct. I did not call markSummarized.
+
+**Video:** BV112so6eEWb, "4700家个股再度下跌，A股接连重挫！", published 16:08, 3 分 3 秒. The pack left the 抬头行 as [?], so I filled it from the pendingSummary row.
+
+**His view:** he says he can't find a reason for the drop. His argument compares markets: KOSPI -1.24%, 英伟达 -1.17%, 日经 +1.10%, while 创业板 fell -4.45%. From that he concludes the drop isn't about fundamentals, the selling is uniform all day and "一定不是散户资金". His advice is to watch more and trade less, not buy, or keep positions low. He gave no buy points.
+
+**Checked against the database:** his numbers are correct. 创业板 opened at its high and closed near its low, on 缩量 (lower volume, 15565 亿). 中际旭创 fell -8.53% and 新易盛 -11.06%, giving back their 10/28 gains.
+
+**Corrections to the pack:**
+- The T2 SK海力士 snapshot (data as of 2004-04-21) matched the Korean code to an old A-share stock with the same number. I didn't use it.
+- The VLM reading of 中航光电 at 45.6 / -2.62% has no OCR support. The database close is 33.55, +5.37%, so I treat it as a VLM hallucination.
+- The repeated "-2.62%" field in more than ten frames comes from the title card. Several "OHLC" readings were actually the K-line chart's range labels. I didn't use any of these.
+
+**What the follow-up shows:**
+- His 10/28 call held up: he wouldn't confirm that day's big up candle as a signal, and today it was fully wiped out.
+- His 10/28 promise to update once the events landed wasn't kept. The md's news feed already had the FOMC decision (hold, leaning hawkish), 三星's profit miss (75.21 vs 89.06 万亿韩元 expected) and 谷歌's miss. He mentioned none of them and said instead that he couldn't find a reason.
+- "存储没跌" only holds for SK海力士. 三星 fell -4.13% and the A-share stock 佰维存储 fell -15.79%.
+
+**Where I'm unsure:**
+- I can't prove the overnight and morning events caused the A-share drop. Calling his "can't find a reason" out of step with available news is my inference.
+- His "日本昨天涨1%" conflicts with the database: the 10/28 screen showed +1.08%, but the database calculation gives +0.34%. I marked it [?].
+- The 510300 late-session volume share (56.8%) is my reading of minute bars as a sign of support from large-cap funds. That interpretation is inference.
+
+BATCH_DONE
+--- stderr ---

@@ -1,0 +1,44 @@
+exit=0 subtype=success cost=$4.6203272 errors=[]
+--- result ---
+DISTILL_OK 2026-06-25
+
+BATCH_DONE
+
+DISTILL_OK 2026-06-29
+DISTILL_OK 2026-06-26
+DISTILL_OK 2026-06-25
+
+All three days are distilled into `skills/qushitiange-skill/persona/` (rules.md, profile.md, language.md). No rules were verified (核销) and no new rules were created. I added new anchors to two existing rules and created four new profile candidates. cases.md has no new entries, since none of the three days contains a misjudgement, missed move or self-review.
+
+**Verification: zero on all three days.** Every rule in the account was born on or after 7/01, which is later than all three target dates, so none was eligible (same as the 06-30 step). The 午评/收评 tables in the md for these three days are also empty. The independent fact sources were the on-screen readings, the 涨停分析 section and the 电报 section.
+
+**Rules: anchors only, no new rules.**
+- **B4 (业绩窗前置布局)**: samples 13→16; the earliest anchor moves to 6/25. The 6/25 anchor ("A股围绕着二季报来做文章") is the only one of the 中报 anchors with real "提前表现" content. 6/26 says "我一直讲到中报是一轮洗牌", so I added an index note to the 7/15 anchor: its "6月底的时候也说过" most likely points to 6/26, not 6/30.
+- **A21 (龙头远期指引)**: samples 9→11.
+  - 6/25 (Micron's guidance + 16 long-term contracts fixing a price ceiling and floor) matches every element of the rule's heading.
+  - 6/29 (Korea's ten-year capex plan) is counted loosely, and I recorded it as a boundary case. It is a supply-side capex signal, and it carries his own caveat that "5-10 年可能产能过剩", which pulls against the rule.
+
+**Profile.**
+- Four new single-anchor candidates:
+  - 资本开支扩产→卖铲环节先受益 (6/29)
+  - 叙事型利空≠实质利空 (6/26)
+  - 存储周期供给刚性 (6/26)
+  - 涨多后硬业绩门槛 (6/25)
+- The "主线季度级主升后的风格再平衡" candidate went from 2 to 4 samples. I kept it at "升格待复核": all four anchors fall in the same quarter-end week (6/25–7/01), so they aren't independent.
+- Posting and disclosure stats now cover 55 episodes (06-25..10-13), with no trades disclosed in any of them.
+- Several picture-habit entries (读数画面, 家数, 成交额, 资讯原文) and the 个股引用 / 美股映射 entries now have their earliest anchors at 6/25.
+
+**Language.** I added 62 ASR corrections across the three days and updated the catchphrase counts (样本 48→51). There is one new phrasing entry, "成语/重词定性". I also made one same-session fix to the 6/29 step, which had missed the "我们前期一直强调的长鑫这一条线" self-endorsement phrasing. It is logged in its own revision line.
+
+**As-of handling.** Each md section has notes written by the sum layer that look past the cut-off date, such as later kline data, the listing date, and "同型 06-30/07-01". I did not use any of them. Each step's revision record states this and lists its uncertain points.
+
+**Uncertain points (main ones):**
+- The A21 anchor for 6/29 rests on a media report ("据报道"), and its shape differs from the rule's.
+- B4's 6/26 anchor is only a research checklist.
+- The figures he quoted, "跌超3%占比超50%" and "全A平均股价跌近10%", can't be checked against the screen readings.
+- "存储性变/存主性变" appears three times; I lean towards "存储芯片" but haven't confirmed it.
+
+`profile_index.md` and `rules_index.md` are now out of date relative to the edited files. I did not regenerate them, because `gen_profile_index.py` calls `claude -p`. The `.claude/skills/` copy also hasn't been synced.
+
+BATCH_DONE
+--- stderr ---

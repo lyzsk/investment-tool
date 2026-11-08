@@ -1,0 +1,260 @@
+# api/tools.yaml — 模型/agent 看到的工具清单（11/7 架构层）
+# 只描述“能做什么、参数、返回、限制”，实现走 services/registry.py；不要在这里写业务。
+# 字段: name / service / description / when_to_use / when_not_to_use / input / output / as_of / timeout_s
+tools:
+  - name: market.collect
+    service: market.collect
+    description: 采集行情/盘口/指数/情绪到原始区；只取原始观测，不计算指标。
+    when_to_use: 需要新数据、补历史、或 DONE 标记缺失时。
+    when_not_to_use: 当日 DONE 已存在且无缺口。
+    input: {dataset: "order_book|kline_day|kline_minute|open15|mood|panel|global", date: "YYYY-MM-DD", source: "sina|tencent|em"}
+    output: "{ok, trace_id, exit, stdout, stderr, cmd}"
+    as_of: required
+    timeout_s: 600
+
+  - name: market.compute
+    service: market.compute
+    description: 从原始观测计算指标/市况/拓扑/题材树；regime=多维状态向量+概率+hysteresis（同时更新规则版 baseline）。
+    when_to_use: 采集完成后，或需要重建派生数据时。
+    when_not_to_use: 原始数据缺失/未更新。
+    input: {feature: "regime|topology|factors|indicators|theme_tree", date: "YYYY-MM-DD"}
+    output: "{ok, trace_id, stdout, stderr, baseline}"
+    as_of: required
+    timeout_s: 900
+
+  - name: market.scan
+    service: market.scan
+    description: 市场六榜（竞价/涨跌幅/连板梯队/跌停/次新/板块）→ scan.md + scan.json。
+    when_to_use: 盘前事实包、盘中看榜单、复盘当日强弱。
+    when_not_to_use: 当日数据未生成时不要硬扫实时源。
+    input: {out: "results/_live/<D>/scan", date: "YYYY-MM-DD", top: 30, asof: "YYYY-MM-DD"}
+    output: "{ok, trace_id, stdout, stderr}"
+    as_of: required
+    timeout_s: 180
+
+  - name: market.rotation
+    service: market.rotation
+    description: 板块轮动图谱：digest 当前位置 / matrix 重算转移矩阵 / backfill 回填 / belong 个股归属。
+    when_to_use: 看题材传导、热点衰减/启动、个股题材归属。
+    when_not_to_use: 当日盘中不要高频 backfill（东财涨停池限速）。
+    input: {action: "digest|matrix|backfill|belong", days: 40, asof: "YYYY-MM-DD", code: "603200"}
+    output: "{ok, trace_id, stdout, stderr}"
+    as_of: required
+    timeout_s: 600
+
+  - name: lhb.collect
+    service: lhb.collect
+    description: 抓取/回填龙虎榜（总表 + 买卖五席位）。
+    when_to_use: 18:00 后抓当日，或补历史。
+    when_not_to_use: 当日榜单未出齐。
+    input: {date: "YYYY-MM-DD", backfill: false, from: "YYYY-MM-DD", to: "YYYY-MM-DD"}
+    output: "{ok, trace_id, stdout, stderr}"
+    as_of: required
+    timeout_s: 1800
+
+  - name: lhb.query
+    service: lhb.query
+    description: 查某票/某日的席位画像。
+    when_to_use: 复盘/游资识别。
+    input: {kind: "seat", date: "YYYY-MM-DD", code: "000001"}
+    output: "{ok, stdout}"
+    as_of: required
+    timeout_s: 120
+
+  - name: mentor.collect
+    service: mentor.collect
+    description: 抓取导师真人账本（同花顺投资账本）。
+    when_to_use: 需要当日/历史真人腿。
+    when_not_to_use: 15:05 前（账本未更新）。
+    input: {ledger: "liuyiqing", full: false}
+    output: "{ok, trace_id, stdout, stderr}"
+    as_of: required
+    timeout_s: 1800
+
+  - name: mentor.query
+    service: mentor.query
+    description: 按五维检索导师相似样本/指纹。
+    when_to_use: 咨询、复盘、判断“他在类似情境会怎么做”。
+    input: {kind: "similar|fingerprint", date: "YYYY-MM-DD", code: "002086", ledger: "liuyiqing"}
+    output: "{ok, stdout}"
+    as_of: required
+    timeout_s: 300
+
+  - name: mentor.build
+    service: mentor.build
+    description: 重建样本库/画像/案例。
+    when_to_use: 夜间重算或新样本入库后。
+    input: {kind: "samples|cases|profile", ledger: "liuyiqing"}
+    output: "{ok, stdout}"
+    as_of: required
+    timeout_s: 1800
+
+  - name: document.collect
+    service: document.collect
+    description: 采集/处理文档与视频：财联社池/早报、B站发现/补跑、OCR。
+    when_to_use: 盘前/盘后语料更新，或补历史视频。
+    input: {kind: "cls_pool|cls_zaobao|bilibili_discover|bilibili_backfill|ocr", date: "YYYY-MM-DD", url: "", up: "taoge", n: 1, image: "", typ: "wp"}
+    output: "{ok, trace_id, stdout, stderr}"
+    as_of: required
+    timeout_s: 3600
+
+  - name: document.backfill_status
+    service: document.backfill_status
+    description: 查 B 站历史补跑进度（BACKFILL 待处理/完成）。
+    when_to_use: 用户问“补到哪了”。
+    input: {}
+    output: "{ok, rows: [[origin,status,count]]}"
+    as_of: not_required
+    timeout_s: 30
+
+  - name: liveline.decide
+    service: liveline.decide
+    description: 盘中决策：09:00 聚焦卡、按需咨询某个 skill（完整版 02→03→04→06）。
+    when_to_use: 盘前/盘中需要“今天盯谁、怎么做”。
+    when_not_to_use: 非交易日没有当日数据时。
+    input: {kind: "focus|consult", date: "YYYY-MM-DD", skill: "liuyiqing", code: "002086", question: "...", stage: "slow", execute: false}
+    output: "{ok, trace_id, stdout, stderr}"
+    as_of: required
+    timeout_s: 1800
+
+  - name: liveline.signal
+    service: liveline.signal
+    description: 用 3 秒盘口回放检测 S/D 信号。
+    when_to_use: 复盘某日信号命中。
+    input: {kind: "replay", date: "YYYY-MM-DD"}
+    output: "{ok, stdout}"
+    as_of: required
+    timeout_s: 1800
+
+  - name: review.score
+    service: review.score
+    description: 预测核销/校准（按 source/kind/context）。
+    when_to_use: 看某类预测准不准。
+    input: {source: "consult|skill06|expect|kline_v2", kind: "stance|order_fill|candidate", context: "skill:liuyiqing|down"}
+    output: "{ok, n, hit, baseline, delta}"
+    as_of: required
+    timeout_s: 120
+
+  - name: review.plan
+    service: review.plan
+    description: 计划核销（各线挂单→成交→后续）。
+    when_to_use: 盘后复盘。
+    input: {date: "YYYY-MM-DD"}
+    output: "{ok, stdout}"
+    as_of: required
+    timeout_s: 600
+
+  - name: review.deviation
+    service: review.deviation
+    description: 备案与链路偏差复盘。
+    when_to_use: 盘后复盘。
+    input: {date: "YYYY-MM-DD"}
+    output: "{ok, stdout}"
+    as_of: required
+    timeout_s: 300
+
+  - name: review.cards
+    service: review.cards
+    description: 导师核对卡（生成/推送/收答案/汇总）。
+    when_to_use: 晚间人工复核。
+    input: {action: "build|push|watch|digest", date: "YYYY-MM-DD"}
+    output: "{ok, stdout}"
+    as_of: required
+    timeout_s: 1800
+
+  - name: review.health
+    service: review.health
+    description: 对账结果人话推送。
+    when_to_use: 收到对账批次后。
+    input: {batch: "20261022235000_BILIBILI", latest: "MARKET|BILIBILI"}
+    output: "{ok, stdout}"
+    as_of: not_required
+    timeout_s: 120
+
+  - name: trade.settle
+    service: trade.settle
+    description: 盘中/盘后实盘腿结算（读 snapshots）。
+    when_to_use: 盘后核销你的成交。
+    input: {date: "YYYY-MM-DD"}
+    output: "{ok, stdout}"
+    as_of: required
+    timeout_s: 300
+
+  - name: theme.build
+    service: theme.build
+    description: 重建产业树（方向→大簇→子簇→成员）。
+    when_to_use: 每日涨停分析更新后。
+    input: {date: "YYYY-MM-DD"}
+    output: "{ok, stdout}"
+    as_of: required
+    timeout_s: 600
+
+  - name: theme.board
+    service: theme.board
+    description: 主题面板 JSON/brief（方向/大簇/子簇/龙头/跟风/情绪）。
+    when_to_use: 盘中按需查看当前题材强弱，或盘后复盘；模型调用时已由 world_snapshot.market_brief 带动态市况，不再单独定时喂 brief。
+    input: {date: "YYYY-MM-DD", brief: false}
+    output: "{ok, stdout}"
+    as_of: required
+    timeout_s: 120
+
+  - name: kline.inbox
+    service: kline.inbox
+    description: 处理用户 K 线截图收件箱。
+    when_to_use: 用户发图后。
+    input: {}
+    output: "{ok, stdout}"
+    as_of: required
+    timeout_s: 1800
+
+  - name: kline.score
+    service: kline.score
+    description: K 线预测核销（v2/pa/基线 + forecast ledger）。
+    when_to_use: 盘后/次日。
+    input: {}
+    output: "{ok, stdout}"
+    as_of: required
+    timeout_s: 300
+  - name: decision.why
+    service: decision.why
+    description: 查一条决策的证据图：输入事实 + 两钟 + 备选方案 + 本体违规。
+    when_to_use: 复盘“当时为什么决策”。
+    input: {decision_id: "chain:1:FINAL:0:1"}
+    output: "{ok, decision, inputs, alternatives, violations}"
+    as_of: not_required
+    timeout_s: 30
+
+  - name: decision.replay
+    service: decision.replay
+    description: 按认知时钟回放：as_of 时我们已知什么、at 时世界成立什么。
+    when_to_use: 复盘信息是否当时可见。
+    input: {decision_id: "...", as_of: "YYYY-MM-DDTHH:MM:SS", at: "YYYY-MM-DDTHH:MM:SS"}
+    output: "{ok, visible[]}"
+    as_of: required
+    timeout_s: 30
+
+  - name: decision.queue
+    service: decision.queue
+    description: 待人工复核的决策（suspect / 有本体违规）。
+    when_to_use: 晚间人工复核。
+    input: {limit: 50}
+    output: "{ok, items[]}"
+    as_of: not_required
+    timeout_s: 30
+  - name: decision.attribute
+    service: decision.attribute
+    description: 给一条决策写人工归因（future_leak/stale_fact/conflict/missing/route/timing/execution/regime）。
+    when_to_use: 复盘后人工定因。
+    input: {decision_id: "...", cause: "route_error", note: "..."}
+    output: "{ok}"
+    as_of: not_required
+    timeout_s: 30
+
+  - name: decision.score
+    service: decision.score
+    description: 决策质量记分卡（按 skill/regime：n / suspect / 有结果 / 归因分布）。
+    when_to_use: 评估路由/风格。
+    input: {skill: "liuyiqing", regime: "普跌"}
+    output: "{ok, rows[], causes[]}"
+    as_of: not_required
+    timeout_s: 30

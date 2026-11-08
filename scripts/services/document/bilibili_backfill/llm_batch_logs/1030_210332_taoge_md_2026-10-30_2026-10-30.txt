@@ -1,0 +1,15 @@
+exit=0 subtype=success cost=$0.7166129999999999 errors=[]
+--- result ---
+MD_OK 2026-10-30
+
+已完成 2026-10-30 桃哥复盘小节整节覆盖：
+
+- 使用 `pack.md` 为主原料，保留逐字稿原声及全部 T2 快照数字。
+- 从 downloads 元数据补齐标题、发布时间和时长。
+- 旧小节为空骨架，无人工补充或挂载注顺延块需要保留。
+- 格式校验通过：小节内 `#####` 子标题数量为 0。
+- 历史回填分支未调用 `markSummarized`。
+
+BATCH_DONE
+--- stderr ---
+[claude-code:unrecognized_model] {"model":"k3.1-pro[1m]","query_source":"sdk"}

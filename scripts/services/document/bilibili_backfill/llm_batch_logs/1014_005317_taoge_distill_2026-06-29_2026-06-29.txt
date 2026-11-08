@@ -1,0 +1,29 @@
+exit=0 subtype=success cost=$2.3441938 errors=[]
+--- result ---
+DISTILL_OK 2026-06-29
+
+The 2026-06-29 distill is done. No rules were verified or disproved, and no new rules were added. I added 8 notes to the persona files, each tied to that day's quotes and screen data. Information was cut off at 6/29, so no market moves from 6/30 on and none of the notes already filed for 6/30 or 7/1 were used.
+
+**What I checked:** The video was published 6/29 16:12, so the source is the right day. 52 rules marked as unverified existed on or before 6/29. None of their verification conditions came up that day (B35, B58, B66, C17, C20 and C9 were each looked at individually).
+
+**Correction to the 6/29 summary:** It says 兴业科技 "closed at the limit-up / 7 consecutive limit-ups / sealed today." Using only 6/29 data, the limit-up price is 31.71 (previous close 28.83). The stock closed at 31.70, +9.95%, so it did not stay sealed and missed by one cent. That breaks the premise of the summary's proposed rule ③, so I didn't add it as a rule.
+
+**Changes to `skills/taoge-skill/persona/`:**
+- **`rules.md`** (7 notes, sample counts unchanged):
+  - A11: an edge-case note. The tech/老登 seesaw held during the day, but both sides closed up, so the daily-level version didn't hold.
+  - B10: 风华 failed to keep its price under the abnormal-move threshold, missing by 0.01 percentage point while held.
+  - B78: earliest example of the "index tail drop pushes the stock over the line" mechanism.
+  - B55: the HK innovative-drug ETF named as the best tool for rebounds in 老登 stocks.
+  - C5 and B40: two day-trade examples. 东山 was sold because it stayed red while its sector rallied, then bought back in two lots at -5 and -7. The chip ETF was bought back near 4000 on the Shanghai index.
+  - B35: 兴业 was bought first at a high price and topped up later, plus the correction above.
+- **`cases.md`**: no new case, because the 6/30 run already filed one for that day's two one-cent misses. I added a note with his own 6/29 explanations. It corrects that case's "no self-attribution found" field.
+- **`profile.md`**: one example of selling 风华 too early, plus first sight of the "serious abnormal-move alert" tool page on his screen. He uses it to track the threshold.
+- **`language.md`**: about 15 new speech-to-text misspellings, such as 力耗 = 利好 and 偏力 = 偏离. No new catchphrases.
+
+**Housekeeping:**
+- The four files use Windows (CRLF) line endings. My insert script wrote plain newlines, so I re-normalized them; line counts match the additions.
+- I re-checked the files 30 seconds later and no other session had overwritten them.
+- Since no rule's status changed, `rules_index.md` doesn't need rebuilding.
+
+BATCH_DONE
+--- stderr ---

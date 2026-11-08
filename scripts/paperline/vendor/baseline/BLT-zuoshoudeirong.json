@@ -1,0 +1,1063 @@
+{
+ "source": "BLT-zuoshoudeirong",
+ "kind": "baseline",
+ "ledger": "zuoshoudeirong",
+ "name": "做手德融",
+ "generated_at": "2026-10-23T19:48:36",
+ "since": "2026-10-08",
+ "until": "2026-10-23",
+ "note": "基线虚拟账户(统计模型/延续/常数出 L1·L2·L4 + fingerprint 池按打法挑票), 不进 books/、不进 matcher SOURCES; 开盘撮合保守口径见 mentor_model.py",
+ "layer_choice": {
+  "L1": "延续",
+  "L1_n": 0,
+  "L2": "延续",
+  "L2_n": 0,
+  "L4": "延续",
+  "L3": "常数",
+  "size": "常数"
+ },
+ "eval_used": "scripts\\tzzb\\model_out\\eval_2026-10-17.json",
+ "config": {
+  "initCash": 100000.0,
+  "feeRate": 0.00025,
+  "minFee": 5.0,
+  "stampTax": 0.0005
+ },
+ "cash": 71273.49,
+ "positions": {
+  "603330": {
+   "qty": 1600,
+   "cost": 11.6431,
+   "since": "2026-10-23"
+  }
+ },
+ "orders": [
+  {
+   "date": "2026-10-08",
+   "side": "BUY",
+   "code": "603200",
+   "amount": 44710.0,
+   "why": "建仓对齐: 目标总仓 45%(账户从未持仓) | 打法 连板接力(按打法) 池分 22.587",
+   "status": "filled",
+   "price": 49.21,
+   "qty": 900
+  },
+  {
+   "date": "2026-10-09",
+   "side": "BUY",
+   "code": "603906",
+   "amount": 53700.15,
+   "why": "加仓: 目标总仓 98% | 打法 连板接力(按打法) 池分 23.19",
+   "status": "filled",
+   "price": 22.8,
+   "qty": 2300
+  },
+  {
+   "date": "2026-10-12",
+   "side": "SELL",
+   "code": "603200",
+   "qty": 900,
+   "why": "减仓: 目标总仓 34%(持有最久优先)",
+   "status": "filled",
+   "price": 57.053
+  },
+  {
+   "date": "2026-10-12",
+   "side": "SELL",
+   "code": "603906",
+   "qty": 600,
+   "why": "减仓: 目标总仓 34%(持有最久优先)",
+   "status": "filled",
+   "price": 21.594
+  },
+  {
+   "date": "2026-10-13",
+   "side": "BUY",
+   "code": "603533",
+   "amount": 65460.71,
+   "why": "加仓: 目标总仓 98% | 打法 连板接力(按打法) 池分 25.655",
+   "status": "filled",
+   "price": 28.5,
+   "qty": 2200
+  },
+  {
+   "date": "2026-10-15",
+   "side": "SELL",
+   "code": "603906",
+   "qty": 1700,
+   "why": "换股: 卖持有最久",
+   "status": "filled",
+   "price": 18.07
+  },
+  {
+   "date": "2026-10-15",
+   "side": "BUY",
+   "code": "001318",
+   "amount": 31620.0,
+   "why": "换股: 等额买入新票 | 打法 连板接力(按打法) 池分 23.776",
+   "status": "filled",
+   "price": 16.97,
+   "qty": 1800
+  },
+  {
+   "date": "2026-10-16",
+   "side": "SELL",
+   "code": "603533",
+   "qty": 2200,
+   "why": "换股: 卖持有最久",
+   "status": "filled",
+   "price": 29.627
+  },
+  {
+   "date": "2026-10-16",
+   "side": "BUY",
+   "code": "601811",
+   "amount": 63822.0,
+   "why": "换股: 等额买入新票 | 打法 连板接力(按打法) 池分 24.678",
+   "status": "filled",
+   "price": 28.14,
+   "qty": 2200
+  },
+  {
+   "date": "2026-10-19",
+   "side": "SELL",
+   "code": "001318",
+   "qty": 1800,
+   "why": "换股: 卖持有最久",
+   "status": "filled",
+   "price": 16.211
+  },
+  {
+   "date": "2026-10-19",
+   "side": "BUY",
+   "code": "600668",
+   "amount": 27486.0,
+   "why": "换股: 等额买入新票 | 打法 连板接力(按打法) 池分 21.43",
+   "status": "filled",
+   "price": 8.65,
+   "qty": 3100
+  },
+  {
+   "date": "2026-10-20",
+   "side": "SELL",
+   "code": "601811",
+   "qty": 2200,
+   "why": "减仓: 目标总仓 26%(持有最久优先)",
+   "status": "filled",
+   "price": 24.627
+  },
+  {
+   "date": "2026-10-20",
+   "side": "SELL",
+   "code": "600668",
+   "qty": 100,
+   "why": "减仓: 目标总仓 26%(持有最久优先)",
+   "status": "filled",
+   "price": 8.188
+  },
+  {
+   "date": "2026-10-21",
+   "side": "SELL",
+   "code": "600668",
+   "qty": 3000,
+   "why": "换股: 卖持有最久",
+   "status": "filled",
+   "price": 8.216
+  },
+  {
+   "date": "2026-10-21",
+   "side": "BUY",
+   "code": "002164",
+   "amount": 23670.0,
+   "why": "换股: 等额买入新票 | 打法 连板接力(按打法) 池分 25.624",
+   "status": "filled",
+   "price": 16.88,
+   "qty": 1400
+  },
+  {
+   "date": "2026-10-22",
+   "side": "SELL",
+   "code": "002164",
+   "qty": 1400,
+   "why": "换股: 卖持有最久",
+   "status": "filled",
+   "price": 16.856
+  },
+  {
+   "date": "2026-10-22",
+   "side": "BUY",
+   "code": "002242",
+   "amount": 21812.0,
+   "why": "换股: 等额买入新票 | 打法 连板接力(按打法) 池分 26.269",
+   "status": "filled",
+   "price": 22.08,
+   "qty": 900
+  },
+  {
+   "date": "2026-10-23",
+   "side": "SELL",
+   "code": "002242",
+   "qty": 900,
+   "why": "换股: 卖持有最久",
+   "status": "filled",
+   "price": 21.999
+  },
+  {
+   "date": "2026-10-23",
+   "side": "BUY",
+   "code": "603330",
+   "amount": 19539.0,
+   "why": "换股: 等额买入新票 | 打法 连板接力(按打法) 池分 29.089",
+   "status": "filled",
+   "price": 11.64,
+   "qty": 1600
+  }
+ ],
+ "trades": [
+  {
+   "id": "2026-10-08-BLT-zuoshoudeirong-001",
+   "side": "BUY",
+   "code": "603200",
+   "price": 49.21,
+   "qty": 900,
+   "fee": 11.07,
+   "why": "建仓对齐: 目标总仓 45%(账户从未持仓) | 打法 连板接力(按打法) 池分 22.587 | 导师典型买点位置 1.00 撞涨停, 按涨停价"
+  },
+  {
+   "id": "2026-10-09-BLT-zuoshoudeirong-002",
+   "side": "BUY",
+   "code": "603906",
+   "price": 22.8,
+   "qty": 2300,
+   "fee": 13.11,
+   "why": "加仓: 目标总仓 98% | 打法 连板接力(按打法) 池分 23.19 | 导师典型买点日内位置 1.00"
+  },
+  {
+   "id": "2026-10-12-BLT-zuoshoudeirong-003",
+   "side": "SELL",
+   "code": "603200",
+   "price": 57.053,
+   "qty": 900,
+   "fee": 38.51,
+   "why": "减仓: 目标总仓 34%(持有最久优先) | 导师典型卖点日内位置 0.87"
+  },
+  {
+   "id": "2026-10-12-BLT-zuoshoudeirong-004",
+   "side": "SELL",
+   "code": "603906",
+   "price": 21.594,
+   "qty": 600,
+   "fee": 11.48,
+   "why": "减仓: 目标总仓 34%(持有最久优先) | 导师典型卖点日内位置 0.87"
+  },
+  {
+   "id": "2026-10-13-BLT-zuoshoudeirong-005",
+   "side": "BUY",
+   "code": "603533",
+   "price": 28.5,
+   "qty": 2200,
+   "fee": 15.68,
+   "why": "加仓: 目标总仓 98% | 打法 连板接力(按打法) 池分 25.655 | 导师典型买点日内位置 1.00"
+  },
+  {
+   "id": "2026-10-15-BLT-zuoshoudeirong-006",
+   "side": "SELL",
+   "code": "603906",
+   "price": 18.07,
+   "qty": 1700,
+   "fee": 23.04,
+   "why": "换股: 卖持有最久 | 导师典型卖点日内位置 0.87"
+  },
+  {
+   "id": "2026-10-15-BLT-zuoshoudeirong-007",
+   "side": "BUY",
+   "code": "001318",
+   "price": 16.97,
+   "qty": 1800,
+   "fee": 7.64,
+   "why": "换股: 等额买入新票 | 打法 连板接力(按打法) 池分 23.776 | 导师典型买点位置 1.00 撞涨停, 按涨停价"
+  },
+  {
+   "id": "2026-10-16-BLT-zuoshoudeirong-008",
+   "side": "SELL",
+   "code": "603533",
+   "price": 29.627,
+   "qty": 2200,
+   "fee": 48.88,
+   "why": "换股: 卖持有最久 | 导师典型卖点日内位置 0.87"
+  },
+  {
+   "id": "2026-10-16-BLT-zuoshoudeirong-009",
+   "side": "BUY",
+   "code": "601811",
+   "price": 28.14,
+   "qty": 2200,
+   "fee": 15.48,
+   "why": "换股: 等额买入新票 | 打法 连板接力(按打法) 池分 24.678 | 导师典型买点位置 1.00 撞涨停, 按涨停价"
+  },
+  {
+   "id": "2026-10-19-BLT-zuoshoudeirong-010",
+   "side": "SELL",
+   "code": "001318",
+   "price": 16.211,
+   "qty": 1800,
+   "fee": 21.88,
+   "why": "换股: 卖持有最久 | 导师典型卖点日内位置 0.87"
+  },
+  {
+   "id": "2026-10-19-BLT-zuoshoudeirong-011",
+   "side": "BUY",
+   "code": "600668",
+   "price": 8.65,
+   "qty": 3100,
+   "fee": 6.7,
+   "why": "换股: 等额买入新票 | 打法 连板接力(按打法) 池分 21.43 | 导师典型买点日内位置 1.00"
+  },
+  {
+   "id": "2026-10-20-BLT-zuoshoudeirong-012",
+   "side": "SELL",
+   "code": "601811",
+   "price": 24.627,
+   "qty": 2200,
+   "fee": 40.63,
+   "why": "减仓: 目标总仓 26%(持有最久优先) | 导师典型卖点日内位置 0.87"
+  },
+  {
+   "id": "2026-10-20-BLT-zuoshoudeirong-013",
+   "side": "SELL",
+   "code": "600668",
+   "price": 8.188,
+   "qty": 100,
+   "fee": 5.41,
+   "why": "减仓: 目标总仓 26%(持有最久优先) | 导师典型卖点日内位置 0.87"
+  },
+  {
+   "id": "2026-10-21-BLT-zuoshoudeirong-014",
+   "side": "SELL",
+   "code": "600668",
+   "price": 8.216,
+   "qty": 3000,
+   "fee": 18.49,
+   "why": "换股: 卖持有最久 | 导师典型卖点日内位置 0.87"
+  },
+  {
+   "id": "2026-10-21-BLT-zuoshoudeirong-015",
+   "side": "BUY",
+   "code": "002164",
+   "price": 16.88,
+   "qty": 1400,
+   "fee": 5.91,
+   "why": "换股: 等额买入新票 | 打法 连板接力(按打法) 池分 25.624 | 导师典型买点日内位置 1.00"
+  },
+  {
+   "id": "2026-10-22-BLT-zuoshoudeirong-016",
+   "side": "SELL",
+   "code": "002164",
+   "price": 16.856,
+   "qty": 1400,
+   "fee": 17.7,
+   "why": "换股: 卖持有最久 | 导师典型卖点日内位置 0.87"
+  },
+  {
+   "id": "2026-10-22-BLT-zuoshoudeirong-017",
+   "side": "BUY",
+   "code": "002242",
+   "price": 22.08,
+   "qty": 900,
+   "fee": 5.0,
+   "why": "换股: 等额买入新票 | 打法 连板接力(按打法) 池分 26.269 | 导师典型买点日内位置 1.00"
+  },
+  {
+   "id": "2026-10-23-BLT-zuoshoudeirong-018",
+   "side": "SELL",
+   "code": "002242",
+   "price": 21.999,
+   "qty": 900,
+   "fee": 14.9,
+   "why": "换股: 卖持有最久 | 导师典型卖点日内位置 0.87"
+  },
+  {
+   "id": "2026-10-23-BLT-zuoshoudeirong-019",
+   "side": "BUY",
+   "code": "603330",
+   "price": 11.64,
+   "qty": 1600,
+   "fee": 5.0,
+   "why": "换股: 等额买入新票 | 打法 连板接力(按打法) 池分 29.089 | 导师典型买点日内位置 1.00"
+  }
+ ],
+ "nav": [
+  {
+   "date": "2026-10-08",
+   "cash": 55699.93,
+   "mv": 44289.0,
+   "nav": 99988.93,
+   "filled": 1,
+   "orders": 1
+  },
+  {
+   "date": "2026-10-09",
+   "cash": 3246.82,
+   "mv": 97679.0,
+   "nav": 100925.82,
+   "filled": 1,
+   "orders": 1
+  },
+  {
+   "date": "2026-10-12",
+   "cash": 67500.93,
+   "mv": 34510.0,
+   "nav": 102010.93,
+   "filled": 2,
+   "orders": 2
+  },
+  {
+   "date": "2026-10-13",
+   "cash": 4785.25,
+   "mv": 93364.0,
+   "nav": 98149.25,
+   "filled": 1,
+   "orders": 1
+  },
+  {
+   "date": "2026-10-14",
+   "cash": 4785.25,
+   "mv": 97444.0,
+   "nav": 102229.25,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-15",
+   "cash": 4927.58,
+   "mv": 94368.0,
+   "nav": 99295.58,
+   "filled": 2,
+   "orders": 2
+  },
+  {
+   "date": "2026-10-16",
+   "cash": 8134.62,
+   "mv": 89394.0,
+   "nav": 97528.62,
+   "filled": 2,
+   "orders": 2
+  },
+  {
+   "date": "2026-10-19",
+   "cash": 10470.83,
+   "mv": 80712.0,
+   "nav": 91182.83,
+   "filled": 2,
+   "orders": 2
+  },
+  {
+   "date": "2026-10-20",
+   "cash": 65422.98,
+   "mv": 23670.0,
+   "nav": 89092.98,
+   "filled": 2,
+   "orders": 2
+  },
+  {
+   "date": "2026-10-21",
+   "cash": 66414.59,
+   "mv": 21812.0,
+   "nav": 88226.59,
+   "filled": 2,
+   "orders": 2
+  },
+  {
+   "date": "2026-10-22",
+   "cash": 70118.29,
+   "mv": 19539.0,
+   "nav": 89657.29,
+   "filled": 2,
+   "orders": 2
+  },
+  {
+   "date": "2026-10-23",
+   "cash": 71273.49,
+   "mv": 16640.0,
+   "nav": 87913.49,
+   "filled": 2,
+   "orders": 2
+  }
+ ],
+ "daily": [
+  {
+   "date": "2026-10-08",
+   "orders": [
+    {
+     "side": "BUY",
+     "code": "603200",
+     "name": "上海洗霸",
+     "play": "连板接力",
+     "how": "按打法",
+     "filled": true,
+     "price": 49.21,
+     "qty": 900
+    }
+   ],
+   "stale": 0,
+   "state_day": "2026-09-30",
+   "p_trade": 0.848,
+   "p_dir_given_trade": [
+    0.255,
+    0.14,
+    0.605
+   ],
+   "decision": {
+    "trade": true,
+    "dir": -1,
+    "tp_hat": 0.4471,
+    "tp_target_cap": 0.4471,
+    "tp_final": 0.0,
+    "tp_final_cap": 0.0,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.8568552399471357,
+    "red_step": 0.6278662442881696,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.0,
+   "sizing": {
+    "single_size": 0.863,
+    "k": 1,
+    "top_play": "连板接力"
+   }
+  },
+  {
+   "date": "2026-10-09",
+   "orders": [
+    {
+     "side": "BUY",
+     "code": "603906",
+     "name": "龙蟠科技",
+     "play": "连板接力",
+     "how": "按打法",
+     "filled": true,
+     "price": 22.8,
+     "qty": 2300
+    }
+   ],
+   "stale": 0,
+   "state_day": "2026-10-08",
+   "p_trade": 0.846,
+   "p_dir_given_trade": [
+    0.457,
+    0.256,
+    0.287
+   ],
+   "decision": {
+    "trade": true,
+    "dir": 1,
+    "tp_hat": 0.541,
+    "tp_target_cap": 0.541,
+    "tp_final": 1.3694104798942717,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.8284104798942715,
+    "red_step": 0.6278662442881696,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.443,
+   "sizing": {
+    "single_size": 0.768,
+    "k": 1,
+    "top_play": "连板接力"
+   }
+  },
+  {
+   "date": "2026-10-12",
+   "orders": [
+    {
+     "side": "SELL",
+     "code": "603200",
+     "filled": true,
+     "why": "减仓: 目标总仓 34%(持有最久优先)",
+     "price": 57.053,
+     "qty": 900
+    },
+    {
+     "side": "SELL",
+     "code": "603906",
+     "filled": true,
+     "why": "减仓: 目标总仓 34%(持有最久优先)",
+     "price": 21.594,
+     "qty": 600
+    }
+   ],
+   "stale": 0,
+   "state_day": "2026-10-09",
+   "p_trade": 0.871,
+   "p_dir_given_trade": [
+    0.208,
+    0.087,
+    0.705
+   ],
+   "decision": {
+    "trade": true,
+    "dir": -1,
+    "tp_hat": 0.4332,
+    "tp_target_cap": 0.4332,
+    "tp_final": 0.0,
+    "tp_final_cap": 0.0,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.8284104798942715,
+    "red_step": 0.6258112325519205,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.968
+  },
+  {
+   "date": "2026-10-13",
+   "orders": [
+    {
+     "side": "BUY",
+     "code": "603533",
+     "name": "掌阅科技",
+     "play": "连板接力",
+     "how": "按打法",
+     "filled": true,
+     "price": 28.5,
+     "qty": 2200
+    }
+   ],
+   "stale": 0,
+   "state_day": "2026-10-12",
+   "p_trade": 0.856,
+   "p_dir_given_trade": [
+    0.75,
+    0.217,
+    0.033
+   ],
+   "decision": {
+    "trade": true,
+    "dir": 1,
+    "tp_hat": 0.9992000000000001,
+    "tp_target_cap": 0.98,
+    "tp_final": 1.7553829922366422,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.7561829922366421,
+    "red_step": 0.6258112325519205,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.338,
+   "sizing": {
+    "single_size": 0.671,
+    "k": 1,
+    "top_play": "连板接力"
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-13",
+   "p_trade": 0.408,
+   "p_dir_given_trade": [
+    0.545,
+    0.333,
+    0.122
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.9991,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9991,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.7561829922366421,
+    "red_step": 0.6258112325519205,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.951
+  },
+  {
+   "date": "2026-10-15",
+   "orders": [
+    {
+     "side": "SELL",
+     "code": "603906",
+     "filled": true,
+     "why": "换股: 卖持有最久",
+     "price": 18.07,
+     "qty": 1700
+    },
+    {
+     "side": "BUY",
+     "code": "001318",
+     "name": "阳光乳业",
+     "play": "连板接力",
+     "how": "按打法",
+     "filled": true,
+     "price": 16.97,
+     "qty": 1800
+    }
+   ],
+   "stale": 0,
+   "state_day": "2026-10-14",
+   "p_trade": 0.827,
+   "p_dir_given_trade": [
+    0.518,
+    0.438,
+    0.044
+   ],
+   "decision": {
+    "trade": true,
+    "dir": 0,
+    "tp_hat": 0.9982,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9982,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.7561829922366421,
+    "red_step": 0.6258112325519205,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.953,
+   "sizing": {
+    "single_size": 0.621,
+    "k": 1,
+    "top_play": "连板接力"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "orders": [
+    {
+     "side": "SELL",
+     "code": "603533",
+     "filled": true,
+     "why": "换股: 卖持有最久",
+     "price": 29.627,
+     "qty": 2200
+    },
+    {
+     "side": "BUY",
+     "code": "601811",
+     "name": "新华文轩",
+     "play": "连板接力",
+     "how": "按打法",
+     "filled": true,
+     "price": 28.14,
+     "qty": 2200
+    }
+   ],
+   "stale": 0,
+   "state_day": "2026-10-15",
+   "p_trade": 0.81,
+   "p_dir_given_trade": [
+    0.684,
+    0.299,
+    0.017
+   ],
+   "decision": {
+    "trade": true,
+    "dir": 0,
+    "tp_hat": 1.5110000000000001,
+    "tp_target_cap": 0.98,
+    "tp_final": 1.5110000000000001,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.7561829922366421,
+    "red_step": 0.6258112325519205,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.95,
+   "sizing": {
+    "single_size": 0.621,
+    "k": 1,
+    "top_play": "连板接力"
+   }
+  },
+  {
+   "date": "2026-10-19",
+   "orders": [
+    {
+     "side": "SELL",
+     "code": "001318",
+     "filled": true,
+     "why": "换股: 卖持有最久",
+     "price": 16.211,
+     "qty": 1800
+    },
+    {
+     "side": "BUY",
+     "code": "600668",
+     "name": "尖峰集团",
+     "play": "连板接力",
+     "how": "按打法",
+     "filled": true,
+     "price": 8.65,
+     "qty": 3100
+    }
+   ],
+   "stale": 0,
+   "state_day": "2026-10-16",
+   "p_trade": 0.831,
+   "p_dir_given_trade": [
+    0.4,
+    0.576,
+    0.024
+   ],
+   "decision": {
+    "trade": true,
+    "dir": 0,
+    "tp_hat": 1.4916,
+    "tp_target_cap": 0.98,
+    "tp_final": 1.4916,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.7561829922366421,
+    "red_step": 0.6258112325519205,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.917,
+   "sizing": {
+    "single_size": 0.616,
+    "k": 1,
+    "top_play": "连板接力"
+   }
+  },
+  {
+   "date": "2026-10-20",
+   "orders": [
+    {
+     "side": "SELL",
+     "code": "601811",
+     "filled": true,
+     "why": "减仓: 目标总仓 26%(持有最久优先)",
+     "price": 24.627,
+     "qty": 2200
+    },
+    {
+     "side": "SELL",
+     "code": "600668",
+     "filled": true,
+     "why": "减仓: 目标总仓 26%(持有最久优先)",
+     "price": 8.188,
+     "qty": 100
+    }
+   ],
+   "stale": 0,
+   "state_day": "2026-10-19",
+   "p_trade": 0.744,
+   "p_dir_given_trade": [
+    0.364,
+    0.535,
+    0.101
+   ],
+   "decision": {
+    "trade": true,
+    "dir": -1,
+    "tp_hat": 0.9913,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.3675437791843287,
+    "tp_final_cap": 0.3675437791843287,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.7561829922366421,
+    "red_step": 0.6237562208156713,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.885
+  },
+  {
+   "date": "2026-10-21",
+   "orders": [
+    {
+     "side": "SELL",
+     "code": "600668",
+     "filled": true,
+     "why": "换股: 卖持有最久",
+     "price": 8.216,
+     "qty": 3000
+    },
+    {
+     "side": "BUY",
+     "code": "002164",
+     "name": "宁波东力",
+     "play": "连板接力",
+     "how": "按打法",
+     "filled": true,
+     "price": 16.88,
+     "qty": 1400
+    }
+   ],
+   "stale": 0,
+   "state_day": "2026-10-20",
+   "p_trade": 0.815,
+   "p_dir_given_trade": [
+    0.417,
+    0.541,
+    0.041
+   ],
+   "decision": {
+    "trade": true,
+    "dir": 0,
+    "tp_hat": 0.981,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.981,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.7561829922366421,
+    "red_step": 0.6237562208156713,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.266,
+   "sizing": {
+    "single_size": 0.621,
+    "k": 1,
+    "top_play": "连板接力"
+   }
+  },
+  {
+   "date": "2026-10-22",
+   "orders": [
+    {
+     "side": "SELL",
+     "code": "002164",
+     "filled": true,
+     "why": "换股: 卖持有最久",
+     "price": 16.856,
+     "qty": 1400
+    },
+    {
+     "side": "BUY",
+     "code": "002242",
+     "name": "九阳股份",
+     "play": "连板接力",
+     "how": "按打法",
+     "filled": true,
+     "price": 22.08,
+     "qty": 900
+    }
+   ],
+   "stale": 0,
+   "state_day": "2026-10-21",
+   "p_trade": 0.883,
+   "p_dir_given_trade": [
+    0.359,
+    0.438,
+    0.204
+   ],
+   "decision": {
+    "trade": true,
+    "dir": 0,
+    "tp_hat": 0.9403,
+    "tp_target_cap": 0.9403,
+    "tp_final": 0.9403,
+    "tp_final_cap": 0.9403,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.7561829922366421,
+    "red_step": 0.6237562208156713,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.247,
+   "sizing": {
+    "single_size": 0.646,
+    "k": 1,
+    "top_play": "连板接力"
+   }
+  },
+  {
+   "date": "2026-10-23",
+   "orders": [
+    {
+     "side": "SELL",
+     "code": "002242",
+     "filled": true,
+     "why": "换股: 卖持有最久",
+     "price": 21.999,
+     "qty": 900
+    },
+    {
+     "side": "BUY",
+     "code": "603330",
+     "name": "天洋新材",
+     "play": "连板接力",
+     "how": "按打法",
+     "filled": true,
+     "price": 11.64,
+     "qty": 1600
+    }
+   ],
+   "stale": 1,
+   "state_day": "2026-10-21",
+   "p_trade": 0.878,
+   "p_dir_given_trade": [
+    0.421,
+    0.382,
+    0.197
+   ],
+   "decision": {
+    "trade": true,
+    "dir": 0,
+    "tp_hat": 0.9403,
+    "tp_target_cap": 0.9403,
+    "tp_final": 0.9403,
+    "tp_final_cap": 0.9403,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.7561829922366421,
+    "red_step": 0.6237562208156713,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.218,
+   "sizing": {
+    "single_size": 0.646,
+    "k": 1,
+    "top_play": "连板接力"
+   }
+  }
+ ]
+}

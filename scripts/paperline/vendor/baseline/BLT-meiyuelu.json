@@ -1,0 +1,839 @@
+{
+ "source": "BLT-meiyuelu",
+ "kind": "baseline",
+ "ledger": "meiyuelu",
+ "name": "梅月路111号",
+ "generated_at": "2026-10-23T19:48:36",
+ "since": "2026-10-08",
+ "until": "2026-10-23",
+ "note": "基线虚拟账户(统计模型/延续/常数出 L1·L2·L4 + fingerprint 池按打法挑票), 不进 books/、不进 matcher SOURCES; 开盘撮合保守口径见 mentor_model.py",
+ "layer_choice": {
+  "L1": "延续",
+  "L1_n": 0,
+  "L2": "延续",
+  "L2_n": 0,
+  "L4": "延续",
+  "L3": "常数",
+  "size": "常数"
+ },
+ "eval_used": "scripts\\tzzb\\model_out\\eval_2026-10-17.json",
+ "config": {
+  "initCash": 100000.0,
+  "feeRate": 0.00025,
+  "minFee": 5.0,
+  "stampTax": 0.0005
+ },
+ "cash": 1735.41,
+ "positions": {
+  "002487": {
+   "qty": 600,
+   "cost": 47.5579,
+   "since": "2026-10-08"
+  },
+  "002074": {
+   "qty": 1000,
+   "cost": 31.1198,
+   "since": "2026-10-09"
+  },
+  "601579": {
+   "qty": 100,
+   "cost": 33.233,
+   "since": "2026-10-14"
+  },
+  "000823": {
+   "qty": 1100,
+   "cost": 24.8392,
+   "since": "2026-10-19"
+  },
+  "600825": {
+   "qty": 200,
+   "cost": 15.347,
+   "since": "2026-10-20"
+  }
+ },
+ "orders": [
+  {
+   "date": "2026-10-08",
+   "side": "BUY",
+   "code": "000002",
+   "amount": 32666.67,
+   "why": "建仓对齐: 目标总仓 98%(账户从未持仓) | 打法 涨停回调(按打法) 池分 11.05",
+   "status": "filled",
+   "price": 4.183,
+   "qty": 7800
+  },
+  {
+   "date": "2026-10-08",
+   "side": "BUY",
+   "code": "000725",
+   "amount": 32666.67,
+   "why": "建仓对齐: 目标总仓 98%(账户从未持仓) | 打法 弱势震荡(按打法) 池分 7.447",
+   "status": "filled",
+   "price": 5.658,
+   "qty": 5700
+  },
+  {
+   "date": "2026-10-08",
+   "side": "BUY",
+   "code": "002487",
+   "amount": 32666.67,
+   "why": "建仓对齐: 目标总仓 98%(账户从未持仓) | 打法 趋势跟随(按打法) 池分 8.048",
+   "status": "filled",
+   "price": 47.546,
+   "qty": 600
+  },
+  {
+   "date": "2026-10-09",
+   "side": "SELL",
+   "code": "000002",
+   "qty": 7800,
+   "why": "换股: 卖持有最久",
+   "status": "filled",
+   "price": 4.015
+  },
+  {
+   "date": "2026-10-09",
+   "side": "BUY",
+   "code": "002074",
+   "amount": 31668.0,
+   "why": "换股: 等额买入新票 | 打法 涨停回调(按打法) 池分 13.2",
+   "status": "filled",
+   "price": 31.112,
+   "qty": 1000
+  },
+  {
+   "date": "2026-10-14",
+   "side": "BUY",
+   "code": "601579",
+   "amount": 4924.71,
+   "why": "加仓: 目标总仓 98% | 打法 涨停回调(按打法) 池分 11.747",
+   "status": "filled",
+   "price": 33.183,
+   "qty": 100
+  },
+  {
+   "date": "2026-10-15",
+   "side": "BUY",
+   "code": "600418",
+   "amount": 1688.53,
+   "why": "加仓: 目标总仓 98% | 打法 涨停回调(按打法) 池分 10.469",
+   "status": "reject",
+   "note": "资金不足一手"
+  },
+  {
+   "date": "2026-10-16",
+   "side": "BUY",
+   "code": "000823",
+   "amount": 1730.57,
+   "why": "加仓: 目标总仓 98% | 打法 涨停回调(按打法) 池分 13.297",
+   "status": "reject",
+   "note": "资金不足一手"
+  },
+  {
+   "date": "2026-10-19",
+   "side": "SELL",
+   "code": "000725",
+   "qty": 5700,
+   "why": "换股: 卖持有最久",
+   "status": "filled",
+   "price": 5.04
+  },
+  {
+   "date": "2026-10-19",
+   "side": "BUY",
+   "code": "000823",
+   "amount": 29241.0,
+   "why": "换股: 等额买入新票 | 打法 涨停回调(按打法) 池分 9.081",
+   "status": "filled",
+   "price": 24.833,
+   "qty": 1100
+  },
+  {
+   "date": "2026-10-20",
+   "side": "BUY",
+   "code": "600825",
+   "amount": 3146.83,
+   "why": "加仓: 目标总仓 98% | 打法 涨停回调(按打法) 池分 11.253",
+   "status": "filled",
+   "price": 15.322,
+   "qty": 200
+  }
+ ],
+ "trades": [
+  {
+   "id": "2026-10-08-BLT-meiyuelu-001",
+   "side": "BUY",
+   "code": "000002",
+   "price": 4.183,
+   "qty": 7800,
+   "fee": 8.16,
+   "why": "建仓对齐: 目标总仓 98%(账户从未持仓) | 打法 涨停回调(按打法) 池分 11.05 | 导师典型买点日内位置 0.59"
+  },
+  {
+   "id": "2026-10-08-BLT-meiyuelu-002",
+   "side": "BUY",
+   "code": "000725",
+   "price": 5.658,
+   "qty": 5700,
+   "fee": 8.06,
+   "why": "建仓对齐: 目标总仓 98%(账户从未持仓) | 打法 弱势震荡(按打法) 池分 7.447 | 导师典型买点日内位置 0.59"
+  },
+  {
+   "id": "2026-10-08-BLT-meiyuelu-003",
+   "side": "BUY",
+   "code": "002487",
+   "price": 47.546,
+   "qty": 600,
+   "fee": 7.13,
+   "why": "建仓对齐: 目标总仓 98%(账户从未持仓) | 打法 趋势跟随(按打法) 池分 8.048 | 导师典型买点日内位置 0.59"
+  },
+  {
+   "id": "2026-10-09-BLT-meiyuelu-004",
+   "side": "SELL",
+   "code": "000002",
+   "price": 4.015,
+   "qty": 7800,
+   "fee": 23.49,
+   "why": "换股: 卖持有最久 | 导师典型卖点日内位置 0.50"
+  },
+  {
+   "id": "2026-10-09-BLT-meiyuelu-005",
+   "side": "BUY",
+   "code": "002074",
+   "price": 31.112,
+   "qty": 1000,
+   "fee": 7.78,
+   "why": "换股: 等额买入新票 | 打法 涨停回调(按打法) 池分 13.2 | 导师典型买点日内位置 0.59"
+  },
+  {
+   "id": "2026-10-14-BLT-meiyuelu-006",
+   "side": "BUY",
+   "code": "601579",
+   "price": 33.183,
+   "qty": 100,
+   "fee": 5.0,
+   "why": "加仓: 目标总仓 98% | 打法 涨停回调(按打法) 池分 11.747 | 导师典型买点日内位置 0.59"
+  },
+  {
+   "id": "2026-10-19-BLT-meiyuelu-007",
+   "side": "SELL",
+   "code": "000725",
+   "price": 5.04,
+   "qty": 5700,
+   "fee": 21.55,
+   "why": "换股: 卖持有最久 | 导师典型卖点日内位置 0.50"
+  },
+  {
+   "id": "2026-10-19-BLT-meiyuelu-008",
+   "side": "BUY",
+   "code": "000823",
+   "price": 24.833,
+   "qty": 1100,
+   "fee": 6.83,
+   "why": "换股: 等额买入新票 | 打法 涨停回调(按打法) 池分 9.081 | 导师典型买点日内位置 0.59"
+  },
+  {
+   "id": "2026-10-20-BLT-meiyuelu-009",
+   "side": "BUY",
+   "code": "600825",
+   "price": 15.322,
+   "qty": 200,
+   "fee": 5.0,
+   "why": "加仓: 目标总仓 98% | 打法 涨停回调(按打法) 池分 11.253 | 导师典型买点日内位置 0.59"
+  }
+ ],
+ "nav": [
+  {
+   "date": "2026-10-08",
+   "cash": 6571.05,
+   "mv": 92184.0,
+   "nav": 98755.05,
+   "filled": 3,
+   "orders": 3
+  },
+  {
+   "date": "2026-10-09",
+   "cash": 6744.78,
+   "mv": 88010.0,
+   "nav": 94754.78,
+   "filled": 2,
+   "orders": 2
+  },
+  {
+   "date": "2026-10-12",
+   "cash": 6744.78,
+   "mv": 89131.0,
+   "nav": 95875.78,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-13",
+   "cash": 6744.78,
+   "mv": 84259.0,
+   "nav": 91003.78,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-14",
+   "cash": 3421.48,
+   "mv": 83226.0,
+   "nav": 86647.48,
+   "filled": 1,
+   "orders": 1
+  },
+  {
+   "date": "2026-10-15",
+   "cash": 3421.48,
+   "mv": 81124.0,
+   "nav": 84545.48,
+   "filled": 0,
+   "orders": 1
+  },
+  {
+   "date": "2026-10-16",
+   "cash": 3421.48,
+   "mv": 81308.0,
+   "nav": 84729.48,
+   "filled": 0,
+   "orders": 1
+  },
+  {
+   "date": "2026-10-19",
+   "cash": 4804.81,
+   "mv": 78094.0,
+   "nav": 82898.81,
+   "filled": 2,
+   "orders": 2
+  },
+  {
+   "date": "2026-10-20",
+   "cash": 1735.41,
+   "mv": 82522.0,
+   "nav": 84257.41,
+   "filled": 1,
+   "orders": 1
+  },
+  {
+   "date": "2026-10-21",
+   "cash": 1735.41,
+   "mv": 78550.0,
+   "nav": 80285.41,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-22",
+   "cash": 1735.41,
+   "mv": 73775.0,
+   "nav": 75510.41,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-23",
+   "cash": 1735.41,
+   "mv": 74053.0,
+   "nav": 75788.41,
+   "filled": 0,
+   "orders": 0
+  }
+ ],
+ "daily": [
+  {
+   "date": "2026-10-08",
+   "orders": [
+    {
+     "side": "BUY",
+     "code": "000002",
+     "name": "万 科Ａ",
+     "play": "涨停回调",
+     "how": "按打法",
+     "filled": true,
+     "price": 4.183,
+     "qty": 7800
+    },
+    {
+     "side": "BUY",
+     "code": "000725",
+     "name": "京东方Ａ",
+     "play": "弱势震荡",
+     "how": "按打法",
+     "filled": true,
+     "price": 5.658,
+     "qty": 5700
+    },
+    {
+     "side": "BUY",
+     "code": "002487",
+     "name": "大金重工",
+     "play": "趋势跟随",
+     "how": "按打法",
+     "filled": true,
+     "price": 47.546,
+     "qty": 600
+    }
+   ],
+   "stale": 0,
+   "state_day": "2026-09-30",
+   "p_trade": 0.778,
+   "p_dir_given_trade": [
+    0.501,
+    0.441,
+    0.058
+   ],
+   "decision": {
+    "trade": true,
+    "dir": 1,
+    "tp_hat": 0.9853,
+    "tp_target_cap": 0.98,
+    "tp_final": 1.232208986876798,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.24690898687679813,
+    "red_step": 0.3835413497789208,
+    "n_new": 2
+   },
+   "tp_acct_prev": 0.0,
+   "sizing": {
+    "single_size": 0.236,
+    "k": 3,
+    "top_play": "ETF/宽基"
+   }
+  },
+  {
+   "date": "2026-10-09",
+   "orders": [
+    {
+     "side": "SELL",
+     "code": "000002",
+     "filled": true,
+     "why": "换股: 卖持有最久",
+     "price": 4.015,
+     "qty": 7800
+    },
+    {
+     "side": "BUY",
+     "code": "002074",
+     "name": "国轩高科",
+     "play": "涨停回调",
+     "how": "按打法",
+     "filled": true,
+     "price": 31.112,
+     "qty": 1000
+    }
+   ],
+   "stale": 0,
+   "state_day": "2026-10-08",
+   "p_trade": 0.746,
+   "p_dir_given_trade": [
+    0.316,
+    0.622,
+    0.063
+   ],
+   "decision": {
+    "trade": true,
+    "dir": 0,
+    "tp_hat": 1.0,
+    "tp_target_cap": 0.98,
+    "tp_final": 1.0,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.24690898687679813,
+    "red_step": 0.3835413497789208,
+    "n_new": 2
+   },
+   "tp_acct_prev": 0.933,
+   "sizing": {
+    "single_size": 0.236,
+    "k": 1,
+    "top_play": "ETF/宽基"
+   }
+  },
+  {
+   "date": "2026-10-12",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-09",
+   "p_trade": 0.184,
+   "p_dir_given_trade": [
+    0.814,
+    0.0,
+    0.186
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 1.0,
+    "tp_target_cap": 0.98,
+    "tp_final": 1.0,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.24690898687679813,
+    "red_step": 0.3835413497789208,
+    "n_new": 2
+   },
+   "tp_acct_prev": 0.929
+  },
+  {
+   "date": "2026-10-13",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-12",
+   "p_trade": 0.225,
+   "p_dir_given_trade": [
+    0.819,
+    0.0,
+    0.181
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 1.0,
+    "tp_target_cap": 0.98,
+    "tp_final": 1.0,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.24690898687679813,
+    "red_step": 0.3835413497789208,
+    "n_new": 2
+   },
+   "tp_acct_prev": 0.93
+  },
+  {
+   "date": "2026-10-14",
+   "orders": [
+    {
+     "side": "BUY",
+     "code": "601579",
+     "name": "会稽山",
+     "play": "涨停回调",
+     "how": "按打法",
+     "filled": true,
+     "price": 33.183,
+     "qty": 100
+    }
+   ],
+   "stale": 0,
+   "state_day": "2026-10-13",
+   "p_trade": 0.838,
+   "p_dir_given_trade": [
+    0.532,
+    0.368,
+    0.1
+   ],
+   "decision": {
+    "trade": true,
+    "dir": 1,
+    "tp_hat": 1.0,
+    "tp_target_cap": 0.98,
+    "tp_final": 1.277404493438399,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.27740449343839907,
+    "red_step": 0.3835413497789208,
+    "n_new": 2
+   },
+   "tp_acct_prev": 0.926,
+   "sizing": {
+    "single_size": 0.24,
+    "k": 1,
+    "top_play": "ETF/宽基"
+   }
+  },
+  {
+   "date": "2026-10-15",
+   "orders": [
+    {
+     "side": "BUY",
+     "code": "600418",
+     "name": "江淮汽车",
+     "play": "涨停回调",
+     "how": "按打法",
+     "filled": false,
+     "note": "资金不足一手"
+    }
+   ],
+   "stale": 0,
+   "state_day": "2026-10-14",
+   "p_trade": 0.849,
+   "p_dir_given_trade": [
+    0.6,
+    0.299,
+    0.101
+   ],
+   "decision": {
+    "trade": true,
+    "dir": 1,
+    "tp_hat": 1.0,
+    "tp_target_cap": 0.98,
+    "tp_final": 1.2469089868767982,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.24690898687679813,
+    "red_step": 0.3835413497789208,
+    "n_new": 2
+   },
+   "tp_acct_prev": 0.961,
+   "sizing": {
+    "single_size": 0.24,
+    "k": 1,
+    "top_play": "ETF/宽基"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "orders": [
+    {
+     "side": "BUY",
+     "code": "000823",
+     "name": "超声电子",
+     "play": "涨停回调",
+     "how": "按打法",
+     "filled": false,
+     "note": "资金不足一手"
+    }
+   ],
+   "stale": 0,
+   "state_day": "2026-10-15",
+   "p_trade": 0.857,
+   "p_dir_given_trade": [
+    0.42,
+    0.469,
+    0.111
+   ],
+   "decision": {
+    "trade": true,
+    "dir": 1,
+    "tp_hat": 0.9999,
+    "tp_target_cap": 0.98,
+    "tp_final": 1.235857727709234,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.2359577277092339,
+    "red_step": 0.3835413497789208,
+    "n_new": 2
+   },
+   "tp_acct_prev": 0.96,
+   "sizing": {
+    "single_size": 0.236,
+    "k": 1,
+    "top_play": "ETF/宽基"
+   }
+  },
+  {
+   "date": "2026-10-19",
+   "orders": [
+    {
+     "side": "SELL",
+     "code": "000725",
+     "filled": true,
+     "why": "换股: 卖持有最久",
+     "price": 5.04,
+     "qty": 5700
+    },
+    {
+     "side": "BUY",
+     "code": "000823",
+     "name": "超声电子",
+     "play": "涨停回调",
+     "how": "按打法",
+     "filled": true,
+     "price": 24.833,
+     "qty": 1100
+    }
+   ],
+   "stale": 0,
+   "state_day": "2026-10-16",
+   "p_trade": 0.861,
+   "p_dir_given_trade": [
+    0.467,
+    0.417,
+    0.116
+   ],
+   "decision": {
+    "trade": true,
+    "dir": 0,
+    "tp_hat": 0.9959,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9959,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.2359577277092339,
+    "red_step": 0.3835413497789208,
+    "n_new": 2
+   },
+   "tp_acct_prev": 0.96,
+   "sizing": {
+    "single_size": 0.236,
+    "k": 1,
+    "top_play": "ETF/宽基"
+   }
+  },
+  {
+   "date": "2026-10-20",
+   "orders": [
+    {
+     "side": "BUY",
+     "code": "600825",
+     "name": "新华传媒",
+     "play": "涨停回调",
+     "how": "按打法",
+     "filled": true,
+     "price": 15.322,
+     "qty": 200
+    }
+   ],
+   "stale": 0,
+   "state_day": "2026-10-19",
+   "p_trade": 0.823,
+   "p_dir_given_trade": [
+    0.586,
+    0.286,
+    0.128
+   ],
+   "decision": {
+    "trade": true,
+    "dir": 1,
+    "tp_hat": 1.0,
+    "tp_target_cap": 0.98,
+    "tp_final": 1.2250064685416697,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.2250064685416697,
+    "red_step": 0.3835413497789208,
+    "n_new": 2
+   },
+   "tp_acct_prev": 0.942,
+   "sizing": {
+    "single_size": 0.236,
+    "k": 1,
+    "top_play": "ETF/宽基"
+   }
+  },
+  {
+   "date": "2026-10-21",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-20",
+   "p_trade": 0.278,
+   "p_dir_given_trade": [
+    0.679,
+    0.0,
+    0.321
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 1.0,
+    "tp_target_cap": 0.98,
+    "tp_final": 1.0,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.2250064685416697,
+    "red_step": 0.3835413497789208,
+    "n_new": 2
+   },
+   "tp_acct_prev": 0.979
+  },
+  {
+   "date": "2026-10-22",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-21",
+   "p_trade": 0.253,
+   "p_dir_given_trade": [
+    0.716,
+    0.0,
+    0.284
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 1.0,
+    "tp_target_cap": 0.98,
+    "tp_final": 1.0,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.2250064685416697,
+    "red_step": 0.3835413497789208,
+    "n_new": 2
+   },
+   "tp_acct_prev": 0.978
+  },
+  {
+   "date": "2026-10-23",
+   "orders": [],
+   "stale": 1,
+   "state_day": "2026-10-21",
+   "p_trade": 0.245,
+   "p_dir_given_trade": [
+    0.585,
+    0.065,
+    0.35
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 1.0,
+    "tp_target_cap": 0.98,
+    "tp_final": 1.0,
+    "tp_final_cap": 0.98,
+    "src": {
+     "L1": "延续",
+     "L2": "延续",
+     "L4": "延续"
+    },
+    "add_step": 0.2250064685416697,
+    "red_step": 0.3835413497789208,
+    "n_new": 2
+   },
+   "tp_acct_prev": 0.977
+  }
+ ]
+}

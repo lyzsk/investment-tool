@@ -1,0 +1,27 @@
+{
+ "up": "taoge",
+ "day_view_and_other": 3454,
+ "raw_bs_marks": 1026,
+ "invalid_name": 471,
+ "bs_samples": 197,
+ "evidence_grade": {
+  "C": 188,
+  "A": 9
+ },
+ "time_precision": {
+  "unknown": 188,
+  "explicit_minute": 9
+ },
+ "price_check": {
+  "mismatch": 78,
+  "ok": 110,
+  "previous_day_inferred": 9
+ },
+ "situation_quality": {
+  "none": 188,
+  "daily_only": 9
+ },
+ "asof_cards": 9,
+ "asof_ratio": 0.0457,
+ "note": "video_t 是视频播放秒，不是交易时间；只有 A/B 级且交易窗口唯一的 BS 才生成 as-of 卡"
+}

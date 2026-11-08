@@ -1,0 +1,25 @@
+exit=0 subtype=success cost=$6.712750199999998 errors=[]
+--- result ---
+MD_OK 2026-05-20
+MD_OK 2026-05-19
+MD_OK 2026-05-17
+MD_OK 2026-05-14
+MD_OK 2026-05-12
+
+All five days are synthesized in the new format, newest first. Each section passes the no-`#####` check, and a re-check 20 seconds after the last write found every section still there. I did not call markSummarized, since these are backfill dates.
+
+- **2026-05-20**: I replaced the old transcript-only section with a full one.
+- **2026-05-19**: Same, a full replacement of the old transcript-only section.
+- **2026-05-17** (Sunday): I added it to the top of the 05-18 section with a mounting note and market data as of the 5/15 close. The existing 05-18 video block is unchanged; the diff is insertions only. **This video is a repost, not 桃哥's own content.** The download's description is a Douyin link, and the screen shows a Douyin lawyer's series (@邓律有说法). The "I" in the transcript and the margin account on screen (438,300 shares of ST洲际, a loss of about ¥1.5 million) belong to that lawyer. I wrote it up as a third-party example, not as 桃哥's position.
+- **2026-05-14**: Full replacement. I only changed the 桃哥 section; other edits already in the file's working copy are untouched.
+- **2026-05-12**: Full replacement.
+
+Things that need attention:
+1. **Material-pack bug on 05-14**: the T2 snapshot for 上证指数 pulled 平安银行's data (close 10.441) because both use code `000001`. I recomputed it from the index's daily bars in the market database. `scripts/bilibili/build_pack.py` will give the wrong numbers whenever a video mentions the index.
+2. **Wrong VLM holdings** that I did not use as holdings: 兆驰股份 on 05-20 (+10.6% is above the 10% daily limit), the 100.04% "profit" on 大唐发电 on 05-19 (actually the price-deviation figure), and 光启技术 on 05-14 (actually a sector heat map). The buy/sell marker on 05-12 was a chart-axis label.
+3. **Two conflicting readings left marked unverified**: on 05-14, the speech says 美诺华 was "又减" (reduced again) but the burned-in subtitles say "又捡" (bought more). On 05-19, 汉鑫科技's buy marker at 34.90 doesn't match the buy price he gave the day before.
+4. **Future dates kept out**: no section cites anything from after its own date. I also corrected the 05-14 wording on whether he held ST东智, which had relied on mentions in later videos.
+5. **Not found in the md files, marked unverified**: the "nearly 40 stocks limit-down" on 05-20, "萨尔瓦多的监狱放人", and the new ST rule effective 7/6 (10% daily limit) mentioned on 05-12. The 05-14 md file has no market-close summary or limit-up analysis, so I got that day's market data from the screen and the daily bars.
+
+BATCH_DONE
+--- stderr ---

@@ -29,7 +29,7 @@ public class ClsZaobaoHandler implements JobHandler {
         String rootDir = projectConfig.getRootDir();
         List<String> cmd = new ArrayList<>(
             Arrays.asList(ProcessUtils.venvPython(rootDir), "-X", "utf8",
-                Paths.get(rootDir, "scripts", "cls", "distill_cls_zaobao.py").toString()));
+                Paths.get(rootDir, "scripts", "services", "document", "cls", "distill_cls_zaobao.py").toString()));
         if (StringUtils.isNotEmpty(params)) {
             cmd.addAll(Arrays.asList(params.trim().split("\\s+")));
         }

@@ -1,0 +1,33 @@
+{
+ "source": "S-zhiyingjuexin@sonnet_low",
+ "kind": "se_executor",
+ "cash": 64471.12,
+ "positions": {
+  "603999": {
+   "qty": 4800,
+   "cost": 7.40185
+  }
+ },
+ "orders": [],
+ "trades": [
+  {
+   "id": "2026-10-22-S-zhiyingjuexin@sonnet_low-001",
+   "side": "BUY",
+   "code": "603999",
+   "price": 7.4,
+   "qty": 4800,
+   "fee": 8.88,
+   "why": "09:30:00 3:603999:r1 R9/R10 连板接力,涨停价限价排板,开盘后生效,不抢竞价;约39456元,仓位约40%,留60%现金防弱市闷杀"
+  }
+ ],
+ "nav": [
+  {
+   "date": "2026-10-22",
+   "cash": 64471.12,
+   "mv": 32976.0,
+   "nav": 97447.12,
+   "frozen": true
+  }
+ ],
+ "note": "新 paper 策略执行器影子账(10/22 起 10 万), 由 books_ext.py 从 results/_live 导出; 不进 matcher"
+}

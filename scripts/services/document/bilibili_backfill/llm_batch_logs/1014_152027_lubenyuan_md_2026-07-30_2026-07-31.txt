@@ -1,0 +1,28 @@
+exit=0 subtype=success cost=$2.6371376000000004 errors=[]
+--- result ---
+MD_OK 2026-07-31
+MD_OK 2026-07-30
+
+Both days are written. In each md I created a new `## 早盘` section before `## 午评` with `### bilibili` → `#### 卢本圆复盘` under it, because both videos were published between 09:15 and 11:30 (07-31 at 09:49, 07-30 at 11:13). Neither file had an old 卢本圆 section or any 挂载注 carried-over blocks, so nothing needed to be preserved. A re-check 45 seconds after writing found both sections still in place, with no `#####` headings. I did not call markSummarized.
+
+**07-31 (BV1zA3a6DEV5, 67 seconds):** The whole video is about 绿的谐波. He bought it by following a fan, 马飞飞, using about 20万+ of his money, and is up "6、7 个点". 马飞飞 is all-in with over 1M. Most of the account screens shown are 马飞飞's, not his: a sell order of 3767 shares at 293.01, and a day profit of +161,273, which is 14.05% of the previous day's total assets. Things that need checking:
+- The title says "中文涨停", but the md records 中文在线 first hitting limit-up at 10:47, after the 09:49 publish time. The title was probably edited later.
+- 绿的谐波 reached 312.94 that day, just short of the 313.20 limit-up price. So "机器人涨停" doesn't hold if it refers to 绿的谐波.
+- He says he is up 6–7%, but against his recorded 7/29 buy at about 288 the price shown is only up about 1.6–4%. The numbers only work if he also bought lower on 7/30.
+
+**07-30 (BV1iq3x6AEzD, 346 seconds):**
+- **Views:** optical-module stocks follow the overnight US market; high-priced tech isn't worth trading for a day or two right now; he started cutting high-priced tech on 6/18. He holds 绿的谐波 as a swing position after following 马飞飞's 7/29 buy.
+- **Account:** down −45,342 (−1.65%) on the day. Two unit-less amounts ("26个" and "120个") are marked [?].
+- **On screen:** a fan's table of his win rate for January–June (79.4%), and his 6/18 post about selling everything if the account falls to 2.6M ("止损买车线").
+- **Last ~75 seconds:** a comedy skit and a cover song, with no market content.
+- **Transcript fix:** the correction layer wrongly changed "硬接" to "英杰"; the burned-in subtitles show it should be "AI 硬件".
+
+**Findings that affect other days (written only into the 07-30 HTML comment; those days' md files are untouched):**
+- The "做T要有耐心" passage at the end of the 08-03 video is a word-for-word reuse of this one. 07-30 is the original.
+- The 厦门港务 price of 8.48 that the 08-03 md marked as unverified is the 7/29 close (+0.24%).
+- The unnamed chart at 145.50 +6.45% in the 10-14 md has the same price, change and description as a 华工科技 (000988) chart from 5/11 shown in this video. It is probably that stock, but the 10-14 md still needs to be updated by distill or by hand.
+
+Closing prices after each publish time are kept out of the main text and listed only in the HTML comment at the end of each section, for distill to check against.
+
+BATCH_DONE
+--- stderr ---

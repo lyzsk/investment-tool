@@ -1,0 +1,38 @@
+exit=0 subtype=success cost=$3.1335496000000003 errors=[]
+--- result ---
+DISTILL_OK 2026-08-21
+
+BATCH_DONE
+
+DISTILL_OK 2026-10-12
+DISTILL_OK 2026-08-21
+
+Both days are distilled into `skills/taoge-skill/persona/`. I checked the files again after a short wait and the changes were still there. Nothing is committed.
+
+**2026-10-12** (first distill of this day; information cut off at 10/12)
+- **Verified:** A9 goes from sample 4 to 5. The Shanghai index fell only 0.43% while ChiNext fell 2.61%, and 4,325 stocks were down. He said banks were holding up the index ("一直拉银行在拖这个指数…中国银行这些又新高"), the same "weights prop up the index level" reading as before. I read the ASR "拖" as 托 (prop up) from context and listed that as uncertain.
+- **New rule A24 [待验证, sample 1]:** a sector that holds through a broad down day and rebounds is a medium-term active direction. Short drama "扛住了下跌…未来几个月应该都会比较活跃". The md counted this as sample 2, but on 10/9 he was sceptical ("吹一下/几个资金点火"), so I logged it as sample 1.
+- **B41 tracking note:** on 10/9, short drama was recorded as a possible same-day spike. It did not fade the next session; the sector kept rising on a broad down day. So that rule shouldn't be stretched to cover data- or narrative-driven catalysts.
+- **Observation notes on rules already in the file:**
+  - A20: after Korea fell again, the A-share drop came a day late but still came. These were same-day moves, not an overnight lead, so it doesn't count as verification.
+  - B52: C力勤 traded 10 billion on its first day, then halved over four days.
+  - C1 and C5: he sold 云南锗业 at the auction ("这次没有贪"), then bought back at −8.9%.
+- **cases.md:** new 神操作 case for 云南锗业. It's the first time he corrected himself on the same stock after the "我贪了" pattern (he made that mistake on it on 9/24).
+- **language.md:** added a batch of ASR corrections (唆量=缩量, 云一南=云南锗业, 做了个微=做了个V, and others).
+- **Not added:** the plan to buy 江淮 after it sold off was only a plan, and he never said whether he did it. The 哈药 limit-down was only something he watched.
+
+**2026-08-21** (re-distill: the md section was rewritten today at 18:41; the first pass was on 10/1; information cut off at 8/21)
+- **No new verifications.** The new on-screen facts don't trigger any rule's condition.
+- **First-pass errors corrected:**
+  - **康泰 "躲过尾段 8 点暴跌" is withdrawn.** The daily chart shows it opened already down 8.8% and fell only about one more point after the open. A note is added to C17, and the profile revision log records the change.
+  - **宇树 "复仇成功":** the first pass read this as "he had already sold and escaped". It is now two readings side by side (bought the dip near 600, or had already sold). The 宇树 case in cases.md is annotated.
+  - **Holdings filled in:** 普冉股份 has 11 frames highlighted purple on his watchlist (the most that day) but he never mentions it, so it's a held position he doesn't talk about. The revision log also corrects 哈药 from "一字跌停" to opened limit-down but traded up to 8.55 during the day. That wording isn't in rule B78 itself, so B78 is unchanged.
+- **language.md:** added a batch of ASR corrections from the new transcript (操场=炒作, 摄影率=市盈率, and others).
+
+**Things to know**
+- The persona files use CRLF line endings. On day 1 my script left a stray CR in the middle of line 4 of language.md. I found it and removed it, and the diffs are now clean: rules +19, cases +11, profile +1, language +4/−1 lines.
+- I did not regenerate `rules_index.md`, so A24 isn't in the index yet. The chain driver rebuilds the index before each run, but a chain that reads the current index before then won't see A24.
+- The pending `pools.json` and `rules_index.md` diffs in the working tree aren't from this session.
+
+BATCH_DONE
+--- stderr ---

@@ -1,0 +1,40 @@
+exit=0 subtype=success cost=$2.0458784000000003 errors=[]
+--- result ---
+DISTILL_OK 2026-10-26
+
+BATCH_DONE
+
+DISTILL_OK 2026-10-26
+
+The 2026-10-26 distill is done. Edits went into four persona files: `rules.md`, `cases.md`, `profile.md` and `language.md`. Nothing was committed.
+
+**Verified:**
+- **A24** (a sector that holds up on a broad down day = a medium-term active direction): moved from pending to verified (partial), sample count 1→2. Short dramas again "dropped at the open and came back up", two weeks after the rule was first recorded. It is only partial for two reasons: the market fell less than on the day the rule was born, and there's no evidence he took a position.
+
+**Sample added / counter-example:**
+- **C5** (do-T discipline, long-term so it only builds up samples): two new samples. He sold most of 新易盛 at the open and bought some back on the dip, and he did a T on the ChiNext ETF. Last-verified date moved to 10-26.
+- **B88** (trade a convertible bond intraday, don't hold it overnight): first counter-example to the "don't hold overnight" part. He sold 福新转债 the same day on 10/23. On 10/26 it opened higher and reached +16% intraday, and he said he "missed this wave". Status unchanged; on that point the record is now one right, one wrong.
+
+**New rule:**
+- **B95**, pending, single sample: the money in a main theme picks one convertible bond to concentrate on. He identifies it by daily turnover of about 5–6 billion yuan or more, and the time to buy is the opening call auction.
+
+**Notes added, no status change:**
+- **A3:** money "going all out on robots" on a low-volume day.
+- **A5:** "four days left" in Q3 earnings season, and "there won't be as many limit-downs in November".
+- **B51:** what happened next day to the three stocks bought 10/23: he sold two and kept 新华传媒.
+- **B76:** 博纳影业 hit limit-down after the AI film's weekend release. It wasn't a holiday release, so the rule wasn't checked off.
+- **B82:** convertible-bond version of "buy in the call auction". This is the first time he said it himself.
+
+**Other files:**
+- `cases.md`: one new lesson case, 福新转债 — no overnight hold, then couldn't get in after the open.
+- `profile.md`: one new line in §2.3 — he sold 上工申贝 at the day's low.
+- `language.md`: two new phrases ("拼死的啊"; turnover of 5–6 billion as the bar for "this one has something") plus a batch of speech-transcription corrections.
+- Each of the four files got a revision-log entry.
+
+**Not turned into rules:** two of the day's six rule summaries had no direct quote behind them. "Leaders that open low are held, followers are sold" was the summary's own inference. For "judge split days by the CSI 2000 index", his actual words never mention the Shanghai index.
+
+`rules_index.md` was rebuilt by the generator script and now has 154 rules, including B95. In the `rules.md` diff there's a new header line at the top and one line in C16 moved out to `rule_log.md`. Neither came from this session.
+
+DISTILL_OK 2026-10-26
+BATCH_DONE
+--- stderr ---

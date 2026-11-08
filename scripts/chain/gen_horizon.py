@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 """gen_horizon.py — 决策链持有期表(零 token, 10/16 持有期改造)
-口径(与 scripts/tzzb/mentor_scope.py 同一算法, 便于对账):
+口径(与 scripts/services/mentor/tzzb/mentor_scope.py 同一算法, 便于对账):
   downloads/tzzb/<ledger>/day_positions.json 近 120 个交易日, 逐日收盘持仓(position_percent>0, 剔逆回购 204/1318),
   一只票连续出现在收盘持仓里的天数=一段持仓; 中位=sorted[n//2](mentor_scope 同款上中位), 上限=P75=sorted[int(n*0.75)]
   med/cap 以 mentor_scope.json 的 hold_days_med/hold_days_p75 为准(--scope 指定; 缺省=本目录 dev 版输出, 没有则真文件;
   p75 字段缺失=用本脚本重算值; 重算值只做对账, 不一致打 WARN); cap=max(med, P75)
   无统计(3 位 B站 UP/对照组/转债土豆): med/cap=null, src="无统计，按画像", 驱动器按缺省 2 天/上限 5 天给参考但不做"超上限须写理由"校验
 输出: scripts/chain/horizon_days.json; 手改该 json 即可调参
-用法: scripts/venv/Scripts/python.exe -X utf8 scripts/chain/gen_horizon.py [--out <json>]
+用法: scripts/.venv/Scripts/python.exe -X utf8 scripts/chain/gen_horizon.py [--out <json>]
 """
 import json, sys
 from datetime import datetime
@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 TZ = ROOT / "downloads" / "tzzb"
 DEFAULT = {"med": 2, "cap": 5, "src": "无统计，按画像(缺省参考 2 天/上限 5 天, 10/16 用户定)", "stat": False}
-sys.path.insert(0, str(ROOT / "scripts" / "lib"))
+sys.path.insert(0, str(ROOT / "scripts" / "utils" / "lib"))
 import mentors  # noqa: E402  10/17 二B-4: 导师登记表
 NO_STAT = {m: mentors.get(m)["display"] for m in mentors.ids("UP", "对照")}
 NO_STAT["buchitudou0"] = "不吃土豆0(转债 T+0)"
@@ -40,8 +40,8 @@ def spans_of(dp, window=120):
 
 def main():
     out = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else ROOT / "scripts" / "chain" / "horizon_days.json"
-    here = ROOT / "scripts" / "tzzb" / "mentor_scope.json"
-    sp = Path(sys.argv[sys.argv.index("--scope") + 1]) if "--scope" in sys.argv else (here if here.exists() else ROOT / "scripts" / "tzzb" / "mentor_scope.json")
+    here = ROOT / "scripts" / "services" / "mentor" / "tzzb" / "mentor_scope.json"
+    sp = Path(sys.argv[sys.argv.index("--scope") + 1]) if "--scope" in sys.argv else (here if here.exists() else ROOT / "scripts" / "services" / "mentor" / "tzzb" / "mentor_scope.json")
     scope = json.loads(sp.read_text(encoding="utf-8"))
     print(f"scope: {sp}")
     tab = {"_comment": "决策链持有期表(gen_horizon.py 生成, 可手改): med=真人持仓天数中位(注入 02 outlook.horizon_days 默认值), "

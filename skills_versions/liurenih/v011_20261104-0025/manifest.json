@@ -1,0 +1,79 @@
+{
+ "skill": "liurenih",
+ "unit": "skill",
+ "version": {
+  "v": 11,
+  "id": "v011_20261104-0025",
+  "ts": "2026-11-04T00:25:25",
+  "effective_from": "2026-11-04T00:19:47",
+  "unit": "skill",
+  "version_hash": "ad7ef0c076343a322cb8c2d0fe7dd6683237ee107c399b33700bdf98fea3f9a5",
+  "cat_hash": {
+   "数据": "130ae7eef8f5f6de8c0f90334d526a9d94f864b63a6c6cf8ae5fb0b748642ec2",
+   "画像": "436a01fe4a1c528d935950e740750dcb38d05660cd60fb32dad0095905681d1a"
+  },
+  "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "parent": "v010_20261103-1949",
+  "changed": {
+   "added": [],
+   "modified": [
+    "persona/cases_index.md"
+   ],
+   "removed": []
+  },
+  "changed_by_cat": {
+   "数据": [
+    "persona/cases_index.md"
+   ]
+  },
+  "data_changed": [],
+  "lines": {
+   "added": 1,
+   "removed": 1
+  },
+  "bytes_weight": 6048,
+  "why": "check-md 2026-11-03 00:25",
+  "code": {
+   "chain": "ec0483d497ec",
+   "distill": "73f7e545cd5f"
+  }
+ },
+ "files": {
+  "persona/cases.md": {
+   "sha256": "e0fb511c51925a78b28f37dad5c0be199eeb9752ef78514f19e05447f14eb769",
+   "bytes": 5201,
+   "lines": 64,
+   "mtime": "2026-11-04T00:03:35",
+   "cls": "画像",
+   "bulk": false
+  },
+  "persona/cases_index.md": {
+   "sha256": "62acb5d7886bc65ed9e3f8a46a4751fd9ffefd61571578952c6567160674bdb9",
+   "bytes": 847,
+   "lines": 6,
+   "mtime": "2026-11-04T00:19:47",
+   "cls": "数据",
+   "bulk": false
+  }
+ },
+ "code": {
+  "chain": "ec0483d497ec",
+  "distill": "73f7e545cd5f",
+  "chain_files": {
+   "scripts/chain/run_chain.py": "1b1849bb46d8",
+   "skills/liurenih-skill/workflows/chain.md": null,
+   "skills/liurenih-skill/SKILL.md": null,
+   "scripts/dfcf/paper/params.yaml": "8aa4869152ad"
+  },
+  "distill_files": {
+   "skills/liurenih-skill/workflows/distill.md": null,
+   "scripts/tzzb/distill_daily.py": "9dfdb56194b2",
+   "scripts/tzzb/llm_batch_tzzb.py": "ba6f85dc98e1",
+   "scripts/tzzb/mentor_fingerprint.py": "575be44ac3e7",
+   "scripts/backfill_bilibili/backfill_bilibili.py": "d0b25e098a56",
+   "scripts/md/gen_profile_index.py": "4cd7fadb2640",
+   "scripts/md/gen_rules_index.mjs": "d4bc9ea84022",
+   "scripts/md/check_md_daily.py": "4d143f74a7c6"
+  }
+ }
+}

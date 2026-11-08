@@ -1,0 +1,28 @@
+exit=0 subtype=success cost=$5.273964599999999 errors=[]
+--- result ---
+MD_OK 2026-06-04
+MD_OK 2026-06-03
+MD_OK 2026-06-02
+MD_OK 2026-06-01
+MD_OK 2026-05-29
+
+All 5 days are done in order, each with the full source (transcript + vision.json + pack.md). Each day's `#### 股市 - 桃哥复盘` section was overwritten as a whole in the format of the latest synthesized section (10-15), with the six main bullets in order. Each file got its own check after writing: no `#####` subheadings, exactly one section heading, and the closing synthesis marker present. A final re-check after all five showed none of the files had been overwritten by another session in the meantime. This was the backfill path, so I did not curl markSummarized.
+
+**Comparison with the old sections:**
+- **06-04:** the old section was an empty skeleton, so nothing to merge.
+- **06-03 and 06-02:** the old sections held only a plain transcript from the same txt, with no manual corrections or additions, so I kept the new synthesis.
+- **06-01 and 05-29:** the old transcripts came from an earlier transcription and spell some words better. Examples are "上海证券报" vs the current "上海中圈报", "黄仁勋" vs "黄云勋", and "涨停板" vs "涨跌版". The quote blocks still follow the current txt word for word. The old spellings went into the ASR notes, each labeled as coming from the old section.
+- No day had a carried-over video block with a mounting note (挂载注).
+
+**Things worth checking:**
+- **Purple highlight seems to miss ST stocks.** The vision data shows no purple for *ST闻泰 or *ST美丽, even though he says on camera that he holds them (05-29 to 06-04). Two days of evidence suggest highlight colours don't work for ST names. I marked these as unconfirmed rather than picking one reading.
+- **Some held stocks show no purple at all.** On 05-29 and 06-01 the screen showed watchlist groups, not his holdings group. So I based the holdings breakdown on what he says on camera.
+- **Some purple stocks he says he sold.** On 06-03, 长电 and 红相 are still purple after he says he sold them. Purple may mean "held or traded that day" rather than "held at the close", but I haven't confirmed this.
+- **Price gaps from adjusted daily bars.** The daily bars I checked against are adjusted for later splits, dividends and bonus shares. So the prices on screen differ from them for 利通电子 (about 1.40× from bonus shares), 和顺科技, 茅台 and others. I used the on-screen prices and noted that the adjusted figures were not rescaled.
+- **Some screen data rejected.** On 05-29 the PCB watchlist prices and the "holdings" detail for 宝鼎 (cost 2.0, gain 112.5%) are misreads by the vision model. I didn't use them.
+- **No intraday data for these dates.** There's no minute-level data before October, so times within the day are unverified. The 05-29 md also has no market-close review or news-flash section, so turnover and advance/decline counts are missing for that day.
+
+To check prices and recompute snapshots, I added four small helper scripts in `scripts/temp/` (`taoge_bars.py`, `taoge_frames.py`, `taoge_snap.py`, `taoge_replace_section.py`). Snapshots reuse the same calculation as `build_pack.py`, so the numbers match the pack. The drafts of each section (`taoge_sec_*.md`) are there too.
+
+BATCH_DONE
+--- stderr ---

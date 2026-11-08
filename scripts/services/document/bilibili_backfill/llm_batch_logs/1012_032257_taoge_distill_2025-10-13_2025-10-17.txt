@@ -1,0 +1,33 @@
+exit=0
+--- stdout ---
+All five days are re-distilled, and the final check confirmed every edit is still in the files.
+
+These five days had already been distilled once on 2026-09-28. Today's md sections were fully rewritten with new screen-reading data, so this pass only handled what changed. No pending (`[待验证]`) rule was confirmed on any of the days, and no new rules were added. The rule ideas suggested in the md sections were already covered by existing rules, or appeared only once and so don't qualify.
+
+The one finding that changes a conclusion is on 10-13. The first pass logged "闻泰转债 100 万底仓见恐慌清仓, 躲过 -15.76%" as a 神操作 (smart trade). That claim doesn't hold:
+- The bond opened at 108.00, already down 16.2%. The −15.76% came entirely from the opening gap.
+- He bought the 1 million at about 108, after the gap, and sold at about 108.6, which is almost exactly the 108.606 close. It was a roughly break-even round trip within the day, not an avoided loss.
+- The buy and sell prices are visual estimates from the chart. Also, the 16:09 holdings screen still highlights the bond as held, while he says he sold it all, so that conflict is left open.
+
+I didn't delete the case, in line with the "conflicts are kept, not deleted" rule. I added a correction marker to its title and a correction line, and downgraded it in substance to a neutral risk-control sample. C11 got the matching correction. The rule itself still stands; only its first example no longer shows an avoided loss.
+
+Other changes by day:
+- **10-17:** In B42, "he bought nothing that day" was wrong. The chart shows one trial buy in 合锻智能 at about 23.0, though only one source shows it. The rule is about market-wide entry timing, so it is unchanged. In C5, the "three buy-backs at 112.6–113.8" was dropped because the chart shows only one, at 113.84.
+- **10-16:** B40 gets a note that 开普云's low that day was only −1.97%, so his −3% buy-back price was never reached. Subtitles also corrected a first-pass reading, 大函跳 = 大盘跳 ("the market dropped") rather than "a big plunge".
+- **10-15:**
+  - B34 gets a boundary note: when the stock itself could be bought, he bought both the stock and the bond, with most of the money in the bond.
+  - B36 gets a low-confidence note that he may have sold 利和兴 before the event.
+  - B38's quote is "早进早赚钱" per the subtitles, not "早信".
+- **10-14:** C1's 德明利 example gains a second stock, 开普云, which rose as much as 12.17% intraday and closed down 17.17%. The 海南华铁 case gets a follow-up: still held the next day, down 7.12%, so the claimed profit was never locked in.
+- **10-13:** C10 gets an observation but is not confirmed. 中芯 and 华虹 were still held at the close on their big up day. But there's no evidence they were his long-term holdings, and the bond conflict above makes the screen highlights less reliable. A7 gets a caveat: his 5 chip stocks were the same theme he called "硬", so his own gains may have shaped that call.
+
+Each change has a revision-log line in all four persona files. In 10-15 I deliberately left out the md's references to 10-16 information because of the date cutoff. `rules_index.md` was not rebuilt; its line numbers will refresh on the next chain run.
+
+DISTILL_OK 2025-10-17
+DISTILL_OK 2025-10-16
+DISTILL_OK 2025-10-15
+DISTILL_OK 2025-10-14
+DISTILL_OK 2025-10-13
+BATCH_DONE
+
+--- stderr ---

@@ -1,0 +1,29 @@
+exit=0 subtype=success cost=$4.309315800000001 errors=[]
+--- result ---
+MD_OK 2026-06-10
+MD_OK 2026-06-09
+MD_OK 2026-06-08
+MD_OK 2026-06-05
+MD_FAIL 2024-07-15
+
+## Summary
+
+Four of five days were rewritten in the 2026-10-15 format. The fifth (2024-07-15) was not written. All four sections passed the format check: no `#####` headings and all 6 bullets present. A re-check after 80 seconds showed no file had changed since the write. I did not call markSummarized, because these are backfill dates. The other files in `md/2026S2` show up in `git diff`, but those changes came from other sessions; I didn't touch them.
+
+**What was done each day**
+- I checked each video's publish date against its folder name. All four 2026 dates match.
+- Every old section was a plain transcript from an earlier speech-to-text run, with no manual additions to keep. Where the old transcript read a word better (隆基, 涨停板, 拓普集团), I noted it in the speech-to-text notes as "旧稿作".
+- I fixed misheard words using the on-screen subtitles first. In three places the auto-correct step had changed a right word to a wrong one: 微博→威博, 童花→通化 (should be 同花), and 画屋→华伍 (should be 六氟化钨).
+- In the 06-09, 06-08 and 06-05 sections I removed every reference to a later day, so no earlier section uses information it couldn't have had. I added one note to 06-10: 洁美科技 and its convertible bond were held on 6/9 but were gone from the 6/10 watchlist.
+
+**Things to know**
+- **2024-07-15 failed:** the `md/2024S3/` folder doesn't exist, and sum.md says not to create missing md files. The video was also actually published 2024-07-16 00:49, so its correct home would be the 07-16 file anyway.
+- **06-08 and 06-05 have no holdings-highlight data:** neither video showed his watchlist or holdings screen. Holdings in those sections come only from what he says, and the reverse-reasoning bullet is marked accordingly.
+- **Two errors in the `build_pack.py` material packs** (I didn't use these entries; fixing the script is up to you):
+  - The 06-09 "上证指数(000001)" snapshot actually uses 平安银行's prices, because the codes collide. The real index file is `1_000001`.
+  - In 06-05, "机器人(300024)" is a wrong match: he said "机器人也都拉起来了" about the sector, and the pack matched it to a stock with that name.
+- **Price adjustment:** the price history is adjusted for later corporate actions. 利通电子 had a later share bonus, so on-screen price ≈ snapshot × 1.40; I converted its key levels. For the other stocks the gap is under 1%.
+- **No intraday data:** `downloads/market/` has no minute data for these June dates, so intraday prices come from the screen and daily bars.
+
+BATCH_DONE
+--- stderr ---

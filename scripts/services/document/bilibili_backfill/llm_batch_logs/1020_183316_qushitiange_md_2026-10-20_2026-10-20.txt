@@ -1,0 +1,26 @@
+exit=0 subtype=success cost=$1.4856219999999998 errors=[]
+--- result ---
+MD_OK 2026-10-20
+
+**What I did**
+- The `#### 趋势天哥` section in `md/2026S4/2026-10-20.md` (from line 857) is rewritten, using BV1iXnc6EENS (《创业板连跌14天，上证指数险守3700点》). The old section was an empty skeleton, so there was nothing hand-added to keep.
+- The pack had the title, publish time and length marked `[?]`. I filled them from the pendingSummary record: 17:10 publish, 358s, so the header reads 5 分 58 秒. I only read from that endpoint and did not call markSummarized.
+- The quote is his transcript word for word. With spaces removed it matches the raw txt exactly, and I only joined neighbouring paragraphs by topic. ASR errors are kept as spoken, with corrections listed after the quote.
+- The section passes the format check: 0 `#####` sub-headings, and it ends correctly before `### 同花顺投资账本`. It follows the 10/19 section's structure.
+- The pack's technical snapshots for 创业板指, 农业银行 and 510050 are copied as-is. These pack entries were wrong and are left out:
+  - "云南约牛" is the video watermark.
+  - "钢" is a misread of his handwritten notes board.
+  - "机器人(300024)" is a stock code matched to a sector name.
+  - 神火股份 and the 五矿/中国石油 watchlist entries come from the frame-reading model and appear nowhere in the on-screen text.
+
+**Checked against market data**
+- Most of his numbers match the on-screen interval stats and the daily and minute bars: 创业板 highest at +1.60% then closing −0.26%, 农行 low at −2.94%, 上证 low at 3702.44, 510050 turnover of 75.3亿 with 77% of it after 14:30, and ETF volume spikes on 10/15 and 10/16.
+- **Where his claim depends on the measure:** his "22%" is the high-to-low drop (22.06%), not close-to-close (−19.43%). Measured high-to-low, it does beat the 2022 comparison period (21.13%). Measured close-to-close, it hasn't yet passed that period's −20.00%. The section notes this.
+
+**What I couldn't verify**
+- The Korea index falling 3.7% comes only from the screen, because there's no Korean market data locally.
+- Three readings are my inference: "三线投入" as the 科创/创业板/上证 ETF lines, "拉伸" as 拉升, and "1216" on the notes board as the interval's falling-stock count.
+- His "14 days" works if you count from 9/23. Counting 9/22, as the on-screen stats do, gives 15 periods.
+
+BATCH_DONE
+--- stderr ---

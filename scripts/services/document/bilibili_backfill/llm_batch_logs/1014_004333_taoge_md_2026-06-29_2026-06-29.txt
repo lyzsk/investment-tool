@@ -1,0 +1,26 @@
+exit=0 subtype=success cost=$2.1078262 errors=[]
+--- result ---
+MD_OK 2026-06-29
+BATCH_DONE
+
+MD_OK 2026-06-29
+
+The 2026-06-29 `#### 股市 - 桃哥复盘` section in `md/2026S2/2026-06-29.md` has been fully overwritten in the 10-13 anchor format. Both source files (txt + vision.json) were present. The format check (no `#####` in the section) returned 0. I re-checked 45 seconds after writing: the md's mtime hadn't changed and the end-of-section marker comment was still there. I did not curl markSummarized.
+
+- **Old section:** it was just an older transcript version ("下沙" etc.), with no human additions or corrections and no 挂载注 blocks, so I rebuilt it entirely from the new txt.
+- **His trades:**
+  - 东山精密: sold because it never turned red all day, bought back at -5 and -7.
+  - 风华高科: failed to stay under the 严重异动 line. The 30-day deviation was +200.05%; the threshold was a close of +2.24% and it closed at +2.25%. He sold at about +4%.
+  - 兴业科技: bought at the open and added at the intraday low. Today was its 7th straight board, a 换手板 after five 一字.
+  - 科创芯片ETF 588200: did a T.
+  - 京东方A: a silent holding, never mentioned, bought around 06-15.
+- **Wrong vision data excluded:** the pages labelled "持仓" are actually sector heatmaps or the ETF's constituents tab. I dropped the holdings the VLM made up (中芯国际 17 shares @195, 富通光电, 生益科技), and the "B点 25.95" (that's the chart's y-axis label).
+- **Can't be fully verified:** there's no intraday data for June (the archive only goes back to 08-24), so his timing claims are checked only against daily highs/lows and on-screen OCR, and the rest is marked 待核. Specifically:
+  - None of his trade prices are given, so those are estimates converted from the previous close.
+  - It's unclear whether he sold all or part of 风华 (two readings listed side by side).
+  - Whether he still holds the 588200 ETF is uncertain: he says he does, but no purple highlight was detected.
+  - "多了一点成绩" means something unclear and has no subtitle to check against.
+- **Temp files:** index and extra daily bars went to `scripts/temp/idx0629/` and `scripts/temp/m5_0629/`, and the section draft is in `scripts/temp/taoge_0629_section.md`. None of them overwrite existing archives.
+
+BATCH_DONE
+--- stderr ---

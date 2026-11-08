@@ -1,0 +1,27 @@
+exit=0 subtype=success cost=$1.8586447999999998 errors=[]
+--- result ---
+MD_OK 2026-08-21
+
+BATCH_DONE
+
+MD_OK 2026-08-21
+
+I rewrote the `#### 股市 - 桃哥复盘` section for 2026-08-21 in `md/2026S3/2026-08-21.md` using the format of the 10-12 section. The raw files were complete (txt plus vision.json with pages), and the B站 pubdate confirms 08-21 16:34, so it stays on that day. There are no `#####` subheadings in the section, git diff shows changes only inside it, and it was unchanged when I checked again 45 seconds after writing. This was a backfill date, so I did not call markSummarized.
+
+**What changed from the old section:**
+- **Removed a false claim.** The old version said he sold 康泰生物 down 2 points and "躲过尾段 8 点暴跌". The daily bars show it opened at -8.8%, so it only fell about another point after the open.
+- **宇树 is now two possible readings, not a fact.** The old version said he had already sold. But the transcript says "本来想去吸两千, 但是看宇树杀到600…复仇成功了, 下周冲鸽跑路了". Reading "冲鸽" as "冲高", this suggests he bought 宇树 back near 600 after getting stuck on it on 08-19 and plans to sell on a bounce next week. Both readings are listed, marked 待核.
+- **Screen evidence the old version missed:**
+  - **普冉股份**: purple-highlighted in 11 frames, the most of the day, but he never mentions it. It's treated as a silent holding with a full snapshot and a guess at why he's still holding it.
+  - **康泰生物**: still purple in 10 frames even though he says "直接走了". The two are listed side by side, 待核.
+  - **禾元生物-U**: purple in only 2 frames, on a row where OCR garbled the name. It's not counted as a holding.
+  - **天通股份**: no purple frames today, which leans towards his 08-20 claim that he sold all of it.
+- **Fake buy/sell marks.** The "B点 80.36/87.00" that VLM reported on 中大力德 are price-axis labels on the K-line chart, so the day has no real buy/sell marks. The daily bars do show 中大力德 hit limit-down on both 08-19 and 08-20, which backs up his "机器人票都走兑现" after 宇树's listing.
+- **医药 nuance.** md's limit-up table still has 2-board and 3-board streaks in 创新药/CXO, so "医药卧倒" only holds for the vaccine names. I compared stock lists with 08-20 (12 of 68 overlap) and the 08-21 table isn't a copy of the previous day.
+- **Kept from the old section:** the manual note that his pre-holiday low-volume comment came "比 9/3 早 13 天", marked as the old section's own note that results can't reproduce.
+
+**Least sure about:** what "复仇成功", "一家态道" and "大光" mean, and whether 康泰 is fully sold. The snapshot numbers come from the stored daily price files, rescaled to the closing prices visible on screen.
+
+MD_OK 2026-08-21
+BATCH_DONE
+--- stderr ---

@@ -368,6 +368,123 @@
     "chain": "c03a7046048d",
     "distill": "81fa08491917"
    }
+  },
+  {
+   "v": 11,
+   "id": "v011_20261102-1931",
+   "ts": "2026-11-02T19:31:26",
+   "effective_from": "2026-11-02T08:41:33",
+   "unit": "skill",
+   "version_hash": "7f62cfb03edae5828c4961e0a748ecdbad66490c485d7d512f670444ebd4cb86",
+   "cat_hash": {
+    "提示词": "13de304a1b8f09b6a748416147c900f8a4b621cc79cbbff989df093f0ce9c266",
+    "画像": "14c42a0e4c84fcf60f537a3327cc50946649ac97536c4ccfb909965ca9ad5cf5"
+   },
+   "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "parent": "v010_20261030-1955",
+   "changed": {
+    "added": [],
+    "modified": [
+     "PROCESS.md"
+    ],
+    "removed": []
+   },
+   "changed_by_cat": {
+    "提示词": [
+     "PROCESS.md"
+    ]
+   },
+   "data_changed": [],
+   "lines": {
+    "added": 1,
+    "removed": 0
+   },
+   "bytes_weight": 23628,
+   "why": "check-md 2026-11-02 19:31",
+   "code": {
+    "chain": "9edb2347f8fe",
+    "distill": "1a69929babe2"
+   }
+  },
+  {
+   "v": 12,
+   "id": "v012_20261104-2146",
+   "ts": "2026-11-04T21:46:23",
+   "effective_from": "2026-11-04T08:43:20",
+   "unit": "skill",
+   "version_hash": "30e5260bb21c1a96d909e41055725ca38170e6b67d65a6ba79c90308345bf929",
+   "cat_hash": {
+    "提示词": "d6002f0c6c685c8e5c73fde86510df885ae10d5be0639046a0c0c752eb63b6e2",
+    "画像": "e65d81fcc943ea0e67420f523066cded0ef2f2b8960adc300d1ff22ad036740f"
+   },
+   "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "parent": "v011_20261102-1931",
+   "changed": {
+    "added": [],
+    "modified": [
+     "PROCESS.md",
+     "SKILL.md",
+     "persona/aliases.json"
+    ],
+    "removed": []
+   },
+   "changed_by_cat": {
+    "提示词": [
+     "PROCESS.md",
+     "SKILL.md"
+    ],
+    "画像": [
+     "persona/aliases.json"
+    ]
+   },
+   "data_changed": [],
+   "lines": {
+    "added": 15,
+    "removed": 0
+   },
+   "bytes_weight": 25638,
+   "why": "check-md 2026-11-04 21:46",
+   "code": {
+    "chain": "7a19471df9c6",
+    "distill": "0a3652173b07"
+   }
+  },
+  {
+   "v": 13,
+   "id": "v013_20261105-0806",
+   "ts": "2026-11-05T08:06:06",
+   "effective_from": "2026-11-05T08:05:02",
+   "unit": "skill",
+   "version_hash": "5e8f3af34471f5e1753bb3a5daa212a01bed375f471f33316731ffc81819c457",
+   "cat_hash": {
+    "提示词": "07ad41974c04cdd19e91d703aa55703da4758b20d82c51cd20fe07b99a58c6ba",
+    "画像": "e65d81fcc943ea0e67420f523066cded0ef2f2b8960adc300d1ff22ad036740f"
+   },
+   "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "parent": "v012_20261104-2146",
+   "changed": {
+    "added": [],
+    "modified": [
+     "PROCESS.md"
+    ],
+    "removed": []
+   },
+   "changed_by_cat": {
+    "提示词": [
+     "PROCESS.md"
+    ]
+   },
+   "data_changed": [],
+   "lines": {
+    "added": 1,
+    "removed": 0
+   },
+   "bytes_weight": 26169,
+   "why": "check-md 2026-11-04 08:06",
+   "code": {
+    "chain": "7a19471df9c6",
+    "distill": "4e6a0024ae9d"
+   }
   }
  ],
  "events": [],

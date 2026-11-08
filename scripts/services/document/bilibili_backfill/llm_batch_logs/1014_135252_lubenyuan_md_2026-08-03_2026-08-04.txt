@@ -1,0 +1,24 @@
+exit=0 subtype=success cost=$2.4965007999999997 errors=[]
+--- result ---
+MD_OK 2026-08-04
+MD_OK 2026-08-03
+
+I wrote the `#### 卢本圆复盘` section for both days. A delayed re-check found each section still in place with no `#####` subheadings and the expected order (`## 早盘` before `## 午评`). I did not call markSummarized.
+
+- **Placement:** each md file had no 卢本圆 section, no 早盘 section and no 挂载注 carried-over blocks, so there was nothing hand-added to keep. Both videos came out between 09:15 and 11:30 Beijing time per the downloads json pubdate (08-04 at 10:34, 08-03 at 09:47). Following the routing rule, each md now has a new `## 早盘` → `### bilibili` → `#### 卢本圆复盘` block just before `## 午评`.
+- **Format:** it copies the 2026-08-05 早盘 section: transcript quote block, ASR correction list, five bullets, and a closing comment with 收盘核对 (closing prices kept out of the body).
+- **Line endings:** 2026-08-03.md has mixed line endings, so I inserted with the same ending as the surrounding lines and changed nothing else.
+- **Price checks:** I checked every price against the daily bars in `downloads/market/history/kline_day`.
+
+Main findings:
+- **08-04:** this video is the source for "8 只持仓都在涨" and "再 3 万回到 300 万". The account panel on screen reads 2,971,686.64 / +91,799.99, which agrees with what he says. He lays out three possible next directions for the AI trade: AI applications, power, and hardware, which he treats as only an oversold bounce. ASR "利息能源/长达" is most likely 立新能源 and 长缆科技, based on the 7/20–8/4 telegrams; I marked both as inferred.
+- **08-03:** the trade slip on screen is an 8/3 09:37 sell of 200 绿的谐波 at 324.021, matching his "T 个 7 万块". A fan posted his holdings list showing the 8 stocks; one name is covered on screen. His 8/1 post lowers the 中文在线 T point from 30 to 27–28. The video also sets out his "aggressive vs. steady" two-strategy split and where he thinks money goes when crowded high-flyers split. Most screens are 7/31 closing data; I noted that in the section.
+
+These points are uncertain and marked `[?]` or "推断" in the text:
+- The covered stock in the holdings list, and whether 超图软件's tag lines up with it.
+- What "抄屁股" means in the fan's comment.
+- The 绿的谐波 cost of about 285, worked back from "十三四个点".
+- The 厦门港务 price at the end of the video, which doesn't match the daily bars.
+
+BATCH_DONE
+--- stderr ---

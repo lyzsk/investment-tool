@@ -1,0 +1,34 @@
+exit=0 subtype=success cost=$3.8055372 errors=[]
+--- result ---
+DISTILL_OK 2026-06-17
+DISTILL_OK 2026-06-16
+
+Both days are distilled into `skills/taoge-skill/persona/`, newest first. No pending (`[待验证]`) rule was verified or disproved on either day, and no new rule was added. Every change carries a date-and-quote evidence anchor, and each of the four files got a revision-log line per day.
+
+**2026-06-17 (科技极致抱团日)**
+- **B43 went from sample 2 to 3.** On day three of the 玻璃基板 theme, he didn't chase the leader 沃格's limit-up. Instead he bought the "低位" 科翔股份, which closed +20%. Two cautions are recorded with it:
+  - His "低位" means low relative to how far the leader had run. 科翔 actually closed at a 120-day high.
+  - He files 科翔 under 玻璃基板, but the md 涨停分析 files it under PCB.
+- **C29 (风华 severe-volatility threshold) gets a background note, with no sample added.** The rule was born after this date. The note covers his "收盘5.4触发…所以比较安全" and his counting of six old K-line bars. By arithmetic, his "0.9" more likely means +0.9% than the -0.89% open; both readings are kept.
+- **A3 and B40 get supporting observations.** A3: index up while 3,734 stocks fell, "个股被吸干". B40: he sold 木林森 at the low of the midday dive. B40's sample count stays the same: it was the last of a staged exit, not a T trade, and not the day's low.
+- **cases.md:** new 误判 entry for the 木林森 sale ("卖了个最低点", closed +7.53%).
+
+**2026-06-16 (科技内部高低切日)**
+- **C30 (exit on a failed limit-up) gets a background note.** On 6/16 he already sold 风华 when its limit-up broke and bought back after it resealed. That is a week before the 中国电影 loss the rule credits for this discipline.
+- **C20** gets a matching comparison note.
+- **Supporting observations on four rules:**
+  - **B57:** he cleared 中国软件 the next day — half at the auction, half at -2%, saying "竞价往下杀的一般起不来". This adds an exit trigger the rule didn't have.
+  - **B4:** after a foreign blogger's tweet about AMD and CW lasers, 永鼎 hit limit-up and 源杰 rose 9.84%. He saw it and didn't buy.
+  - **C4:** he sold 木林森 in two lots the day after his news-driven buy.
+  - **B10:** 金安国纪 tripped the threshold exactly ("4.26"), and he worried it would drag down 风华 as "PCB 大家族".
+- **cases.md:** new 误判 entry for that tweet ("没想到他能把一个板块都能吹起来"). The same news made him delay trimming 东山 until +5%, so it moved his existing positions but not his new buys.
+- **profile.md:** the purple highlight also stays on stocks he sold out of that day (中国软件). So purple frames don't prove a stock is still held.
+
+**Also done**
+- Both days' ASR mis-transcriptions went into the `language.md` ASR list. Ones that turn a stock name into other words (每地铁=美迪凯, 油泥股份=永鼎股份) and one that flips the meaning (涨跌=涨停) are marked high-risk.
+- I regenerated `rules_index.md`; B43 now shows 样本3. All files were still intact when re-read 20 seconds after the last write.
+
+**One thing to know:** my helper script overwrote `%TEMP%\distill\lib.py`, a temp file left by an earlier session (2026-10-12). Those scripts look finished, so this probably doesn't matter. I moved my own work to `%TEMP%\taoge_d0617\`.
+
+BATCH_DONE
+--- stderr ---

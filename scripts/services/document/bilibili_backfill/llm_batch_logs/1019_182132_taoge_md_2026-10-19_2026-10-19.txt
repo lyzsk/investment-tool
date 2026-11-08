@@ -1,0 +1,22 @@
+exit=0 subtype=success cost=$1.929095 errors=[]
+--- result ---
+MD_OK 2026-10-19
+
+I rewrote the `#### 股市 - 桃哥复盘` section in `md/2026S4/2026-10-19.md` with a fresh synthesis (47 lines). The format check passes: there are no `#####` sub-headings in the section.
+
+- **Inputs**: all inputs were present: the txt, vision.json and pack were all there. The pack header was blank (`?`), so I took the title, publish time (16:27) and length (91s) from the video's download json. The old section was an empty skeleton, so there was no manual content to keep and no carried-over video block.
+- **ASR fixes**: I checked the transcript errors against the on-screen subtitle OCR, about 20 in total. Examples: 收散去满了 = 封涨停板了, 外风 = 万丰, OPI = OpenAI, 开门 = 开板.
+- **Checks against market data**: I compared what he said with minute bars, the opening auction, and the day's md close review, limit-up analysis and Dragon-Tiger list. Main findings:
+  - 新华传媒: its low was -6.79%, 3 fen above his -7 buy order, so the order never filled. It then rose 10.8 points in 22 minutes.
+  - 德明利: it touched limit-up at 10:56, then opened and closed at +6.4%. He said it sealed limit-up and didn't mention it opening.
+  - 上工申贝 and 仁东控股: he says he sold both, but both are still purple-highlighted on screen. I recorded both versions as unconfirmed rather than picking one.
+- **Pack errors fixed**:
+  - The pack matched "机器人" to the stock 新松机器人 (300024), but he meant the robot sector, so I didn't use that snapshot.
+  - The pack missed 万丰奥威 because the ASR wrote it as "外风", so its snapshot is marked missing.
+- **Follow-up on the 10/16 calls**: 远程股份 hit the 10/16 first take-profit zone exactly. 云南锗业 broke below its 10/16 stop line and has dropped off his watchlist.
+- **Not done, as instructed**: this is a backfill date, so I didn't curl `markSummarized`.
+
+Another process reformatted the ST table in the same md while I was working. That happened before I read the file to write my section, so neither change overwrote the other.
+
+BATCH_DONE
+--- stderr ---

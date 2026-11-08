@@ -1,0 +1,19 @@
+exit=0 subtype=success cost=$3.5901490000000007 errors=[]
+--- result ---
+MD_OK 2026-10-18
+
+I added the 10-18 卢本圆复盘 video (BV1f7m6YzEiY "给新手的科普（一）") to `md/2026S4/2026-10-19.md`. It sits under `## 盘前` → `### bilibili` → `#### 卢本圆复盘`, after the 发哥 subsection and before `## 午评`. The day's md had no 卢本圆 section before, so nothing old was removed or overwritten. I didn't call markSummarized.
+
+**This isn't actually a new video, so check the placement.** The two sources give different publish times:
+- **Backend table:** `publishTime` is 2026-10-18 13:19:46, which comes from B站's video list on the uploader's page.
+- **The video's own metadata:** in the downloaded json, `pubdate` and `ctime` are both 1731239634, which is 2024-11-10 19:53 Beijing time.
+- **Other signs it's from 2024:** the aid number is in the late-2024 range, and a frame shows "认识已经 5 年 起始日 2019-10-2", which fits 2024.
+
+So it's most likely a 2024 video re-posted or added to a collection (合集) on Sunday 10/18. The material pack's "19:53 发布" header takes its hour from the 2024 date. I replaced it with both times, flagged the conflict as (待核) in the 挂载注 and the end comment, and noted that the section doesn't count toward 10/19 market views. If you decide the 2024 date is the real one, delete this section; there's no md for 2024-11-11 to move it to.
+
+**Content:** a 2.7-minute beginner explainer on P/E ratio (市盈率, total market cap ÷ net profit). There are no market views, positions, trade records or stock mentions. The on-screen charts are only average P/E trends for the whole A-share market. I wrote the two rules as single samples, labelled "2024 旧稿".
+
+The pipeline's 48-hour new-video filter uses the date from that video list, so old videos that get re-posted will keep coming in as new. If you want, I can add a check against the video's own `pubdate` in `BilibiliVideoHandler`.
+
+BATCH_DONE
+--- stderr ---

@@ -1,0 +1,18 @@
+exit=0 subtype=success cost=$0.9578829999999999 errors=[]
+--- result ---
+MD_OK 2026-01-22
+
+**Summary (1 day, 1 succeeded, 0 failed)**
+
+- **2026-01-22 · BV1WfzWBBE3u** "光模块/PCB/存储芯片卷土重来！业绩线成为市场主线？" (18:07, 4 分 39 秒): I wrote the new `#### 趋势天哥` section, replacing the old one in `md/2026S1/2026-01-22.md`. The old section was an empty skeleton, so there was no hand-added info to keep and no 挂载注 carry-over block.
+- **Checks passed**: the quote block matches the original `.txt` character for character (1282 chars, whitespace ignored). The section has 0 `#####` subheadings. The diff only adds 25 lines.
+- **Content**: he calls the 业绩线 (AI, 光模块/PCB) a long-running 暗线 that institutional money has been working, and says the 宽基 ETF selling isn't over yet. I checked his claims against the local daily-quote files (指数/ETF/代表票) and the 加红电报 for 1/15, 1/22 and 1/23 (台积电资本开支, 美股存储, 平头哥 IPO). I marked each one ✓, 计算, or 推断. I also fixed the ASR errors using the on-screen subtitle OCR.
+
+**Two departures from the rules — please check:**
+1. **I did not copy the pack's T2 snapshots.** All five are wrong matches: the vision model treated 板块名 (PCB/光模块/台积电) and the watermark "云南约牛…" as stock names. 600270's snapshot even stops at 2018-12-12. He named no A-share stocks out loud, so I picked the 代表票 myself from the quote data (中际旭创/新易盛/胜宏/沪电/江波龙/兆易), marked them 推断, and left their snapshots blank (快照缺).
+2. **I mentioned what happened the next day (1/23)** in one spot (中际旭创/新易盛 both fell). It's labelled "事后, 仅供 distill 核验" and kept out of the same-day judgement.
+
+**Not sure about**: "调供" → 调整 and "进行美股" → 近期美股 are my guesses. The 自选 group names "四季度顺 / 有源 / 可转平台" are marked [?]. The 军工 ETF daily file is missing, so I couldn't check the 超跌反弹 claim directly. I did not curl markSummarized.
+
+BATCH_DONE
+--- stderr ---

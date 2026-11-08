@@ -1,0 +1,32 @@
+exit=0 subtype=success cost=$3.0309407999999993 errors=[]
+--- result ---
+MD_OK 2026-04-17
+
+BATCH_DONE
+
+MD_OK 2026-04-20
+MD_OK 2026-04-17
+
+Both days were rewritten into the latest format, which I took from the 2026-10-19 section. Both are 态1: they have the txt, vision.json and pack.md. In each file I replaced the whole `#### 股市 - 桃哥复盘` section. Each section has the transcript blocks, an ASR correction note checked against the on-screen subtitle text, and the five bullets. The check for `#####` subheadings returns 0 in both files. I did not curl markSummarized.
+
+- **2026-04-20** (国晟秒涨停 错过20cm):
+  - Trades: bought 特发信息 on the dip; had an order to buy 北方华创 at -7% that never filled (the low was -5.30%); 国晟科技 hit the limit after he sold it, so he missed the gain.
+  - 圣阳股份 had triggered the regulator's "severe abnormal move" threshold, and the md's 20:13 news item confirms his call that an announcement would come that evening.
+  - Holdings: 通鼎互联, 特发信息, 则成电子 and 中国电影 (all purple-highlighted on screen).
+- **2026-04-17** (中国电影猛):
+  - Trades: sold 中国电影 above +8% (it closed at +5.00%); took profit on 国晟科技 as it bounced, the day after it opened up from limit-down; bought 则成电子 on the 北交所 rumour, then said himself that a newly listed stock like 创达新材 would have been the better pick.
+  - Also covers 茅台's first-ever annual revenue and profit decline against 中际旭创's strong Q1 earnings, and his view on the 科创芯片 index.
+
+**One correction to day 1 after it was done:** The 04-17 subtitles show "昨天翘板的国晟科技今天冲高**止盈**" (ASR had "冲高指引"), meaning he sold into a bounce. But that day's high was only -4.28%. This conflicts with my first reading of "副多" in the 04-20 audio as "sold at -8%". I changed the 04-20 section to give both readings side by side, marked 待核, and adjusted rule 1 to match.
+
+**Things to know:**
+- **Old sections:** both old sections were plain transcripts from an older ASR version, with no human edits. Nothing needed to be carried over, and neither had a 挂载注 block.
+- **Prices:** pack snapshots use forward-adjusted prices, which differ slightly from the on-screen prices (e.g. 圣阳 32.96 vs 33.00). I quoted the on-screen price in the text and the pack numbers unchanged in the snapshot fields.
+- **No intraday data for April:** `downloads/market` only covers October, so there is no minute or auction data. Intraday times come from the md's limit-up analysis and news items and from cursor readings on screen. Exact buy and sell prices are inferred and marked as such.
+- **Cutoff:** I deliberately left out any data from after each video's publish date (e.g. 4/21).
+- **Still unresolved (待核):** "一级多" in the 北方华创 remark, "49分的消息", and the DeepSeek funding news, which isn't in the md.
+
+I left backups of both original md files and the drafts in `scripts/temp/`: `bak_2026-04-20.md`, `bak_2026-04-17.md`, `taoge_0420.md`, `taoge_0417.md`, plus a few small helper scripts.
+
+BATCH_DONE
+--- stderr ---

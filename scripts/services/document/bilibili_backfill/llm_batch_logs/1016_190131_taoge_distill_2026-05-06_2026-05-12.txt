@@ -1,0 +1,30 @@
+exit=0 subtype=success cost=$6.489431999999999 errors=[]
+--- result ---
+DISTILL_OK 2026-05-12
+DISTILL_OK 2026-05-11
+DISTILL_OK 2026-05-08
+DISTILL_OK 2026-05-07
+DISTILL_OK 2026-05-06
+
+All five days are distilled, one at a time from 5/12 back to 5/6. No [待验证] rule was resolved on any of the five days, and no new rules were added. All new material went in as notes on existing rules, new cases, profile lines, and language entries, each with a date and the original quote. A re-check 20 seconds after the last write found every entry still on disk and no other session writing to these files.
+
+**Pending-rule check:** for each day I checked the [待验证] rules born on or before that date (the same list as the 5/20 run). None of their verification conditions came up. Near misses, each spelled out in that day's revision note: B35, because the 三房转债 plan of "wait for a stable candle, then join" was never carried out, and the other buys were single purchases with nothing split into batches. Also C21, C17, B13 and D4.
+
+**Notes added to existing rules** (15 in total, none changes a rule's status or sample count):
+- **B9 (ST two-type framework)**, one note per day. 5/8 is the date of B9's original evidence line, so its note quotes that line in full and makes a correction: he called 闻泰 "双否定", but the screen shows "无法表示意见". 5/7 adds his buy and exit conditions ("早上开的比较强再去抄" / "第二天不贪,一走一般都亏不了"). 5/11 adds the "already fell through, then −4 = overshoot, buy back" detail; I folded that in rather than making a new rule, as the 5/13 run did.
+- **B8**: three notes — 国晟 panic buy at −6 (5/12), and 科蓝 buying a 20cm limit-down stock at the open the next day (5/7) plus the follow-up result (5/8).
+- **B34**: 三房转债, with the plan on 5/6 and the purple-frame holding on 5/7.
+- **One note each on C14, C18, B24, B4 and A20.** The A20 note marks itself as earlier than the rule's 9/22 birth, so it doesn't count toward resolving it.
+
+**Cases** (误判 section, newest first): 5/12 国晟 "买早了"; 5/7 启环 sold just before a low-volume limit-up, plus 顾地 sold next day at about −2%; 5/6 said "不大好追" but chased 国民技术 anyway, and missed buying back 皇庭.
+
+**Profile:** §6 has a new "ST 预警表" entry, and §1.8 and §3.4 each get one more example. **Language:** one new metaphor, "茅台涨停·五粮液不跌停", a clarification of what "萨尔瓦多监狱" refers to, and a batch of ASR mis-hearings for each day.
+
+**Information cutoff:** each day only uses material dated on or before that day. Two things in the source md files were deliberately left out:
+- 5/7 md ends with a note quoting 5/8 ("昨天地天买了亿晶").
+- 5/12 md says 美诺华/德龙 later went ex-dividend.
+
+I didn't regenerate `rules_index.md` / `profile_index.md`. The workflow doesn't call for it, so whatever index or sync step you normally run still needs to run.
+
+BATCH_DONE
+--- stderr ---

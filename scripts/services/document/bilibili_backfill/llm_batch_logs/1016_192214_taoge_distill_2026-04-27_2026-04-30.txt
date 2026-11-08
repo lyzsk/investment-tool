@@ -1,0 +1,46 @@
+exit=0 subtype=success cost=$4.619844800000002 errors=[]
+--- result ---
+DISTILL_OK 2026-04-30
+DISTILL_OK 2026-04-29
+DISTILL_OK 2026-04-28
+DISTILL_OK 2026-04-27
+
+All four days are distilled, in the order 4/30 → 4/29 → 4/28 → 4/27, one day at a time. Each day has an entry in the revision log of all four files: `rules.md`, `cases.md`, `profile.md`, `language.md`. No `[待验证]` rule met its verification condition on any of the four days, and no new rules were added. The as-of cutoff held each day: I didn't use the 收盘后核对 notes at the end of each md file, entries I'd written earlier in this batch for later days, or annotations from the earlier 5/6–5/12 batch.
+
+**Changes by day**
+- **4/30** (百傲 rebound, new ST stocks):
+  - Notes on B8, B9 and C14.
+  - New 神操作 case for 百傲.
+  - `profile` §1.8, §1.10 and §2.5 each got a new sample line.
+  - Taoge said his win on 百傲 came from his fundamentals scoring. I recorded what that skips: on 4/27 the CSRC opened an investigation into the company (that's what sent it limit-down), and the same screen showed a shareholder cancelling a planned share sale and a buyback.
+- **4/29**:
+  - Notes on A5, B8, B80, C17 and C21.
+  - 中国长城 fits C21's setup (a sharp recent run-up plus a loss-making Q1) but he didn't sell. I logged it as a counterexample without marking C21 false, because the report doesn't show whether the loss actually widened.
+  - New 误判 case: he waited until the close for the pre-holiday reverse repo and got the day's lowest rate.
+- **4/28**:
+  - Notes on A5, B9, B18 and C1. He said "我太贪了" here, about four months before the date C1 currently gives as the first use of "贪了".
+  - New 误判 case: he planned to trade 华特 but never did, and held 皇庭 through a +2% spike when he should have sold.
+  - New sample line in `profile` §2.3.
+- **4/27** (the most important day):
+  - **B34 went from sample 2 to sample 3:** 神马股份 was limit-down after an investigation, so he bought the convertible bond in the afternoon and made 3–4 points.
+  - Notes on B9, B53 and D4; new 误判 case for 中国长城; new sample line in `profile` §1.8.
+
+**Decision for you: C10**
+C10 says he doesn't sell his long-term core holdings on big up days. On 4/27, the day 科创芯片 hit an all-time high, he sold 中芯国际 (the stock C10 itself names) near the day's high. His reasons were that he's moving his chip stocks into ETFs and can't day-trade ten separate stocks. Taken literally, that contradicts the rule. I didn't mark it `[已证伪]`, for three reasons:
+- Nothing before 4/27 shows this was the same long-term position he described in 2025-08.
+- He was switching vehicles, not taking profit.
+- The rule's original 2025-08-22 sample is already marked as doubtful.
+
+So C10's header now reads `[待验证, 样本1; 2026-04-27 强反例待定性]`. Because of how the index generator works, it still shows as ⏳ there. No rule in `rules.md` has ever been marked `[已证伪]`, so this would be the first. If you want it marked as falsified, or as `[已失效-市况变迁]` instead, tell me and I'll change it.
+
+**Not done / notes**
+- I didn't rebuild `rules_index.md` because your notes say the chain refreshes it automatically. Until then, the C10 and B34 header changes won't show in the index.
+- The other modified files in `skills/taoge-skill/persona/` (`pools.json`, `profile_index.md`, `rules_index.md`) were already changed by earlier sessions; I didn't touch them. Nothing has been committed.
+- I re-checked all four files after a 45-second wait: every write is still there and line endings are unchanged. I deleted the temporary insertion script I used.
+
+DISTILL_OK 2026-04-30
+DISTILL_OK 2026-04-29
+DISTILL_OK 2026-04-28
+DISTILL_OK 2026-04-27
+BATCH_DONE
+--- stderr ---

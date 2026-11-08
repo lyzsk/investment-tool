@@ -35,7 +35,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 /**
- * 龙虎榜入库: 口径与 scripts/lhb/import_lhb_db.py(10/15 一次性导入历史用)逐字段一致
+ * 龙虎榜入库: 口径与 （已删）LhbImportServiceImpl.importAll()(10/15 一次性导入历史用)逐字段一致
  *
  * @author sichu huang
  * @since 2026/10/15
@@ -265,14 +265,14 @@ public class LhbImportServiceImpl implements ILhbImportService {
     }
 
     /**
-     * 读 scripts/lhb/youzi.json 的 map(席位简称 → 游资别名; 用户可直接增删, 每次导入现读)
+     * 读 scripts/services/lhb/internal/youzi.json 的 map(席位简称 → 游资别名; 用户可直接增删, 每次导入现读)
      *
      * @author sichu huang
      * @since 2026/10/15
      * @return java.util.Map<java.lang.String,java.lang.String>
      **/
     private Map<String, String> loadYouzi() throws Exception {
-        Path f = Paths.get(projectConfig.getRootDir(), "scripts", "lhb", "youzi.json");
+        Path f = Paths.get(projectConfig.getRootDir(), "scripts", "services", "lhb", "internal", "youzi.json");
         Map<String, String> map = new HashMap<>();
         if (Files.exists(f)) {
             JsonNode m = JsonUtils.objectMapper.readTree(f.toFile()).path("map");

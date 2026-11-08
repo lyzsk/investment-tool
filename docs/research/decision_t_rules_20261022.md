@@ -1,7 +1,7 @@
 # 决策T 规则补强(2026-10-22 晚)· 中国银行 601988 / 纳指ETF 广发 159941
 
 > 产出: skills/bank-skill/persona/rules.md 新增 R7~R30(24 条: ✅ 14 / ⏳ 10, 其中 R23~R30 为用户做 T 场景); skills/nasdaq-skill/persona/rules.md 新增 R6~R28(23 条: ✅ 13 / ⏳ 10, 其中 R21~R28 为用户做 T 场景)。原 R1~R6 / R1~R5 未改一字。
-> 数据: 只读本地 investment_market(kline_day 2018-07~2026-10-22; kline_minute 中行 10/12~10/22 9 天、纳指 10/19~10/22 4 天且首小时缺失)、downloads/market/history/global/ndx.jsonl(2014 起)、downloads/market/<日>/panel_minute.jsonl(10/21~10/22 溢价 / 期货)、skills/*/persona/cases_auto.jsonl、scripts/dfcf/paper/t_log/*.json。没有请求任何行情接口。
+> 数据: 只读本地 investment_market(kline_day 2018-07~2026-10-22; kline_minute 中行 10/12~10/22 9 天、纳指 10/19~10/22 4 天且首小时缺失)、downloads/market/history/global/ndx.jsonl(2014 起)、downloads/market/<日>/panel_minute.jsonl(10/21~10/22 溢价 / 期货)、skills/*/persona/cases_auto.jsonl、scripts/paperline/vendor/t_log/*.json。没有请求任何行情接口。
 > 脚本与原始输出: scripts/temp/dt1022/stats.py → stats_out.txt; mentor_t.py(导师同日 T 配对)。修改前备份: scripts/temp/dt1022/backup/。
 
 ## 一、5 行结论

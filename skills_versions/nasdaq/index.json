@@ -946,6 +946,86 @@
     "chain": "6c3166539160",
     "distill": "3d54b79c08cd"
    }
+  },
+  {
+   "v": 25,
+   "id": "v025_20261102-2217",
+   "ts": "2026-11-02T22:17:22",
+   "effective_from": "2026-11-02T22:02:44",
+   "unit": "skill",
+   "version_hash": "b04a94752c082fb78dec54f4f4886c7260cf99832ae5695d001561386de6f81f",
+   "cat_hash": {
+    "提示词": "2a99e95fa0f9ece3d7c550f8a6af8ab04b09a34fc7b208345a1953caf38079cd",
+    "数据": "e04fd20ab0548b7b730194a40d059b17e0374d0c08c0855c38b1c1de6723c32c",
+    "画像": "1a5928b17bda85abd9b2edb4e3ccb3115850107d38534f614d8c437e357252e5"
+   },
+   "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "parent": "v024_20261026-0001",
+   "changed": {
+    "added": [],
+    "modified": [
+     "persona/rules.md",
+     "persona/rules_index.md"
+    ],
+    "removed": []
+   },
+   "changed_by_cat": {
+    "画像": [
+     "persona/rules.md"
+    ],
+    "数据": [
+     "persona/rules_index.md"
+    ]
+   },
+   "data_changed": [],
+   "lines": {
+    "added": 30,
+    "removed": 29
+   },
+   "bytes_weight": 58573,
+   "why": "check-md 2026-11-02 22:17",
+   "code": {
+    "chain": "4091002c6a52",
+    "distill": "dd5218f45cb9"
+   }
+  },
+  {
+   "v": 26,
+   "id": "v026_20261108-0002",
+   "ts": "2026-11-08T00:02:42",
+   "effective_from": "2026-11-08T00:00:00",
+   "unit": "skill",
+   "version_hash": "b8bcb04b9b9372156c083acf53516eea79a0cd297864d08ee7f9b90080ebb62b",
+   "cat_hash": {
+    "提示词": "2a99e95fa0f9ece3d7c550f8a6af8ab04b09a34fc7b208345a1953caf38079cd",
+    "数据": "84c0984e9c32c51a5d58f75bc8c8a594b70a6362af0fb183d85ca1bf4ef6ec43",
+    "画像": "1a5928b17bda85abd9b2edb4e3ccb3115850107d38534f614d8c437e357252e5"
+   },
+   "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "parent": "v025_20261102-2217",
+   "changed": {
+    "added": [],
+    "modified": [
+     "persona/profile_index.md"
+    ],
+    "removed": []
+   },
+   "changed_by_cat": {
+    "数据": [
+     "persona/profile_index.md"
+    ]
+   },
+   "data_changed": [],
+   "lines": {
+    "added": 2,
+    "removed": 2
+   },
+   "bytes_weight": 58592,
+   "why": "check-md 2026-11-06 00:02",
+   "code": {
+    "chain": "a29d086c7206",
+    "distill": "5de845f7c45a"
+   }
   }
  ],
  "events": [],

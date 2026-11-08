@@ -27,9 +27,9 @@
 
 | 文件 | 做什么 |
 |---|---|
-| `scripts/live/range_engine.py` | 区间引擎。`python range_engine.py query <代码> <D> <HH:MM>` → 同状态样本之后 30 / 60 分钟 / 到收盘 最高·最低·收盘 的 n / P10 / P25 / P50 / P75 / P90 / 均值 / 最差 / 最好, 以及 碰到均价 / 开盘价 / 昨收 / 涨停 / 跌停 / 再创新低 的概率。`selftest` 断言: 特征只用当时及以前的数据(截断后重算等于全天算)、**改掉 T 之后的数据结果不变**(不偷看)、分位单调、海欣股份 09:36 状态对得上(现价 8.16, 均价 8.26, 绿柱) |
-| `scripts/live/bracket_sim.py` | 条件单组模拟器。字段对齐 executor 10/25 的 `type: "cond"`(ref / dir / pct / book / arm / after; "日内最高 / 最低" = 单子生效后的最高 / 最低); 扩展字段(executor 还没有): gate(反抽 / 恐慌盘卖完 / 站上均价且放量 / 第 n 次开板 / 时刻)、px_from(挂价取区间引擎分位)、pct = {amp_k}(按振幅) 或 {q}(按区间引擎分位)、unless_filled(低吸成交就不追)、cancel_below(跌破就撤)。`selftest` 断言 9 条撮合语义 |
-| `scripts/live/bracket_offline.py` | 离线测试: `cases`(10/23 五个案例)、`batch`(急跌卖 / 低吸买 + 敏感性)、`board [--reseal]`(封板 / 二封)、`exec`(只用 executor 现有字段) |
+| `scripts/services/liveline/internal/range_engine.py` | 区间引擎。`python range_engine.py query <代码> <D> <HH:MM>` → 同状态样本之后 30 / 60 分钟 / 到收盘 最高·最低·收盘 的 n / P10 / P25 / P50 / P75 / P90 / 均值 / 最差 / 最好, 以及 碰到均价 / 开盘价 / 昨收 / 涨停 / 跌停 / 再创新低 的概率。`selftest` 断言: 特征只用当时及以前的数据(截断后重算等于全天算)、**改掉 T 之后的数据结果不变**(不偷看)、分位单调、海欣股份 09:36 状态对得上(现价 8.16, 均价 8.26, 绿柱) |
+| `scripts/services/liveline/internal/bracket_sim.py` | 条件单组模拟器。字段对齐 executor 10/25 的 `type: "cond"`(ref / dir / pct / book / arm / after; "日内最高 / 最低" = 单子生效后的最高 / 最低); 扩展字段(executor 还没有): gate(反抽 / 恐慌盘卖完 / 站上均价且放量 / 第 n 次开板 / 时刻)、px_from(挂价取区间引擎分位)、pct = {amp_k}(按振幅) 或 {q}(按区间引擎分位)、unless_filled(低吸成交就不追)、cancel_below(跌破就撤)。`selftest` 断言 9 条撮合语义 |
+| `scripts/services/liveline/internal/bracket_offline.py` | 离线测试: `cases`(10/23 五个案例)、`batch`(急跌卖 / 低吸买 + 敏感性)、`board [--reseal]`(封板 / 二封)、`exec`(只用 executor 现有字段) |
 | `results/_bracket/` | 原始结果 json + md 表; `analyze_batch.py` / `analyze2.py` / `analyze_board.py` 是本文配对、分日、分振幅、分市况、消融数字的来源; `cache/`(约 530MB)是分钟矩阵和样本池缓存, 可删, 删了重跑 `range_engine.py build` 约 2 分钟 |
 
 **区间引擎做法**: 样本池 = D 之前 40 个交易日、每只股票每 2 分钟一个时点(10/09 起关注集用 1 分钟 OHLC, 更早的用 240 点收盘价路径, 高 = 低 = 收)+ D 当天 T 之前已经走完的 30 / 60 分钟窗口。按 11 个特征分桶: 涨跌停状态(封涨停 / 碰过涨停现在开着 / 在跌停 / 碰过跌停)、板块(主板 / 创业科创 / ST)、离分时均价、1 分钟 MACD(绿柱 ≥3 / 绿 1~2 / 红 1~2 / 红 ≥3)、时段、开盘后最大跌幅、离日内最低的反弹、RSI6、开盘缺口、量能(近 5 根 / 前 30 根)、日线 20 日箱体位置; 样本 < 40 就按 箱体 → 量能 → 缺口 → RSI → 反弹 → 跌幅 → 时段粗分 → MACD 的顺序逐级放宽, 输出里写明放宽到第几级、去掉了哪些。查询一次约 5 毫秒(第一次加载样本池约 9 秒)。

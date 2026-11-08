@@ -1,0 +1,33 @@
+exit=0 subtype=success cost=$3.299780599999999 errors=[]
+--- result ---
+MD_OK 2026-07-24
+BATCH_DONE
+
+MD_OK 2026-09-07
+MD_OK 2026-07-27
+MD_OK 2026-07-24
+
+All three days now have a `#### 卢本圆复盘` section. None of the three md files had an old section, an existing slot, or a 挂载注 carry-over block, so there was nothing to merge or keep. Prices were checked against `downloads/market/history/kline_day`, and each date was confirmed as a real 2026 video, not a mislabeled old one. No markSummarized call was made.
+
+| Date | Video | Placement |
+|---|---|---|
+| 2026-09-07 | BV1csbW6LEyj, 08:10, 3 min 19 s | `## 盘前` → new `### bilibili` after the 发哥 section |
+| 2026-07-27 | BV1nEgf6hEvp, 10:55, 5 min 11 s | new `## 早盘` before `## 午评` |
+| 2026-07-24 | BV1ghga6BErE, 10:13, 2 min 39 s | new `## 早盘` before `## 午评` |
+
+Things worth knowing:
+- **The correction layer made three wrong edits on 07-27, so I used raw.txt for those words.** "长篮…3.3万亿" was changed to 长缆 but is actually 长鑫. "红夕/洪西" was changed to 泓禧 but is actually 虹吸 (the title and subtitles both say so). "打赏" was changed to 大商.
+- **Some 素材包 snapshots were wrong and I left them out of the facts.** On 07-27, N长鑫 was matched to code 688200 (the real code is 688825). On 07-24, the "机器人(300024)" entry was a concept word matched to a stock by mistake. In both days the VLM also misread holdings: watermarks and US-market pages were treated as positions.
+- **Some names are inferences, marked [?]:**
+  - On 07-24, the unnamed pharma holding matches the 粤万年青 (301111) daily bar.
+  - On 09-07, an unnamed limit-up chart is most likely 立新能源 (8/26 bar).
+  - On 07-24, the 绿的谐波 sell page showing 2920 shares is credited to 马飞飞's account.
+- **Same-day close data is in the footer comments, not the body.** This follows the earlier backfill practice and keeps the body to what was known at publish time. The footers are there for the later distill check. On 09-07 I first wrote it into the body, then moved it.
+- **Two persona points for distill:** 07-24 and 07-27 are now earlier than what profile.md calls the earliest video in the library (7/28). Also, the 09-07 video still says 绿的谐波 was "减仓了", while the 9/1 video said that position was already closed out. Both are left for distill to sort out.
+- **Unrelated changes in the same files:** git diff on 07-24 and 07-27 also shows uncommitted rewrites of the 桃哥 section from an earlier session. My edits are insert-only (+45 / +45 / +41 lines), and line endings are still CRLF.
+
+MD_OK 2026-09-07
+MD_OK 2026-07-27
+MD_OK 2026-07-24
+BATCH_DONE
+--- stderr ---

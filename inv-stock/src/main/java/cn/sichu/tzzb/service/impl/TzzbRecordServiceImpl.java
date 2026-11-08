@@ -80,7 +80,7 @@ public class TzzbRecordServiceImpl extends ServiceImpl<TzzbRecordMapper, TzzbRec
         Path dir = Paths.get(projectConfig.getFile().getDownload().getRootDir(), "tzzb", ledger);
         if (!Files.isDirectory(dir)) {
             throw new BusinessException(
-                "downloads/tzzb/" + ledger + " 不存在, 先跑 node scripts/fetch_tzzb.mjs --ledger "
+                "downloads/tzzb/" + ledger + " 不存在, 先跑 node scripts/services/mentor/tzzb/fetch_tzzb.mjs --ledger "
                     + ledger);
         }
         /* 0=trade 1=nav_day 2=position_snap 3=bs_leg (nav_month 实测不可行已移除) */

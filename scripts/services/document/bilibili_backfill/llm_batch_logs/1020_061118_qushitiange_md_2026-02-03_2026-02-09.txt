@@ -1,0 +1,26 @@
+exit=0 subtype=success cost=$1.7668469999999998 errors=[]
+--- result ---
+BATCH_DONE
+
+MD_OK 2026-02-09
+MD_OK 2026-02-03
+
+Both days are written. Each `#### 趋势天哥` section was rebuilt from its pack and matches the 02-10 backfill format. The `#####` check returns 0 for both files, and markSummarized was not called.
+
+- **2026-02-09** (BV1YtcMzFEuX, 17:29, 7.4 分钟): the old section was an empty skeleton, so there was nothing manual to keep. I checked his numbers against the 电报 and 行情库:
+  - 创业板 +2.98%, 4600+ stocks up, 放量 about 1000 亿 all match. He said 2.27 万亿; the 电报 says 2.25 万亿. I marked the gap as possibly including 北交所 (推断).
+  - The 千问APP 奶茶 crashes and Friday's US tech rally are both backed by 电报.
+  - The ASR wrote "CPU" for CPO. The 02-03 video's hard subtitles show this same mistake, and on 02-09 天孚 rose +17.76% against 光模块 +4.8~7.2%.
+  - Unreadable whiteboard items and VLM-invented stock names (海特生物 and others) are marked [?] and not used.
+  - I added 后验 checks for the four pre-holiday days and 02-24.
+- **2026-02-03** (BV1WaFjziEBb, 18:13, 6.5 分钟): the old section was also an empty skeleton. Checks:
+  - The 创业板 path he described (+1.65% at the open, -0.46% low, +1.86% close) and 上证 dipping into the red both match the 行情库 exactly.
+  - CPO (天孚 +13.21%, 光库 limit-up) beat the pluggable leaders (中际旭创 -0.22%, 新易盛 -2.26%), matching what he said.
+  - His view that 商业航天 would keep going until the holiday held through about 02-09, but the leaders fell back by 02-13. I wrote that up as only partly borne out.
+  - The pack's "CPO(002590)" is a VLM mis-mapping: 002590 is 万安科技. I threw out its technical snapshot.
+  - The VLM's whiteboard read "CPO 可逢低加仓" looks made up, since he never says anything like it, so I didn't use it.
+- **Edit to the finished 02-09 section:** after 02-03 was done, I corrected the frame count (147 → 148). I also added a pointer to the 02-03 subtitle evidence for reading "CPU" as CPO.
+- Neither day had 挂载注 blocks to keep. The 行情库 has no turnover figures for these backfilled dates, so I took all turnover numbers from the 电报.
+
+BATCH_DONE
+--- stderr ---

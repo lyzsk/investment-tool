@@ -1,0 +1,43 @@
+exit=0 subtype=success cost=$3.5977708 errors=[]
+--- result ---
+MD_OK 2026-04-29
+MD_OK 2026-04-27
+MD_OK 2026-04-24
+MD_OK 2026-04-23
+MD_OK 2026-04-22
+
+All five days now have a `#### 卢本圆复盘` section. I checked the five files at the end: the diff is insert-only (218 lines added, nothing else changed), each file has exactly one such section, there are no `#####` subheadings, and the original CRLF line endings are kept. I did not call markSummarized.
+
+**Where each video went.** I took publish times from the `pubdate` field in the downloads json, converted to Beijing time. No video was mislabeled; every on-screen price matched the daily bars for its date.
+
+| Date | Published | Placed under |
+|---|---|---|
+| 04-29 | 11:24 | new `## 早盘` |
+| 04-27 | 14:30 | new `## 下午盘` |
+| 04-24 | 10:31 | new `## 早盘` |
+| 04-23 | 10:12 | new `## 早盘` |
+| 04-22 | 11:17 | new `## 早盘` |
+
+None of the five files had an old 卢本圆 section or a deferred video block with a 挂载注 note, so there was nothing to merge. The 04-22 `### 当前持仓` heading is the user's own position and I left it alone.
+
+**Where I overrode the pre-built inputs**
+- **The correction layer made bad edits twice.** On 04-27 it changed "博为" to "博威"; the on-screen card says 华为昇腾. On 04-24 it changed "进嘛" to "金马"; both raw and subtitles say "进嘛". I went with raw and subtitles in both cases.
+- **The pack's code tables were often wrong.** The ad text "金股", "卢本圆(300246)", "蓝色GB(600455)" and "子龙(600120)" are misreads, and so is the 臻镭 code 688527 (it's actually 688270). I didn't use those price snapshots.
+- **04-29:** the dynamic post says "补三bo" (adding to 三博脑科) and warns it has shares coming off lockup. The voiceover never mentions it, so I put it under the on-screen-only bullet.
+
+**Things that tie the days together**
+- **中嘉博创 trade:** bought 4/22 at 4.66 for about 90k, cut 4/23 at 14:54 for a 7% loss, hit limit-up 4/24.
+- **"子龙" = 常山北明:** confirmed on screen in the 4/22 video.
+- **"田姐" = 甜姐:** the follower who acts as his 课代表 (@甜の圆圆888).
+- **马飞飞's 蓝色光标 sale:** 27,000 shares, confirmed by the 4/23 card.
+
+After finishing 4/22 I went back and removed the matching `[?]` marks in the 04-23, 04-24 and 04-29 sections.
+
+**Still uncertain**
+- **04-22 SY = 圣阳股份:** the correction log flagged it as ambiguous. I chose it because its daily bars show limit-down on 4/21–4/22 and 盛洋 had none. This is inferred.
+- **04-27 光材料:** the card reads "锯酸锂". A 4/26 news item points to 铌酸锂, but it could be 钽酸锂. Left as `[?]`.
+- **04-29 P&L calendar:** the date labels read 26/27/28, but 4/26 was a Sunday, so the labels look shifted. I read them as 4/27–4/29 and marked it `[?]`.
+- **5/13 not edited:** the pinned list in the 4/22 video resolves two `[?]` items in the 5/13 section ("电股份" is probably 沪电股份; the "疑中青旅" entry is confirmed as 中青旅). The 5/13 file was outside this batch, so I left it unchanged and noted this in the 04-22 closing comment for distill to pick up.
+
+BATCH_DONE
+--- stderr ---

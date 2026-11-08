@@ -1,7 +1,7 @@
 # 分时信号一览（Sn / Dn）
 
-> 10/26 晚整理。代码在 `scripts/live/signals.py`：文件头注释写了 S1~S7 的完整机械口径，参数都在 `P = {...}`（改数字即可），名称在 `NAMES`，emoji 在 `SIG_EMOJI`；S4a / S4b 的动态参数在 `scripts/live/signal_params.py`。
-> 当天触发记录：`results/_live/<日>/signals.jsonl`（每行一条：时刻 / 代码 / 名称 / 信号 / 价格 / 细节）。推送日志：`scripts/hermes/state/push_bus_<日>.log`。
+> 10/26 晚整理。代码在 `scripts/services/liveline/internal/signals.py`：文件头注释写了 S1~S7 的完整机械口径，参数都在 `P = {...}`（改数字即可），名称在 `NAMES`，emoji 在 `SIG_EMOJI`；S4a / S4b 的动态参数在 `scripts/services/liveline/internal/signal_params.py`。
+> 当天触发记录：`results/_live/<日>/signals.jsonl`（每行一条：时刻 / 代码 / 名称 / 信号 / 价格 / 细节）。推送日志：`scripts/utils/hermes/state/push_bus_<日>.log`。
 > σ5 = 本票近 20 日"5 分钟收益率"的标准差（本票自己的波动），所以同一个信号在不同票上的阈值不一样。转债的 σ / 振幅按正股 ×0.2 缩放（大约是正股的 2 倍敏感度）。
 
 | 信号 | emoji | 名称 | 一句话口径 | 推送通道（10/26 晚起） | 10/26 触发数 |

@@ -1,0 +1,36 @@
+exit=0 subtype=success cost=$4.423989400000001 errors=[]
+--- result ---
+DISTILL_OK 2026-05-27
+DISTILL_OK 2026-05-21
+DISTILL_OK 2026-05-19
+DISTILL_OK 2026-05-18
+DISTILL_OK 2026-05-15
+
+All five days are distilled, one at a time from 5/27 back to 5/15. Each day has exactly one revision row in `rules.md`, `profile.md`, `cases.md` and `language.md`. All edits went into `skills/lubenyuan-skill/persona/`, the canonical path.
+
+**Write-off: zero on all five days.** Every [待验证] rule's existing anchors start at 6/01 or later, and none of these days fell inside a rule's dated window. Two items were left as observations rather than verdicts: the "290 万稳住除非破 4000" line (5/27; the Shanghai index closed at 4093, so the condition never triggered) and "五月电力依然看好" (5/15; the month wasn't over).
+
+**No new rules.** Everything new matched an existing L rule's pattern, so it went in as an earlier anchor. All five posts are now the earliest in the library (48 posts in total), so most anchors moved earlier; the old "在库最早" labels and the post-sequence labels in 持仓透明度 were shifted down one place each day. Samples counted toward a rule (+1 each):
+- L18: on 5/19, 三博 was cut at the 72–73 level he had announced in advance (the earliest executed sample for this rule).
+- L10: on 5/18, he sold half of 汉威 and bought 超捷.
+- L21: on 5/18, he skipped the whole 国产芯片 direction because its lead stock 中国长城 failed to rebound.
+- L20 and L21: on 5/21, he added to 顺钠 when 大唐 bounced intraday. It failed the same day.
+- L19: on 5/15, he cut 顺钠 on the day the power sector split, lowering his cost to 13.01.
+
+A notable earlier anchor: L20's dual-anchor setup (海光/寒武纪 as sentiment anchors, 北方华创/中微 as trend anchors) now dates to 5/21, ahead of the 8/26 pharma version.
+
+**Cases:**
+- **New:** 5/21 顺钠, an add keyed to 大唐's intraday recovery that reversed by the close (a misjudgment with money at stake).
+- **New:** 汉威 from 5/15 to 5/27: opened, sold half too early, then planned a full exit.
+- **Extended:** 中文在线, 三博 and 飞飞爸 got earlier background. The 飞飞爸 identity conflict is still unresolved; this batch only adds third-person evidence ("我的好友马飞飞").
+
+**Things to check yourself:**
+1. **The 5/15 and 7/27 posts share one closing segment word for word**, including the same ASR errors (声援/0.01%/痛哭流涕/随缘抽奖号/song lyrics). The persona had counted it as 7/27's "评论区警告在库最早" sample. I moved the first appearance to 5/15 and marked 7/27 as probable reuse [推断] or a mixed-up clip [?]. Please check the 7/27 source material by hand.
+2. **The 屁股号 is older than recorded.** On 5/15 a fan asked about "抄自己屁股的小号", which moves the earliest mention from 8/06 to 5/15. I didn't adopt the summary's guess that it means "晒自己仓位的小号"; I kept the library's existing meaning.
+3. **There is probably a missing 5/14 post.** The 5/15 post says "符合我们昨天视频的预期", but no 5/14 post is in the library [?].
+4. **`profile_index.md` is now stale** (its section sha8 values no longer match). I didn't regenerate it because that costs one `claude -p` call. To rerun: `scripts/.venv/Scripts/python.exe -X utf8 scripts/md/gen_profile_index.py --skill lubenyuan`. `rules_index` needs no change since no rules were added.
+
+The edit scripts are in `scripts/temp/` (`lby_distill_lib.py` plus one `lby_distill_05xx.py` per day).
+
+BATCH_DONE
+--- stderr ---

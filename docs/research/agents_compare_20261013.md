@@ -38,7 +38,7 @@
 
 1. **决策日志+延迟结算+反思回注**（TA `memory/log.py`/`settlement.py`/`reflection.py`）
    - 怎么做：06 每个 action 落一条 pending；T+1 和 T+3 两个窗口机械算 raw 收益，以及相对对照组/上证的 alpha；用便宜模型写 2-4 句反思，反思 prompt 要写明"窗口短不足以否定论点"；次日 04/06 注入"同票 5 条+本 skill 跨票 3 条"，并按 `resolved≤当日` 过滤（我们的 3 天回放必须这样做）。
-   - 落点：新建 `scripts/dfcf/paper/memory_log.mjs`；`run_taoge_chain.py` 在 06 后写入、在 01 前结算；chain.md 04/06 模板加 `{past_context}`。
+   - 落点：新建 `scripts/paperline/vendor/memory_log.mjs`；`run_taoge_chain.py` 在 06 后写入、在 01 前结算；chain.md 04/06 模板加 `{past_context}`。
    - 改动量：约 250 行。
    - 风险：教训会把 skill 往偏离导师风格的方向拉，和"拟人度"目标冲突，所以只允许改执行细节（挂价/仓位），不允许改规则；小样本也容易过拟合。
 

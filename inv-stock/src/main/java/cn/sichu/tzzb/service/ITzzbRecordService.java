@@ -15,7 +15,7 @@ public interface ITzzbRecordService extends IService<TzzbRecord> {
     /**
      * 读 downloads/tzzb/<ledger>/*.json 解析入库
      *
-     * @param ledger 账本标识(scripts/tzzb_ledgers.json 里的 ledger
+     * @param ledger 账本标识(scripts/services/mentor/tzzb/tzzb_ledgers.json 里的 ledger
      * @return java.lang.String
      * @author sichu huang
      * @since 2026/10/01 23:46:05

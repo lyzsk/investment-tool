@@ -1,0 +1,79 @@
+{
+ "skill": "mairutaiji",
+ "unit": "skill",
+ "version": {
+  "v": 10,
+  "id": "v010_20261103-1949",
+  "ts": "2026-11-03T19:49:38",
+  "effective_from": "2026-11-03T19:41:10",
+  "unit": "skill",
+  "version_hash": "b1f94ed2becd6b5824ec49fe0783c2cb1bd3b4a95607c626243b4a355922503d",
+  "cat_hash": {
+   "数据": "a88b5c664e44ad71a7fdd8374a41ce554bf947ce75c8974138146cee80764eb2",
+   "画像": "69b99be90b64dd3bbd896cdb938f7620e0b3786eb2a46bfa758eef47d56742df"
+  },
+  "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "parent": "v009_20261103-0805",
+  "changed": {
+   "added": [],
+   "modified": [
+    "persona/cases_index.md"
+   ],
+   "removed": []
+  },
+  "changed_by_cat": {
+   "数据": [
+    "persona/cases_index.md"
+   ]
+  },
+  "data_changed": [],
+  "lines": {
+   "added": 1,
+   "removed": 1
+  },
+  "bytes_weight": 5181,
+  "why": "check-md 2026-11-03 19:49",
+  "code": {
+   "chain": "2937eaa1d15a",
+   "distill": "9030c626fa80"
+  }
+ },
+ "files": {
+  "persona/cases.md": {
+   "sha256": "c0a06c46945c67d96821da205326c79672db932410b967c2f216d4633de64fb3",
+   "bytes": 4346,
+   "lines": 55,
+   "mtime": "2026-11-03T18:01:56",
+   "cls": "画像",
+   "bulk": false
+  },
+  "persona/cases_index.md": {
+   "sha256": "6fdeca43476a8b58f4d47bffe3e7b76653be82d03c5f6a2fc3313eef5da0dc04",
+   "bytes": 835,
+   "lines": 6,
+   "mtime": "2026-11-03T19:41:10",
+   "cls": "数据",
+   "bulk": false
+  }
+ },
+ "code": {
+  "chain": "2937eaa1d15a",
+  "distill": "9030c626fa80",
+  "chain_files": {
+   "scripts/chain/run_chain.py": "1b1849bb46d8",
+   "skills/mairutaiji-skill/workflows/chain.md": null,
+   "skills/mairutaiji-skill/SKILL.md": null,
+   "scripts/dfcf/paper/params.yaml": "8aa4869152ad"
+  },
+  "distill_files": {
+   "skills/mairutaiji-skill/workflows/distill.md": null,
+   "scripts/tzzb/distill_daily.py": "9dfdb56194b2",
+   "scripts/tzzb/llm_batch_tzzb.py": "ba6f85dc98e1",
+   "scripts/tzzb/mentor_fingerprint.py": "443cd320b2ac",
+   "scripts/backfill_bilibili/backfill_bilibili.py": "d0b25e098a56",
+   "scripts/md/gen_profile_index.py": "4cd7fadb2640",
+   "scripts/md/gen_rules_index.mjs": "d4bc9ea84022",
+   "scripts/md/check_md_daily.py": "299e1dba21be"
+  }
+ }
+}

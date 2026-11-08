@@ -1,0 +1,24 @@
+exit=0 subtype=success cost=$3.588741600000001 errors=[]
+--- result ---
+MD_OK 2026-06-17
+MD_OK 2026-06-16
+
+I rewrote the `#### 股市 - 桃哥复盘` section for both days, 06-17 first and then 06-16, following the format of the latest section (10-13). Both days had complete material (txt plus vision.json with pages). Both sections pass the check for no `#####` sub-headings, and git diff shows only these sections changed. I did not call markSummarized.
+
+**Cross-check against the old sections:** both old sections were only the old speech-to-text transcript, with no manual additions or corrections. On 06-17 the old transcript has one word the new results don't: "涩量" (likely "缩量"). I kept it in the transcription notes and marked where it came from. Neither day had a carried-over video block with a 挂载注.
+
+**Corrections on 06-17**
+- **"4连加速秒板" doesn't match the data.** The on-screen subtitle says 4 boards in a row, but daily bars and the md limit-up table show only 2 (6/16 and 6/17). Volume fell 55% that day, so I read it as "缩量加速秒板" and marked it 待核.
+- **Bad screen readings removed.** The four 风华 buy/sell prices the vision model gave (62.5 / 61.12 / 49.57 / 46.25) are actually the K-line chart's axis labels. The page it labelled "持仓" is the 开盘啦 abnormal-move alert page. Neither is used.
+- **"科强股份" is 科翔股份 (300903).** The correction layer changed it to the wrong name; the subtitle and the stock page confirm 科翔.
+- **"6 根 K 线" identified.** The 6 bars he hovers over on 风华's chart are 05-07, 05-08, 05-11, 05-14, 05-15 and 05-21, matched bar by bar on volume.
+- **Unresolved:** he says he sold all of 木林森, but it is still highlighted purple, so I listed both as 待核. "星期五买的人赚50个点" also doesn't match the daily bars (about +28% to +32%).
+
+**06-16 holdings:** he traded 风华 around a broken limit-up, sold part of 东山 at +5%, sold 木林森 in two batches, and sold all of 中国软件 (a stock he bought after bad news). That last one gives a reusable rule: if the stock opens weak at the auction the day after, sell. 中国软件 is still highlighted purple after being sold, the same as 木林森 on 6/17. So a purple highlight doesn't prove the position is still held, and I didn't treat it as evidence.
+
+**Limits:** there is no minute-level price data for June (it only starts 08-24), so every buy/sell price in both days is an estimate. 英诺赛科 (Hong Kong-listed) has no daily data, so it has no technical snapshot.
+
+**Other changes:** I downloaded daily price data for 15 stocks and 4 indices into `downloads/quotes/daily/`. I added a reusable helper, `scripts/temp/splice_taoge_section.py`, that replaces the whole section. Both md files are now saved with LF line endings; git normalizes this, so the diff is unaffected.
+
+BATCH_DONE
+--- stderr ---

@@ -1,0 +1,16 @@
+{"t": "09:15:02", "kind": "重定", "why": "开盘前首版策略", "n": 0}
+{"t": "09:32:06", "kind": "续跑恢复", "ver": 1, "n_re": 0, "n_all": 1, "last_re": "09:15:02", "capped": false, "flips_seen": [], "interrupted": null, "fired": 0}
+{"t": "09:53:08", "kind": "重定", "why": "开盘实况 震荡→偏强", "n": 1}
+{"t": "09:53:08", "kind": "事实包", "ok": true, "src": "scripts/dfcf/paper/facts/2026-10-21/0935/facts.md", "note": "复用最近一份"}
+{"t": "10:06:08", "kind": "重定", "why": "开盘实况 偏强→震荡", "n": 2}
+{"t": "10:06:09", "kind": "事实包", "ok": true, "src": "scripts/dfcf/paper/facts/2026-10-21/1000/facts.md", "note": "复用最近一份"}
+{"t": "10:30:38", "kind": "续跑恢复", "ver": 3, "n_re": 2, "n_all": 3, "last_re": "10:06:08", "capped": false, "flips_seen": ["09:53", "10:06", "10:09"], "interrupted": null, "fired": 0}
+{"t": "10:48:46", "kind": "重定", "why": "300209 33.37 出区间 33.4~36.95", "n": 3}
+{"t": "10:49:46", "kind": "事实包", "ok": true, "src": "scripts/dfcf/paper/facts/2026-10-21/1000/facts.md", "note": "slot 1048 60s 内没做完(后台继续)"}
+{"t": "11:27:52", "kind": "重定", "why": "本链成交 SELL300209", "n": 3}
+{"t": "11:28:52", "kind": "事实包", "ok": true, "src": "scripts/dfcf/paper/facts/2026-10-21/1048/facts.md", "note": "slot 1127 60s 内没做完(后台继续)"}
+{"t": "12:05:54", "kind": "续跑恢复", "ver": 5, "n_re": 3, "n_all": 5, "last_re": "11:27:52", "capped": false, "flips_seen": ["09:53", "10:06", "10:09"], "interrupted": null, "fired": 0}
+{"t": "13:55:11", "kind": "重定", "why": "本链成交 BUY300209", "n": 3}
+{"t": "13:55:11", "kind": "事实包", "ok": true, "src": "scripts/dfcf/paper/facts/2026-10-21/1339/facts.md", "note": "复用最近一份"}
+{"t": "14:55:12", "kind": "重定", "why": "心跳 60 分钟", "n": 4}
+{"t": "14:55:12", "kind": "事实包", "ok": true, "src": "scripts/dfcf/paper/facts/2026-10-21/1439/facts.md", "note": "复用最近一份"}

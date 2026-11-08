@@ -1,0 +1,33 @@
+exit=0 subtype=success cost=$2.2169564 errors=[]
+--- result ---
+MD_OK 2026-06-24
+
+BATCH_DONE
+
+---
+
+MD_OK 2026-06-24
+
+**What was done:** I fully overwrote the `#### 股市 - 桃哥复盘` section in `md/2026S2/2026-06-24.md`, using the same format as the latest 10-13 issue. The raw material was complete: the transcript plus vision.json with pages. This is a historical backfill date, so I did not curl `markSummarized`. The check for `#####` sub-headings returned 0, and 45 seconds later the file was unchanged.
+
+**Comparison with the old section:** The old section was transcript only. Its corrections (英维克, 50万100万, 一挣20万) can all be reproduced from the subtitle OCR, so there was no hand-added information that needed carrying over.
+
+**Main content of the new section:**
+- **Trades:**
+  - 英维克: new position, bought on the early-morning panic dip. The day before (6/23) it opened at limit-up and then broke the board.
+  - 天孚通信: bought "几十万" late in the session.
+  - 中国电影: sold at limit-down after the board secretary issued a clarification. The day before it touched limit-up during the session and broke the board; it did not close at limit-up.
+- **Holdings:** 风华 / 东山 / 京东方A / 利和兴 are still held (highlighted purple in the watchlist). Three of these were never mentioned out loud.
+- **Snapshots:** computed from daily bars as of 2026-06-24. Prices for 天孚, 风华 and 中国电影 had drifted in the adjusted data, so I rescaled them to the close shown on screen.
+- **Unusable screen data:** both "holdings" pages were misread by the vision model. One is the ETF's constituent-stocks tab; the other is a friend's screenshot showing a new-share allotment win (N臻宝, about 20万 profit). The N臻宝 "B点" buy marker is also a misread of the order book.
+
+**Uncertain points:**
+1. "白毛吹了" has no subtitle to check against, so its meaning is unknown and marked `[?]`.
+2. He says buying N臻宝 still made "十几个点", but the open-to-close move was +30.6%. The basis is unclear; marked as needing checking.
+3. The sale price for 中国电影 (about 13.59, the limit-down price) and its cost (about 12) are both inferred.
+4. md 午评/收评 tables for that day are empty, so turnover and advance/decline counts are missing. I did not fill them in.
+5. No minute-level data, so the 英维克 and 天孚 entry zones are inferred from the intraday shape.
+
+MD_OK 2026-06-24
+BATCH_DONE
+--- stderr ---

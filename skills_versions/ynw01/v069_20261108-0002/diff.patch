@@ -1,0 +1,85 @@
+--- v068_20261107-0044/persona/fingerprint.md
++++ v069_20261108-0002/persona/fingerprint.md
+@@ -1,5 +1,5 @@
+ # ynw01(ynw01) 交易指纹·机械层
+ 
+-> 生成: 2026-11-06T23:07:46 | 脚本: scripts/tzzb/mentor_fingerprint.py(零 token, 只读) | as-of: 全量
++> 生成: 2026-11-07T04:01:37 | 脚本: scripts/tzzb/mentor_fingerprint.py(零 token, 只读) | as-of: 全量
+ > 数据窗口: 2026-01-08 ~ 2026-09-11 | 成交腿 82 | 买入事件(日×票) 39, 其中新开仓 23 | 卖出事件 43
+ > 行情面板: 2025-06-03 ~ 2026-11-06(行情库 kline_day, 不复权价+交易所昨收) | 新开仓中有行情的占 100%
+@@ -242,10 +242,2 @@
+ 定义: 一字排板 / T字板(一字开板再回封)/ 厂字板(开盘后一路拉板没开过)/ 烂板回封(开板 ≥2 次再封)/ 回封板(开 1 次)/ 炸板买(封过之后开板, 买在涨停价下方; 按收盘回没回封分两类; 没分钟路径的记「炸板日(日线口径)」)/ 打板·没封住(买在涨停价, 收盘没封住)/ 深V低吸(最低 ≤ −5%, 收盘较最低回升 ≥ 6%, 买在当天区间下 30%)/ 反包板(前一天跌 ≤ −5% / 炸板 / 跌停, 当天封板)
+ 
+-<!-- AUTO:三态 -->
+-## 三态 × 胜率 / 盈亏比 / 期望值(regime_trades.py 机械生成 2026-11-06; 状态 = 买入前一日收盘, 收益已扣来回费用近似)
+-
+-- **按买入时状态**: 上涨趋势 27 笔 · 胜率 67% · 盈亏比 1.68 · 期望 +10.73% · ¼凯利 12% ; 交易区间 4 笔 · 胜率 75% · 盈亏比 3.77 · 期望 +17.50% · ¼凯利 17% ; 无规则 8 笔 · 胜率 75% · 盈亏比 6.22 · 期望 +31.06% · ¼凯利 18%
+-- **按 EMA144**: 上方 39 笔 · 胜率 69% · 盈亏比 2.33 · 期望 +15.59% · ¼凯利 14%
+-- **交易区间里的位置**: 上部 4 笔 · 胜率 75% · 盈亏比 3.77 · 期望 +17.50% · ¼凯利 17%
+-- 全部: 39 笔 · 胜率 69% · 盈亏比 2.33 · 期望 +15.59% · ¼凯利 14%
+-<!-- /AUTO:三态 -->
+--- v068_20261107-0044/persona/profile_index.md
++++ v069_20261108-0002/persona/profile_index.md
+@@ -1,6 +1,6 @@
+-# profile_index.md — ynw01 导师画像目录(链改造 F; 生成于 2026-10-31 01:24)
++# profile_index.md — ynw01 导师画像目录(链改造 F; 生成于 2026-11-08 00:00)
+ > 源: skills/ynw01-skill/persona/profile.md sha12=76db7e9b8b25 · 151 行 · 20.5KB · 19 节(超长节按行切片≤6KB)
+ > 用途: 链驱动器开 `CHAIN_PROFILE_INDEX=1` 时, 按当前步把「适用步骤」含本步的节原文机械拼进 prompt(按 节+sha8 在当前 profile.md 重新定位, 改过的节跳过+告警); 其余节模型按行号补读。默认关闭=不读本文件。
+-> 标注来源: 复用旧标注, 原标注=--no-llm: 3 节未标注(只按需补读); 节划分/行号/KB/sha8=机械。重跑: `scripts/venv/Scripts/python.exe -X utf8 scripts/md/gen_profile_index.py --skill ynw01`(未变节复用标注)
++> 标注来源: 复用旧标注, 原标注=--no-llm: 3 节未标注(只按需补读); 节划分/行号/KB/sha8=机械。重跑: `scripts/.venv/Scripts/python.exe -X utf8 scripts/services/document/md/gen_profile_index.py --skill ynw01`(未变节复用标注)
+ > 各步注入量(全部适用节原文合计, 驱动器另有单步上限): 02 2.2KB / 03 3.5KB / 04 9.5KB / 05 3.3KB / 06 11.8KB
+ 
+--- v068_20261107-0044/workflows/distill.md
++++ v069_20261108-0002/workflows/distill.md
+@@ -1,8 +1,16 @@
+ # ynw01 · distill 工作流(薄路由)
+ 
++
++
+ > 反向沉淀走 **tzzb-skill 通用流**(五人=LLM 提取型), 固定 `--ledger ynw01`; 产物进本 skill persona/。
++
+ > 全文契约: `skills/tzzb-skill/workflows/distill.md`。
+ 
++
++
+ ```bash
+-scripts/venv/Scripts/python.exe -X utf8 scripts/tzzb/... # 经 tzzb-skill distill 流程, --ledger ynw01
++
++scripts/.venv/Scripts/python.exe -X utf8 scripts/tzzb/... # 经 tzzb-skill distill 流程, --ledger ynw01
++
+ ```
++
+--- v068_20261107-0044/workflows/sum.md
++++ v069_20261108-0002/workflows/sum.md
+@@ -1,15 +1,30 @@
+ # ynw01 · sum 工作流(薄路由)
+ 
++
++
+ > 本 ledger 的合成走 **tzzb-skill 通用流**(硬数据层 gen_tzzb_md 零 token + LLM 补【推测】层), 固定参数 `--ledger ynw01`。
++
+ > 全文契约: `skills/tzzb-skill/workflows/sum.md`(10/7 结构立法: 不复制全文防双副本漂移)。
++
++
+ 
+ ```bash
+ 
++
++
+ # 硬数据层(机械)
++
++
+ 
+ node scripts/tzzb/gen_tzzb_md.mjs --ledger ynw01 --all --write
+ 
++
++
+ # 推测层(批量, 32B pre-sum + 抽检)
+ 
+-scripts/venv/Scripts/python.exe scripts/tzzb/llm_batch_tzzb.py --ledger ynw01
++
++
++scripts/.venv/Scripts/python.exe scripts/tzzb/llm_batch_tzzb.py --ledger ynw01
++
+ ```
++

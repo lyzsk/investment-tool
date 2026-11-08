@@ -1,0 +1,42 @@
+exit=0 subtype=success cost=$4.339631 errors=[]
+--- result ---
+DISTILL_OK 2026-04-29
+DISTILL_OK 2026-04-28
+DISTILL_OK 2026-04-27
+
+All three days are distilled into `skills/qushitiange-skill/persona/`. Each day only used material up to its own date. The 04-28 and 04-29 sections of the md had a few notes that quoted the following days; I left those out.
+
+**Verifying `[待验证]` rules:** none on all three days. Every rule's first evidence is from 7/01 or later, so these April days can't confirm or disprove any of them.
+
+**What was added:**
+- **rules.md:** 8 new evidence anchors, no new rules.
+  - 04-29: A3, B4
+  - 04-28: A4, A6, A13, A16, B4
+  - 04-27: A3
+
+  Most are marked "计入偏宽" (only a partial match), and each records how it differs from the rule.
+- **cases.md:** one new 神操作 case, opened on the 04-29 step. On 04-28, after four down days and a break below the 10-day line, he said he was "开始比较乐观". On 04-29 the 创业板 rose 2.52% on higher volume. This only shows next-day direction; it doesn't prove his medium-term call. Confidence is medium. I didn't open it on the 04-28 step because the outcome wasn't known by that date.
+- **profile.md:**
+  - Post count goes from 78 to 81 days. Still no buys or sells disclosed on any day.
+  - Existing candidates got earlier evidence:
+    - 涨多后硬业绩门槛: 4 → 7
+    - 主线惯性: 14 → 17
+    - 上游涨价景气度读法: 4 → 5
+    - AI 通胀: 4 → 5
+    - 双核心: 2 → 3
+    - 美股映射: 19 → 20
+    - 风格再平衡: 7 → 8
+    - 国产链 vs 海外链: 2 → 3
+  - Three new candidates, one example each: 周期品反转判据, 调整期找抗跌, 季报尾效应.
+- **language.md:** 66 new ASR typo entries (26 + 19 + 21). The 口头禅 sample count goes from 72 to 75. Earliest examples moved earlier for 自我连续性背书, 散户思维反衬, 成语/重词, and the "站在光里" slogan family.
+- Each changed file has a new line in its revision log.
+
+**Not certain:**
+- The same views come up on three consecutive days ("一季报后看中报", "涨多+不及预期→震荡"), so the higher sample counts aren't really independent.
+- Several numbers he said aloud have no independent source here: lithium price history, "涨价五次", "高盛 20%", "四十多倍/接近五十倍", "50 亿左右微盘股".
+- On 04-27, A3 is a two-way split rather than A3's three categories.
+- I didn't regenerate `rules_index.md` or `profile_index.md`, so they still reflect the old files. Regenerating the profile index costs a `claude -p` run.
+- The edit helper scripts are left in `scripts/temp/qstg_distill/`.
+
+BATCH_DONE
+--- stderr ---

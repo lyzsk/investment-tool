@@ -1,0 +1,100 @@
+{
+ "source": "A-sbank",
+ "cash": 95018,
+ "positions": {
+  "601988": {
+   "qty": 700,
+   "cost": 7.117142857142857
+  }
+ },
+ "orders": [
+  {
+   "id": "2026-10-20-A-sbank-001",
+   "date": "2026-10-20",
+   "time": "09:30",
+   "side": "BUY",
+   "code": "601988",
+   "price": 7.13,
+   "qty": 700,
+   "valid": "day",
+   "anchor": 7.09,
+   "anchorPct": 0.03,
+   "cond": {},
+   "note": "波段T 建底仓 50%(开盘后按现价)",
+   "status": "filled",
+   "fillPrice": 7.11,
+   "fee": 5,
+   "fillWhy": "现价7.11≤挂7.13 → 立即成交按现价7.11"
+  }
+ ],
+ "trades": [
+  {
+   "id": "2026-10-20-A-sbank-001",
+   "side": "BUY",
+   "code": "601988",
+   "price": 7.11,
+   "qty": 700,
+   "fee": 5,
+   "why": "现价7.11≤挂7.13 → 立即成交按现价7.11"
+  }
+ ],
+ "nav": [
+  {
+   "date": "2026-10-20",
+   "cash": 95018,
+   "mv": 5026,
+   "nav": 100044,
+   "orders": 1,
+   "filled": 1,
+   "voided": 0,
+   "blocked": 0
+  },
+  {
+   "date": "2026-10-21",
+   "cash": 95018,
+   "mv": 5068,
+   "nav": 100086,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0
+  }
+ ],
+ "chain": [
+  {
+   "at": "2026-10-20T00:20:32.583Z",
+   "why": "init 10万",
+   "prev": "GENESIS",
+   "hash": "591cc3d308c1fb0c"
+  },
+  {
+   "at": "2026-10-20T01:30:04.595Z",
+   "why": "挂单 BUY 601988@7.13x700",
+   "prev": "591cc3d308c1fb0c",
+   "hash": "ee9503b5380f0b45"
+  },
+  {
+   "at": "2026-10-20T01:31:00.202Z",
+   "why": "成交 2026-10-20-A-sbank-001",
+   "prev": "ee9503b5380f0b45",
+   "hash": "af33ff6c2f1cfdaa"
+  },
+  {
+   "at": "2026-10-20T07:05:00.252Z",
+   "why": "EOD 2026-10-20 nav=100044",
+   "prev": "af33ff6c2f1cfdaa",
+   "hash": "e71a804e4eb737ac"
+  },
+  {
+   "at": "2026-10-21T07:05:00.514Z",
+   "why": "EOD 2026-10-21 nav=100086",
+   "prev": "e71a804e4eb737ac",
+   "hash": "af7dde0ac89321e7"
+  }
+ ],
+ "lastHash": "af7dde0ac89321e7",
+ "imported": [
+  "c1fb399d6df1"
+ ],
+ "_t_base": 700
+}

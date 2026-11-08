@@ -1,0 +1,22 @@
+exit=0 subtype=success cost=$1.5087339999999998 errors=[]
+--- result ---
+MD_OK 2026-01-23
+
+I've written the `#### 趋势天哥` section into `md/2026S1/2026-01-23.md`. The old section was an empty skeleton, so there were no manual notes to merge and no carried-over video blocks. The change adds 25 lines and deletes none. The `#####` format check returns 0, and the transcript block matches the pack's segments character for character after merging.
+
+- **Video:** BV1ZizNB6EhA, "太空光伏/太空算力马斯克卷土重来！沪深300ETF再创天量！", published 17:30, 5 分 24 秒 (taken from the downloads json: duration 324s).
+- **Snapshot:** 五粮液's tech snapshot is copied unchanged from the pack. It uses forward-adjusted prices; the unadjusted database close is 102.99, +0.22%, which matches. The VLM price of 200 doesn't match the database, so I didn't use it. The pack has no code for 创业板50 (marked [?]); I added its daily bar from the database.
+- **Checked and correct:**
+  - 上证50 fell 9 days in a row by close (by candlestick colour it was only 6 down candles).
+  - 中证1000 hit its highest close in the database, and the 中证2000 ETFs also made new highs.
+  - Two broad 沪深300 ETFs (510300 and 510310) each traded an estimated 300+ 亿.
+  - The 光伏设备 industry averaged +9.75% across its 64 stocks.
+- **Two data errors I caught:**
+  - The cls closing report says turnover was "3.9 万亿", but the previous day's 2.69 万亿 plus the reported 3935 亿 increase gives 3.08 万亿. So I treated "3.9" as a typo, and his "3.1 万亿" holds.
+  - `correct.log` changed "不涨" to "步长", but `raw.txt` has "不涨". I kept the pack text in the transcript as the rules require and put the correction in the ASR note.
+- **His numbers that were off:** he said 沪深300 fell on "六七个" of the last 8 days; it was 4 down and 4 up. He also said the 光伏 sector rose "超过10%"; the industry average was 9.75% and the 光伏 ETFs rose 8–9%.
+- **Couldn't verify:** the late-session selling (no January minute data), the 两融 (margin balance) increase, and the 微盘股 index. These are marked [?].
+- **Not done, as instructed:** no `curl markSummarized`.
+
+BATCH_DONE
+--- stderr ---

@@ -1,0 +1,50 @@
+exit=0 subtype=success cost=$5.796819000000001 errors=[]
+--- result ---
+DISTILL_OK 2026-04-24
+DISTILL_OK 2026-04-23
+DISTILL_OK 2026-04-22
+DISTILL_OK 2026-04-21
+
+All four days are distilled into `skills/qushitiange-skill/persona/`. I checked again 20 seconds after the last write: the files kept their sizes and timestamps, so no other session rolled them back. Each counter and "日历最早" label also has exactly one active entry.
+
+**核销: zero on all four days.** Every rule in the ledger was born on or after 07-01, later than these dates, so none qualified.
+
+**rules.md** (8 new anchors, no new rules):
+
+| 日 | 补锚 |
+|---|---|
+| 04-24 | A3 11→12, B4 26→27 |
+| 04-23 | A3 →13, A10 10→11 (谷歌 TPU 事件博弈 + 新易盛财报前夜), B4 →28 |
+| 04-22 | A3 →14, A10 →12 (事件前的博弈清单) |
+| 04-21 | B4 →29 (一季报=全年分水岭) |
+
+**profile.md:**
+- 期数统计 81→85。04-22 发布于 19:29,傍晚窗上沿从 19:08 外扩到 19:29。
+- 新候选 2 条,均单锚:「不及预期先拆因」(04-24)、「行情阶段换分析变量: 底部看基本面 / 加速段看图形」(04-22)。
+- 主要增锚:
+  - 主线内估值分档 1→4
+  - 主线惯性 17→20
+  - AI 通胀主线 5→7
+  - 涨多后硬业绩门槛 7→9
+  - 公募重仓、高位天量分歧、叙事型利空、新技术路线、结构数据确认科技风格、双核心各 +1
+  - 看盘习惯各节 +1~4
+
+**language.md:** 新增 ASR 90 条 (26+19+21+24)。口头禅样本 75→79。自我连续性背书、口号族、散户思维反衬、成语/重词、极致风险律、疯狗浪绰号、玩笑开场都把日历最早前移到了这四天。
+
+**cases.md:** 没有改动。四天都没有误判、踏空或检讨内容。
+
+**Errors I made and fixed in this session:**
+- In the 04-24 step I updated the evidence count for 主线惯性 but missed its header count. I fixed the header during the 04-23 step and logged it.
+- The 04-24 language log first recorded 27 ASR entries; the correct number is 26. The log line now carries a correction note.
+
+**As-of discipline:** in all four md subsections, the sum layer wrote in results from later days ("次日结果见 04-24", "样本2: 04-23/04-24", and 04-27 citations). I did not use any of it, and each day's revision log says so.
+
+**Needs your decision:**
+1. B4's header describes the third-quarter-report window, but it gained anchors on four consecutive days, all about first-quarter reports. Should the header be broadened to cover any reporting season, or should these become a separate "财报季洗牌" rule?
+2. 主线内估值分档 now has 4 anchors and meets the bar for promotion to rules. However, three of them come from adjacent days in this batch, so they are not very independent. Promoting it needs your call.
+3. Several transcriptions are uncertain: 罗勇→滥竽充数 (it recurs on two days), CPU→CPO, and HJT/落地. They are all marked `[?]`.
+
+**Not done:** I did not regenerate `rules_index.md` / `profile_index.md`, so they still show the old line numbers and counts. Regenerating the profile index makes `claude -p` calls, so I'm leaving it to you: `scripts/.venv/Scripts/python.exe -X utf8 scripts/md/gen_profile_index.py --skill qushitiange`. The edit scripts I used are in `scripts/temp/qstg_distill/` and can be deleted.
+
+BATCH_DONE
+--- stderr ---

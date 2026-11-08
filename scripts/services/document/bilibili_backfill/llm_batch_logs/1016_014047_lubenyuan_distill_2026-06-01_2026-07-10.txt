@@ -1,0 +1,44 @@
+exit=0 subtype=success cost=$3.1879904000000003 errors=[]
+--- result ---
+DISTILL_OK 2026-07-10
+DISTILL_OK 2026-06-12
+DISTILL_OK 2026-06-01
+
+All three days are distilled into `skills/lubenyuan-skill/persona/`. On every day, verification found nothing to settle: the earliest anchor on any L9–L25 `[待验证]` rule is 7/24, so none fall inside a time window on these dates. No new rules were added. Each changed file got a revision-log line per day, and a final re-check confirmed every edit is still in place.
+
+**2026-07-10 (11:48 midday video; earliest video in the persona moves from 7/24 to 7/10)**
+- **rules.md:**
+  - L2: new earliest anchor. High-position storage stocks cashed in on good news, so they stopped "吸血" (draining money from) his low-position holdings.
+  - L19: earliest spoken mention of doing T ("10 点左右高位稍微 T 了一点"). Not counted as a sample because no stock was named.
+  - Risk-features line: earliest account screenshot, total market value 2,622,663, +3.59% on the day.
+- **profile.md:**
+  - Earliest full 7-stock holdings page.
+  - 超捷 add-on buy (closed +11.64% that day).
+  - Two single-sample market judgments.
+  - The "绿一天抽 1200" lottery promise.
+- **language.md:** 5 catchphrases and 10 ASR dictionary entries.
+
+**2026-06-12 (15:04 after-close video)**
+- **cases.md:** no new case. The main material is the trading record of 飞哥, another person's account, not his. I added earlier evidence to the open question in the 飞飞爸 case about whether that account is his. In this video he talks about 飞哥 in the third person throughout and contrasts him with "我自己本人". His own account is about 2.69M yuan, while 飞哥 put 700K+ all-in. The question stays `[待核]` and I did not rule on it.
+- **rules.md:**
+  - L7: earliest anti-example of position management (飞哥's all-in trade).
+  - L19: earliest anchor moves to 6/12.
+  - Risk-features line: the "提车" (car-purchase stop-loss) line is shown to exist before 6/18.
+- **profile.md:** the "沉默=持有, 走人必发动态" disclosure commitment and "洗盘期不点个股" (no stock talk during shakeouts) both move to 6/12 as earliest. Fans quitting the market is recorded as a sentiment sample.
+
+**2026-06-01 (11:43 midday video)**
+- **rules.md:**
+  - L2: pure-power stocks as a hedge that swings opposite to AI.
+  - L5: storage leaders use a monthly-line stop.
+  - L6: earliest "择机 DC" (buy-the-dip slang).
+  - L21: AI tracked by two anchors, 中际旭创 plus the ChiNext index forming a top.
+  - All four are earliest anchors and none is counted as a sample.
+  - Risk-features line: earliest loss-side account screenshot (5/29, −91,066).
+- **profile.md:** a pre-made viewpoint-card video, storage seen as AI's high-certainty sub-sector, and "算电协同 is not pure power".
+
+**One decision for you:** on 6/01 he held 超捷 through a rocket-explosion selloff, reasoning that the IPO valuation hadn't changed. The persona already records the same behaviour on 8/11 (he held 超捷 through a space-sector selloff). With two samples that's enough for a new L26, but 8/11 is after the 6/01 information cutoff. I kept it as a single sample in profile and noted the conflict instead of pairing across the cutoff. If you consider pairing with existing persona records acceptable, it can be promoted to an L26 `[待验证]` rule.
+
+`rules_index.md` and `profile_index.md` are generated files, so I didn't touch them. They won't show these changes until they are next regenerated.
+
+BATCH_DONE
+--- stderr ---

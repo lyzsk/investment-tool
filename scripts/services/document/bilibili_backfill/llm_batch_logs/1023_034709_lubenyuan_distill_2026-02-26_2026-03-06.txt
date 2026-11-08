@@ -1,0 +1,57 @@
+exit=0 subtype=success cost=$3.8311138000000007 errors=[]
+--- result ---
+DISTILL_OK 2026-03-06
+DISTILL_OK 2026-03-05
+DISTILL_OK 2026-03-02
+DISTILL_OK 2026-02-27
+DISTILL_OK 2026-02-26
+
+All five days were distilled into the four persona files (rules / profile / cases / language), newest day first. Every addition has a date and a short quote as its evidence anchor, and each file got one revision-record line per day. Nothing was cleared or disproven: all five days are earlier than every rule's creation date, so the work was adding earlier anchors only, and no rule's "last verified" date changed. I didn't use any figures dated after a target day, even though the md sections include next-day closing prices. Earliest video on file moves from 03-09 to 02-26 (84 videos, 82 days).
+
+**03-06**
+- **Rules:** earlier anchors on L9, L16, L19, L24, L27 and L30, none counted as samples. The 03-09 entry in L27 had said the 03-06 video wasn't on file; it now points to it.
+- **Profile:** sector ranking (oil/gas not touched > don't chase power > compute and brokers can be built), the money-flow chain after the oil crash (only half came true that day), and the 03-06 holdings page (+32,342).
+- **Cases:** earlier history for the March crash case.
+- **Language:** 5 catchphrases, 18 transcription fixes.
+
+**03-05**
+- **L30 now has two samples:** at a 5% monthly loss he raised his position from 80% to 93% and the market rebounded that day. I removed its [单样本] (single-sample) tag.
+- **Other rules:** earlier anchors on L6, L9, L10, L19, L20, L21, L23 and L24. L20 moved from 04-20 to 03-05.
+- **Risk notes:** added the 93% position.
+- **Profile:** three-sector framework, "a sharp drop is an opportunity", comparison with paid bloggers.
+- **Cases:** earlier history for the crash case and the 特发信息 case.
+- **Language:** 9 catchphrases, 22 fixes.
+
+**03-02**
+- **Rules:** earlier anchors on L10, L14, L21, L22, L24 and L30. The "don't jump from one pit into another" stance in L24 now starts 03-02.
+- **Profile:** spreading assets into physical gold, staying calm about sudden events, the earliest homepage snapshot (the fan badge was originally called "涨停股"), and his reply to doubters.
+- **Cases:** earlier history for the crash case and the 特发信息 case.
+- **Language:** 10 catchphrases, 32 fixes.
+
+**02-27**
+- **Rules:** L5 now starts with the 特发信息 plan to sell if it couldn't climb back to unchanged on the day (it didn't; whether he sold isn't disclosed). L19 got the 常山北明 plan to do T if it rose another 3–4%. The account-milestone narrative now starts 02-27.
+- **Profile:** his stance on fees and the comment threshold (free for six years), and his tolerance for complaints from new fans.
+- **Cases:** earlier history for the 特发信息 case.
+- **Language:** 7 catchphrases, 21 fixes.
+
+**02-26**
+- **Rules, counted samples:**
+  - L5: he sold 海马汽车 at 7.01 for a ~1% loss because it hadn't broken 7.3; it closed at 6.85.
+  - L19: he trimmed 4,400 航天电子 at 25.82 and cost dropped to 24.12; the fill is on screen.
+  - L21: because 掌阅 didn't hit limit-down, he bought 3,400 中文在线 at 32.58; L21 now has 10 samples.
+- **Rules, uncounted:** earlier anchors on L26 (borderline) and L20.
+- **New case:** 海马汽车, preset stop-loss executed.
+- **Profile:** his move toward ChiNext. "Main board isn't something I specially do" now starts 02-26. Also the signal that a sector's catch-up decline has ended, and the earliest on-screen trade fills (moved from 03-11).
+- **Language:** 7 catchphrases, 22 fixes. The "I sell, it flies" self-mockery now starts 02-26.
+
+No new L rules. Each candidate fit an existing rule or the profile.
+
+Uncertain points (marked [?]/[推断] in the files):
+- I couldn't confirm that 中文在线 was already a losing position on 02-26, so it stays an uncounted borderline anchor under L26.
+- The homepage IP shows 福建 on 03-02 but 江苏 from 03-10, and nothing explains why.
+- Several transcription fixes are inferred.
+
+I ran `node scripts/utils/sync_skills.mjs`, so the copies under `.claude/skills` are updated. I didn't commit anything, and I didn't regenerate `rules_index.md`, `cases_index.md` or `profile_index.md`. The rules index will still show L30 as single-sample and won't list the new 海马汽车 case until the nightly scripts run or you regenerate it.
+
+BATCH_DONE
+--- stderr ---

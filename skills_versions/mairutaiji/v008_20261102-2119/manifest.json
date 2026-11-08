@@ -1,0 +1,83 @@
+{
+ "skill": "mairutaiji",
+ "unit": "skill",
+ "version": {
+  "v": 8,
+  "id": "v008_20261102-2119",
+  "ts": "2026-11-02T21:19:21",
+  "effective_from": "2026-11-02T21:18:22",
+  "unit": "skill",
+  "version_hash": "9a191ad5dae6f53e875bc87dc73303463bae7cd2f17c15a6830b6b1d1b66feb6",
+  "cat_hash": {
+   "数据": "a3849ad8a4ee3d248855f78c6458c7943508ae4f92c5dcf3dffd8093102c8b43",
+   "画像": "69b99be90b64dd3bbd896cdb938f7620e0b3786eb2a46bfa758eef47d56742df"
+  },
+  "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "parent": "v007_20261030-0801",
+  "changed": {
+   "added": [],
+   "modified": [
+    "persona/cases.md",
+    "persona/cases_index.md"
+   ],
+   "removed": []
+  },
+  "changed_by_cat": {
+   "画像": [
+    "persona/cases.md"
+   ],
+   "数据": [
+    "persona/cases_index.md"
+   ]
+  },
+  "data_changed": [],
+  "lines": {
+   "added": 8,
+   "removed": 6
+  },
+  "bytes_weight": 5181,
+  "why": "check-md 2026-11-02 21:19",
+  "code": {
+   "chain": "2937eaa1d15a",
+   "distill": "03f350753f06"
+  }
+ },
+ "files": {
+  "persona/cases.md": {
+   "sha256": "c0a06c46945c67d96821da205326c79672db932410b967c2f216d4633de64fb3",
+   "bytes": 4346,
+   "lines": 55,
+   "mtime": "2026-11-02T21:02:18",
+   "cls": "画像",
+   "bulk": false
+  },
+  "persona/cases_index.md": {
+   "sha256": "1fefc22d0bc21457fec27c54f91e75073a1e4312f10d68ee51c18facdb82724a",
+   "bytes": 835,
+   "lines": 6,
+   "mtime": "2026-11-02T21:18:22",
+   "cls": "数据",
+   "bulk": false
+  }
+ },
+ "code": {
+  "chain": "2937eaa1d15a",
+  "distill": "03f350753f06",
+  "chain_files": {
+   "scripts/chain/run_chain.py": "1b1849bb46d8",
+   "skills/mairutaiji-skill/workflows/chain.md": null,
+   "skills/mairutaiji-skill/SKILL.md": null,
+   "scripts/dfcf/paper/params.yaml": "8aa4869152ad"
+  },
+  "distill_files": {
+   "skills/mairutaiji-skill/workflows/distill.md": null,
+   "scripts/tzzb/distill_daily.py": "9dfdb56194b2",
+   "scripts/tzzb/llm_batch_tzzb.py": "ba6f85dc98e1",
+   "scripts/tzzb/mentor_fingerprint.py": "443cd320b2ac",
+   "scripts/backfill_bilibili/backfill_bilibili.py": "d0b25e098a56",
+   "scripts/md/gen_profile_index.py": "4cd7fadb2640",
+   "scripts/md/gen_rules_index.mjs": "d4bc9ea84022",
+   "scripts/md/check_md_daily.py": "0d7ae6051582"
+  }
+ }
+}

@@ -1,0 +1,21 @@
+exit=0 subtype=success cost=$0.46727060000000004 errors=[]
+--- result ---
+DISTILL_OK 2026-06-25
+BATCH_DONE
+
+DISTILL_OK 2026-06-25
+
+I made no changes this session: 2026-06-25 had already been fully distilled earlier today (2026-10-14), and running it again would only have duplicated entries.
+
+- **Already distilled:** `rules.md`, `cases.md`, `profile.md` and `language.md` each have a "2026-10-14 taoge-distill 批量沉淀 2026-06-25" line in their revision log. That run checked every [待验证] rule born on or before 6/25 and none had a verification condition met that day. It added three rules: B86 (shrinking-volume down day on a strong stock = next-day dip-buy spot; confirmed the same day by the market, but he didn't act on it), C29 (time holdings around the "severe abnormal movement" rule, 200% cumulative deviation over 30 days; pending), and C30 (sell a holding as soon as it breaks off limit-up; pending). It also wrote nine side notes on existing rules (A3/A7/A11/A16/B4/B10/C2/C5/C20), one lesson-cost case for 6/25 (China Film limit-up break), and the language and profile entries.
+- **Checked now:**
+  - B86, C29 and C30 are all in `rules.md`, the index has them, and the 6/25 case is at `cases.md:484`, so nothing was rolled back.
+  - The md was last written at 02:53, before that run finished writing the persona files at 03:12, so the earlier run used the current version of the section.
+  - The persona files haven't been modified since 03:12, so no [待验证] rule born on or before 6/25 has been added since then that would need checking.
+  - The video is the correct 2026 one (美光 FQ3 earnings and 6/22–6/24 backstory match), not a misfiled old one.
+- **Not changed:** since nothing was edited, I didn't add revision-log lines.
+- **Likely cause:** the driver sent this day again, probably because it missed the first run's sentinel. You may want to check how it records sentinels so this day stops getting re-queued.
+
+DISTILL_OK 2026-06-25
+BATCH_DONE
+--- stderr ---

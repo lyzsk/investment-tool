@@ -1,0 +1,521 @@
+{
+ "source": "BLT-bianbenling",
+ "kind": "baseline",
+ "ledger": "bianbenling",
+ "name": "边学本领边实践",
+ "generated_at": "2026-10-23T19:48:36",
+ "since": "2026-10-08",
+ "until": "2026-10-23",
+ "note": "基线虚拟账户(统计模型/延续/常数出 L1·L2·L4 + fingerprint 池按打法挑票), 不进 books/、不进 matcher SOURCES; 开盘撮合保守口径见 mentor_model.py",
+ "layer_choice": {
+  "L1": "延续",
+  "L1_n": 147,
+  "L2": "常数",
+  "L2_n": 147,
+  "L4": "常数",
+  "L3": "常数",
+  "size": "常数"
+ },
+ "eval_used": "scripts\\tzzb\\model_out\\eval_2026-10-17.json",
+ "config": {
+  "initCash": 100000.0,
+  "feeRate": 0.00025,
+  "minFee": 5.0,
+  "stampTax": 0.0005
+ },
+ "cash": 4501.13,
+ "positions": {
+  "300285": {
+   "qty": 1500,
+   "cost": 63.6659,
+   "since": "2026-10-08"
+  }
+ },
+ "orders": [
+  {
+   "date": "2026-10-08",
+   "side": "BUY",
+   "code": "300285",
+   "amount": 98000.0,
+   "why": "建仓对齐: 目标总仓 98%(账户从未持仓) | 打法 弱势震荡(按打法) 池分 10.285",
+   "status": "filled",
+   "price": 63.65,
+   "qty": 1500
+  }
+ ],
+ "trades": [
+  {
+   "id": "2026-10-08-BLT-bianbenling-001",
+   "side": "BUY",
+   "code": "300285",
+   "price": 63.65,
+   "qty": 1500,
+   "fee": 23.87,
+   "why": "建仓对齐: 目标总仓 98%(账户从未持仓) | 打法 弱势震荡(按打法) 池分 10.285 | 导师典型买点日内位置 0.69"
+  }
+ ],
+ "nav": [
+  {
+   "date": "2026-10-08",
+   "cash": 4501.13,
+   "mv": 90300.0,
+   "nav": 94801.13,
+   "filled": 1,
+   "orders": 1
+  },
+  {
+   "date": "2026-10-09",
+   "cash": 4501.13,
+   "mv": 84060.0,
+   "nav": 88561.13,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-12",
+   "cash": 4501.13,
+   "mv": 77565.0,
+   "nav": 82066.13,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-13",
+   "cash": 4501.13,
+   "mv": 77160.0,
+   "nav": 81661.13,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-14",
+   "cash": 4501.13,
+   "mv": 74880.0,
+   "nav": 79381.13,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-15",
+   "cash": 4501.13,
+   "mv": 70515.0,
+   "nav": 75016.13,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-16",
+   "cash": 4501.13,
+   "mv": 69000.0,
+   "nav": 73501.13,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-19",
+   "cash": 4501.13,
+   "mv": 68175.0,
+   "nav": 72676.13,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-20",
+   "cash": 4501.13,
+   "mv": 69345.0,
+   "nav": 73846.13,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-21",
+   "cash": 4501.13,
+   "mv": 70395.0,
+   "nav": 74896.13,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-22",
+   "cash": 4501.13,
+   "mv": 67605.0,
+   "nav": 72106.13,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-23",
+   "cash": 4501.13,
+   "mv": 70050.0,
+   "nav": 74551.13,
+   "filled": 0,
+   "orders": 0
+  }
+ ],
+ "daily": [
+  {
+   "date": "2026-10-08",
+   "orders": [
+    {
+     "side": "BUY",
+     "code": "300285",
+     "name": "国瓷材料",
+     "play": "弱势震荡",
+     "how": "按打法",
+     "filled": true,
+     "price": 63.65,
+     "qty": 1500
+    }
+   ],
+   "stale": 0,
+   "state_day": "2026-09-30",
+   "p_trade": 0.1,
+   "p_dir_given_trade": [
+    0.672,
+    0.213,
+    0.114
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.9858,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9635,
+    "tp_final_cap": 0.9635,
+    "src": {
+     "L1": "延续",
+     "L2": "常数",
+     "L4": "常数"
+    },
+    "add_step": 0.9387577013609175,
+    "red_step": 0.6962965669550853,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.0,
+   "sizing": {
+    "single_size": 0.959,
+    "k": 1,
+    "top_play": "弱势震荡"
+   }
+  },
+  {
+   "date": "2026-10-09",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-08",
+   "p_trade": 0.101,
+   "p_dir_given_trade": [
+    0.638,
+    0.323,
+    0.039
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.98575,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9597,
+    "tp_final_cap": 0.9597,
+    "src": {
+     "L1": "延续",
+     "L2": "常数",
+     "L4": "常数"
+    },
+    "add_step": 0.9387577013609175,
+    "red_step": 0.6962965669550853,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.953
+  },
+  {
+   "date": "2026-10-12",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-09",
+   "p_trade": 0.07,
+   "p_dir_given_trade": [
+    0.762,
+    0.146,
+    0.092
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.9857,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9583,
+    "tp_final_cap": 0.9583,
+    "src": {
+     "L1": "延续",
+     "L2": "常数",
+     "L4": "常数"
+    },
+    "add_step": 0.9387577013609175,
+    "red_step": 0.6962965669550853,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.949
+  },
+  {
+   "date": "2026-10-13",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-12",
+   "p_trade": 0.134,
+   "p_dir_given_trade": [
+    0.952,
+    0.0,
+    0.048
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.9857,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9555,
+    "tp_final_cap": 0.9555,
+    "src": {
+     "L1": "延续",
+     "L2": "常数",
+     "L4": "常数"
+    },
+    "add_step": 0.9387577013609175,
+    "red_step": 0.6962965669550853,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.945
+  },
+  {
+   "date": "2026-10-14",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-13",
+   "p_trade": 0.095,
+   "p_dir_given_trade": [
+    0.446,
+    0.412,
+    0.142
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.9856999999999999,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9567,
+    "tp_final_cap": 0.9567,
+    "src": {
+     "L1": "延续",
+     "L2": "常数",
+     "L4": "常数"
+    },
+    "add_step": 0.9387577013609175,
+    "red_step": 0.6962965669550853,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.945
+  },
+  {
+   "date": "2026-10-15",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-14",
+   "p_trade": 0.101,
+   "p_dir_given_trade": [
+    0.807,
+    0.111,
+    0.082
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.9856,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9541000000000001,
+    "tp_final_cap": 0.9541000000000001,
+    "src": {
+     "L1": "延续",
+     "L2": "常数",
+     "L4": "常数"
+    },
+    "add_step": 0.9387577013609175,
+    "red_step": 0.6962965669550853,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.943
+  },
+  {
+   "date": "2026-10-16",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-15",
+   "p_trade": 0.087,
+   "p_dir_given_trade": [
+    0.767,
+    0.17,
+    0.063
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.9855,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9516,
+    "tp_final_cap": 0.9516,
+    "src": {
+     "L1": "延续",
+     "L2": "常数",
+     "L4": "常数"
+    },
+    "add_step": 0.9387577013609175,
+    "red_step": 0.6962965669550853,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.94
+  },
+  {
+   "date": "2026-10-19",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-16",
+   "p_trade": 0.055,
+   "p_dir_given_trade": [
+    0.471,
+    0.409,
+    0.12
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.9855,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.951,
+    "tp_final_cap": 0.951,
+    "src": {
+     "L1": "延续",
+     "L2": "常数",
+     "L4": "常数"
+    },
+    "add_step": 0.9387577013609175,
+    "red_step": 0.6962965669550853,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.939
+  },
+  {
+   "date": "2026-10-20",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-19",
+   "p_trade": 0.071,
+   "p_dir_given_trade": [
+    0.344,
+    0.539,
+    0.117
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.9855,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9508,
+    "tp_final_cap": 0.9508,
+    "src": {
+     "L1": "延续",
+     "L2": "常数",
+     "L4": "常数"
+    },
+    "add_step": 0.9387577013609175,
+    "red_step": 0.6962965669550853,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.938
+  },
+  {
+   "date": "2026-10-21",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-20",
+   "p_trade": 0.066,
+   "p_dir_given_trade": [
+    0.495,
+    0.365,
+    0.14
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.9855,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9509,
+    "tp_final_cap": 0.9509,
+    "src": {
+     "L1": "延续",
+     "L2": "常数",
+     "L4": "常数"
+    },
+    "add_step": 0.9387577013609175,
+    "red_step": 0.6962965669550853,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.939
+  },
+  {
+   "date": "2026-10-22",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-21",
+   "p_trade": 0.067,
+   "p_dir_given_trade": [
+    0.489,
+    0.382,
+    0.129
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.9855,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9513,
+    "tp_final_cap": 0.9513,
+    "src": {
+     "L1": "延续",
+     "L2": "常数",
+     "L4": "常数"
+    },
+    "add_step": 0.9387577013609175,
+    "red_step": 0.6962965669550853,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.94
+  },
+  {
+   "date": "2026-10-23",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-22",
+   "p_trade": 0.119,
+   "p_dir_given_trade": [
+    0.815,
+    0.0,
+    0.185
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.9854499999999999,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9473,
+    "tp_final_cap": 0.9473,
+    "src": {
+     "L1": "延续",
+     "L2": "常数",
+     "L4": "常数"
+    },
+    "add_step": 0.9387577013609175,
+    "red_step": 0.6962965669550853,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.938
+  }
+ ]
+}

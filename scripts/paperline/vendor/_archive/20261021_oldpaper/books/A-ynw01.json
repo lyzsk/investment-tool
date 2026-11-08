@@ -1,0 +1,86 @@
+{
+ "source": "A-ynw01",
+ "cash": 100000,
+ "positions": {},
+ "orders": [],
+ "trades": [],
+ "nav": [
+  {
+   "date": "2026-10-19",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0,
+   "restated": true
+  },
+  {
+   "date": "2026-10-20",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0
+  },
+  {
+   "date": "2026-10-21",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0
+  }
+ ],
+ "chain": [
+  {
+   "at": "2026-10-17T04:14:19.124Z",
+   "why": "init 10万",
+   "prev": "GENESIS",
+   "hash": "591cc3d308c1fb0c"
+  },
+  {
+   "at": "2026-10-19T07:05:00.247Z",
+   "why": "EOD 2026-10-19 nav=100000",
+   "prev": "591cc3d308c1fb0c",
+   "hash": "ee9503b5380f0b45"
+  },
+  {
+   "at": "2026-10-19T11:38:12.778Z",
+   "why": "EOD 2026-10-19 nav=100000 (restate, 旧值100000留痕 navRestated)",
+   "prev": "ee9503b5380f0b45",
+   "hash": "7cd84b1d7604a117"
+  },
+  {
+   "at": "2026-10-20T07:05:00.227Z",
+   "why": "EOD 2026-10-20 nav=100000",
+   "prev": "7cd84b1d7604a117",
+   "hash": "fd43cc0226ed2b16"
+  },
+  {
+   "at": "2026-10-21T07:05:00.491Z",
+   "why": "EOD 2026-10-21 nav=100000",
+   "prev": "fd43cc0226ed2b16",
+   "hash": "0d60bc5e9f3b0db7"
+  }
+ ],
+ "lastHash": "0d60bc5e9f3b0db7",
+ "navRestated": [
+  {
+   "date": "2026-10-19",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0,
+   "restatedAt": "2026-10-19T11:38:12.778Z"
+  }
+ ]
+}

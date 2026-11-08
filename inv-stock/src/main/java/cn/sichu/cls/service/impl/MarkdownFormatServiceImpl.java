@@ -19,7 +19,7 @@ import java.nio.file.Paths;
 @Service
 @RequiredArgsConstructor
 public class MarkdownFormatServiceImpl implements IMarkdownFormatService {
-    private static final String NODE_SCRIPT_PATH = "scripts/md/format-markdown.mjs";
+    private static final String NODE_SCRIPT_PATH = "scripts/services/document/md/format-markdown.mjs";
     private final ProjectConfig projectConfig;
 
     @Override

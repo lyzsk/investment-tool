@@ -1,0 +1,29 @@
+exit=0 subtype=success cost=$3.701378399999998 errors=[]
+--- result ---
+BATCH_DONE
+
+MD_OK 2026-06-15
+MD_OK 2026-06-09
+MD_OK 2026-06-08
+MD_OK 2026-06-05
+MD_OK 2026-06-04
+
+All 5 days are written. In each file I replaced the `#### 趋势天哥` section, one day at a time in the order you gave. I used each day's pack.md as the source and copied the snapshot numbers as-is; I only checked vision.json or the md telegrams where the pack had `[?]` or something missing. I did not call markSummarized.
+
+**Checks run on every day:**
+- All 5 old sections were empty headings. There was nothing added by hand to keep, and no carried-over "挂载注" blocks.
+- I checked each quoted transcript paragraph by machine against the pack's transcript: none were missing. The count of `#####` headings inside each section is 0.
+- These md files mostly use CRLF line endings, and I kept them. `git diff --numstat` shows only added lines (36/44/38/27/38) and no unrelated changes.
+
+**Things to know:**
+- **Hindsight leak, fixed:** I first had an earlier day's sample count cite later days (6/8 and 6/9 cited 6/15). That would leak the outcome into as-of replays, so I changed it. Now each day's 规则沉淀 counts only earlier dates. For example, the "高低切不成立" rule in 6/15 counts 样本3 = 6/8, 6/9, 6/15.
+- **The correction layer made two wrong edits:** on 06-09 it changed 树子 to 数字 (should be 树脂, settled by the on-screen subtitles), and on 06-04 it changed 红夕 to 泓禧 (should be 虹吸, settled by the title). Both are flagged in the md. I also added them to the existing memory note on correction-layer errors.
+- **Misread screen frames (VLM), not used:**
+  - Frames labelled "持仓" on 06-15/06-05/06-08/06-04 are actually a sector gainers list, a watermark, or illustration shots.
+  - The 华虹宏力 code and price on 06-09 contradict each other.
+  - Unlabelled index frames (纳指/KOSPI/沪指) are marked `[?]`; where an md telegram confirms the value I cite it, e.g. 纳指 -4.18% and KOSPI 7484.41 on 6/8.
+- **Things I couldn't resolve, marked `[?]`:** "互称 300" (probably 沪深 300), "DBSG/机权" (meaning unclear), "乳柄服务器" (probably AI 服务器), and on 06-08 "意味着就见底了", which from context probably means 见顶.
+- **Existing layout left alone:** in 06-04.md, antoo/芷影攫心 already sat under `### bilibili`. My replacement only covers the span from `#### 趋势天哥` up to `#### antoo`.
+
+BATCH_DONE
+--- stderr ---

@@ -39,7 +39,7 @@ public class MarketGlobalHandler implements JobHandler {
         }
         String rootDir = projectConfig.getRootDir();
         ProcessBuilder pb = new ProcessBuilder(ProcessUtils.venvPython(rootDir), "-X", "utf8",
-            Paths.get(rootDir, "scripts", "market", "collect_global.py").toString());
+            Paths.get(rootDir, "scripts", "services", "market", "internal", "collect_global.py").toString());
         pb.directory(Paths.get(rootDir).toFile());
         ProcessUtils.runChecked(pb, projectConfig.getMarket().getCollectTimeoutMin(), "collect_global.py");
         return marketImportService.importGlobal(LocalDate.now());

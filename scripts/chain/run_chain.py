@@ -10,19 +10,19 @@ C6 方案 B: persona 反问修复=01 模板头已有"任务优先, 禁反问"元
 用法:
   python scripts/chain/run_chain.py --slot 0915 [--date 20261002] [--source A-taoge]
   python scripts/chain/run_chain.py --review --date 20261002
-  python scripts/chain/run_chain.py --selftest     # 不烧 token 的机械自测
+  python scripts/chain/run_chain.py --selftest     # 历史自测: 旧 paper 链已停(11/2 起只跑 live v2), 不在 CI; 已知 14 项失败=测试环境13+A6断言过期1(11/5 定位), 不修; 见 docs/archive/run_chain_selftest_20261105.md
   python scripts/chain/run_chain.py --skill liuyiqing --slot 0915 --date 20260928 --asof <沙盒>  # as-of 回放(10/10)
 出口: 0=链完成 1=链中止(回炉耗尽/校验败) 2=用法/环境错 3=ESCALATE_FULL_CHAIN(市况变, 子链升级)
 """
 import argparse, json, os, re, shutil, subprocess, sys, time
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "claude_profile"))
-import rotation  # 10/11 多 key 轮换(scripts/claude_profile/rotation.py)
+import rotation  # 10/11 多 key 轮换(scripts/utils/llm/rotation.py)
 
 def _cap_single():
-    """B6(10/5): 单票仓位上限从 scripts/dfcf/paper/params.yaml 读(stock.cap_single), 缺文件/无 yaml 库回退 0.15"""
+    """B6(10/5): 单票仓位上限从 scripts/paperline/vendor/params.yaml 读(stock.cap_single), 缺文件/无 yaml 库回退 0.15"""
     try:
         import yaml  # anaconda 自带; 无则回退
-        cfg = yaml.safe_load((ROOT / "scripts/dfcf/paper/params.yaml").read_text(encoding="utf-8"))
+        cfg = yaml.safe_load((ROOT / "scripts/paperline/vendor/params.yaml").read_text(encoding="utf-8"))
         v = float(cfg["stock"]["cap_single"])
         return v if 0 < v <= 1 else 0.15
     except Exception:
@@ -36,14 +36,14 @@ if hasattr(sys.stdout, "reconfigure"):  # Windows GBK 控制台防乱码
 
 ROOT = Path(__file__).resolve().parents[2]
 CAP_SINGLE = _cap_single()  # B6: params.yaml 驱动, 见 _cap_single
-sys.path.insert(0, str(ROOT / "scripts" / "lib"))
+sys.path.insert(0, str(ROOT / "scripts" / "utils" / "lib"))
 import mentors as MENTORS  # noqa: E402  10/17 二B-4: 导师登记表(全体链名单唯一真源)
 
 def _test_floor():
     """10/7 晚定稿(分层): 首跑期总仓测试下限——真人拟人链 0.4 / tzzb 系 0.8(满仓文化), params.yaml 驱动; 缺省 (0,0)=不拦"""
     try:
         import yaml
-        cfg = yaml.safe_load((ROOT / "scripts/dfcf/paper/params.yaml").read_text(encoding="utf-8"))
+        cfg = yaml.safe_load((ROOT / "scripts/paperline/vendor/params.yaml").read_text(encoding="utf-8"))
         tf = cfg.get("test_floor", {})
         a = float(tf.get("min_total_position", 0))
         b = float(tf.get("min_total_position_tzzb", a))
@@ -52,9 +52,9 @@ def _test_floor():
         return (0, 0)
 TEST_FLOOR, TEST_FLOOR_TZZB = _test_floor()
 CHAIN_MD = ROOT / "skills/taoge-skill/workflows/chain.md"
-PAPER = ROOT / "scripts/dfcf/paper"
+PAPER = ROOT / "scripts/paperline/vendor"
 TOKEN_LOG = Path(os.environ["PAPER_TOKEN_LOG"]) if os.environ.get("PAPER_TOKEN_LOG") else PAPER / "token_log.csv"  # 10/12: env 覆盖=A/B 回放另记
-# 10/13 链改造 F/G 开关(10/13 晚用户拍板 G+F 上线): 默认值读 scripts/claude_profile/chain_flags.txt(一行一个 名=0/1, 改文件下次跑链生效, 不用重启应用),
+# 10/13 链改造 F/G 开关(10/13 晚用户拍板 G+F 上线): 默认值读 scripts/utils/llm/chain_flags.txt(一行一个 名=0/1, 改文件下次跑链生效, 不用重启应用),
 # 环境变量优先(=1 强开, =0 强关; 回放对照用)。文件缺失=全关=改造前行为。
 #   CHAIN_COMPACT       G: 04/05/06 改用 chain.md 的 04c/05c/06c 精简模板(模型只写推理+contract), 人看表由驱动器从 contract 渲染
 #   CHAIN_PROFILE_INDEX F: 按 persona/profile_index.md 把「适用步骤」含本步的画像节原文机械拼进 02~06 prompt(gen_profile_index.py 生成)
@@ -90,13 +90,13 @@ MAIN_SESSION = _flag("CHAIN_MAIN_SESSION")          # 3 A6 主会话: 02→04→
 # 04 注入"持仓论点回看"(买入日/当时理由/计划持有天数/已持有天数), 07 注入"多日核对"(到期 outlook/到期持有计划)+导师真人当日操作。
 # 新 contract 字段(02 outlook / 04 hold_days·exit_plan·thesis_check / 07 lessons·多日核对)一律可选: 有就校验格式, 没有不拦(开关开时只 WARN; 07 lessons 缺=软回炉一次)
 HORIZON = _flag("CHAIN_HORIZON")
-# 10/16 晚 TODO 三-2+A2①③ 账本统计硬约束/本导师候选池/统计基线建议(机械层 scripts/dfcf/paper/ledger_limits.py; 驱动器侧 ledger_prepare/ledger_block/_ledger_v04/_ledger_v06):
+# 10/16 晚 TODO 三-2+A2①③ 账本统计硬约束/本导师候选池/统计基线建议(机械层 scripts/paperline/vendor/ledger_limits.py; 驱动器侧 ledger_prepare/ledger_block/_ledger_v04/_ledger_v06):
 # 关=不 import 该模块、prompt 与校验逐字节不变(selftest _selftest_ledger 覆盖); 噪声带实验(scripts/temp/noise_20261016)跑完再开
 LEDGER = _flag("CHAIN_LEDGER_CONSTRAINTS")
 # 10/18 自动记忆开关(开关名 CLAUDE_NO_AUTOMEMORY; 默认 0=现状记忆照常读+写; 实际生效在 call_claude: 开=子进程注入
 #   CLAUDE_CODE_DISABLE_AUTO_MEMORY=1(Claude Code 官方变量), 项目记忆目录不再读也不再写; 只关自动记忆一项, 全局 CLAUDE.md 等不受影响)
 NO_AUTOMEMORY = _flag("CLAUDE_NO_AUTOMEMORY")
-# 10/17 ② 决策质量新功能(TODO 三-2b/2c/2e/2f + override 锁层 + 三-3 第二期; 机械层 scripts/dfcf/paper/quality_hooks.py; 全部默认 0, 关=不 import、逐字节旧行为)
+# 10/17 ② 决策质量新功能(TODO 三-2b/2c/2e/2f + override 锁层 + 三-3 第二期; 机械层 scripts/paperline/vendor/quality_hooks.py; 全部默认 0, 关=不 import、逐字节旧行为)
 QF = {k: _flag(k) for k in ("CHAIN_PRICE_RULES", "CHAIN_SLOT_BUDGET", "CHAIN_T_PROFILE", "CHAIN_SIMILAR_DAYS", "CHAIN_OVERRIDE_LOCK", "CHAIN_RULE_CHECK", "CHAIN_RISK_SIZE")}   # 10/18 晚 +RISK_SIZE(周三开)
 # 10/18 用户批(仓位太轻, docs/research/position_light_20261018.md): ①tzzb 导师链新开仓买单 ≥ 导师单票习惯(真人单票最大仓位中位)的 75%, 拆小单=回炉
 #   ②买单 cancel_below 离挂价不得小于该票近 30 日日振幅中位的一半, 太近驱动器自动放宽(不回炉, 省 token); 关=逐字节旧行为
@@ -145,13 +145,13 @@ def _lock_chain_md(pa):
 
 ASOF_NOTE = ("[as-of 回放声明·最高优先级] 本链为历史回放: 视当前时刻为 {date_dash} 09:15 盘前, 本链生效日=当日 {date_dash}"
              "(不是系统真实日期, 禁止推算成其他生效日)。禁止读取或引用 {date_dash} 09:15 之后才可能知道的任何信息: "
-             "md/ 下 {date_dash} 及更晚日期的文件、results/ 下其他日期目录、scripts/dfcf/paper/ 下的实盘账本与 plans。"
+             "md/ 下 {date_dash} 及更晚日期的文件、results/ 下其他日期目录、scripts/paperline/vendor/ 下的实盘账本与 plans。"
              "前一交易日 md 中'【核销 T+1】'之类事后补记行(会引用 {date_dash} 及以后的行情)一律忽略。"
              "价格锚以 facts.txt/cand_snap.md 为准(=前一交易日收盘口径)。\n\n")
 # 10/14 晚: 盘中子链 as-of 回放(子链合并 A/B)用——原 ASOF_NOTE 写死"09:15 盘前", 子链 slot 改按 slot 时刻声明; 只在 ASOF+子链时用
 ASOF_NOTE_SUB = ("[as-of 回放声明·最高优先级] 本链为历史回放: 视当前时刻为 {date_dash} {hm} 盘中(slot {slot}), 本链生效日=当日 {date_dash}"
                  "(不是系统真实日期, 禁止推算成其他生效日)。禁止读取或引用 {date_dash} {hm} 之后才可能知道的任何信息: "
-                 "md/ 下 {date_dash} 及更晚日期的文件、results/ 下除本 run_dir 以外的任何目录(尤其 live-*)、scripts/dfcf/paper/ 下的实盘账本与 plans。"
+                 "md/ 下 {date_dash} 及更晚日期的文件、results/ 下除本 run_dir 以外的任何目录(尤其 live-*)、scripts/paperline/vendor/ 下的实盘账本与 plans。"
                  "盘中价格以 facts.txt(本 slot 实时快照)为准; cand_snap.md 是前一交易日收盘口径(只作前收/板限锚)。\n\n")
 MAX_RETRY = 2
 # 10/15 用户定 0915 链 08:15 开跑(为看到 07:17~08:02 发文的发哥), 配两道闸防意外拖过开盘(只管实盘当日 0915 全链, as-of/补跑/其他 slot 不受影响; CHAIN_RUSH=0 整体关):
@@ -226,7 +226,7 @@ SKILL_CFG = {
     },
 }
 # 10/17 二B-4: 其余链(趋势天哥/卢本圆 10/7; tzzb 导师 10/7 晚起陆续; 对照组 10/11 persona 恒空=裸模型基准)一律走 _up_cfg 工厂,
-# 名单与顺序读导师登记表(scripts/lib/mentors.py; 加导师=登记表加一行, 这里不用再改)
+# 名单与顺序读导师登记表(scripts/utils/lib/mentors.py; 加导师=登记表加一行, 这里不用再改)
 SKILL_CFG.update({m: _up_cfg(m) for m in MENTORS.ids() if m not in SKILL_CFG})
 def apply_skill(name):
     global SKILL, CHAIN_MD, SLOT_STEPS, ART, EXPAND, RESULTS_DIR, SKILL_NAME
@@ -579,8 +579,8 @@ def _debate_labels_mkt(dates, cut):
     if not dates:
         return {}
     beg = datetime.fromordinal(datetime.strptime(min(dates), "%Y-%m-%d").toordinal() - 20).strftime("%Y%m%d")
-    py = ROOT / "scripts" / "venv" / "Scripts" / "python.exe"
-    r = subprocess.run([str(py if py.exists() else sys.executable), "-X", "utf8", str(ROOT / "scripts" / "quotes" / "kline_db.py"), "sh000001", "--beg", beg],
+    py = ROOT / "scripts" / ".venv" / "Scripts" / "python.exe"
+    r = subprocess.run([str(py if py.exists() else sys.executable), "-X", "utf8", str(ROOT / "scripts" / "services" / "market" / "quotes" / "kline_db.py"), "sh000001", "--beg", beg],
                        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=90,
                        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     bars = json.loads(r.stdout)["data"]["sh000001"]["bars"]
@@ -1478,7 +1478,7 @@ def build_facts(date_dash, slot):
         lock.unlink(missing_ok=True)
         return build_facts(date_dash, slot)
     try:
-        r = subprocess.run(["node", "scripts/dfcf/paper/facts.mjs", "--slot", slot, "--date", date_dash],
+        r = subprocess.run(["node", "scripts/paperline/vendor/facts.mjs", "--slot", slot, "--date", date_dash],
                            cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     finally:
         lock.unlink(missing_ok=True)
@@ -1517,7 +1517,7 @@ def write_paper_state(book, run_dir):
 def _regime_caps():
     try:
         import yaml
-        cfg = yaml.safe_load((ROOT / "scripts/dfcf/paper/params.yaml").read_text(encoding="utf-8"))
+        cfg = yaml.safe_load((ROOT / "scripts/paperline/vendor/params.yaml").read_text(encoding="utf-8"))
         return {k: float(v.get("max_total_position", 0)) for k, v in (cfg["stock"].get("regime") or {}).items()}
     except Exception:
         return {}
@@ -1548,7 +1548,7 @@ def mentor_pos_params(skill):
              "floor": {"tzzb": TEST_FLOOR_TZZB, "like": TEST_FLOOR}.get(SKILL_CFG[skill].get("floor_key"), TEST_FLOOR), "src": "固定口径"}
     try:
         import yaml
-        cfg = (yaml.safe_load((ROOT / "scripts/dfcf/paper/params.yaml").read_text(encoding="utf-8")) or {}).get("dynamic_position") or {}
+        cfg = (yaml.safe_load((ROOT / "scripts/paperline/vendor/params.yaml").read_text(encoding="utf-8")) or {}).get("dynamic_position") or {}
     except Exception:
         cfg = {}
     if not DYNAMIC_POS or not cfg.get("enabled") or skill == "buchitudou0":
@@ -1606,13 +1606,13 @@ def soft_floor(pc=None):
         return True
     if LEDGER and SKILL_NAME in TZZB_LEDGERS:   # 10/16 晚用户: 满仓型导师"每天都有票做" → 收盘总仓中位 ≥80% 的导师在账本约束模式下改硬下限
         try:                                     # (软下限时链只有三到五成仓; 候选池保证凑仓用的是本导师风格的票, 不再拿银行/宽基凑)
-            if float((json.loads((ROOT / "scripts" / "tzzb" / "mentor_scope.json").read_text(encoding="utf-8")).get(SKILL_NAME) or {}).get("total_pos_med") or 0) >= 0.8:
+            if float((json.loads((ROOT / "scripts" / "services" / "mentor" / "tzzb" / "mentor_scope.json").read_text(encoding="utf-8")).get(SKILL_NAME) or {}).get("total_pos_med") or 0) >= 0.8:
                 return False
         except (OSError, ValueError, TypeError):
             pass
     try:
         import yaml
-        return bool(((yaml.safe_load((ROOT / "scripts/dfcf/paper/params.yaml").read_text(encoding="utf-8")) or {}).get("dynamic_position") or {}).get("soft_floor"))
+        return bool(((yaml.safe_load((ROOT / "scripts/paperline/vendor/params.yaml").read_text(encoding="utf-8")) or {}).get("dynamic_position") or {}).get("soft_floor"))
     except Exception:
         return False
 
@@ -1666,14 +1666,14 @@ def _mimic_recent(skill, n=5):
 
 
 def mimic_block(ctx):
-    """拟人审注入块: 导师真实成交统计(scripts/tzzb/mentor_scope.json + day_positions 近 5 日) + 本单机械统计(驱动器算, 模型不自己换算)。
+    """拟人审注入块: 导师真实成交统计(scripts/services/mentor/tzzb/mentor_scope.json + day_positions 近 5 日) + 本单机械统计(驱动器算, 模型不自己换算)。
     失败=只给能给的部分(fail-open, 不中止链)"""
     if not mimic_on():
         return ""
     L = ["\n\n# 驱动器注入: 拟人审对照材料(10/16 晚用户定; 数字全由驱动器机械算)", "", "## 导师真实成交统计"]
     sc = None
     try:
-        sc = json.loads((ROOT / "scripts" / "tzzb" / "mentor_scope.json").read_text(encoding="utf-8")).get(SKILL_NAME)
+        sc = json.loads((ROOT / "scripts" / "services" / "mentor" / "tzzb" / "mentor_scope.json").read_text(encoding="utf-8")).get(SKILL_NAME)
     except (OSError, ValueError):
         pass
     if sc and sc.get("kind") == "no_stat":   # 10/16 晚: mentor_scope 给 B站 UP/土豆 的是占位条目, 不是统计
@@ -1695,7 +1695,7 @@ def mimic_block(ctx):
         up = None
         if SKILL_NAME in MENTORS.ids("UP"):   # 10/16 晚用户纠正: B站 UP 有核销/画面 BS 点 → md「今日操作」机械统计
             try:
-                sys.path.insert(0, str(ROOT / "scripts" / "bilibili"))
+                sys.path.insert(0, str(ROOT / "scripts" / "services" / "document" / "bilibili"))
                 import up_ops_stats
                 up = up_ops_stats.up_scope(SKILL_NAME, ASOF)
             except Exception:   # noqa: BLE001
@@ -1881,7 +1881,7 @@ def fix_block(step, ctx):
 
 
 # ---------- 10/16 晚 TODO 三-2 + A2①③: 账本统计硬约束 / 本导师候选池 / 统计基线建议(开关 CHAIN_LEDGER_CONSTRAINTS; 关=以下全不生效) ----------
-# 参数全由 scripts/dfcf/paper/ledger_limits.py 从真人账本机械算(近 60 个记录日 P80, as-of 只用链日之前); B站 UP/对照组无账本=跳过; 土豆有账本(持股只数维度跳过)
+# 参数全由 scripts/paperline/vendor/ledger_limits.py 从真人账本机械算(近 60 个记录日 P80, as-of 只用链日之前); B站 UP/对照组无账本=跳过; 土豆有账本(持股只数维度跳过)
 # 06 硬约束(持股只数/本日新开仓/近 5 日换手/低频导师"导师不动链也不动")超了回炉, 末次放行记 PAPER_DATA/ledger/<日>.jsonl; 0915 首笔(先小仓试错型)软约束回炉一次
 # 04 候选池(指纹池 Top-N + 联动扩展; 池外预算=ceil(越池比例×候选数)≥1; 指纹不清晰=只用打法约束); 02/04/06 注入 baseline_suggestion; 06 可选 override → PAPER_DATA/overrides/<日>.jsonl
 LEDGER_NO = set(MENTORS.ids("UP", "对照"))   # 10/17 读登记表
@@ -1985,7 +1985,7 @@ def floor_rule_check(a, ctx, held_codes):
     if not fr.get("relaxed") or a.get("op") != "买" or str(a.get("code")) in held_codes:
         return None
     try:
-        sys.path.insert(0, str(ROOT / "scripts" / "dfcf" / "paper"))
+        sys.path.insert(0, str(ROOT / "scripts" / "paperline" / "vendor"))
         import rule_tags as _RT
         tags = (_RT.load(SKILL_NAME) or {}).get("rules") or {}
     except Exception as e:  # noqa: BLE001
@@ -2130,7 +2130,7 @@ def _ledger_wrap(fn, step):
 VALIDATORS["04"] = _ledger_wrap(VALIDATORS["04"], "04")
 VALIDATORS["06"] = _ledger_wrap(VALIDATORS["06"], "06")
 
-# ---------- 10/17 ② 决策质量新功能(机械层 scripts/dfcf/paper/quality_hooks.py + price_rules/slot_profile/t_profile/similar_days/override_stats/rule_tags) ----------
+# ---------- 10/17 ② 决策质量新功能(机械层 scripts/paperline/vendor/quality_hooks.py + price_rules/slot_profile/t_profile/similar_days/override_stats/rule_tags) ----------
 # 开关见 QF(chain_flags.txt, 全部默认 0); 全关=不 import、prompt/校验/plans 逐字节旧行为(selftest _selftest_quality 覆盖); 任何异常 fail-open
 def _qh():
     d = str(Path(__file__).resolve().parents[1] / "dfcf" / "paper")
@@ -2180,7 +2180,7 @@ _MINUTE_CACHE = {}
 def gate_cfg():
     try:
         import yaml
-        cfg = (yaml.safe_load((ROOT / "scripts/dfcf/paper/params.yaml").read_text(encoding="utf-8")) or {}).get("subchain_gate") or {}
+        cfg = (yaml.safe_load((ROOT / "scripts/paperline/vendor/params.yaml").read_text(encoding="utf-8")) or {}).get("subchain_gate") or {}
     except Exception:
         cfg = {}
     out = {**GATE_DEFAULT, **cfg}
@@ -2229,7 +2229,10 @@ def _tencent_batch(syms):
     import urllib.request
     try:
         req = urllib.request.Request("https://qt.gtimg.cn/q=" + ",".join(syms), headers={"Referer": "https://gu.qq.com/"})
-        raw = urllib.request.urlopen(req, timeout=8).read().decode("gbk", errors="replace")
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utils" / "lib"))
+        from req_guard import gfetch
+        raw = gfetch(req.full_url, headers=dict(req.headers), timeout=8).text("gbk")
     except Exception as e:  # noqa: BLE001
         print(f"WARN: 触发闸腾讯批量取数失败: {e}")
         return {}
@@ -2323,9 +2326,9 @@ def _telegraphs(paper_data, date_dash, last, slot):
 
 
 def _slot_share(slot):
-    """导师真人成交落在该 slot 窗口(到下一 slot)的占比(scripts/dfcf/paper/slot_activity.json, 由 fills_rt 统计); 无数据=None"""
+    """导师真人成交落在该 slot 窗口(到下一 slot)的占比(scripts/paperline/vendor/slot_activity.json, 由 fills_rt 统计); 无数据=None"""
     try:
-        return (json.loads((ROOT / "scripts" / "dfcf" / "paper" / "slot_activity.json").read_text(encoding="utf-8")).get(SKILL_NAME) or {}).get(slot)
+        return (json.loads((ROOT / "scripts" / "paperline" / "vendor" / "slot_activity.json").read_text(encoding="utf-8")).get(SKILL_NAME) or {}).get(slot)
     except (OSError, ValueError):
         return None
 
@@ -2458,7 +2461,7 @@ def gate_decide(run_dir, date_dash, slot, book, open_orders=None, positions=None
         reasons.append(f"d 电报命中 {len(hits)} 条: {hits[0][1][:3]} ← {hits[0][0]}")
     # f 开盘实况市况结论变了(10/20 晚用户批: open_live.py 09:31~10:30 机械判定; 上一已跑 slot 时刻的结论 vs 现在)
     try:
-        sys.path.insert(0, str(ROOT / "scripts" / "market"))
+        sys.path.insert(0, str(ROOT / "scripts" / "services" / "market" / "internal"))
         import open_live as _OL
         t0 = datetime.fromisoformat(last[1]).strftime("%H%M")
         now_hm = until.strftime("%H%M") if hasattr(until, "strftime") else (slot if ASOF else datetime.now().strftime("%H%M"))
@@ -2530,7 +2533,7 @@ from claude_call import QUOTA_RE as WINDOW_RE, TRANSIENT_RE, CONFIG_RE, MANAGER_
 WINDOW_DEFER_S = 2700                                           # 非托管旧模式才顺延45min；off 下等 auto-switcher-kimi 60s
 # 10/11 全局并发闸: 跨进程最多 N 个 claude -p 同时跑(9:15 曾 14 链齐发, 额度窗口被瞬间打满); 槽=文件锁, 持有进程死亡即回收
 # 10/12 用户令: 每条链各自串行=一条车道, 15 条链(14 skill+对照)同时各占一条 → 默认 15(6 时 9 条链排队, 0915 拖 2h+)
-# 切回订阅制时 15 并发吃不消: 改 scripts/claude_profile/max_concurrency.txt 一个数字即可(下次链运行生效, 不用重启应用); 环境变量优先
+# 切回订阅制时 15 并发吃不消: 改 scripts/utils/llm/max_concurrency.txt 一个数字即可(下次链运行生效, 不用重启应用); 环境变量优先
 def _max_concurrency():
     if os.environ.get("CLAUDE_MAX_CONCURRENCY"):
         return int(os.environ["CLAUDE_MAX_CONCURRENCY"])
@@ -2538,7 +2541,7 @@ def _max_concurrency():
     try:
         v = f.read_text(encoding="utf-8").split()[0]
         if v.lower() == "auto":   # 10/17 晚用户定: 车道数 = 链数(一条链同一时刻最多占 1 条车道 → 永不排队)
-            sys.path.insert(0, str(ROOT / "scripts" / "lib"))
+            sys.path.insert(0, str(ROOT / "scripts" / "utils" / "lib"))
             import mentors as _M   # noqa: PLC0415
             return max(1, len(_M.ids()))
         return max(1, int(v))
@@ -2564,10 +2567,10 @@ TRACE_TOOLS = _flag("CHAIN_TRACE_TOOLS")
 _SLIM_KEYS = ("content", "new_string", "old_string")   # 写入类工具的大段正文只记长度
 # 10/14 §3-A 第 6 条 决策日志+延迟结算+反思回注(默认关; 关=驱动器行为逐字节不变): CHAIN_REFLECTION=1 且 skill ∈ CHAIN_REFLECTION_SKILLS
 # (逗号白名单, '*'=全部, 缺省/空=无) 时: 06 出单后每个 action 落 decisions/<skill>.jsonl; 04/06 prompt 末尾注入本链已结算反思。
-# 结算/反思由 scripts/dfcf/paper/settle_decisions.py 收盘后跑; 读写逻辑在 scripts/dfcf/paper/decision_memory.py(仅开启时懒加载)
+# 结算/反思由 scripts/paperline/vendor/settle_decisions.py 收盘后跑; 读写逻辑在 scripts/paperline/vendor/decision_memory.py(仅开启时懒加载)
 REFLECT = _flag("CHAIN_REFLECTION")
 DECISION_LOG = _flag("CHAIN_DECISION_LOG")   # 10/19 晚: 决策日志 + 延迟结算对全链开(零 token), 和反思回注(花 token、改 prompt)分开
-# 10/16 晚 TODO 二B-6 反思回注 FinCon 式触发(CHAIN_REFLECT_TRIGGER, 默认关; 关=逐字节旧行为): 收盘后 scripts/dfcf/paper/reflect_trigger.py --date D
+# 10/16 晚 TODO 二B-6 反思回注 FinCon 式触发(CHAIN_REFLECT_TRIGGER, 默认关; 关=逐字节旧行为): 收盘后 scripts/paperline/vendor/reflect_trigger.py --date D
 # 机械判"拟人偏差连续 N 日同维度偏离导师真人 / 账户回撤超阈"(阈值 params.yaml reflection_trigger) → reflection/<D>.json;
 # 开启时 04/06 prompt 末尾(紧随已结算反思块)注入"运行日之前最近一份"里本链的 inject 原文(只含执行参数 + ≤3 条 07 case, 不改画像/规则); 本链未触发=不注入
 REFLECT_TRIGGER = _flag("CHAIN_REFLECT_TRIGGER")
@@ -2656,7 +2659,7 @@ LAST_SESSION = {"id": ""}   # 10/14 晚 子链合并 D: 最近一次 claude -p �
 def call_claude(prompt, trace=None, resume=None, fork=False):
     """10/7 晚修正(用户令: 模仿 k3 cruise_loop 语义): window 错误=顺延不跳过——
     无限顺延(每次 45min)直到窗口重置, 不设次数上限, 欠账永远留账不丢。
-    10/11: 本机有 scripts/claude_profile/rotation.txt 时多 key 轮换——撞窗先切下一套立即重试, 全部耗尽才顺延
+    10/11: 本机有 scripts/utils/llm/rotation.txt 时多 key 轮换——撞窗先切下一套立即重试, 全部耗尽才顺延
     10/13: trace=(jsonl 路径, 元信息) 且 CHAIN_TRACE_TOOLS=1 时走 stream-json 并落工具调用; 否则与原来完全相同"""
     traced = bool(TRACE_TOOLS and trace)
     prompt = _persona_redirect(prompt)
@@ -2746,7 +2749,7 @@ def log_tokens(date, slot, step, attempt, usage, cost, dur):
 
 
 def log_retry(run_dir, date, slot, step, attempt, reason):
-    """10/12: 回炉原因 → run_dir/retry_log.jsonl + 全局 scripts/dfcf/paper/retry_log.jsonl(按 skill 汇总统计用) + stdout"""
+    """10/12: 回炉原因 → run_dir/retry_log.jsonl + 全局 scripts/paperline/vendor/retry_log.jsonl(按 skill 汇总统计用) + stdout"""
     rec = {"ts": datetime.now().isoformat(timespec="seconds"), "skill": SKILL_NAME, "date": date, "slot": slot,
            "step": step, "attempt": attempt, "reason": str(reason)[:500], "asof": bool(ASOF)}  # 10/12: 回放行可滤
     print(f"step {step} 回炉 {attempt}/{MAX_RETRY} 原因: {rec['reason'][:200]}", flush=True)
@@ -2767,7 +2770,7 @@ def snap_candidates(run_dir, c04):
         print("cand_snap: 04 无 code 候选, 跳过价格锚")
         return {}
     js, md = run_dir / "cand_snap.json", run_dir / "cand_snap.md"
-    r = subprocess.run(["node", "scripts/dfcf/paper/snapshot.mjs", "--codes", ",".join(codes),
+    r = subprocess.run(["node", "scripts/paperline/vendor/snapshot.mjs", "--codes", ",".join(codes),
                         "--json", str(js), "--md", str(md)] + (["--asof", ASOF] if ASOF else []),
                        cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     if r.returncode == 2:
@@ -2781,7 +2784,7 @@ def snap_candidates(run_dir, c04):
     print(f"cand_snap: {len(snaps)}/{len(codes)} 票有价格锚 → {md.name}")
     if not ASOF and md.exists():   # 10/20 晚 想法 B(用户批: 只给信息不设闸): 每只候选附一句 3 秒盘口分时(as-of 回放不加, 防看到未来)
         try:
-            sys.path.insert(0, str(ROOT / "scripts" / "lib"))
+            sys.path.insert(0, str(ROOT / "scripts" / "utils" / "lib"))
             import ctx_index as _CI
             dd = datetime.now().strftime("%Y-%m-%d")
             lines = [f"- {c}: {_CI.tape_l0(c, dd)[1]}" for c in codes]
@@ -2857,7 +2860,7 @@ def emit_plans(date_dash, slot, source, contract, book, blind_note=""):
         fp.write("\n".join(lines) + "\n")
     print(f"plans 落 {len(lines)} 行 → {f}")
     # 机械衔接: 立即喂账本(import 行级哈希幂等, 重复喂=跳过; 盘中 MatchHandler 只跑 --once 不碰 import)
-    r = subprocess.run(["node", "scripts/dfcf/paper/matcher.mjs", "--import", str(f)],
+    r = subprocess.run(["node", "scripts/paperline/vendor/matcher.mjs", "--import", str(f)],
                        cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     tail = (r.stdout or "").strip().splitlines()
     print(f"matcher --import: {tail[-1] if tail else r.stderr[-200:]}")
@@ -3210,7 +3213,7 @@ def profile_pack(pdir=None):
         return _PROFILE_CACHE[str(pdir)]
     pack = None
     try:
-        sys.path.insert(0, str(ROOT / "scripts" / "md"))
+        sys.path.insert(0, str(ROOT / "scripts" / "services" / "document" / "md"))
         import gen_profile_index as gpi
         idx = gpi.read_index(pdir / "profile_index.md")
         if not idx or not idx[2]:
@@ -3562,7 +3565,7 @@ def review_due_block(ctx, run_dir):
 
 
 def _norm_leg_op(t):
-    """tzzb 逐笔腿方向归一(与 scripts/tzzb/mentor_scope.py norm_op 同款): 1=买 2=卖"""
+    """tzzb 逐笔腿方向归一(与 scripts/services/mentor/tzzb/mentor_scope.py norm_op 同款): 1=买 2=卖"""
     if t.get("op") in ("1", "2"):
         return t["op"]
     bs = str(t.get("buy_sell"))
@@ -3652,7 +3655,7 @@ def mimic_compare_block(ctx, tz_dir=None):
 
 
 def tudou_t0_block(step, ctx):
-    """10/18 土豆选债规则(scripts/tzzb/model_out/reports/tudou_select_20261018.md): 他 09:25 竞价买的那只 ≈ T-1 全市场转债成交额第一,
+    """10/18 土豆选债规则(scripts/services/mentor/tzzb/model_out/reports/tudou_select_20261018.md): 他 09:25 竞价买的那只 ≈ T-1 全市场转债成交额第一,
     103 天 top1 60% / top3 88%(时间外 68% / 95%); 机械算好前 3 名注入 0915 链 04/06, 配合 op=竞价T。非土豆 / 子链 / 缺数据 = 空串"""
     if SKILL_NAME != "buchitudou0" or step not in ("04", "06") or ctx.get("sub"):
         return ""
@@ -3802,7 +3805,7 @@ def topology_block(step, ctx):
     if not TOPOLOGY or step not in ("04", "06") or ctx.get("sub"):
         return ""
     try:
-        sys.path.insert(0, str(ROOT / "scripts" / "market"))
+        sys.path.insert(0, str(ROOT / "scripts" / "services" / "market" / "internal"))
         import topology as TOPO
         held = list(((ctx.get("book") or {}).get("positions") or {}).keys())
         seen = re.findall(r"(?<!\d)([036]\d{5})(?!\d)", json.dumps({k: ctx["contracts"].get(k) for k in ("02", "03j", "04", "05")}, ensure_ascii=False))
@@ -4194,7 +4197,7 @@ def run_chain(date, date_dash, slot, steps, source, dry=False):
             return
     # B3: 每轮起跑前重建 rules_index(rules.md 可能刚被 distill 改过, 索引不许 stale; 失败=用旧索引不致命)
     # as-of: 编排脚本每日建一次, 并发链不重复写(防竞写)
-    r = subprocess.run(["node", "scripts/md/gen_rules_index.mjs", "--skill", SKILL_NAME], cwd=ROOT,  # 10/11: 原不带 --skill=只建 taoge 且 15 进程同写
+    r = subprocess.run(["node", "scripts/services/document/md/gen_rules_index.mjs", "--skill", SKILL_NAME], cwd=ROOT,  # 10/11: 原不带 --skill=只建 taoge 且 15 进程同写
                        capture_output=True, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)) if not ASOF else None
     if r is not None and r.returncode != 0:
         print(f"WARN: rules_index 重建失败(用旧索引继续): {(r.stderr or r.stdout)[-200:]}")
@@ -4238,21 +4241,21 @@ def run_chain(date, date_dash, slot, steps, source, dry=False):
         p_ += horizon_block(step, ctx)      # 10/16 晚 持有期改造(02/03/04/07 末尾): 关闭=空串
         if step == "07" and SKILL_NAME != "control":   # 10/17 用户定: 链自己的 T 成绩回灌 07(零 token; 失败=不注入)
             try:
-                sys.path.insert(0, str(ROOT / "scripts" / "dfcf" / "paper"))
+                sys.path.insert(0, str(ROOT / "scripts" / "paperline" / "vendor"))
                 import chain_t_stats as _CT   # noqa: PLC0415
                 p_ += _CT.block_07(SKILL_NAME, ctx.get("book") or {}, date_dash)
             except Exception as e:   # noqa: BLE001
                 print(f"WARN: 链 T 成绩注入失败(不影响 07): {e}")
         if step == "07" and ATTRIBUTION:   # 10/20 晚 ④ 归因推导链(用户批): 机械算好的逐票盈亏 / 检测项 / 反事实 / 跨链汇总 + 必答 root_causes
             try:
-                sys.path.insert(0, str(ROOT / "scripts" / "dfcf" / "paper"))
+                sys.path.insert(0, str(ROOT / "scripts" / "paperline" / "vendor"))
                 import attribution as _AT   # noqa: PLC0415
                 p_ += _AT.block_07(SKILL_NAME, date_dash)
             except Exception as e:   # noqa: BLE001
                 print(f"WARN: 归因推导链注入失败(不影响 07): {e}")
         if step == "07" and _flag("CHAIN_PACK07"):   # 10/21 凌晨用户批: 07 素材包(当日行情 / 导师腿 / 规则 + 相似规则 / cases 错题 / lessons / 多日结算 / 知识库目录, 包头覆盖表)
             try:
-                sys.path.insert(0, str(ROOT / "scripts" / "dfcf" / "paper"))
+                sys.path.insert(0, str(ROOT / "scripts" / "paperline" / "vendor"))
                 import pack07 as _P7   # noqa: PLC0415
                 p_ += _P7.block_07(SKILL_NAME, date_dash)
             except Exception as e:   # noqa: BLE001
@@ -4633,7 +4636,7 @@ def run_chain(date, date_dash, slot, steps, source, dry=False):
     elif props:
         pf = run_dir / "pool_proposals.json"
         pf.write_text(json.dumps(props, ensure_ascii=False), encoding="utf-8")
-        r = subprocess.run(["node", "scripts/dfcf/paper/pool_merge.mjs", "--file", str(pf)],
+        r = subprocess.run(["node", "scripts/paperline/vendor/pool_merge.mjs", "--file", str(pf)],
                            cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         tail = (r.stdout or "").strip().splitlines()
         print(f"pool_merge: {tail[-1] if tail else (r.stderr or '')[-200:]}")
@@ -5599,6 +5602,7 @@ def selftest():
     global TEST_FLOOR, TEST_FLOOR_TZZB, PAPER_DATA, COMPACT, PROFILE_IDX, TRACE_TOOLS, DYNAMIC_POS, REFLECT, PAPER
     global FIX_FLOOR_EXIT, FIX_NO_DEFER, FIX_ESC_RERUN, FIX_SUB_APPROVED, FIX_HOLDS, SUB_GATE, SUB_MERGE, INLINE_CTX, SHARED_PREFIX, MAIN_SESSION, HORIZON
     global REFLECT_TRIGGER, LEDGER
+    print("[历史自测] 旧 paper 决策链已停(11/2 起只跑 live v2); 本自测不在 CI; 已知 14 项失败=测试环境13+A6断言过期1(11/5 定位), 不修; 见 docs/archive/run_chain_selftest_20261105.md", flush=True)
     LEDGER = False   # 10/16 晚 三-2 账本约束: 全关基线(_selftest_ledger 内临时开)
     QF.update(dict.fromkeys(QF, False))   # 10/17 ② 决策质量: 全关基线(_selftest_quality 内临时开)
     REFLECT_TRIGGER = False   # 10/16 晚 二B-6 偏离触发回注: 全关基线(_selftest_reflect_trigger 内临时开)
@@ -5831,7 +5835,7 @@ def selftest():
         fails.append("G 渲染 06 总仓算账错")
     COMPACT = False
     # F: 假画像+假索引 → 按步注入/失配节跳过/persona_sections 校验
-    sys.path.insert(0, str(ROOT / "scripts" / "md"))
+    sys.path.insert(0, str(ROOT / "scripts" / "services" / "document" / "md"))
     import gen_profile_index as gpi
     pd = tmp / "persona"
     pd.mkdir()
@@ -6034,7 +6038,7 @@ def main():
         global PAPER_DATA, ASOF
         PAPER_DATA, ASOF = Path(a.asof).resolve(), date_dash
         if not (PAPER_DATA / "books").is_dir():
-            sys.exit(f"沙盒无 books/: {PAPER_DATA}(先 PAPER_ROOT=<沙盒> node scripts/dfcf/paper/matcher.mjs --init)")
+            sys.exit(f"沙盒无 books/: {PAPER_DATA}(先 PAPER_ROOT=<沙盒> node scripts/paperline/vendor/matcher.mjs --init)")
         os.environ["PAPER_ROOT"], os.environ["PAPER_ASOF"] = str(PAPER_DATA), date_dash
         global PERSONA_REL
         pa = PAPER_DATA / "persona" / SKILL_NAME

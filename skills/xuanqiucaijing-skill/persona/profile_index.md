@@ -1,7 +1,7 @@
-# profile_index.md — xuanqiucaijing 导师画像目录(链改造 F; 生成于 2026-10-19 20:21)
+# profile_index.md — xuanqiucaijing 导师画像目录(链改造 F; 生成于 2026-11-08 00:00)
 > 源: skills/xuanqiucaijing-skill/persona/profile.md sha12=472ed7346534 · 117 行 · 11.7KB · 17 节(超长节按行切片≤6KB)
 > 用途: 链驱动器开 `CHAIN_PROFILE_INDEX=1` 时, 按当前步把「适用步骤」含本步的节原文机械拼进 prompt(按 节+sha8 在当前 profile.md 重新定位, 改过的节跳过+告警); 其余节模型按行号补读。默认关闭=不读本文件。
-> 标注来源: 复用旧标注, 原标注=claude -p 标注 15/17 节($0.18, 58s); 节划分/行号/KB/sha8=机械。重跑: `scripts/venv/Scripts/python.exe -X utf8 scripts/md/gen_profile_index.py --skill xuanqiucaijing`(未变节复用标注)
+> 标注来源: 复用旧标注, 原标注=claude -p 标注 15/17 节($0.18, 58s); 节划分/行号/KB/sha8=机械。重跑: `scripts/.venv/Scripts/python.exe -X utf8 scripts/services/document/md/gen_profile_index.py --skill xuanqiucaijing`(未变节复用标注)
 > 各步注入量(全部适用节原文合计, 驱动器另有单步上限): 02 2.9KB / 03 6.5KB / 04 5.4KB / 05 4.3KB / 06 6.6KB
 
 ## 核心摘要

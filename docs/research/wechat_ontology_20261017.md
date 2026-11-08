@@ -29,7 +29,7 @@
 | 文章里的原则 | 我们现状 | 判断 |
 |---|---|---|
 | **同一个概念只定义一次**（第 1 篇核心） | **导师名单写死在约 18 处**。今天加 3 位导师，改了：tzzb_ledgers.json；ledger_limits / mimicry_score / rule_tags / gen_profile_index / gen_horizon / distill_daily / distill_history / screen_candidates / backfill_inference / collect_lessons / replay_daily / accounts.mjs / facts.mjs / matcher SOURCES / run_taoge_chain 三处；md 模板两份。mix_plans 的静态风格簇、apply_plan_a.py 还有残留 | **最大痛点**。漏改一处就是静默 bug，比如新导师不进拟人度或不进 07 |
-| 指标口径统一 | A 股规则已经收成 `scripts/lib/a_rules.py/.mjs` 统一模块；费用、涨跌幅、笼子都走它 | 已做（这就是"指标本体"的小号版本） |
+| 指标口径统一 | A 股规则已经收成 `scripts/utils/lib/a_rules.py/.mjs` 统一模块；费用、涨跌幅、笼子都走它 | 已做（这就是"指标本体"的小号版本） |
 | 关系有时效（"现在是否仍然有效"） | 指数成分 + 行业时点表 `[in_date, out_date)` 已入库；但消费方还没接（TODO 三-3） | 已建、未用 |
 | 实体解析 | 指数和个股撞码（000001 上证指数 vs 平安银行）出过事故，已修；转债、ETF、港股代码靠各脚本自己判断 | 半做。代码 → 品种的判断应该只在 a_rules 里有一份 |
 | 数据验证（SHACL 式"形状约束"） | 链驱动器 contract 校验器、md 小节 `filled()` 检查、check md 的 health 都有，但规则散在各脚本 | 半做 |
@@ -40,7 +40,7 @@
 ## 三、建议（按性价比排；都是零 token 的工程活，要不要做由你定）
 
 1. **建一个"导师登记表"当唯一真源**（性价比最高）。
-   - **做法**：把 `scripts/tzzb/tzzb_ledgers.json` 扩成全体链的登记表（或者另建 `scripts/lib/mentors.json`）。
+   - **做法**：把 `scripts/services/mentor/tzzb/tzzb_ledgers.json` 扩成全体链的登记表（或者另建 `scripts/utils/lib/mentors.json`）。
    - **字段**：id、显示名、类型（UP / tzzb / 对照）、账本名、短描述、风格簇、能力圈一句话、上线日。
    - 上面约 18 处写死的名单全部改成读它（py / mjs 各写一个 5 行的读取函数）。
    - **效果**：以后加导师 = 登记表加一行 + 建 skill 目录。今天这种"改 18 个文件"的入库，以后改 1 个。
@@ -75,18 +75,18 @@
 | 文章原则 | 我们现状（文件） | 判断 |
 |---|---|---|
 | **M4 资源复用**：同一份底层资产不要复制多份 | 决策链提示词全部从各导师的 `skills/<id>-skill/workflows/chain.md` 抽取（`scripts/chain/run_taoge_chain.py` 第 5 行"唯一契约源"、`_up_cfg` 第 142 行起）。这些文件是 **taoge 模板"盖章"复制出来的，共 17 份、每份约 50KB**；把导师名和 id 替换掉以后，刘忆青和星见野只差 12 行（就是能力圈 / 推导链 / 取数那几段）。文件头自己写着"改 taoge 模板后须重盖章或手动同步"；10/15 方案 A 要靠 `scripts/chain/apply_plan_a.py` 批量改 15 份。没找到任何校验模板漂移的脚本 | **痛点，而且已经出了 bug（见下一行）**。和前两篇的"导师名单写死约 18 处"（二B-4）是同一个病 |
-| 同一个概念只定义一次（导师显示名） | **实测 bug**：`skills/zhiyingjuexin-skill/workflows/chain.md` 第 231、239 行的拟人审写的是"像不像**知盈觉新**本人会下的单"，但 `scripts/tzzb/tzzb_ledgers.json` 里这位叫"**芷影攫心**"。10/17 新入库的 `zjwzlclf` / `ynw01` / `wudaokongfang` 三份 chain.md 是从这份复制的（zjwzlclf 文件头写着"复制改名"），**拟人审里也都是"知盈觉新"**，名字没换成各自的 | 要修。影响有限：驱动器注入的统计和 profile 路径都是对的导师，错的只是提示词里的名字，但会误导拟人审，而且周一 10/19 新导师首日就会用到 |
-| M3 规则结构化：触发条件 / 临界数值 / 处置动作 | `skills/<id>-skill/persona/rules.md` 是自由文本（有"触发→入场→失效→出场"写法、`[可跟]/[画像]/[教训]` 分级、`rules_index.md` 的 ✅⏳❌ 验证标记）；`scripts/dfcf/paper/rule_tags.py`（言行一致性第二期，TODO 三-2）在补"方向 / 机械触发"。看产物 `scripts/dfcf/paper/rule_tags/*.json`（13 位 tzzb 导师共 142 条）：**驱动器能机械判的只有 6 条**，21 条要盘中分时数据、驱动器不判，**107 条是话术级**，8 条已证伪 | 半做。方向对，但能机械校验的比例很低（约 4%） |
-| M3 制度溯源 + 阈值唯一 | A 股交易规则：`scripts/lib/a_rules.py/.mjs` 统一模块，出处和生效日期在 `docs/rules/a_share_trading_rules.md`，每条标"已核实 / 待核实" | 已做，几乎就是文章 M3 的标准写法 |
+| 同一个概念只定义一次（导师显示名） | **实测 bug**：`skills/zhiyingjuexin-skill/workflows/chain.md` 第 231、239 行的拟人审写的是"像不像**知盈觉新**本人会下的单"，但 `scripts/services/mentor/tzzb/tzzb_ledgers.json` 里这位叫"**芷影攫心**"。10/17 新入库的 `zjwzlclf` / `ynw01` / `wudaokongfang` 三份 chain.md 是从这份复制的（zjwzlclf 文件头写着"复制改名"），**拟人审里也都是"知盈觉新"**，名字没换成各自的 | 要修。影响有限：驱动器注入的统计和 profile 路径都是对的导师，错的只是提示词里的名字，但会误导拟人审，而且周一 10/19 新导师首日就会用到 |
+| M3 规则结构化：触发条件 / 临界数值 / 处置动作 | `skills/<id>-skill/persona/rules.md` 是自由文本（有"触发→入场→失效→出场"写法、`[可跟]/[画像]/[教训]` 分级、`rules_index.md` 的 ✅⏳❌ 验证标记）；`scripts/paperline/vendor/rule_tags.py`（言行一致性第二期，TODO 三-2）在补"方向 / 机械触发"。看产物 `scripts/paperline/vendor/rule_tags/*.json`（13 位 tzzb 导师共 142 条）：**驱动器能机械判的只有 6 条**，21 条要盘中分时数据、驱动器不判，**107 条是话术级**，8 条已证伪 | 半做。方向对，但能机械校验的比例很低（约 4%） |
+| M3 制度溯源 + 阈值唯一 | A 股交易规则：`scripts/utils/lib/a_rules.py/.mjs` 统一模块，出处和生效日期在 `docs/rules/a_share_trading_rules.md`，每条标"已核实 / 待核实" | 已做，几乎就是文章 M3 的标准写法 |
 | 导师规则的"出处" | rules.md 有五闸门（证据链三环、可证伪条款）和数字口径说明，出处写在正文里；但不是固定字段，rule_tags 也没抽"出处" | 半做 |
 | M2 流程时序 | 驱动器按 `slot_steps` 顺序跑 01→06→拟人审，缺模板直接退出（`chain.md 缺模板`）；每步产物有 contract 校验 | 已做 |
 | M5 最小权限（按角色限制能看到什么） | 01 只读 profile；02 只读 profile + rules_index，按需 grep 2~3 条，禁止全量读 rules.md；03 多空两方独立会话、互相看不到；拟人审独立新会话、只给 06 和驱动器注入的统计 | 已做（我们的"角色"是链的每一步，不是人） |
-| 版本 / 指纹 | `scripts/skills_ver/persona_versions.py` 用 run_meta 里的 `chain_md_sha12` + 开关当"代码指纹" | 已做；注意：chain.md 一旦模板化，指纹口径要跟着改 |
+| 版本 / 指纹 | `scripts/services/mentor/skills_ver/persona_versions.py` 用 run_meta 里的 `chain_md_sha12` + 开关当"代码指纹" | 已做；注意：chain.md 一旦模板化，指纹口径要跟着改 |
 
 ### 三、建议（按性价比排）
 
 1. **修 4 份 chain.md 拟人审里的错名**（零 token，几分钟）。zhiyingjuexin 改成"芷影攫心"，三位新导师改成各自的显示名。属于 bug 修复，不算新决策，**建议主会话在 10/19 周一 08:05 前顺手修掉**（chain.md 属于 skill 文件，按规矩由主会话改）。
-2. **加一个零 token 的"盖章漂移检查"**，挂进 `scripts/health/daily_health.py`（零 token，小活，不需要拍板）。做法：每份 chain.md 把导师 id 和显示名替换成占位符、剔除能力圈 / 推导链 / 取数这几段，再和 taoge 模板比对；出现非预期差异，或文中出现别的导师的名字，就报红。这样不用动架构，就能先把第 1 条这类问题拦住。
+2. **加一个零 token 的"盖章漂移检查"**，挂进 `scripts/engine/review/health/daily_health.py`（零 token，小活，不需要拍板）。做法：每份 chain.md 把导师 id 和显示名替换成占位符、剔除能力圈 / 推导链 / 取数这几段，再和 taoge 模板比对；出现非预期差异，或文中出现别的导师的名字，就报红。这样不用动架构，就能先把第 1 条这类问题拦住。
 3. **chain.md 改成"1 份模板 + 每位导师一组变量"**（零 token，但要改驱动器，**需要用户拍板**，建议和二B-4 导师登记表一起在周末做）。变量包括显示名、id、能力圈、推导链、取数、时段，可以直接放进二B-4 的登记表。taoge、buchitudou0（转债，13KB）、control（对照组）结构本来就不同，保留成"模板 + 覆盖段"。做完以后，像方案 A 这种全局改动只改 1 处，不用再写 apply_plan_a 这种批量补丁。代价：`chain_md_sha12` 指纹口径要改成"模板 hash + 变量 hash"。
 4. **规则字段补"出处"和"阈值"**（token 增量几乎为零，可以顺着 TODO 三-2 默认做）。蒸馏提示词要求新规则固定输出：方向 / 触发条件 / 临界数值 / 处置动作 / 出处（md 日期或账本腿）/ 验证状态，rule_tags 一并抽取。目的是把"话术级 107 条"里能写成数字的逐步转成可校验的；不要求旧规则一次性改完。
 5. **不建议做的**：照搬 M1~M5 五层或 4A 映射。我们没有组织、岗位、审批流，M5 在我们这里就是"每一步能看到什么"，已经做了；再套一层框架只会多出文档，不会多出能力（奥卡姆剃刀）。

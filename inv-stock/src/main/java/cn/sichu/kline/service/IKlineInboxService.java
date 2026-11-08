@@ -8,7 +8,7 @@ import java.util.List;
  * K 线 / 分时 / 涨停截图收件箱
  * <p>
  * 原图 downloads/kline/yyyy.MM.dd/(只放原图, 可被 downloadCleanupHandler 物理删除);
- * 案例 / 续画 / 核销状态在 results/kline/(scripts/kline_study/kline_inbox.py 管, 不进 DB)
+ * 案例 / 续画 / 核销状态在 results/kline/(scripts/services/kline/internal/kline_inbox.py 管, 不进 DB)
  *
  * @author sichu huang
  * @since 2026/10/25

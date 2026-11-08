@@ -1,0 +1,37 @@
+exit=0 subtype=success cost=$4.5151164 errors=[]
+--- result ---
+MD_OK 2026-04-16
+MD_OK 2026-04-15
+
+Both days are done. Each `#### 股市 - 桃哥复盘` section was replaced in full using the 10-19 format. Both have all inputs (txt + vision.json + pack). I didn't call `markSummarized` because these are backfill dates.
+
+**Checks (both days)**
+- **Format:** no `#####` headings inside either section.
+- **Transcript quotes:** every quote matches the results txt word for word and together they cover the whole txt.
+- **Rest of the file:** each diff is one hunk, limited to this section.
+- **Old sections:** both were plain transcripts from an older speech-to-text run, with nothing added by hand to keep. The old 04-16 text heard one phrase as "莫名其妙"; I kept that reading in the ASR note as unconfirmed.
+- **Header:** title, publish time and length match the downloads json (04-16 15:44:39 / 127s; 04-15 16:31:02 / 242s).
+- **Speech-to-text fixes:** taken from the on-screen subtitle text (e.g. 抄了一个汇源通信, 冲红, 骚操作, 免检产品, 只用考虑).
+
+**2026-04-16 (翘板国晟，算力反包)**
+- **Trades:** 国晟 bought when it opened at the limit-down price and was pried open, a new position (no purple highlight on 04-15). 汇源 bought on the 光纤 dip; he says himself it was the wrong pick.
+- **法尔胜:** he only discusses it in hindsight. It has no purple highlight on either day, so I listed "held / not held" side by side instead of picking one.
+- **Silent holding:** 中国电影.
+- **"上一次撬开":** probably the 01-22 地天板 → 01-23 spike (marked as inferred).
+- **On-screen B/S marks at 34.27:** a misread of the 04-09 high, so I didn't use them.
+
+**2026-04-15 (法尔胜反弹，好小弟战法)**
+- **法尔胜:** missed. No purple highlight, which fits his own "踏空" remark.
+- **新朋:** sold after a +4~5% spike, but still shows 22 purple frames, so it's two versions pending confirmation. On 04-16 the highlight is gone, which points to sold.
+- **"做了一下美诺":** an intraday T trade on 美诺转债, which has both the purple highlight and the BS mark.
+- **Holdings dropped since 04-14:** 汇源 and 明阳智能 (I read the 04-14 holdings from that day's vision.json).
+
+**Things to know**
+- There's no minute data for April, so prices come from daily bars and the screen. Timing claims like "十几秒撬开" and the order-book volume can't be checked.
+- 新朋, 美诺华, 圣阳 and the 科创芯片 ETF have adjusted daily prices that differ from the screen, so I labelled each figure as adjusted or screen price. While doing 04-15 I also fixed a 新朋 price label in the finished 04-16 section.
+- No daily data for 金龙汽车 or 明阳智能, so those snapshots are marked missing.
+- The 大众交通 / 金龙汽车 twin-stock case he cites has no matching note in past md; marked "to be added".
+- Speech-to-text mistakes I couldn't settle are marked 待核: "鑫多多概念" (who or what is behind it) and the "莫泽一批" phrase.
+
+BATCH_DONE
+--- stderr ---

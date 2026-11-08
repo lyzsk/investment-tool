@@ -1,0 +1,26 @@
+exit=0 subtype=success cost=$4.1916084 errors=[]
+--- result ---
+DISTILL_OK 2026-07-20
+DISTILL_OK 2026-07-16
+DISTILL_OK 2026-07-15
+
+All three days are done, newest first. Each went through verification, then extraction, into `skills/qushitiange-skill/persona/`. I added a dated revision-log line to rules.md, profile.md and language.md for each day. cases.md is unchanged because none of the three days had a misjudgment, missed move or self-criticism worth filing. I re-checked the file timestamps after writing: no other session touched the files in between, and the sample counts match what I logged. I also ran `sync_skills` once.
+
+**Verification: zero on all three days.** Every rule's earliest anchor was later than the target date, so nothing was eligible to be confirmed or refuted.
+
+**What was extracted (no new rules)**
+- **2026-07-20:** new earliest examples for A1 (liquidity first), A5 (ETF buying late in the session) and A19 (bottom confirmation). It also gives the earliest "background" mention for A20 (outside force breaks the pattern), but that doesn't count as a sample because the global comparison was "everyone fell together", not "A-shares fell alone". The "national team rescue, first day ≈ 2025-04-07" comparison went into profile as a second example. It was not promoted to a rule: this video calls 07-20 the 04-07-type day, but the 07-21 video gives that role to 07-17 instead, so the comparison isn't stable.
+- **2026-07-16:** new earliest examples for A1, A5, A13 (defensive vs tech see-saw), A14 (slow decline, don't buy the bounce) and B2 (don't chase the day's hot sectors). His three bottom signals went into A19 as background only. He says any one of them is enough to start buying, while A19 says a single-day signal is not enough on its own, so I recorded it as a tension rather than a supporting sample.
+- **2026-07-15:** new earliest examples for A6 (compare against global markets), A13, A19 (a "market has stabilised" test: limit-down stocks fall below 10) and B4 (buying ahead of earnings season). The "big IPO → sector sells off beforehand" candidate now has 2 examples. It stays a candidate because both are the same IPO (CXMT) and the two videos give different reasons (taking profit vs avoiding the IPO draining money).
+
+**Things I'm not sure about**
+- Several new examples only partly fit their rule and are counted generously. Examples: A14 on 07-16 (index down 2–4% without a broad sell-off) and A6 on 07-15 (he blames the IPO, not liquidity). Each one is marked in its revision line.
+- His limit-down count for "stabilised" changes a lot between videos: ≤10 stocks on 07-15, but 50–100 stocks (limit-down plus down >5%) on 07-20.
+- For 07-16, the md's close-of-day table is empty and the daytime market news feed is missing, so every fact there rests only on what's shown in the video.
+- I didn't use any of the summary section's references to later dates, or its later price data.
+- In the 07-20 language block I missed "创业版" (an ASR misspelling of "创业板"); I added it in the 07-16 block.
+
+`rules_index.md` and `profile_index.md` were not regenerated. They were already out of date before this session (for example, the index lists A1 at 17 samples; it is now 24). They need a separate run of `scripts/md/gen_rules_index.mjs` / `gen_profile_index.py`.
+
+BATCH_DONE
+--- stderr ---

@@ -1,0 +1,15 @@
+--- v040_20261102-1931/scripts/chain/run_chain.py
++++ v041_20261105-2006/scripts/chain/run_chain.py
+@@ -11,5 +11,5 @@
+   python scripts/chain/run_chain.py --slot 0915 [--date 20261002] [--source A-taoge]
+   python scripts/chain/run_chain.py --review --date 20261002
+-  python scripts/chain/run_chain.py --selftest     # 不烧 token 的机械自测
++  python scripts/chain/run_chain.py --selftest     # 历史自测: 旧 paper 链已停(11/2 起只跑 live v2), 不在 CI; 已知 14 项失败=测试环境13+A6断言过期1(11/5 定位), 不修; 见 docs/archive/run_chain_selftest_20261105.md
+   python scripts/chain/run_chain.py --skill liuyiqing --slot 0915 --date 20260928 --asof <沙盒>  # as-of 回放(10/10)
+ 出口: 0=链完成 1=链中止(回炉耗尽/校验败) 2=用法/环境错 3=ESCALATE_FULL_CHAIN(市况变, 子链升级)
+@@ -5600,4 +5600,5 @@
+     global FIX_FLOOR_EXIT, FIX_NO_DEFER, FIX_ESC_RERUN, FIX_SUB_APPROVED, FIX_HOLDS, SUB_GATE, SUB_MERGE, INLINE_CTX, SHARED_PREFIX, MAIN_SESSION, HORIZON
+     global REFLECT_TRIGGER, LEDGER
++    print("[历史自测] 旧 paper 决策链已停(11/2 起只跑 live v2); 本自测不在 CI; 已知 14 项失败=测试环境13+A6断言过期1(11/5 定位), 不修; 见 docs/archive/run_chain_selftest_20261105.md", flush=True)
+     LEDGER = False   # 10/16 晚 三-2 账本约束: 全关基线(_selftest_ledger 内临时开)
+     QF.update(dict.fromkeys(QF, False))   # 10/17 ② 决策质量: 全关基线(_selftest_quality 内临时开)

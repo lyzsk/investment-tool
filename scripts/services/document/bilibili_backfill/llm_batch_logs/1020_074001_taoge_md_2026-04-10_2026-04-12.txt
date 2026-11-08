@@ -1,0 +1,36 @@
+exit=0 subtype=success cost=$3.0874058000000004 errors=[]
+--- result ---
+MD_OK 2026-04-12
+MD_OK 2026-04-10
+
+Both days are done, one after the other, with no markSummarized calls. I used the 2026-10-19 section as the format template. Both sections pass the "no `#####`" check (count = 0).
+
+**1. 2026-04-12 → added to the top of `md/2026S2/2026-04-13.md`**
+- The video (BV14BD9B9EHH, Sunday 20:24, 6.7 min) is now the first block in 04-13's 桃哥复盘 section, with a 挂载注 note. Market data is pinned to Friday 4/10's close.
+- 04-13's own video block (BV1bXQ4BpEkD) is unchanged.
+- It's a teaching video about the rule change for ST stocks' daily price limit (5%→10%). There are no trades or holdings in it. The screen only replays old charts of stocks delisted in 2024 for trading under 1 yuan.
+- I checked every day count he gave for 广汇汽车, 海印股份 and 中银绒业 against the daily price data, and they all match. Examples: 广汇 closed at 0.87 on day 19, so even a limit-up next day couldn't reach 1 yuan; 中银绒业's volume shrank on day 10.
+- His "三毛六" and "一毛二" figures also check out mathematically: 0.95²⁰ and 0.9²⁰.
+- Gaps: there's no daily price data for ST爱康, and 贤丰控股 wasn't in the material pack, so I checked its prices by hand.
+
+**2. 2026-04-10 → `md/2026S2/2026-04-10.md`, whole section replaced**
+- What he did that day:
+  - Sold all his 科创芯片 ETF near 2.6, about the day's high.
+  - Sold 美诺华 at +6% after buying it the day before at -3%. It then went on to touch limit-up.
+  - Cut 中国电影 a third time, around 14 yuan.
+  - Didn't buy into the 稳定币 (stablecoin) move or ST汇科.
+  - Held 拉普拉斯 without mentioning it.
+- He says he sold 美诺华, but it is still highlighted purple (meaning held) in 4 frames. I listed both versions as unconfirmed (待核).
+- He called the stablecoin news "just a meeting," but the md news feed says the first licences were being issued that afternoon. I noted that difference.
+- The old section was just a transcript (an older transcription of the same audio), with no manual additions or corrections to keep.
+
+**Points I'm unsure about**
+- Every sell price (美诺华 ≈48.23, 中国电影 at 14.00–14.14, the ETF ≈2.6) is my estimate from the percentage he said times the previous close. There's no April minute data to confirm them.
+- I couldn't tell which 龙虎榜 trading seat "多多" refers to.
+- 海印股份 has no daily data from 2024-07-18 to 07-31. I assumed it was suspended, but that's unconfirmed.
+- The text-correction step turned "绘科" into "惠科", which is still wrong; the stock is ST汇科. I logged this in the section's ASR notes, but the correction rules haven't been fixed.
+
+MD_OK 2026-04-12
+MD_OK 2026-04-10
+BATCH_DONE
+--- stderr ---

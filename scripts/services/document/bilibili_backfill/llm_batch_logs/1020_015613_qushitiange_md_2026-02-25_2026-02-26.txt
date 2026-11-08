@@ -1,0 +1,27 @@
+exit=0 subtype=success cost=$1.6440667999999996 errors=[]
+--- result ---
+MD_OK 2026-02-26
+MD_OK 2026-02-25
+
+Both days were written one after the other. Each one replaced an empty `#### 趋势天哥` skeleton under `### bilibili`. Neither old section had any manual additions, carried-over video blocks, or 挂载注 to keep, so the git diff for each file is pure insertions (+31 / +25 lines) and nothing else changed. I followed the format of the 02-27 section. The quote blocks match raw.txt character for character, and the `#####` check returns 0 on both. I did not run curl markSummarized.
+
+- **02-26** (BV1HZfeBmEZt, "英伟达业绩大超预期！PCB概念大涨"): his main call is that institutions are piling into overseas computing power (海外算力), with PCB as the core. His argument: PCB has risen from 3% to 8% of an Nvidia rack's cost, orthogonal backplanes are worth 5–10× a normal PCB, and he compares it to optical modules moving from 800G to 1.6T. He told viewers without a position not to chase it. He blamed the day's market dip on Zimbabwe's lithium export halt pushing down 宁德时代; the market database confirms 宁德时代 closed −4.47%.
+  - The screen reader's "宁王 300059" and all the "英伟达" codes were wrong, so I discarded the T2 snapshot (002400 is actually 省广集团).
+  - "电子树子" in raw.txt: the txt correction layer changed it to "电子数字", which is also wrong. I restored the raw text in the quote and marked my reading "电子树脂" with [?].
+- **02-25** (BV1wbfbBAE52, "能源化工金属大涨有什么逻辑"): his themes are HALO assets (heavy assets that rarely become obsolete) versus asset-light sectors that AI can disrupt, the price-rise chain from CCL/copper foil/MLCC down to PCB makers, and indices heading for a new high.
+  - The market database bears out the new-high call: 沪指 set a closing high on 03-02 and an intraday high on 03-03, then fell back.
+  - Every stock code the screen reader attached to the "HALO" whiteboard label was wrong (the price jumped between 4.65 and 46.22 frame to frame), so I discarded them all.
+  - "灵鸽" in the correction layer was a bad fix; I restored the raw "零个" (zero followers).
+
+**Things I'm not sure about:**
+- "Seedance 2.0" is my reading of the garbled transcript.
+- I took "大洋彼岸" (across the ocean) to mean Anthropic's launch event that day.
+- His "10% supply gap" for lithium has no source I could find.
+- The six stock names the screen reader picked up from a single frame of the 02-25 whiteboard (中航光电 and others) look like misreads, so I left them out.
+
+Index and individual-stock moves come from the market database (`scripts/quotes/kline_db.py` run with the project venv). News and limit-up reasons come from each day's md.
+
+MD_OK 2026-02-26
+MD_OK 2026-02-25
+BATCH_DONE
+--- stderr ---

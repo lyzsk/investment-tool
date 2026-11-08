@@ -1,0 +1,29 @@
+exit=0
+--- stdout ---
+MD_FAIL 2026-10-07
+MD_FAIL 2026-10-06
+MD_FAIL 2026-09-30
+MD_FAIL 2026-09-27
+MD_OK 2026-09-13
+BATCH_DONE
+
+I didn't change any md file in this batch. Four of the five days have no real Taoge video, and the fifth was already done on 10/11.
+
+**The four failures:** every video in those results folders is a 2020 video filed under a 2026 date. I checked the publish date in each video's download record:
+
+| Folder | Video | Actual publish date |
+|---|---|---|
+| 2026.10.07 | BV1UZ4y1N7Bw | 2020-09-27 |
+| 2026.10.06 | BV11a411A7Rn | 2020-10-21 |
+| 2026.09.30 | BV1CK4y1Z79K | 2020-11-16 |
+| 2026.09.27 | BV1UZ4y1N7Bw + BV1XZ4y1G77K | 2020-09-27 / 2020-10-26 |
+
+- I also scanned every Taoge download record for these dates. None of the four days has a real video anywhere. 10/06 and 10/07 are National Day holidays and 09/27 is a Sunday, so none of the three has a trading-day file. 09/30 was a trading day, but there's no video for it.
+- `2026-10-07.md`, `2026-10-06.md` and `2026-09-27.md` don't exist, and I didn't create them. Making a file just to hold a 2020 video would wrongly mix 2020 commentary into 2026 records.
+- In `2026-09-30.md` the Taoge section is still an empty heading. I didn't write anything into it.
+
+**9/13 (MD_OK):** the video is real (published Sunday 2026-09-13 21:52). `2026-09-13.md` doesn't exist. The sum workflow puts weekend videos in the next trading day's file, so on 10/11 it was added at the top of the Taoge section in `md/2026S3/2026-09-14.md`. That block already matches the latest format (the 10/09 section). The stock codes, prices and order size I spot-checked match the video data. I kept it as is rather than rewriting. The script that produced its indicator numbers has been deleted from `scripts/temp/`, so rewriting would lose those numbers with nothing gained. The format check passes: no sub-headings, and 6 bullets for 9/13 plus 6 for 9/14. I didn't call markSummarized.
+
+**This will keep happening.** `scripts/temp/redo_taoge_1011.log` shows the batch driver sending these same five days again at 00:10 today. Its list of days still owed doesn't recognise "no real video" or "already moved to the next trading day" as finished, so every batch run will resend this same group for nothing. I recommend making that check confirm the video's publish date, or adding a list of days to skip. Tell me which you prefer and I'll make the change. I've noted the recurrence in memory.
+
+--- stderr ---

@@ -1,0 +1,2 @@
+- 09:15 | A-daxingdaxingdadangxing | BUY | 002733 | 18.89 | 800 | day | 19 | cancel_below=17.95;stop_below=17.5 | 盘前档32B: 触发18.89 失效:竞价<17.95或沪深300<4800 (32B盘前档)
+- 09:15 | A-daxingdaxingdadangxing | BUY | 600566 | 20.94 | 700 | day | 21 | cancel_below=19.9;stop_below=19.4 | 盘前档32B: 触发20.94 失效:竞价<19.90或创业板指<3200 (32B盘前档)

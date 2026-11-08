@@ -1,0 +1,30 @@
+exit=0 subtype=success cost=$3.9831146 errors=[]
+--- result ---
+DISTILL_OK 2026-04-01
+
+DISTILL_OK 2026-04-10
+DISTILL_OK 2026-04-09
+DISTILL_OK 2026-04-08
+DISTILL_OK 2026-04-02
+DISTILL_OK 2026-04-01
+
+All five days are distilled into `skills/lubenyuan-skill/persona/`, newest first. Each of the four persona files got one revision line per day, and the earliest stored video moves from 4/15 back to 4/01 (64 → 69 videos, 62 → 67 days). Nothing was marked verified or disproved on any day: every `[待验证]` rule's evidence is dated after these days, so no rule's time-bound condition could come due. No new L rules were added; everything fit an existing rule or went into profile.
+
+**Per day:**
+- **4/10:** Added earliest evidence to L19, L7, L4, L16, L9 and L10. L19 counts one new sample: 特发 bought 15,000 shares on 3/9 and sold them on 3/11, with the sell shown on screen. Opened a new case: 特发信息, a non-leader fiber stock held from the March 9 add to taking a +34% profit on 4/10. Added earlier history to the March crash case.
+- **4/09:** L19 counts one new sample: 中文在线 sold 29.540×7000 into the 4/8 rally, with the trade slip on screen. Also added L7, and L5 as a counter-example: he didn't tighten despite renewed fighting because the market already expected it. Added history to the 中文在线 and 特发 cases.
+- **4/08:** Added L19 (his plan: "at most I'll reduce today") and L24 (won't switch into oil). New profile fact: his main business is fabric. The "doesn't chase geopolitical swings" idea appears on both 4/08 and 4/09, but it's the same US–Iran ceasefire episode, so I counted it as one sample and didn't make a rule.
+- **4/02:** Added L19, L14, L6, L16 and L10. His "前天视频" citing his 3/31 video becomes the earliest instance of his habit of pointing back to calls he made in advance (马前炮). The note about his account level being tied to a giveaway (rules risk section) moves back to 4/02. The follower snapshot moves back from 4/24 to 4/02.
+- **4/01:** Added L22 (特发 hit limit-up and held it on 3/31; "if it doesn't hold today, I'll trim a bit more"), L21, L9, L14 and L1. Profile gets his anti-scam statement and his warning to fans spamming @-mentions.
+
+**Things to know:**
+- **Later information excluded:** each day's section and note cite later videos (4/10, 4/22, etc.). I didn't use any of these. Closing prices come only from that day's own closing data.
+- **Unconfirmed:** whether 特发 was actually sold on 4/10 isn't shown on any trade slip, and the 4/01 "trim a bit more" may never have been carried out; both are marked `[?]`. The 3/31 video he refers to isn't stored.
+- **Numbering:** each time a day went in, I re-numbered the "Nth earliest" labels in profile (holdings entries, trade timeline, video order) with a script. The separate 8/04 label was left alone.
+- **Indexes:** I didn't touch `rules_index.md` or `profile_index.md`; they're generated files and will need regenerating.
+- **Fix during the run:** my script left the `- ` bullet off the revision lines in `rules.md` and `profile.md`. I've added it, and the files were unchanged when checked again 20 seconds later.
+
+The helper scripts and a backup of the files from before the run are in `C:\Users\admin\AppData\Local\Temp\lbyd\`. Nothing was committed.
+
+BATCH_DONE
+--- stderr ---

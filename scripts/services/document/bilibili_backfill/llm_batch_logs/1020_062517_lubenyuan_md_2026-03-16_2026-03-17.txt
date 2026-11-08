@@ -1,0 +1,27 @@
+exit=0 subtype=success cost=$1.9019556 errors=[]
+--- result ---
+BATCH_DONE
+
+MD_OK 2026-03-17
+MD_OK 2026-03-16
+
+Both days now have a new `#### 卢本圆复盘` section in their md file. Each sits in a new `## 早盘` → `### bilibili` block placed before `## 午评`. The publish times from the downloads json are 3/17 09:56 and 3/16 10:53, both in the 09:15–11:30 window, so 早盘 is the right slot. Neither file had an old section, an 早盘 node or any carried-over video blocks, so nothing needed to be kept. I followed the format of the 3/18 section written today and did not call markSummarized. The diff is insertions only (+47 lines for 3/17, +44 for 3/16).
+
+- **3/17 · 虽然没有，但是恭喜。聊聊算电协同 煤炭化工 锂电池**: He bought some 雷科防务 this morning; screen shows 09:36 at 14.26, but the buy price and size aren't shown. A screenshot of his post from the day before says he added 10万 each to 航天电子 and 常山北明 and has only 10万 cash left. Views:
+  - 证券 is cheap around 4000.
+  - 算电协同 isn't finished; watch 顺钠股份's strength.
+  - Buy 煤炭/化工/锂电池 on the 5-day line for short trades.
+  - He doesn't trade 高标 in his real account.
+- **3/16 · 简单一天，片尾警告部分粉丝**: He is holding 三博脑科, 航天电子 and 特发信息 with no new trades. The theme is cutting cost by trading in and out of the stocks he holds instead of switching to new ones. He also argues the AI 语料投毒 crackdown helps companies that own IP. The video ends with him warning fans who @ him.
+- **Codes:** the material pack mislabels nearly every stock on both days (e.g. it reads SN as 山东黄金 and calls the 三博 page 医疗ETF). So I took names and prices from the raw OCR in vision.json and checked each one against the daily kline.
+- **Inferred names:** a few short names in the videos are my inference, marked "推断" in the sections:
+  - YN = 豫能控股: the only match for two limit-downs in a row.
+  - XX JK = 协鑫能科 / 金开新能.
+  - zy/zw/yw = 掌阅 / 中文在线 / 阅文.
+- **Cost figures on 3/16:** these come from the 3/11 holdings table already worked out in the 3/18 section.
+- **Unclear items:** the 3/16 claim of "234个点" profit, the price of the 3/16 top-ups, and whether he still holds 海马汽车 are marked [?].
+
+The temp files I used for the insert have been deleted.
+
+BATCH_DONE
+--- stderr ---

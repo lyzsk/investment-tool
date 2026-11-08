@@ -1,0 +1,34 @@
+exit=0 subtype=success cost=$3.1842319999999993 errors=[]
+--- result ---
+MD_OK 2026-04-14
+MD_OK 2026-04-13
+
+I rewrote the `#### 股市 - 桃哥复盘` section for both days, 04-14 first and then 04-13, in the 2026-10-19 format. Each section has a header line, the transcript blocks copied from the pack as-is, an ASR correction note, the six bullets and an HTML provenance comment. Neither section contains a `#####` heading, and I did not call markSummarized.
+
+**How I checked the facts**
+- **Snapshots:** indicator values come straight from the pack.
+- **Prices:** checked against the local daily bars in `downloads/quotes/daily`. There is no minute data for April, so the sections give no intraday times beyond what the md files and screen OCR show.
+- **ASR fixes:** made against the subtitle text OCR'd from the bottom of the screen.
+- **Adjusted prices:** some daily prices are split/dividend-adjusted and differ from the on-screen prices: 588200 by about 3.00×, 美诺华 about 1.40×, 冰川网络 about 1.46×. I noted this in each section and used the screen price.
+- **No later information:** I kept nothing from after each date. For example, my 04-14 draft cited the already-written 04-15 section, and I removed those references.
+
+**Day notes**
+- **04-14:**
+  - Trades covered: 汇源 sold below the flat line, 新朋 bought on the auction, 美诺转债 bought after the dip steadied, 中国电影's fourth reduction, and the chip ETF not bought back.
+  - 明阳智能 is a held position he never mentioned. It first appears the same day as the news that the UK government won't back 明阳 turbines. My guesses at why he holds it are marked low confidence.
+  - The correction layer wrongly changed "补涨" to "步长"; the note flags it.
+- **04-13:**
+  - The frame the vision model labelled as his "持仓" page (holdings page) is actually the chip ETF's list of top holdings (the 10.59 figure is 寒武纪's weight in the ETF). I excluded it from his positions.
+  - ST章鼓 is identified as 002598 山东章鼓, which got its ST label on 04-03.
+  - No index level was on screen, so the Shanghai close is back-calculated from the 04-14 screen and labelled that way.
+- **Old sections:** both were plain transcripts from another ASR run. There were no manual additions or fixes to keep.
+
+**Uncertain points (marked [?], 待核 or 推断 in the sections)**
+- 新朋's buy price of about 10.76 is the vision model reading the chart.
+- The first half of the 04-14 phrase "新成路点的一个液冷的票" wasn't captured by the subtitle OCR.
+- Every reason I give for a position he held without mentioning it is my guess.
+
+I left helper scripts and drafts in `scripts/temp/` (`ocr_dump.py`, `ohlc.py`, `splice_taoge.py`, `taoge_0413.md`, `taoge_0414.md`). They can be deleted.
+
+BATCH_DONE
+--- stderr ---

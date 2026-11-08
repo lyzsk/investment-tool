@@ -1,0 +1,521 @@
+{
+ "source": "BLT-a658",
+ "kind": "baseline",
+ "ledger": "a658",
+ "name": "A658 正好蓝天",
+ "generated_at": "2026-10-23T19:48:36",
+ "since": "2026-10-08",
+ "until": "2026-10-23",
+ "note": "基线虚拟账户(统计模型/延续/常数出 L1·L2·L4 + fingerprint 池按打法挑票), 不进 books/、不进 matcher SOURCES; 开盘撮合保守口径见 mentor_model.py",
+ "layer_choice": {
+  "L1": "延续",
+  "L1_n": 147,
+  "L2": "模型",
+  "L2_n": 147,
+  "L4": "常数",
+  "L3": "常数",
+  "size": "常数"
+ },
+ "eval_used": "scripts\\tzzb\\model_out\\eval_2026-10-17.json",
+ "config": {
+  "initCash": 100000.0,
+  "feeRate": 0.00025,
+  "minFee": 5.0,
+  "stampTax": 0.0005
+ },
+ "cash": 7840.37,
+ "positions": {
+  "688137": {
+   "qty": 600,
+   "cost": 153.5994,
+   "since": "2026-10-08"
+  }
+ },
+ "orders": [
+  {
+   "date": "2026-10-08",
+   "side": "BUY",
+   "code": "688137",
+   "amount": 98000.0,
+   "why": "建仓对齐: 目标总仓 98%(账户从未持仓) | 打法 涨停回调(按打法) 池分 15.096",
+   "status": "filled",
+   "price": 153.561,
+   "qty": 600
+  }
+ ],
+ "trades": [
+  {
+   "id": "2026-10-08-BLT-a658-001",
+   "side": "BUY",
+   "code": "688137",
+   "price": 153.561,
+   "qty": 600,
+   "fee": 23.03,
+   "why": "建仓对齐: 目标总仓 98%(账户从未持仓) | 打法 涨停回调(按打法) 池分 15.096 | 导师典型买点日内位置 0.91"
+  }
+ ],
+ "nav": [
+  {
+   "date": "2026-10-08",
+   "cash": 7840.37,
+   "mv": 90000.0,
+   "nav": 97840.37,
+   "filled": 1,
+   "orders": 1
+  },
+  {
+   "date": "2026-10-09",
+   "cash": 7840.37,
+   "mv": 96708.0,
+   "nav": 104548.37,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-12",
+   "cash": 7840.37,
+   "mv": 88182.0,
+   "nav": 96022.37,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-13",
+   "cash": 7840.37,
+   "mv": 82296.0,
+   "nav": 90136.37,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-14",
+   "cash": 7840.37,
+   "mv": 85920.0,
+   "nav": 93760.37,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-15",
+   "cash": 7840.37,
+   "mv": 90708.0,
+   "nav": 98548.37,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-16",
+   "cash": 7840.37,
+   "mv": 83646.0,
+   "nav": 91486.37,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-19",
+   "cash": 7840.37,
+   "mv": 79404.0,
+   "nav": 87244.37,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-20",
+   "cash": 7840.37,
+   "mv": 78186.0,
+   "nav": 86026.37,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-21",
+   "cash": 7840.37,
+   "mv": 80100.0,
+   "nav": 87940.37,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-22",
+   "cash": 7840.37,
+   "mv": 64080.0,
+   "nav": 71920.37,
+   "filled": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-10-23",
+   "cash": 7840.37,
+   "mv": 64200.0,
+   "nav": 72040.37,
+   "filled": 0,
+   "orders": 0
+  }
+ ],
+ "daily": [
+  {
+   "date": "2026-10-08",
+   "orders": [
+    {
+     "side": "BUY",
+     "code": "688137",
+     "name": "近岸蛋白",
+     "play": "涨停回调",
+     "how": "按打法",
+     "filled": true,
+     "price": 153.561,
+     "qty": 600
+    }
+   ],
+   "stale": 0,
+   "state_day": "2026-09-30",
+   "p_trade": 0.175,
+   "p_dir_given_trade": [
+    0.799,
+    0.0,
+    0.201
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.9964,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9678,
+    "tp_final_cap": 0.9678,
+    "src": {
+     "L1": "延续",
+     "L2": "模型",
+     "L4": "常数"
+    },
+    "add_step": 0.7167,
+    "red_step": 0.9262436215539046,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.0,
+   "sizing": {
+    "single_size": 0.988,
+    "k": 1,
+    "top_play": "涨停回调"
+   }
+  },
+  {
+   "date": "2026-10-09",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-08",
+   "p_trade": 0.152,
+   "p_dir_given_trade": [
+    0.657,
+    0.0,
+    0.343
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.9963,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9628,
+    "tp_final_cap": 0.9628,
+    "src": {
+     "L1": "延续",
+     "L2": "模型",
+     "L4": "常数"
+    },
+    "add_step": 0.7167,
+    "red_step": 0.9262436215539046,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.92
+  },
+  {
+   "date": "2026-10-12",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-09",
+   "p_trade": 0.129,
+   "p_dir_given_trade": [
+    0.739,
+    0.155,
+    0.107
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.9962,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9652,
+    "tp_final_cap": 0.9652,
+    "src": {
+     "L1": "延续",
+     "L2": "模型",
+     "L4": "常数"
+    },
+    "add_step": 0.7167,
+    "red_step": 0.9262436215539046,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.925
+  },
+  {
+   "date": "2026-10-13",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-12",
+   "p_trade": 0.176,
+   "p_dir_given_trade": [
+    0.424,
+    0.327,
+    0.249
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.9962,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9614,
+    "tp_final_cap": 0.9614,
+    "src": {
+     "L1": "延续",
+     "L2": "模型",
+     "L4": "常数"
+    },
+    "add_step": 0.7167,
+    "red_step": 0.9262436215539046,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.918
+  },
+  {
+   "date": "2026-10-14",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-13",
+   "p_trade": 0.132,
+   "p_dir_given_trade": [
+    0.485,
+    0.366,
+    0.149
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.9962,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9623,
+    "tp_final_cap": 0.9623,
+    "src": {
+     "L1": "延续",
+     "L2": "模型",
+     "L4": "常数"
+    },
+    "add_step": 0.7167,
+    "red_step": 0.9262436215539046,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.913
+  },
+  {
+   "date": "2026-10-15",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-14",
+   "p_trade": 0.117,
+   "p_dir_given_trade": [
+    0.571,
+    0.212,
+    0.217
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.99615,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9632,
+    "tp_final_cap": 0.9632,
+    "src": {
+     "L1": "延续",
+     "L2": "模型",
+     "L4": "常数"
+    },
+    "add_step": 0.7167,
+    "red_step": 0.9262436215539046,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.916
+  },
+  {
+   "date": "2026-10-16",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-15",
+   "p_trade": 0.103,
+   "p_dir_given_trade": [
+    0.731,
+    0.0,
+    0.269
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.9961,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9637,
+    "tp_final_cap": 0.9637,
+    "src": {
+     "L1": "延续",
+     "L2": "模型",
+     "L4": "常数"
+    },
+    "add_step": 0.7167,
+    "red_step": 0.9262436215539046,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.92
+  },
+  {
+   "date": "2026-10-19",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-16",
+   "p_trade": 0.082,
+   "p_dir_given_trade": [
+    0.54,
+    0.329,
+    0.131
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.99605,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9633,
+    "tp_final_cap": 0.9633,
+    "src": {
+     "L1": "延续",
+     "L2": "模型",
+     "L4": "常数"
+    },
+    "add_step": 0.7167,
+    "red_step": 0.9262436215539046,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.914
+  },
+  {
+   "date": "2026-10-20",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-19",
+   "p_trade": 0.114,
+   "p_dir_given_trade": [
+    0.597,
+    0.192,
+    0.211
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.996,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9644,
+    "tp_final_cap": 0.9644,
+    "src": {
+     "L1": "延续",
+     "L2": "模型",
+     "L4": "常数"
+    },
+    "add_step": 0.7167,
+    "red_step": 0.9262436215539046,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.91
+  },
+  {
+   "date": "2026-10-21",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-20",
+   "p_trade": 0.104,
+   "p_dir_given_trade": [
+    0.359,
+    0.437,
+    0.205
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.9959,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9596,
+    "tp_final_cap": 0.9596,
+    "src": {
+     "L1": "延续",
+     "L2": "模型",
+     "L4": "常数"
+    },
+    "add_step": 0.7167,
+    "red_step": 0.9262436215539046,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.909
+  },
+  {
+   "date": "2026-10-22",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-21",
+   "p_trade": 0.109,
+   "p_dir_given_trade": [
+    0.52,
+    0.324,
+    0.156
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.9958,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9623,
+    "tp_final_cap": 0.9623,
+    "src": {
+     "L1": "延续",
+     "L2": "模型",
+     "L4": "常数"
+    },
+    "add_step": 0.7167,
+    "red_step": 0.9262436215539046,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.911
+  },
+  {
+   "date": "2026-10-23",
+   "orders": [],
+   "stale": 0,
+   "state_day": "2026-10-22",
+   "p_trade": 0.085,
+   "p_dir_given_trade": [
+    0.661,
+    0.0,
+    0.339
+   ],
+   "decision": {
+    "trade": false,
+    "dir": 0,
+    "tp_hat": 0.9957,
+    "tp_target_cap": 0.98,
+    "tp_final": 0.9613,
+    "tp_final_cap": 0.9613,
+    "src": {
+     "L1": "延续",
+     "L2": "模型",
+     "L4": "常数"
+    },
+    "add_step": 0.7167,
+    "red_step": 0.9262436215539046,
+    "n_new": 1
+   },
+   "tp_acct_prev": 0.891
+  }
+ ]
+}

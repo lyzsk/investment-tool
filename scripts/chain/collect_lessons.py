@@ -5,7 +5,7 @@
   多日核对=[{"result":"对|部分对|错|无法判断"}] → 每位导师的多日判断命中率一行; 拟人对照(tzzb 导师链)=[{"项","一致","原因"}] → 各项不一致次数+原因分布一行。
   --legacy: 旧版 07(无 lessons)的 预案对照[].教训 也收进来(类型记"旧版教训", 只作参考)
 输出: scripts/chain/reports/lessons_<结束日>.md(供每周人工/蒸馏时并入 persona rules; 本脚本只汇总, 不写 rules.md)
-用法: scripts/venv/Scripts/python.exe -X utf8 scripts/chain/collect_lessons.py [--days 7] [--date 20261016] [--legacy] [--asof] [--out <md>]
+用法: scripts/.venv/Scripts/python.exe -X utf8 scripts/chain/collect_lessons.py [--days 7] [--date 20261016] [--legacy] [--asof] [--out <md>]
   --days N=结束日往前 N 个自然日(含结束日); --asof=扫 asof-* 回放目录(缺省只扫 live-*)
 """
 import argparse, difflib, json, re, sys
@@ -13,7 +13,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "scripts" / "lib"))
+sys.path.insert(0, str(ROOT / "scripts" / "utils" / "lib"))
 import mentors  # noqa: E402  10/17 二B-4: 导师登记表(名=short 括号前, 同 facts 导师速览节标题)
 NAMES = {m: mentors.head(m) for m in mentors.ids()}
 TYPES = ("规则草案", "规则修正", "case卡", "错误归因", "旧版教训")

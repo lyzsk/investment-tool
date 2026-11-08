@@ -1,0 +1,33 @@
+{
+ "source": "S-zhiyingjuexin@low",
+ "kind": "se_executor",
+ "cash": 76258.07,
+ "positions": {
+  "002076": {
+   "qty": 9200,
+   "cost": 2.5806445652173915
+  }
+ },
+ "orders": [],
+ "trades": [
+  {
+   "id": "2026-10-22-S-zhiyingjuexin@low-001",
+   "side": "BUY",
+   "code": "002076",
+   "price": 2.58,
+   "qty": 9200,
+   "fee": 5.93,
+   "why": "09:40:08 2:002076:r1 R9/S10 4进5连板接力,涨停价排板只在封住时成交,落R10收板组;弱市只给25%,原单不变"
+  }
+ ],
+ "nav": [
+  {
+   "date": "2026-10-22",
+   "cash": 76258.07,
+   "mv": 24840.0,
+   "nav": 101098.07,
+   "frozen": true
+  }
+ ],
+ "note": "新 paper 策略执行器影子账(10/22 起 10 万), 由 books_ext.py 从 results/_live 导出; 不进 matcher"
+}

@@ -1,0 +1,24 @@
+exit=0 subtype=success cost=$1.3764348 errors=[]
+--- result ---
+MD_OK 2026-03-12
+
+I wrote the 2026-03-12 卢本圆复盘 section into `md/2026S1/2026-03-12.md`. It adds 42 lines and removes nothing.
+
+- **Placement:** the video is BV1iXcBzsEa3, published Thursday 2026-03-12 at 10:49:06 Beijing time. That falls in the 09:15–11:30 slot, so I created a new `## 早盘` section before `## 午评`, with `### bilibili` and `#### 卢本圆复盘` under it. The md had no old 卢本圆 section and no 挂载注 carried-over blocks, so there was nothing to keep.
+- **Source:** the transcript quote comes straight from the pack. I checked it character by character against the pack (591 characters, identical); I only re-grouped the paragraphs by topic.
+- **Pack data I didn't use:** none of the T2 snapshots in the pack were usable:
+  - "医疗ETF广发" is actually the 三博脑科 intraday chart. The model read the related-ETF label as the stock name.
+  - "上证指数(000001) 收 10.331" is clearly not an index level. It looks like data from another 000001 security.
+  - The pack also took chart-axis tick values as the opening price.
+
+  I took prices from the original OCR, two frames I pulled from the video, and the daily price table (`kline_day`). The video's 三博脑科, Shanghai index and 东方财富 prices all match the daily bars, so this is a genuine 2026 video, not a mislabeled one.
+- **Main finding:** the opening frames show his holdings overlay:
+  - **三博脑科:** 5000 shares, cost 73.090, up 13.928%. This matches him saying 三博 was up nearly 14 points.
+  - **东方财富:** 18000 shares, cost 12.338, up 73.363%. He doesn't mention it. The row has no name; I matched it to the 3/11 holdings table already recorded in the 3/18 section, where shares and cost are identical. That match is marked as an inference.
+- **Labelled as inferences:** the mapping of his abbreviations to stocks (XX=协鑫能科, SN=顺钠股份, YN=豫能控股, ZGNJ=中国能建, BC=百川股份) is backed by the 3/11 daily bars and is marked as an inference. 豫能控股's roughly +154% over 30 days is my rough unadjusted calculation, not the exchange's deviation measure, and is labelled as such.
+- **Not in the body:** the closing check (both branches of his 算电 either/or condition came true that day; 豫能控股 hit limit-down on 3/13 and again on 3/16) is only in the HTML comment at the end, for distill to verify.
+- **Not done:** I did not call markSummarized, and I didn't touch `downloads`/`results`. The temp frames are deleted.
+
+MD_OK 2026-03-12
+BATCH_DONE
+--- stderr ---

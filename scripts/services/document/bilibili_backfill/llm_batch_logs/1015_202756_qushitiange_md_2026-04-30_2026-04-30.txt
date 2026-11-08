@@ -1,0 +1,25 @@
+exit=0 subtype=success cost=$0.9821660000000001 errors=[]
+--- result ---
+MD_OK 2026-04-30
+
+MD_OK 2026-04-30
+
+I wrote the 2026-04-30 `#### 趋势天哥` section in `md/2026S2/2026-04-30.md` (lines 826–852) from the BV1s49aBYE6U material pack. The section had been an empty skeleton, so no older content needed keeping and there were no carried-over video blocks. The format check found 0 `#####` headings. The file is still UTF-8 with CRLF line endings, the diff only adds lines, and the section was still in place when I checked again 20 seconds after writing. I did not call markSummarized.
+
+- **Video:** Mounted on the day it was published, the last trading day before the May Day holiday (17:26, 8 min 36 s). His one-line view: "目前整个趋势性的行情依然是没有结束", and he is optimistic about trading after the holiday. He made no trades.
+- **Stocks mentioned:** 寒武纪 (688256), 北方稀土 (600111), 东材科技 (601208), plus 谷歌 and Meta. I checked each against telegrams, the dragon-tiger list and the limit-up analysis in the md.
+- **Fixes to the source material:**
+  - The correction layer changed "英伟达" to "英纬达" by mistake, so I used the raw transcript's wording.
+  - The VLM misread 东材科技's code as 600255; I used 601208 from the securities master table.
+  - The VLM swapped 北方稀土's price and percentage change, so I didn't use its "53.04 / 4.1" reading.
+  - 中际旭创 showing -79.48% is a range chart from last year, not that day's price.
+- **寒武纪 price mismatch:** The database snapshot shows a close of 1139.906 because it is forward-adjusted. The screen and telegram show 1699.96, a ratio of about 1.491, probably from a later share split or bonus issue. I labelled which basis each number uses.
+- **Numbers he got wrong:**
+  - By his own figures, 681.49万股 × about 1000 is roughly 68–75亿 on exit. Minus 50亿 of buying cost, that's about 18–25亿 of profit, not the "将近50亿" he claims.
+  - Dropping out of the top-10 shareholders doesn't mean 章建平 sold everything, so the "washed out" framing isn't proven.
+
+  Both are flagged as uncertain.
+- **Rules recorded:** 5, all marked sample 1. This is the earliest filled section on this line, so his claim that he called the April sectors ahead of the market can't be checked yet.
+
+BATCH_DONE
+--- stderr ---

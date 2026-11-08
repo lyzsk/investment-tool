@@ -1,0 +1,48 @@
+exit=0 subtype=success cost=$1.3887698 errors=[]
+--- result ---
+DISTILL_OK 2026-10-19
+
+BATCH_DONE
+
+---
+
+DISTILL_OK 2026-10-19
+
+**What changed for 2026-10-19 (趋势天哥, BV1iCnJ6TERp)**
+
+I checked all 11 `[待验证]` rules against this day. None was confirmed and none was disproved, so none moved to `[md 验证]` or `[已证伪]`. One already-verified rule (A14) passed a second check, and I added evidence to existing rules. I added no new rules, because every point in this section fits a rule that already exists.
+
+**rules.md**
+- **A14 不抢反弹:** checked again and holds, now `[md 验证 2026-10-19]`, 样本 15→16. On 10/16 he said to wait for a 放量大阳线. On 10/19 创业板指 fell to 2708.92 intraday and closed at 2746.29 (-0.94%), a new low on both counts for this decline. The check is weak because the drop was small and it was not a broad sell-off.
+- **A20 外力论:** 样本 7→8, still `[待验证]`. The ETFs pulled back (510300 turnover 160.9→51.4 亿) and 创业板 kept falling. He also said "还不是谈基本面/逻辑的时候", which matches this rule's line about logic coming after the trend turns. The positive side (outside money reversing the trend) has still not appeared.
+- **A1 量能:** 样本 35→36. Today's "缩量" figure should be read with 北向's usual turnover added back, which makes it a slight volume increase. That 2000 亿 figure is his own and can't be checked against our data.
+- **A13 跷跷板:** 样本 18→19. Banks sped up while tech fell. He also made a prediction we can test later: when 创业板 prints a bottoming 放量大阳线, banks should pull back that same day.
+- **A15 大阳线触发:** 样本 9→10. He now treats a "底部放量大阳线" as a requirement for calling a bottom.
+- The other pending rules (A4/A6/A8/A11/A12/A18/A22/B2/B6) were not triggered. Big bank stocks rose on a 缩量 day, which looks like a counterexample to A8. He framed it as defensive buying, so I recorded it as an edge case and did not count it against the rule.
+- Updated the 时间状态 line on these five rules (最后验证 → 2026-10-19) and added an entry to the revision log.
+
+**profile.md**
+- Video count is now 109, and 109 of 109 show no trades.
+- Viewing habits:
+  - Watching broad-based ETFs: 样本 14→15. I flagged that the 510300 price on screen doesn't match our database [?].
+  - Turnover panel: 样本 44→45.
+  - Handwritten notes on screen: 样本 15→16.
+- 历史分位定位法: 样本 23→24. He now measures the drop two ways: the whole decline (38.16%) and the current leg alone (19.22%).
+- 补跌轮动→新周期 candidate: 10/19 just repeats 10/16, so it doesn't count as a new sample. He still hasn't given a way to tell when the catch-up selling is finished.
+
+**cases.md:** added "后续⑤" to the [神操作] "需要外力" case. With the ETFs pulling back, he still waited, the fifth time his checks have held. I opened no new case.
+
+**language.md:**
+- Added ASR corrections for 10/19 (险守/见底/图它/爆发式 and others). One to watch: the correction step turned the transcript word "禁告" into the stock name "晶澳", but the speaker meant "新高". Anyone using the data downstream should not treat it as a stock mention.
+- "见证历史" shows up again (first seen 6/16).
+- New speech pattern: he splits viewers into "右侧选手/左侧选手" (样本 2).
+
+**Points I'm not sure about**
+1. A14 has now been confirmed twice in a row by small drops, so labelling it verified is generous.
+2. A13's "普跌日" condition was only half met: the 上证 index closed up and 2275 stocks rose.
+3. The A1 adjustment depends on his own unverifiable number for 北向 turnover.
+
+`rules_index.md` already had changes in the working tree before this session; I didn't touch it. I also didn't run the index regeneration scripts.
+
+BATCH_DONE
+--- stderr ---

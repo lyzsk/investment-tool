@@ -1,0 +1,29 @@
+exit=0 subtype=success cost=$4.675953000000001 errors=[]
+--- result ---
+MD_OK 2026-04-29
+MD_OK 2026-04-28
+MD_OK 2026-04-27
+MD_FAIL 2024-07-15
+
+Three days are written. 2024-07-15 failed and was left as is. All 4 days ran one at a time in order, and markSummarized was never curled.
+
+**How each day was done**
+- **Release-date check**: before writing, I checked each video's release date against the date in the directory name. All three days match: 04-27 15:44, 04-28 15:28, 04-29 16:06.
+- **Old sections**: the old sections on all three days were raw transcripts from the old speech-to-text version, with no manual additions or fixes to keep. Each one was fully replaced. The new sections follow the 10-15 layout and contain no level-5 headings.
+- **Other sections untouched**: 卢本圆, 趋势天哥 and the other sections are unchanged. A delayed re-check after writing found nothing rolled back or overwritten.
+- **Prices**: index and stock prices come from the market database's unadjusted daily bars. The material pack's indicator snapshots were copied unchanged.
+- **Speech-to-text fixes**: mostly taken from the on-screen subtitle text.
+- **After-the-fact checks**: results after each day's close are only in that day's trailing HTML comment, not in the body, for distill to use when checking off.
+
+**Findings worth noting**
+- **04-29**: the 百傲化学 buy price of 18.50 (the limit-down price) was worked out from the on-screen "买入后上涨 11.35%" label. The "被撬了五万手" on \*ST皇庭 is actually the 5.31万手 in the 15:00 closing auction. The 39:119 on screen matches the narrated "39 家跌停".
+- **04-28**: 美诺华 (79 frames) and 神马转债 (70 frames) were purple-highlighted holdings he never mentioned. "率电/特训" = \*ST帅电 / \*ST特迅. His "周四，29 号" contradicts itself (4/29 was a Wednesday). The on-screen ST table has every weekday label shifted by one day.
+- **04-27**: 雪人集团 and 兰石重装 were holdings he never mentioned. 雪人 was bought on 4/1, per his 4/2 video. For 兰石, my guess is a buy on 4/24 when its limit-down board was pried open; this is marked as unconfirmed.
+- **Retroactive patch to 04-29**: what I learned on 04-28 changed two places in 04-29. "率电/特训" now names the actual tickers, and 美诺华 changed from "观察" to "持有（推断）". Both use only information from before 4/29.
+
+**Why 2024-07-15 failed**: md/2024S3/ doesn't exist, and sum.md says not to create a missing md file. The directory is the isolation zone pulled out of 2026-09-21.md L953 on 10/1. Its pubdate is 2024-07-16 00:49, so it isn't 2026 material. The backlog check has now resent it 5 times in a row. You still need to decide the fix: exclude the isolation directory from the backlog check, or set a date floor.
+
+The working files are in `scripts/temp/sum_batch_1016/`: the section drafts, the replace-section script, and copies of the 3 md files from before the change. They can be deleted.
+
+BATCH_DONE
+--- stderr ---

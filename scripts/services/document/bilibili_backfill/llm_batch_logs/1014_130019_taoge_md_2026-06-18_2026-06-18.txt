@@ -1,0 +1,32 @@
+exit=0 subtype=success cost=$2.4187176 errors=[]
+--- result ---
+MD_OK 2026-06-18
+
+I rewrote the 桃哥 section in `md/2026S2/2026-06-18.md` in the 2026-10-13 format. Both the transcript and vision.json were complete, so it has all five bullets.
+
+- **Old section:** it was only an older ASR transcript with no manual notes or fixes, so nothing needed carrying over. There was no 挂载注 block. The old errors ("离开四个点", "势质") are fixed in the new transcript and the subtitle OCR.
+- **Format check:** the section has no `#####` subheadings. I re-read the file 20 seconds after writing and the change was still there.
+- **Not done:** I did not call `curl markSummarized`, since this is a backfill date.
+
+**What the video shows:**
+- **风华高科 trade:** he was trading around the 严重异动 (abnormal-move) threshold. He sold above the 1.65% close threshold and bought back near flat; it closed at +0.73%, so the threshold wasn't hit. His day-by-day arithmetic matches the daily bars exactly: 5/07 drops out of the 30-day window today, 5/08 on Monday, and the 5/11 limit-up day on Tuesday. That agrees with the 3.77% threshold shown on screen.
+- **沃格光电:** he bought near the day's low of 150.00 (-9.71%). This was his second try; on 6/15 his order at -8% didn't fill.
+- **Holdings:** the purple highlights show 8 holdings, 5 of which he never mentioned. The "持仓" page that VLM read as 中国人寿 is actually the insurance sector's leader list, so I didn't count 中国人寿 as a holding.
+
+**Checking his claims:**
+- **红利 drop:** the screen confirms 中证红利 fell 5.89% this week and 3.53% in the trade-war week. But the week of 2024-10-08 fell 5.56%, so "it normally doesn't fall" has a close precedent.
+- **科创芯片:** "nearly doubled in one or two months" is overstated. It's up 82% from the March low, over about 3 months.
+
+**Weak points:**
+- There is no intraday data for 6/18 (the 5-minute archive only starts 8/24), so all buy and sell prices are inferred.
+- Whether he actually "added a bit at the open" on 风华 is unclear; he only said he "should" have.
+- 中国电影's on-screen price wasn't readable by OCR, so its snapshot uses unscaled 前复权 (forward-adjusted) prices.
+- 立核心 = 利和兴 is my inference from the 6/15 transcript, though the daily bars fit.
+
+**Side effects:**
+- I downloaded daily bars into `downloads/quotes/daily/` for 002579, 601336, 601601 and 601628.
+- Index and 5-minute bars went into `scripts/temp/idx_0618/` and `scripts/temp/klt5_0618/`.
+- The section draft is saved at `scripts/temp/taoge_sum_0618.md`.
+
+BATCH_DONE
+--- stderr ---

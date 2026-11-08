@@ -2,7 +2,7 @@
 
 > 范围: 芷影攫心(zhiyingjuexin)、不吃土豆0(buchitudou0)、刘忆青(liuyiqing)、做手德融(zuoshoudeirong) 的 `persona/rules.md` + `rules_index.md`(脚本重建) + `rule_triggers.json`(只追加)。
 > 改前备份: `scripts/temp/rules_bak_1025b/<id>_rules.md`、`<id>_rules_index.md`、`triggers/<id>_rule_triggers.json`。脚本和中间产物: `scripts/temp/b_rework/`(只发 SELECT, 零 token; 没写业务库, 没动 pack.py / profile.md / TODO / 其他 skill)。
-> 开盘档口径: 10/26 00:2x 用户改成 md 午评 / 收评的 13 档(涨停 / >8 / 6~8 / 4~6 / 2~4 / 0~2 / 平 / −2~0 / −4~−2 / −6~−4 / −8~−6 / <−8 / 跌停), 直接 import `scripts/skills_ver/open_bins.py`(和 rule_exam 同一份: 平 = 主板 ±0.2%, 创业 / 科创 / 转债按比例换算); 格 n<8 向相邻档并档、标「已并档」, 子格 n<8 按上一级。4 档口径作废, 没有用 4 档顶替。
+> 开盘档口径: 10/26 00:2x 用户改成 md 午评 / 收评的 13 档(涨停 / >8 / 6~8 / 4~6 / 2~4 / 0~2 / 平 / −2~0 / −4~−2 / −6~−4 / −8~−6 / <−8 / 跌停), 直接 import `scripts/services/mentor/skills_ver/open_bins.py`(和 rule_exam 同一份: 平 = 主板 ±0.2%, 创业 / 科创 / 转债按比例换算); 格 n<8 向相邻档并档、标「已并档」, 子格 n<8 按上一级。4 档口径作废, 没有用 4 档顶替。
 > 置信写法: 每条结论标【高 / 中 / 低】和 n。
 
 ## 〇、结论
@@ -286,7 +286,7 @@
   - 刘忆青: R1 R6 R12 R16 R33 R38(并入)/ R3-轻仓 R3-重仓 R28 R30 R33-3天(降为提醒)
 - 追加条目的档位用主板口径的 gap 区间(DSL 不认 code 字段, 用了会被当成"含当日信息"), 创业板 / 科创板的票会落错档。【中】
 
-## 七、简表兼容(scripts/paper_line/pack.py 的 rules_brief; 没改 pack.py)
+## 七、简表兼容(scripts/paperline/pack.py 的 rules_brief; 没改 pack.py)
 
 - rules_brief 保留 `## ` 标题、`### ` 规则标题、以及 `- **规则 / 方向 / 机械触发 / 消费提示 / 触发 / 动作**` 开头的行(每行截 220 字)。默认动作表写成一条普通规则(芷影 R40 / 土豆 R29 / 刘忆青 R39), 每个开盘档一行 `- **动作**(…)`; 冲突裁决表(R41 / R30 / R40)也写成 `- **动作**` 行 → **都进简表**, 已用 pack.py 同逻辑复刻核对(brief_check.py)。新增行 0 条超 220 字。【高】
 - 新节开头的说明行(三层读法 / 标题尾标 / 分层清单 / 体检口径)键名不在白名单里, **不进简表**, 简表里只有这一节的 `## ` 标题; 各规则的层级靠标题尾标(〔并入默认〕〔情境·生效〕〔情境·降为提醒〕…)和新增的 `- **消费提示**(B 层级)` 行进简表。

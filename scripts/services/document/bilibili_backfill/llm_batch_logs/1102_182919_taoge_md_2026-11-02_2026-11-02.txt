@@ -1,0 +1,16 @@
+exit=0 subtype=success cost=$0.938373 errors=[]
+--- result ---
+MD_OK 2026-11-02
+
+已完成 `md/2026S4/2026-11-02.md` 的 `#### 股市 - 桃哥复盘` 整小节覆盖：
+
+- 按最新 `sum.md` 口径及 2026-10-30 小节格式合成，使用素材包快照且未重算。
+- 旧小节为空，无人工补充、纠错或“挂载注”顺延块需要保留。
+- 缺失的标题、发布时间和时长已从 downloads 同名 JSON 补齐。
+- 对代码冲突、画面字段串位及险企财务表误判持仓等问题已显式标注。
+- 校验通过：六条主 bullet 齐全、无 `#####` 子标题、三段逐字稿与素材包一致、后续小节保留。
+- 历史回填分支，未调用 `markSummarized`。
+
+BATCH_DONE
+--- stderr ---
+[claude-code:unrecognized_model] {"model":"k3.1-pro[1m]","query_source":"sdk"}

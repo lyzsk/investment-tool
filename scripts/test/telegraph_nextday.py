@@ -6,7 +6,7 @@
 算: 次日 开盘 / 最高 / 最低 / 收盘 相对买点的分布; 次日最高 ≥ +1% / +3% / +5% 的概率; "次日挂 +N% 卖、没到收盘卖"的扣费期望
 对照: 同期"当天收盘涨停的票、收盘价买"(注意: 封死涨停收盘买不进, 对照组和点名组都偏乐观)
 产物: results/inv-stock/test/telegraph/nextday.md(累计, 每次重算)
-用法: scripts/venv/Scripts/python.exe -X utf8 scripts/test/telegraph_nextday.py
+用法: scripts/.venv/Scripts/python.exe -X utf8 scripts/test/telegraph_nextday.py
 """
 import glob
 import json

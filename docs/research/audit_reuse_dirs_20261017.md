@@ -22,7 +22,7 @@
    - 约 1/3 是**手动工具**，要保留，例如整日重跑、深度蒸馏、挂单推断、指数时点表抓取。
    - 约 1/2 是**一次性脚本或探针**，任务已完成，可以归档。例如 10/7、10/8 那批重跑脚本，md 批量修补脚本，`tzzb/browser/probe1~6`。
    - 其余是**实验**，例如量化小号逆向 v2。
-5. **数据堆在代码目录里**：`scripts/dfcf/paper/` 有 18MB，其中账本备份就有 6 份（`books.bak-*`），另外还有 facts、mimicry、plans、weights 等十几个产物目录。按我们"代码在 scripts、数据在 downloads / results"的约定，这些属于数据。挪动牵涉的引用很多，**建议在 10/23 稳定后单独做一次**，不和别的改动混在一起。
+5. **数据堆在代码目录里**：`scripts/paperline/vendor/` 有 18MB，其中账本备份就有 6 份（`books.bak-*`），另外还有 facts、mimicry、plans、weights 等十几个产物目录。按我们"代码在 scripts、数据在 downloads / results"的约定，这些属于数据。挪动牵涉的引用很多，**建议在 10/23 稳定后单独做一次**，不和别的改动混在一起。
 6. **顶层还有几个目录没写进 README**：
    - `skills_versions/`：画像版本快照，11MB
    - `uploads/`：Java 上传目录，138MB
@@ -36,7 +36,7 @@
 | 目录 | 脚本数（其中被生产链路引用） | 代码行 | 干什么 | 产物去哪 | 谁用 |
 |---|---|---|---|---|---|
 | `tzzb/` | 37（23） | 13.9k | 同花顺投资账本：抓取、md 硬数据层、画像 / 指纹 / 统计模型、挂单推断、深度蒸馏、候选筛选、小节排序 | `downloads/tzzb/`、`skills/<导师>-skill/persona/` | Java 抓取任务、check md、决策链 |
-| `dfcf/`（含 `paper/`） | 42（33） | 11.9k | paper 模拟盘全套：撮合、账本、facts、混合账本、权重、拟人度、反思、质量开关、报告；另有实盘盯盘和结算（隐私区 snapshots） | 账本和产物都在 `scripts/dfcf/paper/` 下（见结论 5） | Java paper 任务、决策链、check md |
+| `dfcf/`（含 `paper/`） | 42（33） | 11.9k | paper 模拟盘全套：撮合、账本、facts、混合账本、权重、拟人度、反思、质量开关、报告；另有实盘盯盘和结算（隐私区 snapshots） | 账本和产物都在 `scripts/paperline/vendor/` 下（见结论 5） | Java paper 任务、决策链、check md |
 | `chain/` | 11（3） | 6.4k | 决策链驱动器 `run_taoge_chain.py`（主体，约 5600 行）+ 持有期、教训汇总；其余是 10/7~10/8 的一次性重跑脚本 | `results/<链>_chain/` | Java paper 任务、07 排队器 |
 | `market/` | 10（10） | 3.1k | 行情库采集：日线、分钟、竞价、外围、复权因子、开盘 15 分钟、历史回补、指数成分时点表、调样调度 | `downloads/market/`、行情库 | Java 行情任务、check md |
 | `md/` | 14（9） | 2.5k | 每日 check md 编排、07 排队、素材包、画像 / 规则索引；另有 5 个一次性修补脚本 | `md/`、`skills/*/persona/*_index.md` | Java check md 任务 |
@@ -74,10 +74,10 @@
 
 | # | 重复内容 | 现在在哪 | 建议合并到 | 收益 | 风险 |
 |---|---|---|---|---|---|
-| 1 | 代码 → 市场 / 板块 / 品种、涨跌停幅度、手续费（`board`、`boardTypeOf`、`limit_pct`、`symbol_of`、`fee`、`isIdx`、`is_repo`…） | 十几处：up_ops_stats、mentor_scope、screen_candidates、seat_profile、backfill_history、backfill_fill_minutes、ledger_limits、t_profile、mentor_model、matcher、replay_daily、collect_daily、kline.mjs、snapshot.mjs… | `scripts/lib/a_rules.py/.mjs`（已有正确实现） | **最高**：撞码、科创量 ×100、转债 ±10% 三次事故都出在这一层 | 中：每处改完要对比结果一致，逐个自测 |
-| 2 | 网络请求 + sleep / jitter / 重试 | 12 个 mjs 各写 `sleep`、`jitter`，约 18 个脚本自己发请求 | `scripts/lib/req_guard`（已有间隔 / 抖动 / 熔断 / 日预算） | 高：限速口径统一，封禁事故减少 | 中：各源节奏要先在 `req_guard_sources.json` 配好 |
-| 3 | md 处理：`canon`（7 处）、`mount` 小节挂载（4 处）、`md_path`（5 处）、`section` | md/、cls/、wechat/、lhb/、tzzb/ | 新建 `scripts/lib/mdkit.py/.mjs` | 中：md 小节规则统一（例如今天的同花顺排序） | 低 |
-| 4 | jsonl 读写、原子写（`write_jsonl` / `read_jsonl` / `wjson` / `_jl`） | market 5 处、paper 6 处 | `scripts/lib/io.py` | 中：今天审计查出的"非原子写"一类问题一次解决 | 低 |
+| 1 | 代码 → 市场 / 板块 / 品种、涨跌停幅度、手续费（`board`、`boardTypeOf`、`limit_pct`、`symbol_of`、`fee`、`isIdx`、`is_repo`…） | 十几处：up_ops_stats、mentor_scope、screen_candidates、seat_profile、backfill_history、backfill_fill_minutes、ledger_limits、t_profile、mentor_model、matcher、replay_daily、collect_daily、kline.mjs、snapshot.mjs… | `scripts/utils/lib/a_rules.py/.mjs`（已有正确实现） | **最高**：撞码、科创量 ×100、转债 ±10% 三次事故都出在这一层 | 中：每处改完要对比结果一致，逐个自测 |
+| 2 | 网络请求 + sleep / jitter / 重试 | 12 个 mjs 各写 `sleep`、`jitter`，约 18 个脚本自己发请求 | `scripts/utils/lib/req_guard`（已有间隔 / 抖动 / 熔断 / 日预算） | 高：限速口径统一，封禁事故减少 | 中：各源节奏要先在 `req_guard_sources.json` 配好 |
+| 3 | md 处理：`canon`（7 处）、`mount` 小节挂载（4 处）、`md_path`（5 处）、`section` | md/、cls/、wechat/、lhb/、tzzb/ | 新建 `scripts/utils/lib/mdkit.py/.mjs` | 中：md 小节规则统一（例如今天的同花顺排序） | 低 |
+| 4 | jsonl 读写、原子写（`write_jsonl` / `read_jsonl` / `wjson` / `_jl`） | market 5 处、paper 6 处 | `scripts/utils/lib/io.py` | 中：今天审计查出的"非原子写"一类问题一次解决 | 低 |
 | 5 | `slot_profile.py` 与 `t_profile.py` 的"长期 × 近期收缩混合"（6 段相同） | dfcf/paper | 抽成 `paper/profile_mix.py` | 低～中 | 低 |
 | 6 | HTTP 取数 `fetchJson` / `fetchBuf` | quotes/client.mjs、scan.mjs、rotation.mjs | `quotes/client.mjs` | 低 | 低 |
 | 7 | 模型调用两套：`claude_call.py`（公共）和驱动器自己的 `call_claude` | lib、chain | 保留两套（驱动器要会话复用 / 分叉 / 并发槽），**只把重试、计费、错误分类抽成共用** | 中：今天自更新重试就得改两处 | 中：驱动器是周一实盘主路径，必须等稳定后再动 |
@@ -107,12 +107,12 @@
 2. **10/23 后（零 token，约半天）**：
    - 归档一次性脚本；
    - README 补上 `skills_versions/`、`uploads/`、手动工具清单；
-   - 清理 `scripts/temp/` 和 `scripts/dfcf/paper/books.bak-*`。
+   - 清理 `scripts/temp/` 和 `scripts/paperline/vendor/books.bak-*`。
 3. **再下一步（零 token，约 1 天，逐个自测）**：
    - 合并第三节第 1 项（品种识别 → `a_rules`）、第 3 项（`mdkit`）、第 4 项（`io`）；
    - 然后第 2 项（请求层）。
 4. **最后（风险最高，单独做）**：
-   - paper 产物目录从 `scripts/dfcf/paper/` 挪到 `downloads/paper/` 或 `results/paper/`；
+   - paper 产物目录从 `scripts/paperline/vendor/` 挪到 `downloads/paper/` 或 `results/paper/`；
    - 驱动器的模型调用共用化。
 
 ## 六、我不确定的

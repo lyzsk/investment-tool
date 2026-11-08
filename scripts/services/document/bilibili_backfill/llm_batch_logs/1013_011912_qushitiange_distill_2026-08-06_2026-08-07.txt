@@ -1,0 +1,41 @@
+exit=0 subtype=success cost=$3.6882235999999997 errors=[]
+--- result ---
+DISTILL_OK 2026-08-06
+
+DISTILL_OK 2026-08-07
+DISTILL_OK 2026-08-06
+
+Both days are done. Neither day had any rule eligible for verification, and no new rules were created. Instead, existing rules gained earlier evidence: 7 rules got a new oldest anchor, and the A7 FCC line moved back to 8/7. Only the canonical `skills/qushitiange-skill/persona/` was edited, not `.claude/skills`. `rules_index.md` was not rebuilt; the chain driver regenerates it before each run.
+
+**Verification step: nothing checked either day.** Every rule in the persona was born on 8/10 or later. After the 08-07 run the earliest birth date became 8/7, which is still later than 8/6. Earlier backfill runs set the rule that a rule can't be checked against days before it was born, so I followed it.
+
+**What was added:**
+
+| Day | Rule | Samples | What the new anchor says |
+|---|---|---|---|
+| 08-07 | A2 | 8→9 | Even on a strong up day (all three indices up over 1%, volume up 135.6 billion yuan) he still calls it "only a rebound" |
+| 08-07 | A3 | 4→5 | WuXi AppTec's interim results beat expectations, plus pharma's safe-haven appeal |
+| 08-07 | B3 | 6→7 | Rubin's three value boosts (memory, PCB, MLCC) and the foreign-broker parts-cost chart |
+| 08-07 | A7 FCC line | not counted | Before the weekend, money pre-emptively dodged a possible FCC hit (same event, so no extra sample) |
+| 08-06 | A6 | 9→10 | New mirror case: Korea fell 4.58% on memory stocks, A-shares didn't follow, and he called that good news |
+| 08-06 | A2 | 9→10 | First "what to do" side: don't chase highs until a reversal is confirmed |
+| 08-06 | A21 | 5→6 | SanDisk's guidance missed, but he reads its long-term contracts as "tight balance", not a top |
+| 08-06 | B4 | 6→7 | The formal interim-report season acts as a reshuffle |
+
+- `profile.md` and `language.md` were updated to 32 videos (32 of 32 with no trades disclosed). Earliest anchors for several viewing habits and speech fillers moved to 8/6 or 8/7. I added 8 new speech-to-text error notes for 8/7 and 19 for 8/6.
+- `cases.md` is unchanged: neither day had a wrong call, missed move, or self-review.
+- I also fixed one stale label on A2: its 8/20 anchor still said "earliest in the ledger" even though earlier anchors already existed.
+- Single-sample candidates went into the change log only, not the rules: pre-closure risk-dodging, rotation into the lagging part of the same chain, the countermeasure play (rare earths), and the AI vs non-AI split.
+
+**Leaks I avoided:** both days' md summaries contain notes that point to 08-10 or later, and I ignored them. Reading the persona files exposed later evidence; I didn't use it for any 8/6 or 8/7 judgment, and the change log records this.
+
+**Needs your decision:**
+1. A2's 8/7 anchor is a strong rally day, which doesn't fit the rule's title ("weak repair"). Should the title change to a general "no upgrade without a reversal pattern"?
+2. A6 now covers two opposite attributions: "we fell alone → our own liquidity" and "they fell, we didn't → different industry mix". Is one rule too broad for both?
+3. A21's 8/6 anchor is interpretation only, with no follow-through to suppliers. Counting it may weaken the rule's "spreads to suppliers" claim.
+4. The optical-module tail-end drop on 8/7 has only one source (his commentary plus the screen); the md has no independent intraday data for it.
+
+**Follow-up:** A6's 8/6 call ("decoupling is best for A-shares") can be checked against the 8/7 close (all indices up over 1%). Earlier runs require a separate second pass on 08-07 for that, so I didn't change the 08-07 records in this batch.
+
+BATCH_DONE
+--- stderr ---

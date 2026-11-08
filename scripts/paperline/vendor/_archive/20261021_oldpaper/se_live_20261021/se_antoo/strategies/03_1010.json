@@ -1,0 +1,57 @@
+{
+ "why": "开盘实况 偏强→震荡",
+ "strategy": {
+  "view": "Full-position hold-and-trim with no margin, one base position per core stock (R1/R2). Holdings point the same way as the mentor, so no seesaw swap (R4). Following R38, sell a slice of the 20cm core when it spikes to +6%; following the R9 lesson, don't chase-sell when it turns weak. A drop below 300209's open (or 300688 down ~4.6%) hits the band edge and calls me back. Opening state shifted strong→sideways and ChiNext has been in a breakdown for 14 days, so no buying more; cash is under 100 shares anyway, so buy-backs get set after a sell fills.",
+  "codes": [
+   {
+    "code": "300209",
+    "name": "行云科技",
+    "band": [
+     33.4,
+     36.95
+    ],
+    "rules": [
+     {
+      "id": "r1",
+      "side": "SELL",
+      "op": ">=",
+      "px": 35.85,
+      "qty": 300,
+      "why": "R38: 20cm core spikes to +6% (35.81), sell ~14% of base; R3 day trade on the base. Leaves room to buy back after a pullback (set next call)"
+     },
+     {
+      "id": "r2",
+      "side": "SELL",
+      "op": ">=",
+      "px": 36.7,
+      "qty": 300,
+      "why": "R38: sell another slice at +8.6% (~1.5x daily amplitude above prev close). Lesson R9: take profit into a rally at a fixed price instead of selling as it drops; ChiNext still in a breakdown, so lock some gains"
+     }
+    ]
+   },
+   {
+    "code": "300688",
+    "name": "创业黑马",
+    "band": [
+     30.3,
+     33.4
+    ],
+    "rules": [
+     {
+      "id": "r3",
+      "side": "SELL",
+      "op": ">=",
+      "px": 33.2,
+      "qty": 200,
+      "why": "R3/R38: sell ~29% of base at +4.5% (~0.8x daily amplitude), above this morning's 32.30 high. Buy back on the next call. Not cutting the mentor's 35% second core (R4 seesaw not triggered)"
+     }
+    ]
+   }
+  ],
+  "valid_until": "11:06"
+ },
+ "dropped": [],
+ "cost_usd": 0.729466,
+ "fired": [],
+ "prompt": "你是 antoo skill(同花顺投资账本导师的模拟盘决策者)。现在是 2026-10-21 10:06, 要你给\"机械执行器\"写一份盘中策略。\n执行器每 3 秒读盘口, 只按你写的规则机械成交; 出了你写的区间 / 有成交 / 开盘实况翻转 / 满 60 分钟才会再叫你。所以策略要能独立跑一段时间, 覆盖\"涨了怎么办 / 跌了怎么办\"两头。\n\n本次叫你的原因: 开盘实况 偏强→震荡\n\n先读(必读): skills/antoo-skill/persona/rules_index.md, skills/antoo-skill/persona/profile.md; 需要细节再读 rules.md / cases.md; 今日事实包(大盘/外围/指数面板/资讯/六榜/本导师信号, 零 token 机械构建, 10:06 版) = results/_live/2026-10-21/se_antoo/facts.txt, 定策略前至少看「多指数面板」「今日盘前资讯」「导师信号速览」三节。\n风格跟导师走(拟人), 教训可以让你偏离导师, 但要写理由。\n\n## 影子账当前状态(执行器唯一账本; sellable=今天可卖股数)\n{\"cash\": 2970.89, \"positions\": {\"300209\": {\"qty\": 2200, \"cost\": 32.4236, \"sellable\": 2200}, \"300688\": {\"qty\": 700, \"cost\": 30.905714285714286, \"sellable\": 700}}}\n最近成交: []\n\n## 标的(下表 = 持仓 + 本链候选, 现价/买一/卖一来自 3 秒盘口; 也可以写 results/_live/2026-10-21/se_antoo/facts.txt 里出现的其他代码(如导师本人近期买卖的票), 执行器用新浪补价, 其余代码会被剔除)\n| 代码 | 现价 | 买一 | 卖一 | 昨收 | 涨停 | 跌停 | 近30日日振幅中位 |\n|---|---|---|---|---|---|---|---|\n| 300209 | 34.95 | 34.94 | 34.95 | 33.78 | 40.54 | 27.02 | 5.88% |\n| 300688 | 31.73 | 31.7 | 31.72 | 31.77 | 38.12 | 25.42 | 5.71% |\n\n## 开盘实况(盘中市况判定, 每次重定现读)\n最新判定 1006: 震荡(分 -3)\n- 上证 -0.07%(昨收 +0) 离均价线 -0.07%(-1) 近10分钟 -0.14%(+0)\n- 创业板 +0.25%(昨收 +1) 离均价线 -0.05%(+0) 近10分钟 -0.44%(-1)\n- 中证2000 +1.04%(昨收 +1) 离均价线 -0.06%(-1) 近10分钟 -0.35%(-1)\n- A50连续 近15分钟 -0.33%(-1)\n- 小纳指 近15分钟 -0.03%(+0)\n- 关注票 34 只: 站上自身均价 14 / 跌破 15(+0)\n今日翻转: 09:53 开盘实况 震荡→偏强; 10:06 开盘实况 偏强→震荡\n\n## 本链(同导师的盘前全链 / 事件子链)今天的结论, 供参考, 不必照抄\n### 本链今日 02_analysis.md(08:12 写) contract\n{\"market_state\":\"有主线(弱指数下的结构性题材主线: 机器人/端侧AI; 创业板深成沪深300箱体向下破位)\",\"leading_layer\":\"板块层先行\",\"directions\":[\"算力租赁/AI算力(行云科技300209底仓)\",\"AI应用(创业黑马300688底仓)\",\"端侧AI/AI芯片(创业板科创20cm,观察)\",\"回头票池R10(海川智能300720等熟票)\",\"CPO/光模块(联特科技/中际旭创,观察)\"],\"stance\":\"中立\",\"outlook\":{\"horizon_days\":4,\"view\":\"中立\",\"thesis\":\"创业板连跌14日-22%超跌且上证3700有宽基ETF托底,但右侧大阳未现、双创箱体破位,算力催化只够核心票强于指数,4日内方向未选\",\"invalid_if\":\"10-21~10-24任一日创业板指收盘涨跌幅绝对值>=3%,或创业板指收盘跌破2706.41后再续跌>=2%\"},\"evidence\":[{\"factor\":\"外围过程\",\"fact\":\"01_market二节: 10-20道指+1.02%/纳综-0.02%/纳100-0.13%, 苹果谷歌Meta跌超1%; 中概金龙+0.68%; 恒指-1.32%/恒科-1.52%; 日经-1.05%\",\"lean\":\"中性\"},{\"factor\":\"亚洲盘实时\",\"fact\":\"facts电报08:01 KOSPI开盘+2.05%、日经高开+1.26%; 面板08:07 A50期指+0.28%、小纳指期货+0.69%(面板日经+0.18%/KOSPI-0.19%与电报矛盾)\",\"lean\":\"偏强\"},{\"factor\":\"多指数对比\",\"fact\":\"箱体表10-20收盘: 深成/创业板/沪深300 20日60日均向下破位(位置0.00), 上证0.11/科创50 0.04下沿; 创业板-0.26%连跌14日最大回撤-22%, 弱于上证+0.12%\",\"lean\":\"偏弱\"},{\"factor\":\"T-1结构\",\"fact\":\"01_market一节10-20: 涨3778/跌1668, 成交1.46万亿, 涨停56/跌停7, 封板率64%, 九阳12天7板, 机器人17只+端侧AI8只涨停\",\"lean\":\"偏强\"},{\"factor\":\"开盘情景\",\"fact\":\"高开(>+0.3%)35% / 平开(±0.3%)45% / 低开(<-0.3%)20%; 依据A50+0.28%、小纳指+0.69%温和偏暖但恒科-1.52%、国内IF日盘-0.98%\",\"lean\":\"中性\"},{\"factor\":\"相似市况\",\"fact\":\"驱动器检索: 09-14(0.77)次日上证-0.5%/09-17(0.76)次日+0.9%/09-29(0.75)次日+0.3%; 导师次日方向 减/加/不动 各一\",\"lean\":\"中性\"}]}\n\n## 输出(只要最后一个 ```json 块, 字段如下)\n{\"view\": \"一句话: 今天怎么打、为什么(引规则编号)\",\n  \"codes\": [{\"code\": \"159941\", \"name\": \"纳指ETF\", \"band\": [下沿, 上沿],\n              \"rules\": [{\"id\": \"r1\", \"side\": \"SELL\", \"op\": \">=\", \"px\": 价格, \"qty\": 股数, \"why\": \"规则编号+理由\"},\n                        {\"id\": \"r2\", \"side\": \"BUY\", \"op\": \"<=\", \"px\": 价格, \"qty\": 股数, \"why\": \"...\"}]}],\n  \"valid_until\": \"HH:MM 预计这份策略管到几点\"}\n硬约束: band=执行器的\"出区间就叫你\"线(打板/短线型窄, 趋势型宽; 一般 ±0.5~1.5 倍日振幅); BUY 只能 op \"<=\", SELL 只能 op \">=\"(都是限价挂单思路);\npx 在涨跌停之间; qty 为 100 的整数倍(卖出可等于全部可卖); 同一只票所有 BUY 合计不超过现金, SELL 合计不超过 sellable; 不想动就 rules 为空但 band 必填。"
+}

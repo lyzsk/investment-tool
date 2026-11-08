@@ -1,0 +1,27 @@
+exit=0 subtype=success cost=$2.368267 errors=[]
+--- result ---
+MD_OK 2026-07-09
+MD_OK 2026-07-01
+MD_OK 2026-06-30
+
+I wrote the 趋势天哥 subsection for all three days. All three files still have their content after a delayed re-check. Each subsection has one `#### 趋势天哥` header, no `#####` sub-headings, and follows the 10-13 format.
+
+- **Nothing to preserve from the old subsections:** all three days had only an empty skeleton under `### bilibili`. There was no human-added content and no 挂载注 carried-over blocks. All three videos were published on trading days, so each stays on its own day's md.
+- **Numbers checked against market data:** I compared the on-screen index and stock figures with the in-repo daily bars, and they match.
+- **Transcript errors corrected:**
+  - 07-09: the transcript says "六天跌10%". The on-screen subtitle says 12%, and the daily bars give -11.45%, so the subtitle is right.
+  - 06-30: the transcript writes CPO as "CPU" throughout; I used CPO, as the on-screen subtitles do.
+- **Bad screen readings discarded:** the 06-30 "持仓快照" was really the license-number watermark, and the 07-01 "持仓" page was really a sector-ranking list. Neither is used.
+- **Later data added to the 规则沉淀 (rules) lines**, matching how the other backfilled days do it:
+  - The 07-09 "大反转" (big reversal) was fully given back the next day (创业板 -4.37% on 07-10).
+  - The 06-30 warning about shrinking volume while 科创板 kept squeezing higher was followed by 科创50 -2.48% on 07-01 and -7.70% on 07-02.
+- **Marked (待核) for you to check:**
+  - 06-30: what he means by "博弈即将快落地" (the bet that's about to land).
+  - 06-30: who the subject is in the "风格漂移" (style drift) sentence. I read it as fund half-year holdings disclosure.
+  - 07-01: he says 券商 (brokers) rose more than 5%, but 券商 isn't in the on-screen top-10 sector list.
+- **Missing source data:** the 06-30 md has no 收评 (closing review) data, so that day's closing figures come from the video's closing panel.
+
+As instructed, I did not curl markSummarized; these are backfill dates. The temporary helper scripts I used have been deleted.
+
+BATCH_DONE
+--- stderr ---

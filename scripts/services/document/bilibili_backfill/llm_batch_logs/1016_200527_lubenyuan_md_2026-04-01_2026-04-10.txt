@@ -1,0 +1,36 @@
+exit=0 subtype=success cost=$3.3296119999999996 errors=[]
+--- result ---
+MD_OK 2026-04-10
+MD_OK 2026-04-09
+MD_OK 2026-04-08
+MD_OK 2026-04-02
+MD_OK 2026-04-01
+
+All five days were synthesized in order, one at a time, using the 2026-04-24 `#### 卢本圆复盘` section as the format anchor. Nothing was sent to markSummarized.
+
+**Where each video went:** I checked every publish time against the pubdate in its downloads json, converted to Beijing time. All five fall between 09:15 and 11:30: 04-10 at 10:35, 04-09 at 09:59, 04-08 at 09:51, 04-02 at 10:19 and 04-01 at 10:25. So in each md I created a new `## 早盘` section just before `## 午评`, with `### bilibili` and then `#### 卢本圆复盘` under it. None of the five md files had an old 卢本圆 section, a 早盘 section, or any carried-over block with a 挂载注, so there was no manual content to keep. Every file got additions only (git numstat shows 0 deleted lines), and there are no `#####` headings. I re-checked all five files after a delay and they were intact.
+
+**Findings worth knowing:**
+- **Holdings:** on all five days the 持仓股 page shows the same 8 stocks, one per sector in his portfolio card: 东方财富, 三博脑科, 常山北明, 中青旅, 中文在线, 航天电子, 粤万年青 and 特发信息. OCR cut the names short, so I filled them in from the codes. Every on-screen price matches the previous day's close in the daily-bar data, so these are 2026 videos, not mislabelled old ones.
+- **特发信息 trade line:** up 23% on 4/2, not sold. On 4/10 the title says "+34%, taking profit"; videos from 4/15 and 4/22 confirm he sold that day. The 3/9→3/11 T trade (15,000 shares, 16.06→17.67) matches the daily price ranges.
+- **Snapshots I didn't use:** I checked the pack's T1/T2 technical snapshots against daily bars, and on most days they point to the wrong stock, e.g. 涪陵电力, 友好集团, 万年青 000789, 新易盛, 中航光电, and a 中航电测 snapshot dated 2024. Each section lists them as "不采信" (not adopted). The pack's 维尔利 and 步长 are bad edits by the correction layer.
+- **ASR correction layer:** it also introduced mistakes such as 懂王→东望, 军事施压→君实视涯, 这种→柘中 and 补涨→步长. Each is marked "纠错层误改" in the ASR note under the transcript.
+- **Titles changed after posting:** the 4/9 title ("光纤板上", marked in the title itself as changed in the afternoon) and the 4/8 title ("尾盘+18w") don't match the 9:40 commentary. I based each day's market read only on what he said at publish time and put the titles' information in the end-of-section comment.
+- **Close-of-day checks:** each day's closing prices and the cross-checks against later videos are in the HTML comment at the end of the section, not in the body, so they can be used for distill核销.
+
+**Still open:** a few items are marked [?] or 待核 (to verify):
+- "三位组合" (4/10)
+- "集合" (4/8)
+- the electricity leaders YN/LN (4/1)
+- whether LK means 雷科防务 (4/1), which is my inference
+- whether 特发 was actually trimmed on 4/1
+
+I deleted the temporary helper scripts I created under scripts/temp/ when I finished.
+
+MD_OK 2026-04-10
+MD_OK 2026-04-09
+MD_OK 2026-04-08
+MD_OK 2026-04-02
+MD_OK 2026-04-01
+BATCH_DONE
+--- stderr ---

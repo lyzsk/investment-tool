@@ -80,14 +80,14 @@ public class ReconcileResultServiceImpl extends ServiceImpl<ReconcileResultMappe
         log.warn(summary);
         bad.stream().limit(NOTIFY_MAX_LINES).forEach(r -> log.warn("  {} {} {} 应{}/实{}{}", r.getBizKey(), r.getCheckItem(),
             r.getResult(), r.getExpected(), r.getActual(), r.getDetail() == null ? "" : " " + r.getDetail()));
-        /* 10/25: 微信友好排版交给 scripts/health/reconcile_push.py(和巡检推送同一套 notify_fmt, 只重排不改原文); 它失败才退回原纯文本 */
+        /* 10/25: 微信友好排版交给 scripts/engine/review/health/reconcile_push.py(和巡检推送同一套 notify_fmt, 只重排不改原文); 它失败才退回原纯文本 */
         String batchNo = rows.get(0).getBatchNo();
         String fallback = "【对账】" + summary + "\n" + lines + (bad.size() > NOTIFY_MAX_LINES ? "\n…共 " + bad.size() + " 项" : "");
         CompletableFuture.runAsync(() -> {
             try {
                 String root = projectConfig.getRootDir();
                 ProcessBuilder pb = new ProcessBuilder(ProcessUtils.venvPython(root), "-X", "utf8",
-                    Paths.get(root, "scripts", "health", "reconcile_push.py").toString(), "--batch", batchNo);
+                    Paths.get(root, "scripts", "engine", "review", "health", "reconcile_push.py").toString(), "--batch", batchNo);
                 pb.directory(Paths.get(root).toFile());
                 ProcessUtils.runChecked(pb, 15, "reconcile_push");
             } catch (Exception e) {

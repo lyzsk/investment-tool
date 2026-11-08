@@ -1,0 +1,49 @@
+exit=0 subtype=success cost=$5.925849200000002 errors=[]
+--- result ---
+MD_OK 2026-07-24
+
+BATCH_DONE
+
+MD_OK 2026-09-08
+MD_OK 2026-07-31
+MD_OK 2026-07-28
+MD_OK 2026-07-27
+MD_OK 2026-07-24
+
+**Summary**
+
+All 5 days are rewritten in the format of the 2026-10-15 section. Each one went through the batch-rewrite (historical backfill) branch, and I did not curl markSummarized.
+
+**Checks on every day:**
+- No `#####` subheadings.
+- The joined transcript quote blocks match the results txt exactly.
+- `git diff` shows only the `#### 股市 - 桃哥复盘` section changed in each file.
+- Line endings kept as they were.
+
+Other modified md files in `git status` (07-06, 08-xx, 09-15 and so on) were already modified before this session. I did not touch them.
+
+**Per-day findings:**
+- **09-08**: "液冷" is 远东股份 (subtitle OCR). 兴业科技 was bought at −2 at the open, the day after its 证监会立案 limit-down. I kept two notes from the old section and marked their sources: 远东 "卖飞" on 9/9, and the 9/9 transcript where he says he bought 摩尔线程 on 9/8. I also corrected the old section's 金健 price, which had price and percent swapped.
+- **07-31**: The unnamed "中证2000 小盘" is 利扬芯片. It opened at 21.01 and closed at exactly 21.01, matching "砸到成本". 中际旭创 was sold in two lots at the high. The old "韩国 +17.91% 存疑" flag is cleared because it chains correctly with the 7/30 screen value.
+- **07-28**: 海立股份 was a one-word limit-up and he got a partial fill queuing for it. 华力创通 is a holding he never mentioned.
+- **07-27**: This video has no subtitles, so all ASR corrections are marked as inference. The old section's "收 46.22" was a cursor reading on the chart. The real close was 49.00 (daily bars, and back-calculated from the 7/28 screen).
+- **07-24**: He cut half of his 中证2000ETF (563300) position on the morning spike; the buy point traces back to the 7/21 low of 1.181. The old note about two conflicting percent rows for the ETF is settled by daily bars: −3.31%.
+
+**Things to know:**
+- **Wrong tickers in the material packs:** four snapshots in the packs used the wrong stock and I left them out:
+  - 07-28: 中证2000 mapped to 000905.
+  - 07-27: N长鑫 mapped to 688270.
+  - 07-24: 上证指数 mapped to 平安银行.
+  - 07-28: 新易盛's frame showed 创业板 index values.
+
+  The pack generator (`build_pack.py`) probably has a code-matching bug for indices and new listings.
+- **Bad entries in the ASR correction layer:**
+  - 07-31: 柯龙→科隆 should be 昆仑.
+  - 07-24: 预月→鱼跃 should be 月初, and 大福→大富 should be 大佛.
+
+  Each is noted in that day's ASR notes. The correction dictionary itself is unchanged.
+- There is no minute-bar data for these historical dates, so intraday prices come from daily bars plus screen frames.
+- I left the helper scripts I wrote in `scripts/temp/`: `taoge_bars.py`, `taoge_subs.py`, `taoge_replace.py`, `taoge_verify.py`, plus the five `sec_<date>.md` drafts. They can be reused or deleted.
+
+BATCH_DONE
+--- stderr ---

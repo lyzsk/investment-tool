@@ -1,0 +1,83 @@
+{
+ "skill": "huweigang",
+ "unit": "skill",
+ "version": {
+  "v": 8,
+  "id": "v008_20261102-2119",
+  "ts": "2026-11-02T21:19:21",
+  "effective_from": "2026-11-02T21:18:22",
+  "unit": "skill",
+  "version_hash": "18aae31129fd6aa1c4959aa0c7725905e363c5a7ef68a5e4b3e561d5ba8327e8",
+  "cat_hash": {
+   "数据": "68b46699bb8f58a95735db9326c74c5b81146d226b45c0eb9de3e9591c2d3415",
+   "画像": "3097565cab38304b05c8c5d3c4d6c657737322fc7a58c1050a80005c7a60da18"
+  },
+  "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "parent": "v007_20261030-0801",
+  "changed": {
+   "added": [],
+   "modified": [
+    "persona/cases.md",
+    "persona/cases_index.md"
+   ],
+   "removed": []
+  },
+  "changed_by_cat": {
+   "画像": [
+    "persona/cases.md"
+   ],
+   "数据": [
+    "persona/cases_index.md"
+   ]
+  },
+  "data_changed": [],
+  "lines": {
+   "added": 4,
+   "removed": 5
+  },
+  "bytes_weight": 16104,
+  "why": "check-md 2026-11-02 21:19",
+  "code": {
+   "chain": "74d0c6231152",
+   "distill": "0862257672d1"
+  }
+ },
+ "files": {
+  "persona/cases.md": {
+   "sha256": "f7230a605eceb88024dbb5f9564478b7ed2c35be59d3abc002a9feabe4403af1",
+   "bytes": 15232,
+   "lines": 167,
+   "mtime": "2026-11-02T21:02:18",
+   "cls": "画像",
+   "bulk": false
+  },
+  "persona/cases_index.md": {
+   "sha256": "03ca97e149078c12aee3409f9cb9c014970197a7d1df09784c7ade9e5a2db05c",
+   "bytes": 872,
+   "lines": 6,
+   "mtime": "2026-11-02T21:18:22",
+   "cls": "数据",
+   "bulk": false
+  }
+ },
+ "code": {
+  "chain": "74d0c6231152",
+  "distill": "0862257672d1",
+  "chain_files": {
+   "scripts/chain/run_chain.py": "1b1849bb46d8",
+   "skills/huweigang-skill/workflows/chain.md": null,
+   "skills/huweigang-skill/SKILL.md": null,
+   "scripts/dfcf/paper/params.yaml": "8aa4869152ad"
+  },
+  "distill_files": {
+   "skills/huweigang-skill/workflows/distill.md": null,
+   "scripts/tzzb/distill_daily.py": "9dfdb56194b2",
+   "scripts/tzzb/llm_batch_tzzb.py": "ba6f85dc98e1",
+   "scripts/tzzb/mentor_fingerprint.py": "443cd320b2ac",
+   "scripts/backfill_bilibili/backfill_bilibili.py": "d0b25e098a56",
+   "scripts/md/gen_profile_index.py": "4cd7fadb2640",
+   "scripts/md/gen_rules_index.mjs": "d4bc9ea84022",
+   "scripts/md/check_md_daily.py": "0d7ae6051582"
+  }
+ }
+}

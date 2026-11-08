@@ -1,0 +1,37 @@
+exit=0 subtype=success cost=$3.0899316 errors=[]
+--- result ---
+DISTILL_OK 2026-10-14
+BATCH_DONE
+
+DISTILL_OK 2026-10-14
+
+**2026-10-14 (趋势天哥, BV1zWp26XENW, 17:45, 4分53秒)**
+
+The video says the 10-13 深 V failed the next day. 创业板 fell 3.10%, broad ETFs had "几乎没有买盘", and his 三市中位数 for the year is -15.11%. He made no trades and stayed at control-position / 多看少动.
+
+**核销: 1 兑现, 0 证伪**
+- **A19 单日回升不判底 → `[md 验证 2026-10-14]`, 样本 12→13.** This is a second, separate case, not the 10-09 one counted again. On 10-13 he called the 深 V only "短暂止跌". On 10-14 创业板 closed at 2866.76, a new closing low for this decline. The high (2962.73) never got back above the prior close, and the close sits about 107 points under my own MA5 calculation (≈2973.8). The price check uses kline_day plus the 收评 telegram, which come from a different source than the video.
+- **Still [待验证], new anchors added:**
+  - **A20 外力论 (样本 5):** the falling side happened a second time. ETF volume dropped 10-31% from 10-13 (159915: 31.41→21.77 亿份). Volume is not net subscription, and there's no 10-14 net subscription data in the repo, so I marked that [?]. The upgrade still needs the positive side: sustained 外力 → index back above 5日线.
+  - **A14 (样本 13):** same event as A19, so it gets an observation only and is not counted as a second 核销.
+  - **A1 (样本 27)** and **A6 (样本 14):** anchors only. A6's Asia check is partial: the 电报 has 港股 midday/恒科 figures but no Japan/Korea/Taiwan closes.
+- **Added to already-verified rules:** B4 gets a second boundary-observation anchor (on preview-season days, the earnings-line stocks hit 涨停 but the index got no support). B5 strict check #8 also missed: the 10-13 champion PCB kept going instead of 补跌. That makes 0 for 8 on the strict version.
+
+**Judgement calls**
+- The md flagged 10-13 "可以重点看业绩这一条线" vs 10-14 "依然还不是讲逻辑和基本面的时候" as a rule conflict for distill to decide. I treated it as a one-day swing in wording, not a counterexample, because his position stance never loosened. I added a fact-tension note: PCB itself still had 3 涨停 on 10-14, so his "no feedback" means at the market level.
+- I left out the md summary's line "指数跌幅远小于此". It's an inference written in the summary step, not something he said.
+
+**Extraction**
+- **profile:** sample count now 59, still no trading ever disclosed. Updated the 看盘习惯 entries for ETF intraday, 涨跌家数 + 中位数 panel, 成交额 two-snapshot comparison, and handwritten notes. New rules candidate (single anchor, kept for reference): "全市场真实损益看三市涨跌中位数".
+- **language:** 7 ASR fixes. New phrase entry 仓位格言 "控制不了市场, 你只能去控制自己的仓位". The "涨过头/跌过头" line became sample 2 of the existing 均值回归定律 entry instead of a new entry.
+- **cases:** no new case. I added a follow-up ② to the 10-08→10-09 神操作 case: he applied the same gates to both 深 Vs, and both gave back gains the next day.
+
+**Housekeeping**
+- I regenerated `rules_index.md` so A19 now shows ✅ 2026-10-14.
+- I did not rerun `profile_index.md`, because its generator calls a model. It will be stale until the chain's normal rebuild.
+- My first write left mixed line endings in `rules.md`. I fixed it to all-CRLF.
+- `cases.md` still has one stray CR that was there before this session; I didn't touch it.
+- A check about 20 seconds after writing confirmed all edits stuck.
+
+BATCH_DONE
+--- stderr ---

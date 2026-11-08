@@ -106,7 +106,7 @@ def search(skill, D, keys, live_dir=None, sources=("versions", "skills", "review
 
 def topo_block(codes, D):
     try:
-        sys.path.insert(0, str(ROOT / "scripts" / "market"))
+        sys.path.insert(0, str(ROOT / "scripts" / "services" / "market" / "internal"))
         import topology as TOPO
         rows = TOPO.brief(list(codes)[:20], D)
     except Exception as e:   # noqa: BLE001

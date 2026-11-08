@@ -1,0 +1,27 @@
+exit=0 subtype=success cost=$1.7170395999999999 errors=[]
+--- result ---
+MD_OK 2026-04-08
+
+I rebuilt the whole `#### 股市 - 桃哥复盘` section for 2026-04-08 in `md/2026S2/2026-04-08.md`. I wrote it from the material pack, using the newest format, the 2026-10-21 section, as the template. It's a history backfill, so I didn't call `markSummarized`. The section has no `#####` subheadings, and the git diff only touches this section (+49/−11).
+
+**What's in it:** the header line, 6 transcript blocks with the speech-recognition errors noted, then the five bullets (大盘 / 今日操作 / 提及个股 / 画面增量 / 持仓逆向) plus 规则沉淀.
+
+- **Trades:** he traded the 科创芯片ETF (588200) in swings during the day. He trimmed at +6.5%, bought back at +5.5%, and trimmed again near the close. He also trimmed 中国电影 again. Two holdings he never mentioned were highlighted in purple on screen: 美诺转债 and 华电辽能.
+- **Stocks he mentioned:** 美诺华 (sealed limit-up after a well-known trader's seat bought it), 法尔胜 (put under regulatory watch, opened at limit-down), 利欧股份, 杭钢股份, 青云科技.
+
+**Old section:** it only had transcript text from an earlier transcription pass. There were no manual additions or carried-over video blocks, so nothing needed to be kept.
+
+**Uncertain points:**
+1. **中国电影 trimmed or added?** The speech-to-text says 减 (trimmed), but the burned-in subtitle reads 捡 (bought). I went with "trimmed" because his remarks on 04-02, earlier in this video, and on 04-09 all point that way. Confidence is medium.
+2. **ETF not highlighted:** he says he holds the 科创芯片ETF, but its row isn't purple on screen. Either the highlight detection missed it or the app doesn't highlight ETFs; both are listed as needing a check.
+3. **Adjusted prices:** the pack's indicator values for 588200 and 美诺华 use adjusted prices, so they don't match the screen. I copied them as given and added scale factors (×3 and ×1.405) so they can be compared to what's on screen.
+4. **Data errors I didn't use:**
+   - In the daily md's 龙虎榜 section, 美诺转债 is tagged "可转债上市首日" (first trading day). That's wrong: the md for 03-26 already shows it trading.
+   - The screen-reading model put 行云科技's numbers (11.69, +20.02%) under 奥瑞德.
+5. **Missing data:** there's no indicator snapshot for 美诺转债, and I didn't calculate one. The 04-07 龙虎榜 doesn't show which broker seat belongs to 多多.
+
+Facts from 04-09 are only in an HTML comment at the end of the section, kept out of the main text. They're there for the distill step to check against.
+
+MD_OK 2026-04-08
+BATCH_DONE
+--- stderr ---

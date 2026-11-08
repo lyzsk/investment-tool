@@ -1,0 +1,22 @@
+exit=0 subtype=success cost=$0.8966107999999999 errors=[]
+--- result ---
+MD_OK 2026-10-14
+
+BATCH_DONE
+
+MD_OK 2026-10-14
+
+The 2026-10-14 `#### 趋势天哥` section is written, covering one video: 中位数全年-15.11%！创业板大跌3.1% (BV1zWp26XENW), published 17:45, 4 min 53 s. The old section was an empty skeleton, so there was nothing hand-added to carry over and no carried-over video blocks.
+
+- **Content:** it follows the 10/13 section's format. It has the transcript split into 5 paragraphs, then the five bullet points: trend call, today's trades (none), stocks mentioned, extra on-screen info, and rule notes.
+- **Numbers:** figures are taken from the on-screen panels, such as the three indices, turnover of 14263 亿 vs 16889 亿 yesterday, and the three-market median at −15.11% for the year. Transcript mishearings are corrected against the burned-in subtitles and marked.
+- **Readings I didn't use:** the vision model got a few things wrong, so I left them out and noted why in the section:
+  - the 510300 ETF's −0.45% was read off the chart axis; the real move is about −1.2%;
+  - a stray ChiNext reading of 2640.75 came from mixing in a handwritten −15.10%;
+  - the watermark company name and the adviser's licence number were wrongly listed as stocks.
+- **Rule notes:** the "watch ETF inflows" and "one up day isn't a trend reversal" rules gained a confirming sample each. The 10/13 "focus on the earnings line" view was taken back the next day: he now says it's still not the time to trade on logic and fundamentals. I recorded that as a counter-sample conflicting with 10/13, for the distill step to rule on.
+- **Checks:** the section has 0 `#####` subheadings and stays within its own boundaries. I re-checked the file 20 seconds after writing and the content was still there.
+- I did not call markSummarized, as instructed, and I deleted the temporary file I used for the write.
+
+BATCH_DONE
+--- stderr ---

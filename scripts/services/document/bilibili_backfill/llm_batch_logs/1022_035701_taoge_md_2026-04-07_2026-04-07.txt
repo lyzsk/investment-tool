@@ -1,0 +1,35 @@
+exit=0 subtype=success cost=$2.2187384000000003 errors=[]
+--- result ---
+MD_OK 2026-04-07
+
+BATCH_DONE
+
+---
+
+MD_OK 2026-04-07
+
+The 2026-04-07 `#### 股市 - 桃哥复盘` section has been fully rewritten in the 10-21 format: header line, transcript quote blocks, ASR correction note, the 6 bullets, and a closing synthesis comment. It passes the format check (0 `#####` headings). The git diff touches only this section (+59/−23 lines).
+
+- **Inputs:** both source files were present. I used `BV1jzDaBCEJa.pack.md` as the main source and copied its snapshot numbers as-is. I only went back to vision.json for the subtitle OCR used to fix the ASR errors (司尔特 / 华电辽能 / 抱团 / 龙虎榜六一路 / 鲁信创投 / 明牌 / 游资, etc.).
+- **Old section:** it was the old format, a plain transcript from a different ASR run, with nothing manually added or corrected. Nothing needed carrying over, and there were no carried-over video blocks.
+- **Fixes to the pack:**
+  - The "龙三" purple highlight is the 龙三 label next to 法尔胜 on the 鑫多多 constituent page, not a holding.
+  - The "持仓快照 中电电机" and the 7 "持仓" frames are that same constituent page, not his account.
+  - The B/S points are mostly price-axis tick labels from the daily K-line chart.
+  - The T3 entry "中国银河" is a wrong match on the brokerage branch name "中国银河证券大连黄河路".
+  - I discarded all of these.
+- **Additions:**
+  - *ST集友 wasn't in the pack's holdings, but he says he bought it back. I computed its full snapshot myself with the same `build_pack.py` function.
+  - The 华电辽能 frame has a 同花顺 popup reading "买入后上涨 6.06%", which puts his buy price at about 7.09, the day's open. This is an inference, marked medium confidence.
+  - Against the daily bars, 法尔胜 is exactly 30 trading days from its first limit-up to the day before the holiday.
+  - For 鲁信创投, the 2026-01-06 龙虎榜 entry "陈小群 +2.02亿" is followed by 4 days sealed at 09:25.
+- **Still marked 待核 (to be verified):**
+  - He says he bought 集友 back, but its row isn't purple in any frame. I listed both versions side by side.
+  - Whether 法尔胜 really hit the exchange's abnormal-volatility deviation threshold, and the "尾盘近两亿" (nearly ¥200M at the close) figure, can't be checked: there is no minute data locally for that day.
+  - It's unclear whether his chip position is held through 588200.
+  - 鲁信创投 and 大元泵业 have no local daily-bar files, so their snapshots are missing.
+
+I did not call markSummarized, since this is a backfill date.
+
+BATCH_DONE
+--- stderr ---

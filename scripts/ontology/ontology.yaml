@@ -1,0 +1,60 @@
+# 可编辑本体 v1（11/7；只做决策账本的写入约束，不做 OWL 推理机）
+# 实体：key 是稳定主键；关系：domain/range 是签名；axiom：写入时校验，违规进 ontology_violation。
+version: 1
+
+entities:
+  Stock: {key: code}
+  Theme: {key: name}
+  Seat: {key: dept_code}
+  Mentor: {key: ledger}
+  Fact: {key: fact_id}
+  Context: {key: context_id}
+  Decision: {key: decision_id}
+  Order: {key: order_id}
+  Fill: {key: fill_id}
+
+relations:
+  theme_contains_stock: {domain: Theme, range: Stock, world_clock: true}
+  mentor_trades_stock: {domain: Mentor, range: Stock, world_clock: true}
+  decision_uses_fact: {domain: Decision, range: Fact}
+  decision_uses_context: {domain: Decision, range: Context}
+  decision_has_alternative: {domain: Decision, range: Mentor}
+  decision_produces_order: {domain: Decision, range: Order}
+  order_filled_by: {domain: Order, range: Fill}
+
+axioms:
+  - id: no_future_fact
+    when: decision_uses_fact
+    check: fact.recorded_at <= decision.decision_at
+    severity: error
+    message: 决策引用了决策之后才记录的事实（未来函数）
+
+  - id: no_stale_fact
+    when: decision_uses_fact
+    check: fact.invalidated_at is None or fact.invalidated_at > decision.decision_at
+    severity: warn
+    message: 决策引用了当时已失效的事实
+
+  - id: fact_valid_at_world_time
+    when: decision_uses_fact
+    check: (fact.valid_from is None or decision.world_at >= fact.valid_from) and (fact.valid_to is None or decision.world_at < fact.valid_to)
+    severity: warn
+    message: 事实在决策对应的市场时刻尚未成立/已经结束
+
+  - id: context_available
+    when: decision_uses_context
+    check: context.recorded_at <= decision.decision_at
+    severity: error
+    message: 决策引用了决策之后才生成的情境快照
+
+  - id: order_needs_decision
+    when: decision_produces_order
+    check: order.decision_id == decision.decision_id
+    severity: error
+    message: 订单没有挂到决策上
+
+  - id: fill_needs_order
+    when: order_filled_by
+    check: fill.order_id == order.order_id and fill.recorded_at >= order.recorded_at
+    severity: error
+    message: 成交没有挂到订单上，或成交时间早于下单

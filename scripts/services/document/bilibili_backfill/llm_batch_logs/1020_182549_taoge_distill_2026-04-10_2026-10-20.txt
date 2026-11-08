@@ -1,0 +1,48 @@
+exit=0 subtype=success cost=$3.5400500000000004 errors=[]
+--- result ---
+DISTILL_OK 2026-04-10
+
+BATCH_DONE
+
+DISTILL_OK 2026-10-20
+DISTILL_OK 2026-04-14
+DISTILL_OK 2026-04-13
+DISTILL_OK 2026-04-10
+
+All four days are distilled into `skills/taoge-skill/persona/`, one day at a time. Each day's write-off check ran before anything new went in. For the three April days I left out anything written later than that day, including this session's own 10-20 entries.
+
+**2026-10-20**
+- A25 (national-team support reading): pending → confirmed 2026-10-20, now 3 samples. Only partly met: the index came close to 3700 but didn't actually break it.
+- New rule B88: when the stock is firmly at limit-up, he trades its convertible bond intraday as it moves with the index. If he sees a 1200-lot sell order slip through the limit-up at the close, he sells the bond on the spike and doesn't hold overnight. It has 3 samples because he grouped three cases himself ("已经好几次了").
+- Notes on B33 (he bought the ChiNext index at a shallower dip than he'd said), B80 (阳光乳业, which he called a 后排 laggard) and B76 (中国电影 is back on his first watchlist screen as a holding).
+- Added "汪汪队" to the language table, plus a batch of speech-to-text fixes.
+
+**2026-04-14**
+- No pending rules written off.
+- New single-sample rule B89: the day after a stock's limit-up streak breaks, if the opening auction turns strong he buys a small amount.
+- Notes on C5 (sell legs he didn't buy back now count as reductions), B34 (美诺 convertible bond, edge case) and C2 (early-history note on selling too early).
+- Cases: 误判 for 汇源, sold before 0% and missed the limit-up; 神操作 for 新朋, which becomes B89's case card.
+- Profile §2.3 gets one row.
+
+**2026-04-13**
+- B47 (deep limit orders don't fill): sample 6 → 7, from 特发 with orders at -6/-7 when it only fell to -5.
+- New talk-level rule B90: stocks under 1 yuan are delisted after 20 trading days, and he splits that window at day 10. Bet only in the first 10 days; if you hold one, count the days.
+- Notes on B25 (he bought a laggard knowing he shouldn't) and B50 (earnings season split).
+- Cases: 误判 for 特发.
+- Profile §1.2: his forecast that the rule change lands within a month or two. Profile §2.3: his sense of having sold too early is anchored to the intraday high.
+- New metaphor: 心跳 / 闷不死 (does a delisting-bound stock still have a pulse).
+
+**2026-04-10**
+- No pending rules written off and no new rules.
+- Notes on C1 (美诺华 opened high, he sold at +6), C5 (the 588200 ETF cycle, plus his plan to buy 中国电影 back on an annual-report dip), B41 (stablecoin afternoon move) and B9 (original context for his "watch the new ST batch" line).
+- No changes to cases or profile.
+
+**Not fully certain about:**
+- The 10-20 trades in the 福新 convertible bond and 阳光乳业 are the summary's inferences: his exact buy/sell prices aren't known, and the next-day results are past the cutoff.
+- B90's three historical examples are stocks he picked for a lesson, so they're biased toward the pattern he was making.
+- For each April day I counted a rule's birth date as the date of its earliest evidence, the same convention earlier batches used.
+
+I made the edits with a helper script in my temp folder (`AppData\Local\Temp\distill_tools`), not in the repo. Nothing was committed.
+
+BATCH_DONE
+--- stderr ---

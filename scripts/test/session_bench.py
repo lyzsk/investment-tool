@@ -6,7 +6,7 @@
   A2 = 第 1 轮 claude -p --session-id <自定 uuid>, 后 3 轮各起一个新进程 --resume <uuid>(第 3 轮前故意什么都不留, 等价于"进程早就退了")
   B  = Claude Agent SDK(anaconda; 装好才测)
 每轮记: 耗时 / 缓存读 / 缓存写 / 未缓存输入 / 花费 / 会话号; 结果写 results/inv-stock/test/session_bench_<时刻>.json
-用法: scripts/venv/Scripts/python.exe -X utf8 scripts/test/session_bench.py [--only A1|A2]
+用法: scripts/.venv/Scripts/python.exe -X utf8 scripts/test/session_bench.py [--only A1|A2]
 """
 import argparse
 import datetime as dt

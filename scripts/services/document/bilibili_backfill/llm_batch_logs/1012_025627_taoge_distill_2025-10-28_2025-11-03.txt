@@ -1,0 +1,26 @@
+exit=0
+--- stdout ---
+DISTILL_OK 2025-10-28
+
+All 5 days are done. Each one had already been distilled once on 9/28 (10-29 also re-run on 10/11), so this was a re-distill pass. I only processed what's new in the md sections that were rewritten around 01:00 on 10/12: the vision re-run added purple-frame holdings, buy/sell (BS) points and subtitle-confirmed transcriptions. On all 5 days, no `[待验证]` rule's verification condition appeared, so nothing was closed out and no new rules were added. Edits are in the canonical `skills/taoge-skill/persona/` only; I re-checked after a short wait and nothing had been rolled back.
+
+**Corrections worth knowing:**
+- **10-28 晶瑞 case (cases.md) downgraded.** The first round's "晶瑞转2 +71.96% in one day" was a misread by the old vision pass; the real figure is +1.96%. 彤程 was bought at the open at the day's low of 42.10, and the trade screenshot shows +3.97% from there, roughly level with 晶瑞's +4.23% that day. I cut the misjudgment strength from "clear" to "slight" and kept the old text on record.
+- **10-28, A12:** the subtitle reads "控的真是太牛了" (control is very strong), not "控了太久" (controlled for too long). The meaning shifts from duration to capability.
+- **11-03, B59:** the 盈新 buy came at about 09:30, roughly 3.5 hours before the 12:58 Samsung news. So the rule's cause-and-effect ("pick the small-cap after sector news") doesn't hold. I added an alternative motive (buying a former multi-day limit-up streak stock on its pullback) as a competing reading, not as a new rule, because he never said it.
+- **10-31 and 10-28:** the transcript correction layer changed three things wrongly on 10-31 (ST瑞贝卡, 佳发, 安利) and one on 10-28 (北特 for 必贝特). The subtitles settle all of them; the details are in language.md.
+- **10-29 holdings:** the new md says purple frames are judged row by row, because the index rows on the same screen aren't purple. So the 10/11 conclusion that the whole table was tinted no longer stands, and those holdings now count as supporting evidence rather than none.
+
+I also added picture-evidence notes to B48/B51/B57/B58/B60/A13/A15/C16/C17/C18, updated the revision logs in all four files, and resolved several transcriptions that were marked uncertain.
+
+**Things I could not confirm:**
+- Several buy prices are visual estimates and some conflict with what he said, e.g. 药明 on 10-30 (B≈99–100.5 on screen vs "about -7.5" spoken). Where they conflict I went with his words.
+- On 10-30 and 10-31 every holding shows exactly the same purple-frame count. The whole-table-tint risk remains there, so those holdings are supporting evidence only.
+- Two of the md sections leak information from after their cutoff date. The 10-30 rule list quotes the 10/31 close, and the 10-28 天际 motive cites a 11/3 play. I didn't use either, but the md sections themselves still contain them.
+- Some rules contain notes from later dates, so I had to read past-cutoff text to place my edits. I wrote nothing that depends on it, and I removed three slips where I had cross-referenced a later date.
+
+Not touched: `rules_index.md` and `pools.json` already show other uncommitted changes in git; they come from elsewhere, not this batch.
+
+BATCH_DONE
+
+--- stderr ---

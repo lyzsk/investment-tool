@@ -1305,6 +1305,115 @@
    "bytes_weight": 455582,
    "why": "check-md 2026-10-30 00:01",
    "code": null
+  },
+  {
+   "v": 40,
+   "id": "v040_20261102-1931",
+   "ts": "2026-11-02T19:31:27",
+   "effective_from": "2026-11-02T12:38:27",
+   "unit": "global",
+   "version_hash": "deaba19418892c182e22dc546665eb1bad9ca8303fdde30eb796a3f80a93f475",
+   "cat_hash": {
+    "全局": "deaba19418892c182e22dc546665eb1bad9ca8303fdde30eb796a3f80a93f475"
+   },
+   "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "parent": "v039_20261101-0001",
+   "changed": {
+    "added": [],
+    "modified": [
+     "scripts/claude_profile/chain_flags.txt"
+    ],
+    "removed": []
+   },
+   "changed_by_cat": {
+    "全局": [
+     "scripts/claude_profile/chain_flags.txt"
+    ]
+   },
+   "data_changed": [],
+   "lines": {
+    "added": 2,
+    "removed": 1
+   },
+   "bytes_weight": 455765,
+   "why": "check-md 2026-11-02 19:31",
+   "code": null
+  },
+  {
+   "v": 41,
+   "id": "v041_20261105-2006",
+   "ts": "2026-11-05T20:06:50",
+   "effective_from": "2026-11-05T20:06:04",
+   "unit": "global",
+   "version_hash": "f86945f50efdabada9851b0b818272676081ec66ab62c15c29045fc0ac419a35",
+   "cat_hash": {
+    "全局": "f86945f50efdabada9851b0b818272676081ec66ab62c15c29045fc0ac419a35"
+   },
+   "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "parent": "v040_20261102-1931",
+   "changed": {
+    "added": [],
+    "modified": [
+     "scripts/chain/run_chain.py"
+    ],
+    "removed": []
+   },
+   "changed_by_cat": {
+    "全局": [
+     "scripts/chain/run_chain.py"
+    ]
+   },
+   "data_changed": [],
+   "lines": {
+    "added": 2,
+    "removed": 1
+   },
+   "bytes_weight": 456160,
+   "why": "check-md 2026-11-05 20:06",
+   "code": null
+  },
+  {
+   "v": 42,
+   "id": "v042_20261108-0002",
+   "ts": "2026-11-08T00:02:42",
+   "effective_from": "2026-11-07T18:07:15",
+   "unit": "global",
+   "version_hash": "4eba0ff627118cc14ff67d76aca774b1c0123ab1043c4cd00eb1dfcb0a78ca8e",
+   "cat_hash": {
+    "全局": "4eba0ff627118cc14ff67d76aca774b1c0123ab1043c4cd00eb1dfcb0a78ca8e"
+   },
+   "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "parent": "v041_20261105-2006",
+   "changed": {
+    "added": [
+     "scripts/paperline/vendor/params.yaml",
+     "scripts/utils/llm/chain_flags.txt"
+    ],
+    "modified": [
+     "scripts/chain/run_chain.py"
+    ],
+    "removed": [
+     "scripts/claude_profile/chain_flags.txt",
+     "scripts/dfcf/paper/params.yaml"
+    ]
+   },
+   "changed_by_cat": {
+    "全局": [
+     "scripts/paperline/vendor/params.yaml",
+     "scripts/utils/llm/chain_flags.txt",
+     "scripts/chain/run_chain.py",
+     "scripts/claude_profile/chain_flags.txt",
+     "scripts/dfcf/paper/params.yaml"
+    ]
+   },
+   "data_changed": [],
+   "lines": {
+    "added": 434,
+    "removed": 431
+   },
+   "bytes_weight": 456783,
+   "why": "check-md 2026-11-06 00:02",
+   "code": null
   }
  ],
  "events": [],

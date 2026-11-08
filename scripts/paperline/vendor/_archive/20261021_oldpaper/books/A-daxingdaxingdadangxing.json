@@ -1,0 +1,1633 @@
+{
+ "source": "A-daxingdaxingdadangxing",
+ "cash": 17726.47999999998,
+ "positions": {
+  "601398": {
+   "qty": 1700,
+   "cost": 8.482941176470588
+  },
+  "601811": {
+   "qty": 2400,
+   "cost": 28.097020833333335
+  }
+ },
+ "orders": [
+  {
+   "id": "2026-09-28-A-daxingdaxingdadangxing-001",
+   "date": "2026-09-28",
+   "time": "09:15",
+   "side": "BUY",
+   "code": "601811",
+   "price": 19.86,
+   "qty": 700,
+   "valid": "day",
+   "anchor": 20.91,
+   "anchorPct": 0.03,
+   "cond": {
+    "cancel_below": 18.82
+   },
+   "note": "链终裁: 触发19.86 失效:竞价高开≥20.49(Z×0.98)全日不追撤单; cancel_below=18.82为跌停价撤单扳机='触及即撤'恒优先于一切买入带, 可成交带恒为开区间(18.82,带顶], 10:30前触及不接刀; 成交后收盘<成本×0.96或14:45仍<成本×0.97尾盘出, 仅收盘强于成本可隔夜; 普跌降级(竞价批量低开3%+)带截断为(18.82,19.24]即trigger改19.24(Z×0.88=18.40低于跌停不可成交, 按跌停上沿开区间截断); 任意两票同日触发当日级退出则全链残单全撤且同日禁回补 | 跨日过期作废(2026-09-28的day单, 2026-10-12不再撮合)",
+   "status": "void"
+  },
+  {
+   "id": "2026-10-12-A-daxingdaxingdadangxing-002",
+   "date": "2026-10-12",
+   "time": "09:15",
+   "side": "BUY",
+   "code": "603533",
+   "price": 25.48,
+   "qty": 300,
+   "valid": "day",
+   "anchor": 25.44,
+   "anchorPct": 0.03,
+   "cond": {
+    "cancel_below": 25.44
+   },
+   "note": "链终裁: 触发25.48 失效:0915确认占位单(成交带25.44-25.48, 非晋级确认); 新华传媒停牌或竞价低于12.53即撤; 竞价低于25.44撤且不重挂; 德才/龙版/掌阅竞价2只以上低于前收即撤; 0927子链cand_snap前收列切日后改挂25.94",
+   "status": "filled",
+   "fillPrice": 25.48,
+   "fee": 5,
+   "fillWhy": "现价25.45≤挂25.48"
+  },
+  {
+   "id": "2026-10-12-A-daxingdaxingdadangxing-003",
+   "date": "2026-10-12",
+   "time": "09:15",
+   "side": "BUY",
+   "code": "605577",
+   "price": 16.23,
+   "qty": 300,
+   "valid": "day",
+   "anchor": 16.2,
+   "anchorPct": 0.03,
+   "cond": {
+    "cancel_below": 16.2
+   },
+   "note": "链终裁: 触发16.23 失效:0915确认占位单(成交带16.20-16.23); 新华传媒开关关即撤; 竞价低于16.20撤且不重挂; 短剧三只2板竞价2只以上低于前收即撤; 0927切日后改挂16.52 | 一字封死拒买@17.82",
+   "status": "reject"
+  },
+  {
+   "id": "2026-10-12-A-daxingdaxingdadangxing-004",
+   "date": "2026-10-12",
+   "time": "09:15",
+   "side": "BUY",
+   "code": "002242",
+   "price": 15.15,
+   "qty": 600,
+   "valid": "day",
+   "anchor": 15.13,
+   "anchorPct": 0.03,
+   "cond": {
+    "cancel_below": 15.13
+   },
+   "note": "链终裁: 触发15.15 失效:0915确认占位单(成交带15.13-15.15), 下限承重单; 新华传媒开关关即撤; 竞价低于15.13撤且不重挂; 出机器人澄清公告即撤; 0927切日后改挂15.43 | 一字封死拒买@16.64",
+   "status": "reject"
+  },
+  {
+   "id": "2026-10-12-A-daxingdaxingdadangxing-005",
+   "date": "2026-10-12",
+   "time": "09:15",
+   "side": "BUY",
+   "code": "601118",
+   "price": 7.17,
+   "qty": 600,
+   "valid": "day",
+   "anchor": 7.16,
+   "anchorPct": 0.03,
+   "cond": {
+    "cancel_below": 7.16
+   },
+   "note": "链终裁: 触发7.17 失效:0915确认占位单(成交带7.16-7.17); 新华传媒开关关即撤; 竞价低于7.16撤且不重挂; 农业组帽10%; 0927切日后改挂7.30",
+   "status": "filled",
+   "fillPrice": 7.17,
+   "fee": 5,
+   "fillWhy": "现价7.16≤挂7.17"
+  },
+  {
+   "id": "2026-10-12-A-daxingdaxingdadangxing-006",
+   "date": "2026-10-12",
+   "time": "09:15",
+   "side": "BUY",
+   "code": "601519",
+   "price": 9.19,
+   "qty": 500,
+   "valid": "day",
+   "anchor": 9.17,
+   "anchorPct": 0.03,
+   "cond": {
+    "cancel_below": 9.17
+   },
+   "note": "链终裁: 触发9.19 失效:0915确认占位单(成交带9.17-9.19); 新华传媒开关关即撤; 竞价低于9.17撤且不重挂; 券商指数竞价低开即撤; 0927切日后改挂9.35 | 失效撤单@8.9<9.17",
+   "status": "invalid"
+  },
+  {
+   "id": "2026-10-12-A-daxingdaxingdadangxing-007",
+   "date": "2026-10-12",
+   "time": "09:15",
+   "side": "BUY",
+   "code": "002212",
+   "price": 7.4,
+   "qty": 600,
+   "valid": "day",
+   "anchor": 7.56,
+   "anchorPct": 0.03,
+   "cond": {
+    "cancel_below": 7.26
+   },
+   "note": "链终裁: 触发7.4 失效:二日分歧低吸(成交带7.26-7.40), 挂价非支撑证据; 新华传媒开关关即撤; 跌破7.26撤单, 成交后跌破不加仓",
+   "status": "void"
+  },
+  {
+   "id": "2026-10-12-A-daxingdaxingdadangxing-008",
+   "date": "2026-10-12",
+   "time": "09:15",
+   "side": "BUY",
+   "code": "600371",
+   "price": 14.67,
+   "qty": 300,
+   "valid": "day",
+   "anchor": 14.97,
+   "anchorPct": 0.03,
+   "cond": {
+    "cancel_below": 14.39
+   },
+   "note": "链终裁: 触发14.67 失效:二日分歧低吸(成交带14.39-14.67), 挂价非支撑证据; 新华传媒开关关即撤; 跌破14.39撤单; 农业组帽10%",
+   "status": "filled",
+   "fillPrice": 14.67,
+   "fee": 5,
+   "fillWhy": "现价14.58≤挂14.67"
+  },
+  {
+   "id": "2026-10-12-A-daxingdaxingdadangxing-009",
+   "date": "2026-10-12",
+   "time": "09:15",
+   "side": "BUY",
+   "code": "300821",
+   "price": 16.29,
+   "qty": 300,
+   "valid": "day",
+   "anchor": 17.15,
+   "anchorPct": 0.03,
+   "cond": {
+    "cancel_below": 15.98
+   },
+   "note": "链终裁: 触发16.29 失效:20cm二日分歧低吸(成交带15.98-16.29), 挂价非支撑证据; 新华传媒开关关即撤; 跌破15.98撤单; 业绩预告被更正即撤",
+   "status": "void"
+  },
+  {
+   "id": "2026-10-12-A-daxingdaxingdadangxing-010",
+   "date": "2026-10-12",
+   "time": "09:15",
+   "side": "BUY",
+   "code": "601069",
+   "price": 26.55,
+   "qty": 100,
+   "valid": "day",
+   "anchor": 26.55,
+   "anchorPct": 0.03,
+   "cond": {
+    "cancel_below": 26.03
+   },
+   "note": "链终裁: 触发26.55 失效:G-1防御兜底, 新华传媒开关关时唯一保留单; 跌破26.03撤单; 霍尔木兹缓和电报或黄金概念翻绿即撤",
+   "status": "filled",
+   "fillPrice": 26.55,
+   "fee": 5,
+   "fillWhy": "现价26.44≤挂26.55"
+  },
+  {
+   "id": "2026-10-12-A-daxingdaxingdadangxing-011",
+   "date": "2026-10-12",
+   "time": "10:00",
+   "side": "BUY",
+   "code": "605577",
+   "price": 17.01,
+   "qty": 200,
+   "valid": "day",
+   "anchor": 16.2,
+   "anchorPct": 0.03,
+   "cond": {
+    "cancel_below": 16.68
+   },
+   "note": "链终裁: 触发17.01 失效:3板炸板分歧单(成交带16.68-17.01), 封板不成交=不追板上价; 跌破16.68撤不接刀; 新华传媒炸板或断板即撤(文字层, 下一子链执行); 掌阅跌破25.44即撤; 成交后不加仓; 10/13起成本×0.95止损, 2个可交易日内了结",
+   "status": "void"
+  },
+  {
+   "id": "2026-10-12-A-daxingdaxingdadangxing-012",
+   "date": "2026-10-12",
+   "time": "10:00",
+   "side": "BUY",
+   "code": "600371",
+   "price": 14.67,
+   "qty": 300,
+   "valid": "day",
+   "anchor": 14.97,
+   "anchorPct": 0.03,
+   "cond": {
+    "cancel_below": 14.97
+   },
+   "note": "链终裁: 触发14.67 失效:撤单意图非买入: cancel_below=Z=14.97高于挂价14.67, matcher哨兵1先撤后撮合, 任何可成交价必先触发撤单=永不成交; 唯一目的=经emit CXL 0915版#008旧单; 不计入任何仓位/下限口径; 若旧单在import前已成交, 本单仍不成交, 该持仓按10/13出场纪律了结 | 失效撤单@14.47<14.97",
+   "status": "invalid"
+  },
+  {
+   "id": "2026-10-13-A-daxingdaxingdadangxing-013",
+   "date": "2026-10-13",
+   "time": "09:15",
+   "side": "SELL",
+   "code": "601069",
+   "price": 25.23,
+   "qty": 100,
+   "valid": "day",
+   "anchor": 25.48,
+   "anchorPct": 0.03,
+   "cond": {
+    "stop_below": 25.23
+   },
+   "note": "链终裁: 触发25.23 失效:开盘>25.74笼子废单则0945回读books未成交按现价*0.99向上取整重挂同价stop; 最晚10/14无条件出",
+   "status": "filled",
+   "fillPrice": 24.88,
+   "fee": 6.24,
+   "fillWhy": "止损哨兵: 现价24.88<stop25.23"
+  },
+  {
+   "id": "2026-10-13-A-daxingdaxingdadangxing-014",
+   "date": "2026-10-13",
+   "time": "09:15",
+   "side": "SELL",
+   "code": "600371",
+   "price": 13.89,
+   "qty": 300,
+   "valid": "day",
+   "anchor": 14.03,
+   "anchorPct": 0.03,
+   "cond": {
+    "stop_below": 13.89
+   },
+   "note": "链终裁: 触发13.89 失效:开盘>14.17笼子废单则0945回读books未成交重挂; 最晚10/14无条件出",
+   "status": "filled",
+   "fillPrice": 12.64,
+   "fee": 6.9,
+   "fillWhy": "止损哨兵: 现价12.64<stop13.89"
+  },
+  {
+   "id": "2026-10-13-A-daxingdaxingdadangxing-015",
+   "date": "2026-10-13",
+   "time": "09:15",
+   "side": "BUY",
+   "code": "601398",
+   "price": 8.48,
+   "qty": 1700,
+   "valid": "day",
+   "anchor": 8.44,
+   "anchorPct": 0.03,
+   "cond": {
+    "cancel_below": 8.27
+   },
+   "note": "链终裁: 触发8.48 失效:0915承重兜底单(下限机制, 非方向主仓); 开盘>8.48不追; 开盘<8.31笼子作废; 成交后T+1破8.27止损; 0945若Tier1触发且本单未成交则回读books后撤单让位",
+   "status": "filled",
+   "fillPrice": 8.48,
+   "fee": 5,
+   "fillWhy": "现价8.45≤挂8.48"
+  },
+  {
+   "id": "2026-10-13-A-daxingdaxingdadangxing-016",
+   "date": "2026-10-13",
+   "time": "09:15",
+   "side": "BUY",
+   "code": "601988",
+   "price": 7,
+   "qty": 2100,
+   "valid": "day",
+   "anchor": 6.97,
+   "anchorPct": 0.03,
+   "cond": {
+    "cancel_below": 6.83
+   },
+   "note": "链终裁: 触发7 失效:0915承重兜底单; 开盘>7.00不追; 开盘<6.86笼子作废; 成交后T+1破6.83止损; 0945撤单顺序先于工行",
+   "status": "filled",
+   "fillPrice": 7,
+   "fee": 5,
+   "fillWhy": "现价6.99≤挂7"
+  },
+  {
+   "id": "2026-10-14-A-daxingdaxingdadangxing-017",
+   "date": "2026-10-14",
+   "time": "09:15",
+   "side": "SELL",
+   "code": "603533",
+   "price": 26.93,
+   "qty": 300,
+   "valid": "day",
+   "anchor": 27.2,
+   "anchorPct": 0.03,
+   "cond": {
+    "stop_below": 26.93
+   },
+   "note": "链终裁: 触发26.93 失效:开盘>27.48(约+1%)被价格笼子废单→0945子链回读books按现价×0.99向上取整重挂+同价stop; 最晚1455无条件出",
+   "status": "filled",
+   "fillPrice": 26.93,
+   "fee": 9.04,
+   "fillWhy": "现价26.98≥挂26.93"
+  },
+  {
+   "id": "2026-10-14-A-daxingdaxingdadangxing-018",
+   "date": "2026-10-14",
+   "time": "09:15",
+   "side": "SELL",
+   "code": "601118",
+   "price": 7.23,
+   "qty": 600,
+   "valid": "day",
+   "anchor": 7.3,
+   "anchorPct": 0.03,
+   "cond": {
+    "stop_below": 7.23
+   },
+   "note": "链终裁: 触发7.23 失效:开盘>7.37被笼子废单→0945重挂; 05已删除'延至10/15'例外, 今日无条件了结",
+   "status": "filled",
+   "fillPrice": 7.15,
+   "fee": 7.14,
+   "fillWhy": "止损哨兵: 现价7.15<stop7.23"
+  },
+  {
+   "id": "2026-10-14-A-daxingdaxingdadangxing-019",
+   "date": "2026-10-14",
+   "time": "09:15",
+   "side": "BUY",
+   "code": "000823",
+   "price": 22.32,
+   "qty": 600,
+   "valid": "day",
+   "anchor": 22.32,
+   "anchorPct": 0.03,
+   "cond": {
+    "cancel_below": 21.43
+   },
+   "note": "链终裁: 触发22.32 失效:0927: 澳弘竞价<60.39断板 且 PCB簇≥6只低开>3% → CXL; 0930-1000 印制电路板板块持续翻绿或澳弘开板跌破60.39 → CXL; 高开不追不改价; 实际成交窗口[21.89,22.32](笼子下沿) | 一字封死拒买@24.55",
+   "status": "reject"
+  },
+  {
+   "id": "2026-10-14-A-daxingdaxingdadangxing-020",
+   "date": "2026-10-14",
+   "time": "09:15",
+   "side": "BUY",
+   "code": "002436",
+   "price": 35.47,
+   "qty": 300,
+   "valid": "day",
+   "anchor": 36.19,
+   "anchorPct": 0.03,
+   "cond": {
+    "cancel_below": 34.75
+   },
+   "note": "链终裁: 触发35.47 失效:PCB组失效(同超声)即CXL; 竞价/日内<34.75=利好兑现不接; 挂价不得上调追高开; 实际成交窗口[34.78,35.47]",
+   "status": "void"
+  },
+  {
+   "id": "2026-10-14-A-daxingdaxingdadangxing-021",
+   "date": "2026-10-14",
+   "time": "09:15",
+   "side": "BUY",
+   "code": "002552",
+   "price": 40.81,
+   "qty": 200,
+   "valid": "day",
+   "anchor": 41.64,
+   "anchorPct": 0.03,
+   "cond": {
+    "cancel_below": 39.98
+   },
+   "note": "链终裁: 触发40.81 失效:PCB组失效(同超声)即CXL; 竞价/日内<39.98即撤; 挂价不得上调; 实际成交窗口[40.01,40.81] | 一字封死拒买@45.8",
+   "status": "reject"
+  },
+  {
+   "id": "2026-10-15-A-daxingdaxingdadangxing-022",
+   "date": "2026-10-15",
+   "time": "09:15",
+   "side": "SELL",
+   "code": "601398",
+   "price": 9.31,
+   "qty": 1700,
+   "valid": "day",
+   "anchor": 8.45,
+   "anchorPct": 0.03,
+   "cond": {
+    "stop_below": 8.23
+   },
+   "note": "链终裁: 触发9.31 失效:纯止损结构: 限价9.31高于今日涨停价9.30永不按限价成交, 仅现价<8.23时止损哨兵按市价出; 收盘未触发则作废, 次日链按新X重挂",
+   "status": "void"
+  },
+  {
+   "id": "2026-10-15-A-daxingdaxingdadangxing-023",
+   "date": "2026-10-15",
+   "time": "09:15",
+   "side": "SELL",
+   "code": "601988",
+   "price": 7.74,
+   "qty": 2100,
+   "valid": "day",
+   "anchor": 7.03,
+   "anchorPct": 0.03,
+   "cond": {
+    "stop_below": 6.85
+   },
+   "note": "链终裁: 触发7.74 失效:纯止损结构: 限价7.74高于今日涨停价7.73永不按限价成交, 仅现价<6.85时止损哨兵按市价出; 收盘未触发则作废",
+   "status": "void"
+  },
+  {
+   "id": "2026-10-15-A-daxingdaxingdadangxing-024",
+   "date": "2026-10-15",
+   "time": "09:15",
+   "side": "BUY",
+   "code": "601858",
+   "price": 25.07,
+   "qty": 500,
+   "valid": "day",
+   "anchor": 26.11,
+   "anchorPct": 0.03,
+   "cond": {
+    "cancel_below": 24.8
+   },
+   "note": "链终裁: 触发25.07 失效:开盘或盘中现价<24.80即撤(跳空过滤: 30日开盘跳空均在±3%内, 破-5%=risk-off砸到传媒); 文字层: 竞价新华文轩/掌阅/新经典≥2只较X低开>5%或上证低开>1.5%且早盘续创新低时, 下一子链撤未成交单; 不追高于X、不上调价 | CXL@14:55: 取代旧单(slot 1455 终裁)",
+   "status": "cxl"
+  },
+  {
+   "id": "2026-10-15-A-daxingdaxingdadangxing-025",
+   "date": "2026-10-15",
+   "time": "14:55",
+   "side": "BUY",
+   "code": "601858",
+   "price": 25.07,
+   "qty": 100,
+   "valid": "day",
+   "anchor": 25.98,
+   "anchorPct": 0.03,
+   "cond": {
+    "cancel_below": 28.73
+   },
+   "note": "链终裁: 触发25.07 失效:撤单工具单: cancel_below 28.73高于今日涨停价28.72, matcher首快照即失效; 作用仅为同码CXL旧#024 | 失效撤单@26.02<28.73",
+   "status": "invalid"
+  },
+  {
+   "id": "2026-10-16-A-daxingdaxingdadangxing-026",
+   "date": "2026-10-16",
+   "time": "09:15",
+   "side": "SELL",
+   "code": "601988",
+   "price": 7.05,
+   "qty": 2100,
+   "valid": "day",
+   "anchor": 7.05,
+   "anchorPct": 0.03,
+   "cond": {
+    "open_sell": true
+   },
+   "note": "链终裁: 开盘卖(市价, 挂价列=锚7.05仅参考) 失效:若文轩与澳弘两张买单均被09:25竞价门撤销, 则不卖中行(后续slot执行)",
+   "status": "filled",
+   "fillPrice": 7,
+   "fee": 12.35,
+   "fillWhy": "开盘卖(分钟回放 09:30 首个 bar 开盘价7)"
+  },
+  {
+   "id": "2026-10-16-A-daxingdaxingdadangxing-027",
+   "date": "2026-10-16",
+   "time": "09:15",
+   "side": "BUY",
+   "code": "601811",
+   "price": 25.8,
+   "qty": 1000,
+   "valid": "day",
+   "anchor": 25.58,
+   "anchorPct": 0.03,
+   "cond": {
+    "cancel_below": 25.33,
+    "not_before": "10:00"
+   },
+   "note": "链终裁: 触发25.8 失效:09:25文轩竞价<+1%(开<25.84)或<=-5%, 或新华传媒一字跌停/竞价跌幅>5%, 或文轩/内蒙新华/慈文>=2只竞价<+1% → 撤单; 10:00前上证破3674.82或10:30涨停<20家 → 撤单; 成交后10/19破24.30止损09:31起市价出, 10/19冲高>=27.61上午兑现, 10/19收盘前无论盈亏了结 | CXL@10:00: 取代旧单(slot 1000 终裁)",
+   "status": "cxl"
+  },
+  {
+   "id": "2026-10-16-A-daxingdaxingdadangxing-028",
+   "date": "2026-10-16",
+   "time": "09:15",
+   "side": "BUY",
+   "code": "605058",
+   "price": 71.1,
+   "qty": 400,
+   "valid": "day",
+   "anchor": 70.49,
+   "anchorPct": 0.03,
+   "cond": {
+    "cancel_below": 69.79,
+    "not_before": "10:00"
+   },
+   "note": "链终裁: 触发71.1 失效:09:25澳弘竞价<+1%(开<71.19)或<=-5%, 或澳弘<0%且超声<-2% → 撤单; 10:00前上证破3674.82或10:30涨停<20家 → 撤单; 成交后10/19破67.00止损09:31起市价出, 10/19冲高>=76.08上午兑现, 10/19收盘前无论盈亏了结 | CXL@10:00: 撤单(slot 1000 终裁): 10:00现价67.90(-3.67%)已破自设撤单线69.79, PCB整簇领跌, 买入论点(最高板延续晋级)证伪; 显式撤防反抽重新成交",
+   "status": "cxl"
+  },
+  {
+   "id": "2026-10-16-A-daxingdaxingdadangxing-029",
+   "date": "2026-10-16",
+   "time": "10:00",
+   "side": "BUY",
+   "code": "601811",
+   "price": 28.138,
+   "qty": 2400,
+   "valid": "day",
+   "anchor": 28.14,
+   "anchorPct": 0.03,
+   "cond": {
+    "cancel_below": 27.6,
+    "not_before": "14:30"
+   },
+   "note": "链终裁: 触发28.138(公式 Z*1.10) 失效:14:30首个快照现价<27.60(炸板深度>1.9%)即撤单当日不追; 成交后10/19竞价或盘中<=26.20 09:31起市价止损; 10/19开盘>=29.55上午兑现; 10/19收盘前无论盈亏了结",
+   "status": "filled",
+   "fillPrice": 28.09,
+   "fee": 16.85,
+   "fillWhy": "分钟回放@2026-10-16 14:31 [28.09-28.14]"
+  }
+ ],
+ "trades": [
+  {
+   "id": "2026-10-12-A-daxingdaxingdadangxing-010",
+   "side": "BUY",
+   "code": "601069",
+   "price": 26.55,
+   "qty": 100,
+   "fee": 5,
+   "why": "现价26.44≤挂26.55"
+  },
+  {
+   "id": "2026-10-12-A-daxingdaxingdadangxing-002",
+   "side": "BUY",
+   "code": "603533",
+   "price": 25.48,
+   "qty": 300,
+   "fee": 5,
+   "why": "现价25.45≤挂25.48"
+  },
+  {
+   "id": "2026-10-12-A-daxingdaxingdadangxing-005",
+   "side": "BUY",
+   "code": "601118",
+   "price": 7.17,
+   "qty": 600,
+   "fee": 5,
+   "why": "现价7.16≤挂7.17"
+  },
+  {
+   "id": "2026-10-12-A-daxingdaxingdadangxing-008",
+   "side": "BUY",
+   "code": "600371",
+   "price": 14.67,
+   "qty": 300,
+   "fee": 5,
+   "why": "现价14.58≤挂14.67"
+  },
+  {
+   "id": "2026-10-13-A-daxingdaxingdadangxing-013",
+   "side": "SELL",
+   "code": "601069",
+   "price": 24.88,
+   "qty": 100,
+   "fee": 6.24,
+   "why": "止损哨兵: 现价24.88<stop25.23"
+  },
+  {
+   "id": "2026-10-13-A-daxingdaxingdadangxing-014",
+   "side": "SELL",
+   "code": "600371",
+   "price": 12.64,
+   "qty": 300,
+   "fee": 6.9,
+   "why": "止损哨兵: 现价12.64<stop13.89"
+  },
+  {
+   "id": "2026-10-13-A-daxingdaxingdadangxing-015",
+   "side": "BUY",
+   "code": "601398",
+   "price": 8.48,
+   "qty": 1700,
+   "fee": 5,
+   "why": "现价8.45≤挂8.48"
+  },
+  {
+   "id": "2026-10-13-A-daxingdaxingdadangxing-016",
+   "side": "BUY",
+   "code": "601988",
+   "price": 7,
+   "qty": 2100,
+   "fee": 5,
+   "why": "现价6.99≤挂7"
+  },
+  {
+   "id": "2026-10-14-A-daxingdaxingdadangxing-017",
+   "side": "SELL",
+   "code": "603533",
+   "price": 26.93,
+   "qty": 300,
+   "fee": 9.04,
+   "why": "现价26.98≥挂26.93"
+  },
+  {
+   "id": "2026-10-14-A-daxingdaxingdadangxing-018",
+   "side": "SELL",
+   "code": "601118",
+   "price": 7.15,
+   "qty": 600,
+   "fee": 7.14,
+   "why": "止损哨兵: 现价7.15<stop7.23"
+  },
+  {
+   "id": "2026-10-16-A-daxingdaxingdadangxing-026",
+   "side": "SELL",
+   "code": "601988",
+   "price": 7,
+   "qty": 2100,
+   "fee": 12.35,
+   "why": "开盘卖(分钟回放 09:30 首个 bar 开盘价7)"
+  },
+  {
+   "id": "2026-10-16-A-daxingdaxingdadangxing-029",
+   "side": "BUY",
+   "code": "601811",
+   "price": 28.09,
+   "qty": 2400,
+   "fee": 16.85,
+   "why": "分钟回放@2026-10-16 14:31 [28.09-28.14]"
+  }
+ ],
+ "nav": [
+  {
+   "date": "2026-09-28",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0
+  },
+  {
+   "date": "2026-09-29",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0
+  },
+  {
+   "date": "2026-09-30",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0
+  },
+  {
+   "date": "2026-10-01",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0
+  },
+  {
+   "date": "2026-10-02",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0
+  },
+  {
+   "date": "2026-10-03",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0
+  },
+  {
+   "date": "2026-10-04",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0
+  },
+  {
+   "date": "2026-10-05",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0
+  },
+  {
+   "date": "2026-10-06",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0
+  },
+  {
+   "date": "2026-10-07",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0
+  },
+  {
+   "date": "2026-10-08",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0
+  },
+  {
+   "date": "2026-10-09",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0
+  },
+  {
+   "date": "2026-10-12",
+   "cash": 80978,
+   "mv": 19627,
+   "nav": 100605,
+   "orders": 11,
+   "filled": 4,
+   "voided": 3,
+   "blocked": 4
+  },
+  {
+   "date": "2026-10-13",
+   "cash": 58118.86,
+   "mv": 41820,
+   "nav": 99938.86,
+   "orders": 4,
+   "filled": 4,
+   "voided": 0,
+   "blocked": 0
+  },
+  {
+   "date": "2026-10-14",
+   "cash": 70471.68,
+   "mv": 29128,
+   "nav": 99599.68,
+   "orders": 5,
+   "filled": 2,
+   "voided": 1,
+   "blocked": 2
+  },
+  {
+   "date": "2026-10-15",
+   "cash": 70471.68,
+   "mv": 29255,
+   "nav": 99726.68,
+   "orders": 4,
+   "filled": 0,
+   "voided": 2,
+   "blocked": 1
+  },
+  {
+   "date": "2026-10-16",
+   "cash": 17726.48,
+   "mv": 81952,
+   "nav": 99678.48,
+   "orders": 4,
+   "filled": 2,
+   "voided": 0,
+   "blocked": 0,
+   "restated": true
+  },
+  {
+   "date": "2026-10-19",
+   "cash": 17726.48,
+   "mv": 75412,
+   "nav": 93138.48,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0,
+   "restated": true
+  },
+  {
+   "date": "2026-10-20",
+   "cash": 17726.48,
+   "mv": 69762,
+   "nav": 87488.48,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0
+  },
+  {
+   "date": "2026-10-21",
+   "cash": 17726.48,
+   "mv": 68605,
+   "nav": 86331.48,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0
+  }
+ ],
+ "chain": [
+  {
+   "at": "2026-10-07T03:44:22.244Z",
+   "why": "init 10万",
+   "prev": "GENESIS",
+   "hash": "591cc3d308c1fb0c"
+  },
+  {
+   "at": "2026-10-08T07:05:00.061Z",
+   "why": "EOD 2026-10-08 nav=100000",
+   "prev": "591cc3d308c1fb0c",
+   "hash": "ee9503b5380f0b45"
+  },
+  {
+   "at": "2026-10-09T07:05:04.196Z",
+   "why": "EOD 2026-10-09 nav=100000",
+   "prev": "ee9503b5380f0b45",
+   "hash": "7cd84b1d7604a117"
+  },
+  {
+   "at": "2026-10-09T14:01:59.777Z",
+   "why": "EOD 2026-10-08 nav=100000",
+   "prev": "7cd84b1d7604a117",
+   "hash": "fd43cc0226ed2b16"
+  },
+  {
+   "at": "2026-10-09T16:56:36.062Z",
+   "why": "EOD 2026-10-09 nav=100000",
+   "prev": "fd43cc0226ed2b16",
+   "hash": "0d60bc5e9f3b0db7"
+  },
+  {
+   "at": "2026-10-09T22:16:29.366Z",
+   "why": "EOD 2026-10-08 nav=100000",
+   "prev": "0d60bc5e9f3b0db7",
+   "hash": "ff5f08f124bd6e1d"
+  },
+  {
+   "at": "2026-10-09T22:16:39.874Z",
+   "why": "EOD 2026-10-09 nav=100000",
+   "prev": "ff5f08f124bd6e1d",
+   "hash": "691c01edfb0a9a61"
+  },
+  {
+   "at": "2026-10-10T06:14:42.109Z",
+   "why": "挂单 BUY 601811@19.86x700 cancel<18.82",
+   "prev": "691c01edfb0a9a61",
+   "hash": "b96d71971e8401d3"
+  },
+  {
+   "at": "2026-10-10T17:22:54.135Z",
+   "why": "10/11 重建 2026-10-08~2026-10-09: 复位 10 万空仓, 保留真实成交 0(去重 0), 重放 0 单, 重复挂单作废 0",
+   "prev": "b96d71971e8401d3",
+   "hash": "2368920ad021a730"
+  },
+  {
+   "at": "2026-10-10T17:22:54.301Z",
+   "why": "EOD 2026-10-08 nav=100000",
+   "prev": "2368920ad021a730",
+   "hash": "359231c7eec85822"
+  },
+  {
+   "at": "2026-10-10T17:22:54.532Z",
+   "why": "EOD 2026-10-09 nav=100000",
+   "prev": "359231c7eec85822",
+   "hash": "7dee66d7dc5fdac0"
+  },
+  {
+   "at": "2026-10-11T04:31:52.846Z",
+   "why": "10/11 重建 2026-10-08~2026-10-09: 复位 10 万空仓, 保留真实成交 0(去重 0), 重放 0 单, 重复挂单作废 0",
+   "prev": "7dee66d7dc5fdac0",
+   "hash": "f8f4e1ae39900447"
+  },
+  {
+   "at": "2026-10-11T04:31:53.102Z",
+   "why": "EOD 2026-10-08 nav=100000",
+   "prev": "f8f4e1ae39900447",
+   "hash": "5cab1591aae89e65"
+  },
+  {
+   "at": "2026-10-11T04:31:57.420Z",
+   "why": "EOD 2026-10-09 nav=100000",
+   "prev": "5cab1591aae89e65",
+   "hash": "95095d6e2a6ac29e"
+  },
+  {
+   "at": "2026-10-11T04:41:18.169Z",
+   "why": "10/11 重建 2026-10-08~2026-10-09: 复位 10 万空仓, 保留真实成交 0(去重 0), 重放 0 单, 重复挂单作废 0",
+   "prev": "95095d6e2a6ac29e",
+   "hash": "a698838218ef661a"
+  },
+  {
+   "at": "2026-10-11T04:41:19.130Z",
+   "why": "EOD 2026-10-08 nav=100000",
+   "prev": "a698838218ef661a",
+   "hash": "5136a4504c84a049"
+  },
+  {
+   "at": "2026-10-11T04:41:19.896Z",
+   "why": "EOD 2026-10-09 nav=100000",
+   "prev": "5136a4504c84a049",
+   "hash": "387d73e16625ce1f"
+  },
+  {
+   "at": "2026-10-11T04:41:52.686Z",
+   "why": "10/11 重建 2026-10-08~2026-10-09: 复位 10 万空仓, 保留真实成交 0(去重 0), 重放 0 单, 重复挂单作废 0",
+   "prev": "387d73e16625ce1f",
+   "hash": "5ce4c4042efe0258"
+  },
+  {
+   "at": "2026-10-11T04:41:53.656Z",
+   "why": "EOD 2026-10-08 nav=100000",
+   "prev": "5ce4c4042efe0258",
+   "hash": "9af209556f5c9ff7"
+  },
+  {
+   "at": "2026-10-11T04:41:54.424Z",
+   "why": "EOD 2026-10-09 nav=100000",
+   "prev": "9af209556f5c9ff7",
+   "hash": "6f6b0ab76ccd68eb"
+  },
+  {
+   "at": "2026-10-12T00:54:28.679Z",
+   "why": "挂单 BUY 603533@25.48x300 cancel<25.44",
+   "prev": "6f6b0ab76ccd68eb",
+   "hash": "c4530a7d1be8e352"
+  },
+  {
+   "at": "2026-10-12T00:54:29.022Z",
+   "why": "挂单 BUY 605577@16.23x300 cancel<16.2",
+   "prev": "c4530a7d1be8e352",
+   "hash": "ea0bf443d86c3f52"
+  },
+  {
+   "at": "2026-10-12T00:54:29.298Z",
+   "why": "挂单 BUY 002242@15.15x600 cancel<15.13",
+   "prev": "ea0bf443d86c3f52",
+   "hash": "b2a305d30917cda1"
+  },
+  {
+   "at": "2026-10-12T00:54:29.506Z",
+   "why": "挂单 BUY 601118@7.17x600 cancel<7.16",
+   "prev": "b2a305d30917cda1",
+   "hash": "0bb13e132d2cc687"
+  },
+  {
+   "at": "2026-10-12T00:54:29.710Z",
+   "why": "挂单 BUY 601519@9.19x500 cancel<9.17",
+   "prev": "0bb13e132d2cc687",
+   "hash": "d2211ff947551447"
+  },
+  {
+   "at": "2026-10-12T00:54:29.914Z",
+   "why": "挂单 BUY 002212@7.4x600 cancel<7.26",
+   "prev": "d2211ff947551447",
+   "hash": "0accde5a879904d7"
+  },
+  {
+   "at": "2026-10-12T00:54:30.181Z",
+   "why": "挂单 BUY 600371@14.67x300 cancel<14.39",
+   "prev": "0accde5a879904d7",
+   "hash": "9c9e94cc109923d1"
+  },
+  {
+   "at": "2026-10-12T00:54:30.454Z",
+   "why": "挂单 BUY 300821@16.29x300 cancel<15.98",
+   "prev": "9c9e94cc109923d1",
+   "hash": "01085fdbe25bcfbf"
+  },
+  {
+   "at": "2026-10-12T00:54:30.672Z",
+   "why": "挂单 BUY 601069@26.55x100 cancel<26.03",
+   "prev": "01085fdbe25bcfbf",
+   "hash": "234c2722bec1ceec"
+  },
+  {
+   "at": "2026-10-12T01:30:00.056Z",
+   "why": "跨日作废 2026-09-28-A-daxingdaxingdadangxing-001",
+   "prev": "234c2722bec1ceec",
+   "hash": "447e0f6bad6a5500"
+  },
+  {
+   "at": "2026-10-12T01:30:00.208Z",
+   "why": "拒买一字 2026-10-12-A-daxingdaxingdadangxing-003",
+   "prev": "447e0f6bad6a5500",
+   "hash": "b6e71bbe6ffdd92d"
+  },
+  {
+   "at": "2026-10-12T01:30:00.208Z",
+   "why": "拒买一字 2026-10-12-A-daxingdaxingdadangxing-004",
+   "prev": "b6e71bbe6ffdd92d",
+   "hash": "63bcf18b5c89c5cc"
+  },
+  {
+   "at": "2026-10-12T01:30:00.209Z",
+   "why": "失效撤单 2026-10-12-A-daxingdaxingdadangxing-006",
+   "prev": "63bcf18b5c89c5cc",
+   "hash": "7c8156a7c04eb0d9"
+  },
+  {
+   "at": "2026-10-12T01:34:00.195Z",
+   "why": "成交 2026-10-12-A-daxingdaxingdadangxing-010",
+   "prev": "7c8156a7c04eb0d9",
+   "hash": "7a97b5af034cfaf2"
+  },
+  {
+   "at": "2026-10-12T01:41:00.188Z",
+   "why": "成交 2026-10-12-A-daxingdaxingdadangxing-002",
+   "prev": "7a97b5af034cfaf2",
+   "hash": "6e86652f114dfcad"
+  },
+  {
+   "at": "2026-10-12T02:10:00.182Z",
+   "why": "成交 2026-10-12-A-daxingdaxingdadangxing-005",
+   "prev": "6e86652f114dfcad",
+   "hash": "fe9bd4f2ea6453cf"
+  },
+  {
+   "at": "2026-10-12T02:16:00.181Z",
+   "why": "成交 2026-10-12-A-daxingdaxingdadangxing-008",
+   "prev": "fe9bd4f2ea6453cf",
+   "hash": "ea447eeb1ace989f"
+  },
+  {
+   "at": "2026-10-12T02:21:09.925Z",
+   "why": "挂单 BUY 605577@17.01x200 cancel<16.68",
+   "prev": "ea447eeb1ace989f",
+   "hash": "f88c4deba4820d9f"
+  },
+  {
+   "at": "2026-10-12T02:21:09.928Z",
+   "why": "CXL 600371",
+   "prev": "f88c4deba4820d9f",
+   "hash": "c735da288776e629"
+  },
+  {
+   "at": "2026-10-12T02:21:10.139Z",
+   "why": "挂单 BUY 600371@14.67x300 cancel<14.97",
+   "prev": "c735da288776e629",
+   "hash": "1e6493d4b40337b0"
+  },
+  {
+   "at": "2026-10-12T02:22:00.168Z",
+   "why": "失效撤单 2026-10-12-A-daxingdaxingdadangxing-012",
+   "prev": "1e6493d4b40337b0",
+   "hash": "0f49d3096cc990f1"
+  },
+  {
+   "at": "2026-10-12T07:05:00.220Z",
+   "why": "EOD 2026-10-12 nav=100605",
+   "prev": "0f49d3096cc990f1",
+   "hash": "8430799cf9bf1099"
+  },
+  {
+   "at": "2026-10-13T00:05:45.220Z",
+   "why": "挂单 SELL 601069@25.23x100 stop<25.23",
+   "prev": "8430799cf9bf1099",
+   "hash": "68387551b8dc585d"
+  },
+  {
+   "at": "2026-10-13T00:05:45.424Z",
+   "why": "挂单 SELL 600371@13.89x300 stop<13.89",
+   "prev": "68387551b8dc585d",
+   "hash": "622e97f807c5660c"
+  },
+  {
+   "at": "2026-10-13T00:05:45.627Z",
+   "why": "挂单 BUY 601398@8.48x1700 cancel<8.27",
+   "prev": "622e97f807c5660c",
+   "hash": "f802068280bcca58"
+  },
+  {
+   "at": "2026-10-13T00:05:45.845Z",
+   "why": "挂单 BUY 601988@7x2100 cancel<6.83",
+   "prev": "f802068280bcca58",
+   "hash": "04b5282e8d699a75"
+  },
+  {
+   "at": "2026-10-13T01:30:00.193Z",
+   "why": "止损 2026-10-13-A-daxingdaxingdadangxing-013",
+   "prev": "04b5282e8d699a75",
+   "hash": "eb2bfd32fa31fe1b"
+  },
+  {
+   "at": "2026-10-13T01:30:00.194Z",
+   "why": "止损 2026-10-13-A-daxingdaxingdadangxing-014",
+   "prev": "eb2bfd32fa31fe1b",
+   "hash": "e2e6e5ca5c3a3eb2"
+  },
+  {
+   "at": "2026-10-13T01:30:00.194Z",
+   "why": "成交 2026-10-13-A-daxingdaxingdadangxing-015",
+   "prev": "e2e6e5ca5c3a3eb2",
+   "hash": "f1cea0d8d17bef53"
+  },
+  {
+   "at": "2026-10-13T01:30:00.194Z",
+   "why": "成交 2026-10-13-A-daxingdaxingdadangxing-016",
+   "prev": "f1cea0d8d17bef53",
+   "hash": "fa7bfc73498853a4"
+  },
+  {
+   "at": "2026-10-13T07:05:00.220Z",
+   "why": "EOD 2026-10-13 nav=99938.86",
+   "prev": "fa7bfc73498853a4",
+   "hash": "12b71c5b0660e852"
+  },
+  {
+   "at": "2026-10-14T00:21:56.518Z",
+   "why": "挂单 SELL 603533@26.93x300 stop<26.93",
+   "prev": "12b71c5b0660e852",
+   "hash": "8c503149c4899a2a"
+  },
+  {
+   "at": "2026-10-14T00:21:56.801Z",
+   "why": "挂单 SELL 601118@7.23x600 stop<7.23",
+   "prev": "8c503149c4899a2a",
+   "hash": "2cd2fc9845226e49"
+  },
+  {
+   "at": "2026-10-14T00:21:57.009Z",
+   "why": "挂单 BUY 000823@22.32x600 cancel<21.43",
+   "prev": "2cd2fc9845226e49",
+   "hash": "8fb02d7c94c3ad3d"
+  },
+  {
+   "at": "2026-10-14T00:21:57.217Z",
+   "why": "挂单 BUY 002436@35.47x300 cancel<34.75",
+   "prev": "8fb02d7c94c3ad3d",
+   "hash": "9aa658fe5ae00ebc"
+  },
+  {
+   "at": "2026-10-14T00:21:57.424Z",
+   "why": "挂单 BUY 002552@40.81x200 cancel<39.98",
+   "prev": "9aa658fe5ae00ebc",
+   "hash": "c46cee8d687c4e6c"
+  },
+  {
+   "at": "2026-10-14T01:30:00.217Z",
+   "why": "成交 2026-10-14-A-daxingdaxingdadangxing-017",
+   "prev": "c46cee8d687c4e6c",
+   "hash": "4888f6eeb3e4b62c"
+  },
+  {
+   "at": "2026-10-14T01:30:00.218Z",
+   "why": "止损 2026-10-14-A-daxingdaxingdadangxing-018",
+   "prev": "4888f6eeb3e4b62c",
+   "hash": "66c6a30469f30fd7"
+  },
+  {
+   "at": "2026-10-14T01:30:00.218Z",
+   "why": "拒买一字 2026-10-14-A-daxingdaxingdadangxing-019",
+   "prev": "66c6a30469f30fd7",
+   "hash": "97d8de45ba94da5d"
+  },
+  {
+   "at": "2026-10-14T01:30:00.218Z",
+   "why": "拒买一字 2026-10-14-A-daxingdaxingdadangxing-021",
+   "prev": "97d8de45ba94da5d",
+   "hash": "d95e1a0c36423d7e"
+  },
+  {
+   "at": "2026-10-14T07:05:00.217Z",
+   "why": "EOD 2026-10-14 nav=99599.68",
+   "prev": "d95e1a0c36423d7e",
+   "hash": "67b6a60002a3b1c9"
+  },
+  {
+   "at": "2026-10-15T00:23:00.697Z",
+   "why": "挂单 SELL 601398@9.31x1700 stop<8.23",
+   "prev": "67b6a60002a3b1c9",
+   "hash": "2ff0a7171d68efc3"
+  },
+  {
+   "at": "2026-10-15T00:23:00.905Z",
+   "why": "挂单 SELL 601988@7.74x2100 stop<6.85",
+   "prev": "2ff0a7171d68efc3",
+   "hash": "1e86ff125c11e61d"
+  },
+  {
+   "at": "2026-10-15T00:23:01.185Z",
+   "why": "挂单 BUY 601858@25.07x500 cancel<24.8",
+   "prev": "1e86ff125c11e61d",
+   "hash": "7fdbb8d838550155"
+  },
+  {
+   "at": "2026-10-15T06:43:52.177Z",
+   "why": "CXL 601858",
+   "prev": "7fdbb8d838550155",
+   "hash": "5ff69a1028dce7eb"
+  },
+  {
+   "at": "2026-10-15T06:43:52.404Z",
+   "why": "挂单 BUY 601858@25.07x100 cancel<28.73",
+   "prev": "5ff69a1028dce7eb",
+   "hash": "de1297fdf67a8860"
+  },
+  {
+   "at": "2026-10-15T06:44:00.207Z",
+   "why": "失效撤单 2026-10-15-A-daxingdaxingdadangxing-025",
+   "prev": "de1297fdf67a8860",
+   "hash": "61c6e229dfc45de2"
+  },
+  {
+   "at": "2026-10-15T07:05:00.221Z",
+   "why": "EOD 2026-10-15 nav=99726.68",
+   "prev": "61c6e229dfc45de2",
+   "hash": "80ac7614a9e2395d"
+  },
+  {
+   "at": "2026-10-16T00:53:16.379Z",
+   "why": "挂单 SELL 601398@8.46x1700 stop<8.42",
+   "prev": "80ac7614a9e2395d",
+   "hash": "8156c96bf049adc4"
+  },
+  {
+   "at": "2026-10-16T00:53:17.576Z",
+   "why": "挂单 SELL 601988@7.02x2100 stop<6.98",
+   "prev": "8156c96bf049adc4",
+   "hash": "2f6d67d5a0b0eae0"
+  },
+  {
+   "at": "2026-10-16T00:53:17.899Z",
+   "why": "挂单 BUY 601811@25.58x1600 cancel<25.46",
+   "prev": "2f6d67d5a0b0eae0",
+   "hash": "806343df002941e2"
+  },
+  {
+   "at": "2026-10-16T01:30:00.210Z",
+   "why": "成交 2026-10-16-A-daxingdaxingdadangxing-026",
+   "prev": "806343df002941e2",
+   "hash": "dc8a5a280867603a"
+  },
+  {
+   "at": "2026-10-16T01:31:01.720Z",
+   "why": "止损 2026-10-16-A-daxingdaxingdadangxing-027",
+   "prev": "dc8a5a280867603a",
+   "hash": "a211a383be6b21b6"
+  },
+  {
+   "at": "2026-10-16T01:32:00.203Z",
+   "why": "失效撤单 2026-10-16-A-daxingdaxingdadangxing-028",
+   "prev": "a211a383be6b21b6",
+   "hash": "4027e00ccfecf890"
+  },
+  {
+   "at": "2026-10-16T02:10:27.335Z",
+   "why": "挂单 BUY 601811@28.14x1400 cancel<27.58",
+   "prev": "4027e00ccfecf890",
+   "hash": "60ccb4c865e91abf"
+  },
+  {
+   "at": "2026-10-16T02:11:00.201Z",
+   "why": "成交 2026-10-16-A-daxingdaxingdadangxing-029",
+   "prev": "60ccb4c865e91abf",
+   "hash": "7cf601d4d6434e2f"
+  },
+  {
+   "at": "2026-10-16T07:05:00.218Z",
+   "why": "EOD 2026-10-16 nav=99351.37",
+   "prev": "7cf601d4d6434e2f",
+   "hash": "73ef828c095b8e54"
+  },
+  {
+   "at": "2026-10-16T19:23:36.198869",
+   "why": "rerun_day prep: 剔除 2026-10-16 当日, 回到前一日收盘状态",
+   "prev": "73ef828c095b8e54"
+  },
+  {
+   "at": "2026-10-16T11:44:40.585Z",
+   "why": "挂单 SELL 601398@8.42x1700 stop<8.42",
+   "prev": "73ef828c095b8e54",
+   "hash": "5a75ac24c3a34f3f"
+  },
+  {
+   "at": "2026-10-16T11:44:40.804Z",
+   "why": "挂单 SELL 601988@6.98x2100 stop<6.98",
+   "prev": "5a75ac24c3a34f3f",
+   "hash": "cc8eb78898ce6242"
+  },
+  {
+   "at": "2026-10-16T11:44:41.012Z",
+   "why": "挂单 BUY 601811@25.84x2500 cancel<25.58",
+   "prev": "cc8eb78898ce6242",
+   "hash": "546844eae207c924"
+  },
+  {
+   "at": "2026-10-16T11:44:41.221Z",
+   "why": "挂单 BUY 605058@70.95x100 cancel<70.49",
+   "prev": "546844eae207c924",
+   "hash": "4739ef2f57a668ea"
+  },
+  {
+   "at": "2026-10-16T12:17:34.040Z",
+   "why": "replay-min 2026-10-16 ≤09:35",
+   "prev": "4739ef2f57a668ea",
+   "hash": "cbac2168ff236dd6"
+  },
+  {
+   "at": "2026-10-16T12:33:27.454Z",
+   "why": "挂单 BUY 601811@28.14x1700 cancel<27.3",
+   "prev": "cbac2168ff236dd6",
+   "hash": "ba2070b519322c2c"
+  },
+  {
+   "at": "2026-10-16T12:39:37.303Z",
+   "why": "replay-min 2026-10-16 ≤10:30",
+   "prev": "ba2070b519322c2c",
+   "hash": "7e71e107031d18f6"
+  },
+  {
+   "at": "2026-10-16T13:21:39.352Z",
+   "why": "EOD 2026-10-16 nav=99534.17",
+   "prev": "7e71e107031d18f6",
+   "hash": "a5d0f2e95aea9da9"
+  },
+  {
+   "at": "2026-10-16T13:26:01.580Z",
+   "why": "EOD 2026-10-16 nav=99534.17 (restate, 旧值99534.17留痕 navRestated)",
+   "prev": "a5d0f2e95aea9da9",
+   "hash": "6a884222d5388670"
+  },
+  {
+   "at": "2026-10-17T13:35:01.588796",
+   "why": "rerun_day prep: 剔除 2026-10-16 当日, 回到前一日收盘状态",
+   "prev": "6a884222d5388670"
+  },
+  {
+   "at": "2026-10-17T06:00:38.494Z",
+   "why": "挂单 SELL 601988@7.05x2100 开盘卖",
+   "prev": "6a884222d5388670",
+   "hash": "256e25355bd0218b"
+  },
+  {
+   "at": "2026-10-17T06:00:38.696Z",
+   "why": "挂单 BUY 601811@25.8x1000 cancel<25.33 ≥10:00",
+   "prev": "256e25355bd0218b",
+   "hash": "7a1455753bc72dcb"
+  },
+  {
+   "at": "2026-10-17T06:00:38.915Z",
+   "why": "挂单 BUY 605058@71.1x400 cancel<69.79 ≥10:00",
+   "prev": "7a1455753bc72dcb",
+   "hash": "33bdf2db04c98930"
+  },
+  {
+   "at": "2026-10-17T06:37:18.912Z",
+   "why": "replay-min 2026-10-16 ≤09:35",
+   "prev": "33bdf2db04c98930",
+   "hash": "419e74a5e4ec4db3"
+  },
+  {
+   "at": "2026-10-17T06:51:56.280Z",
+   "why": "CXL 605058",
+   "prev": "419e74a5e4ec4db3",
+   "hash": "c09e92cb2ec3fdcd"
+  },
+  {
+   "at": "2026-10-17T06:51:56.282Z",
+   "why": "CXL 601811",
+   "prev": "c09e92cb2ec3fdcd",
+   "hash": "cadb4b389bbf0f79"
+  },
+  {
+   "at": "2026-10-17T06:51:56.508Z",
+   "why": "挂单 BUY 601811@28.138x2400 cancel<27.6 ≥14:30",
+   "prev": "cadb4b389bbf0f79",
+   "hash": "aaac22ec3e699ee9"
+  },
+  {
+   "at": "2026-10-17T07:56:44.855Z",
+   "why": "replay-min 2026-10-16 ≤14:55",
+   "prev": "aaac22ec3e699ee9",
+   "hash": "cec50e199d9269fe"
+  },
+  {
+   "at": "2026-10-17T08:11:06.165Z",
+   "why": "EOD 2026-10-16 nav=99678.48",
+   "prev": "cec50e199d9269fe",
+   "hash": "2edb2b4575189fb1"
+  },
+  {
+   "at": "2026-10-17T11:17:16.925Z",
+   "why": "EOD 2026-10-16 nav=99678.48 (restate, 旧值99678.48留痕 navRestated)",
+   "prev": "2edb2b4575189fb1",
+   "hash": "d196d52c491a1cab"
+  },
+  {
+   "at": "2026-10-19T07:05:00.237Z",
+   "why": "EOD 2026-10-19 nav=93138.48",
+   "prev": "d196d52c491a1cab",
+   "hash": "fe13efae34d258f5"
+  },
+  {
+   "at": "2026-10-19T11:38:12.767Z",
+   "why": "EOD 2026-10-19 nav=93138.48 (restate, 旧值93138.48留痕 navRestated)",
+   "prev": "fe13efae34d258f5",
+   "hash": "ba002a9e8a802999"
+  },
+  {
+   "at": "2026-10-20T07:05:00.216Z",
+   "why": "EOD 2026-10-20 nav=87488.48",
+   "prev": "ba002a9e8a802999",
+   "hash": "47df1771f3ac0991"
+  },
+  {
+   "at": "2026-10-21T07:05:00.481Z",
+   "why": "EOD 2026-10-21 nav=86331.48",
+   "prev": "47df1771f3ac0991",
+   "hash": "864ef61693507501"
+  }
+ ],
+ "lastHash": "864ef61693507501",
+ "imported": [
+  "9cdd578b08ac",
+  "c00d11ad1a0d",
+  "164215d966e7",
+  "1996b9a57c57",
+  "2baaf41eae5d",
+  "6f95edffbcbb",
+  "88238f0dc3ac",
+  "00fc30fefaf4",
+  "2c5172837093",
+  "b1ba14686032",
+  "0e40264617b2",
+  "b056916d2cee",
+  "7aaa5f453f06",
+  "d5417d237ccf",
+  "cd368c0a1755",
+  "cbaed819c803",
+  "0411628c637b",
+  "6bd1d4bdd8d5",
+  "e43fd2d9773b",
+  "af9e03bfd045",
+  "3606766e669f",
+  "397f296127b9",
+  "2f6112f7b783",
+  "dbcfdc95c74a",
+  "a799732542ee",
+  "535012c6fb77",
+  "cd1d81288a03",
+  "9d15cbc324dc",
+  "5b042568e00d",
+  "a27403377a27",
+  "01fe2cd7bf41",
+  "5027abd12efd",
+  "645775cfdb5a",
+  "8b6479b0642a",
+  "efb450bf2ceb",
+  "542af6731774",
+  "1e93ca521d21",
+  "effa123f6be2",
+  "c337e002f9b4",
+  "6f6ab0ce4d62",
+  "6e11f6236598",
+  "ebbc7cd5f35e"
+ ],
+ "tradesRestated": [],
+ "navRestated": [
+  {
+   "date": "2026-10-08",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0,
+   "restatedAt": "2026-10-10T17:22:54.106Z"
+  },
+  {
+   "date": "2026-10-09",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0,
+   "restatedAt": "2026-10-10T17:22:54.106Z"
+  },
+  {
+   "date": "2026-10-08",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0,
+   "restatedAt": "2026-10-11T04:31:52.826Z"
+  },
+  {
+   "date": "2026-10-09",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0,
+   "restatedAt": "2026-10-11T04:31:52.826Z"
+  },
+  {
+   "date": "2026-10-08",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0,
+   "restatedAt": "2026-10-11T04:41:18.138Z"
+  },
+  {
+   "date": "2026-10-09",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0,
+   "restatedAt": "2026-10-11T04:41:18.138Z"
+  },
+  {
+   "date": "2026-10-08",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0,
+   "restatedAt": "2026-10-11T04:41:52.667Z"
+  },
+  {
+   "date": "2026-10-09",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0,
+   "restatedAt": "2026-10-11T04:41:52.667Z"
+  },
+  {
+   "date": "2026-10-16",
+   "cash": 51696.17,
+   "mv": 47838,
+   "nav": 99534.17,
+   "orders": 5,
+   "filled": 3,
+   "voided": 0,
+   "blocked": 2,
+   "restatedAt": "2026-10-16T13:26:01.580Z"
+  },
+  {
+   "date": "2026-10-16",
+   "cash": 17726.48,
+   "mv": 81952,
+   "nav": 99678.48,
+   "orders": 4,
+   "filled": 2,
+   "voided": 0,
+   "blocked": 0,
+   "restatedAt": "2026-10-17T11:17:16.925Z"
+  },
+  {
+   "date": "2026-10-19",
+   "cash": 17726.48,
+   "mv": 75412,
+   "nav": 93138.48,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0,
+   "restatedAt": "2026-10-19T11:38:12.767Z"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+exit=0 subtype=success cost=$2.6469162000000006 errors=[]
+--- result ---
+MD_OK 2026-08-10
+MD_OK 2026-08-06
+
+Both days are synthesized. I did them in order (08-10, then 08-06), with no markSummarized curl, as required for backfill dates.
+
+**Where the sections went:** Both videos were posted in the 09:15–11:30 window (pubdate converted to Beijing time: 08-10 at 10:18, 08-06 at 10:00). Under the routing rule, each md got a new `## 早盘` section before `## 午评`, containing `### bilibili` and `#### 卢本圆复盘`. Neither file had an existing 卢本圆 section, any manual additions, or any carried-over video blocks with a 挂载注, so there was nothing old to keep. Each file only gained lines; nothing existing was changed.
+
+**Correction-layer mistakes I reverted (raw text and on-screen subtitles agree):**
+- 08-06: 「就剩两只软件还套着」 had been changed to 「凌志软件」. That's wrong, and it matches 08-11's 「被套两只也是软件」.
+- 08-10: 「你的晚安」 in the song lyrics had been changed to 「万安」.
+
+**Wrong labels from the VLM that I didn't use:**
+- The 2025 trade replay in 08-10 is 跨境通, not 东方财富 or 中航电测. Volume matches the daily bars day by day, and the trade prices fall within each day's range.
+- The 「创业板医药ETF」 screen is actually 爱尔眼科.
+- In 08-06, the 屁股号 positions were misread as 三元股份.
+
+**Cross-checks between the two days and with 08-11:**
+- 08-06 explains three open items in 08-10, which I wrote into the 08-10 section:
+  - 「抄屁股」 means copying his 屁股号 account.
+  - The 「30 个点」 gain is measured from the 屁股号's cost in the 250s (7/30 low was 256.20).
+  - 「好S」 means 好卖.
+- 08-10's 「三博减 15 万」 confirms that the 「三 bo」 in 08-11 is 三博脑科.
+
+**Still uncertain (marked `[?]` in the text):**
+- The 「5.72 的本」 for 三博 doesn't fit: the stock trades around 56.
+- On the 7/29 绿的谐波 交割单, OCR doesn't line up the fields, so per-order share counts and fill prices aren't certain.
+- The second ticket in the 屁股号 7/20 buy list (常山北明) comes from a single frame.
+- The 08-06 绿的谐波 T is assumed buy-first-then-sell because the OCR lost the direction marks.
+- Some names and IDs are unresolved: cwleo, 融发, 静默.
+
+Each section ends with an HTML comment holding that day's closing prices for distill to check against. These are kept out of the main text.
+
+BATCH_DONE
+--- stderr ---

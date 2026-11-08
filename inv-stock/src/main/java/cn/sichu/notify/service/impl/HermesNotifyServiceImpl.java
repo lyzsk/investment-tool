@@ -35,7 +35,7 @@ public class HermesNotifyServiceImpl implements INotifyService {
         CompletableFuture.runAsync(() -> {
             for (int i = 1; i <= MAX_TRY; i++) {
                 try {
-                    /* 与 scripts/dfcf/paper/daily_digest.mjs 同一调用方式 */
+                    /* 与 scripts/paperline/vendor/daily_digest.mjs 同一调用方式 */
                     ProcessUtils.runChecked(
                         new ProcessBuilder(exe, "send", "--to", projectConfig.getNotify().getHermesTo(), message), 2,
                         "hermes send");

@@ -34,7 +34,7 @@
 
 ## 三、健壮性方案（按我们现有的请求层和"失败在脚本内闭环"的规矩）
 
-1. **全部请求走 `scripts/lib/req_guard.py`**：
+1. **全部请求走 `scripts/utils/lib/req_guard.py`**：
    - 东财 datacenter 已有配置 `em_datacenter`：2.5 秒间隔 ± 抖动、连败 4 次熔断 30 分钟、403/429 当封禁冷却 120 分钟、日预算 3000，直接复用；
    - 新浪已有 `sina` 源；
    - 只需新增 2 个独立熔断的源：`em_fundf10`（天天基金 F10 / pingzhongdata）、`danjuan`（蛋卷），建议间隔 1.5 秒、日预算 1000。
@@ -60,7 +60,7 @@
 ## 四、目录结构（按"域"组织，和现有 market / tzzb / lhb 一致）
 
 ```
-scripts/holders/                      ← 新域
+scripts/services/market/holders/                      ← 新域
   fetch_holders.py   fetch  原料抓取(按报告期/股东/基金, 主备切换, 落盘缓存, DONE+manifest)
                      build  零请求: 原料 → 规范化 jsonl(股东持仓 / 牛散统计 / 基金持仓), 统一代码口径(a_rules 识别品种)
                      import [--commit] 默认 dry-run; 要入库时整期在一个事务里写(建表 SQL 先放 sql/todo/ 给你审)

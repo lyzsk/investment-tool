@@ -1,0 +1,25 @@
+exit=0 subtype=success cost=$2.9975799999999992 errors=[]
+--- result ---
+MD_OK 2026-06-12
+MD_OK 2026-06-11
+
+I rewrote the `#### 股市 - 桃哥复盘` section for both days in the format of the newest section (10-13). Each one has no `#####` sub-headings, and its diff touches only that section. I re-checked both files 90 seconds after writing and nothing had been reverted or overwritten. No markSummarized call was made.
+
+**2026-06-12** (BV1idE16TEKV, 16:22, 104 s)
+- **No holdings shown:** there are no purple-highlight frames and no buy/sell markers. The only holding he talks about is 风华高科: it hit limit-down, a big order prised it open, he added once, then sold at -6~-7% as a day-trade on his existing position.
+- **Subtitle OCR fixed several transcription errors:** 练画 = 量化, 江湖电子 = 江丰电子, 风雨入 = 风语筑, and 做梯子爽 = "那做的爽了" (not "做T").
+- **News caught after the video:** 中航西飞's limit-up-at-open was based on a 30亿 六氟化钨 production line. At 18:17 that evening the company denied any link to 北方特气. I marked this as post-video information and kept it out of the motive analysis.
+
+**2026-06-11** (BV1dREe6MEt4, 16:25, 83 s)
+- **Corrected trades:** subtitle OCR showed that "童话一" is **京东方A**, which he sold on an intraday spike. It also showed that "超级跌停的文泰" is "抄底跌停的闻泰": he bought ST闻泰 at limit-down, it failed, and he got out at about -1% before it closed limit-down again. While dealing with that he missed *ST美芝, which went from limit-down to limit-up the same day.
+- **Buy markers:** 风华高科 has a B marker near 64.3 across 12 frames. 科创芯片ETF has one at 3.546 across only 2 frames, so it's marked as needing checking.
+- **Old section:** it was just an earlier version of the transcript. The only line the current results can't reproduce is "自己选了一个低位的了", which I kept in the ASR note and labelled as coming from the old section.
+
+**Things to know:**
+- **Change to an already-finished day:** after marking 06-12 OK, I added one line to its operation ①. It says the chip position he sold was probably the 06-11 ETF, low confidence.
+- **Unverifiable intraday claims:** 5-minute bars only start on 08-21, so June timing claims ("5分被撬", "10秒钟打开") are marked as needing checking.
+- **Code corrections:** in the 06-11 md ST table, *ST美芝's code was misread as 002556; it is actually 002856. Separately, the VLM read 中信证券 at 1389.46, which is really the 证券 sector index.
+- **Leftover temp files:** the section-replace helper and the two section drafts are in `scripts/temp/_taoge_sum/`. You can delete them.
+
+BATCH_DONE
+--- stderr ---

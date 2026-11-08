@@ -1,0 +1,32 @@
+exit=0 subtype=success cost=$4.345304799999999 errors=[]
+--- result ---
+BATCH_DONE
+
+MD_OK 2026-05-27
+MD_OK 2026-05-21
+MD_OK 2026-05-19
+MD_OK 2026-05-18
+MD_OK 2026-05-15
+
+All five days are done. A check after a short wait showed each file still has exactly one `#### 卢本圆复盘` section, no `#####` headings inside it, and the generation comment.
+
+- **Where they went:** every video was posted between 09:56 and 10:44 Beijing time (I checked each against the downloads json pubdate). So each day got a new `## 早盘` → `### bilibili` → `#### 卢本圆复盘` block placed just above `## 午评`. None of the five md files had an old 卢本圆 section or a carried-over block, so there was nothing to merge.
+- **Format:** same as the 2026-06-01 section. Close-of-day prices are kept out of the body and only appear in the HTML comment at the end, for distill to check later.
+- **Mislabelled stocks fixed:** the pack's T2/T3 snapshots had several wrong codes (e.g. 大唐发电 tagged as 600011, 粤万 as 002649, 机器人 as 300024). I identified the stocks from on-screen prices and moving averages against `kline_day` instead:
+  - 05-21: 多氟多, 特发信息, and ST臻镭 (飞哥's trades).
+  - 05-19: 北自科技, 长飞光纤, 再升科技.
+  - 05-18: the 7.92 limit-up page is 大唐发电 on 5/15.
+- **Correction-layer errors:** two edits in the transcript-correction layer were wrong, and the sections note this:
+  - 05-21: 异程→易成 should be "B站".
+  - 05-19: 光仙→光线 should be "光纤".
+- **Old posts kept out of today's holdings:** the second half of the 05-18 video scrolls through his old B站 posts. That material is labelled as history only, so it doesn't feed into today's positions.
+- **Still marked `[?]`:**
+  - Some buy/sell prices and share counts he didn't show.
+  - What the 0.5成 SpaceX position on 05-27 actually is.
+  - Which stock 华电辽能's on-screen price belongs to, since it doesn't match the daily bar.
+  - The "16 个点" figure for 中微 on 05-19.
+
+My insert script first saved 05-27 with LF line endings; I converted it back to CRLF straight away and fixed the script for the other days. The `git diff` on 05-18 also shows tzzb section edits that were already uncommitted before this session; I didn't touch them. markSummarized was not called.
+
+BATCH_DONE
+--- stderr ---

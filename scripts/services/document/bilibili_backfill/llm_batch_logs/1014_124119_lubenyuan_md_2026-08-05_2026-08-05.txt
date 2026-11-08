@@ -1,0 +1,28 @@
+exit=0 subtype=success cost=$1.6167228000000002 errors=[]
+--- result ---
+MD_OK 2026-08-05
+
+BATCH_DONE
+
+MD_OK 2026-08-05
+
+**Summary:** I wrote one new `#### 卢本圆复盘` section for 2026-08-05, from video BV1EiMr6uEtQ, 【片尾交割单】聊聊光模块、机器人、AI应用. It was published at 10:17 Beijing time, 4 min 53 s long.
+
+- **Where it went:** the publish time falls in the 09:15–11:30 slot, so I created a new `## 早盘` → `### bilibili` → `#### 卢本圆复盘` block just before `## 午评` (lines 22–64 of the md). The 08-05 md had no 卢本圆 section, no 早盘 section and no 挂载注 blocks, so there was no manual content to carry over.
+- **Formatting:** the section uses the same layout as the 10-14 section, with the backfill conventions from the 08-06 section. That means prices up to publish time only in the body. The 8/5 closing prices are in the trailing comment for distill to check against.
+- **Main content:**
+  - **顺钠 T trade:** bought 6200 shares at 12.60 in the opening auction and sold 6200 at 12.997 at 10:10. The sell price is only possible inside the 8/5 range, so the trade is confirmed as same-day.
+  - **Account size:** he says it was back to a high of 300万 on 8/4.
+  - **超捷股份:** he holds it as his robot-theme position.
+  - **Optical modules:** he reads the US import-restriction draft as a negotiating chip and is not buying high-priced overseas hardware.
+  - **AI apps:** he watches 传智教育 as the leading stock and 蓝色光标 as the mood gauge.
+- **Checks:** prices in the frames for 中际旭创, 新易盛, 超捷, 绿的谐波, 利欧 and 传智 all match the 8/4 and 8/5 daily bars.
+- **Kept out of the 8/5 trades:** from 178 s to the end, the video is a montage of his old trade slips (2025-08 to 2026-04). I put it under 画面增量 and labelled it as history.
+- **Speech transcript:** the background song lyrics after 206 s are not in the quote block, only mentioned in the note.
+- **Things to check:** the auction buy's order price reads as 13.500 in the OCR and is marked [?]. Who wrote the pinned comment is unclear. The 300万 account figure comes only from what he says; no screenshot shows it.
+- **Not done:** no curl markSummarized was run, as the batch rules say.
+- **Line endings:** the md file now uses LF line endings; `git diff` shows only the 75 added lines, and the 08-06 md written by the same backfill also uses LF.
+- **Re-check after writing:** I checked the md again 20 s after writing and the section was still there.
+
+BATCH_DONE
+--- stderr ---

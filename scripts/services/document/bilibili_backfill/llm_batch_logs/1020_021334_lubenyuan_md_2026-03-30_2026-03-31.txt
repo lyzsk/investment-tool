@@ -1,0 +1,35 @@
+exit=0 subtype=success cost=$1.4568048 errors=[]
+--- result ---
+MD_OK 2026-03-31
+MD_OK 2026-03-30
+
+I wrote the 卢本圆复盘 section for both days. There was no old section, older-day block or hand-written note in either md, so nothing had to be carried over. I followed the format of the latest section and did not run markSummarized.
+
+**2026-03-31** (BV1BqXqBTEZM, published Tuesday 10:57 Beijing time)
+- The md had no 早盘 section, so I created `## 早盘` → `### bilibili` → `#### 卢本圆复盘` before `## 午评`.
+- **Main content:**
+  - He sold 雷科防务 in two lots at a profit and bought 子龙 (常山北明) in two lots. His 子龙 cost is now "19 出头". The B mark on the chart is near 17.60.
+  - He is holding 特发 (cost 14.9) and 航天电子.
+  - He is leaving 三博 alone for now.
+  - Money from selling 中文在线 will go to one of three places: more 三博, a new position, or more 子龙.
+  - Sector views: wait a day or two before buying into 光通信; stay out of 电力 unless many of its stocks rebound together; the smaller 医药 names behind the leaders are worth buying.
+- I mapped the 9 holdings from the 4/1 holdings page and checked every on-screen price against the daily bars.
+- The pack had several wrong matches, which I left out of the facts: it read 粤万年青 (301111) as 万年青 (000789), and it read the 特发 and 雷科 charts as 阳光电源, 金煤科技 and 西部材料.
+
+**2026-03-30** (BV1GyXdBLEhY, published Monday 11:48)
+- This falls in the 11:30–13:00 slot, so I added `### bilibili` → `#### 卢本圆复盘` after `## 午间涨停分析` and before `## 收评`.
+- **Main content:**
+  - The midday P&L page shows +56,195.00 (+2.12%), but he says "盈利三万多". I recorded both and marked the gap [?].
+  - All 9 holdings and their live prices are on screen.
+  - The section includes the full text of his 3/27 post.
+  - Plan for the week: switch one 航天 stock's profit into 子龙 ("大概率雷科"). The 3/31 video confirms he did exactly that the next day.
+  - He plans to trim 中文在线 around 29.
+- The pack's frame-by-frame section was empty, and it misread the whole holdings page as fake "中航*" names. I took the holdings and posts from the OCR in vision.json instead.
+
+**Still uncertain:**
+- YN is probably 豫能控股, but that is inferred.
+- Marked [?], unresolved: what "再加个30个" counts (shares or lots), 产业链风波, 二年成新, and a few garbled phrases at the end.
+- The lottery post is dated 3/18, which doesn't match "上周".
+
+BATCH_DONE
+--- stderr ---

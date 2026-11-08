@@ -1,6 +1,6 @@
 # live line vs paper v3 · 叫醒方式 + chain 逐项对比（10/25）
 
-> 两者跑的是**同一个执行器**（`scripts/paper_line/executor.py` 的 V3 类）。live line 的线定义为 `kind=mimic, mode=watch, live=True`，也就是 paper v3 的"拟人线 · 盯盘模式"再加几处 live 专属分支。下表"相同"的项是同一段代码。
+> 两者跑的是**同一个执行器**（`scripts/paperline/executor.py` 的 V3 类）。live line 的线定义为 `kind=mimic, mode=watch, live=True`，也就是 paper v3 的"拟人线 · 盯盘模式"再加几处 live 专属分支。下表"相同"的项是同一段代码。
 > paper v3 的口径以 10/23 那天实际跑的为准，10/24 起改的公共部分（02 共用、harness 闸、K线结构等）两边都有，单独注明。
 
 ## 一、叫醒（触发）

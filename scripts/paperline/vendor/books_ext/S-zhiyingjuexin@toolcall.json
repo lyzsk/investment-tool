@@ -1,0 +1,33 @@
+{
+ "source": "S-zhiyingjuexin@toolcall",
+ "kind": "se_executor",
+ "cash": 44834.21,
+ "positions": {
+  "002181": {
+   "qty": 4800,
+   "cost": 11.492872916666666
+  }
+ },
+ "orders": [],
+ "trades": [
+  {
+   "id": "2026-10-22-S-zhiyingjuexin@toolcall-001",
+   "side": "BUY",
+   "code": "002181",
+   "price": 11.49,
+   "qty": 4800,
+   "fee": 13.79,
+   "why": "09:25:06 2:002181:r1 R9/R4：竞价顶板的 2 进 3，按涨停价排板；约 58.8% 仓，弱市不一把满仓（R10/S13）。如果 09:25 没排到，09:30 后由区间和成交情况"
+  }
+ ],
+ "nav": [
+  {
+   "date": "2026-10-22",
+   "cash": 44834.21,
+   "mv": 48144.0,
+   "nav": 92978.21,
+   "frozen": true
+  }
+ ],
+ "note": "新 paper 策略执行器影子账(10/22 起 10 万), 由 books_ext.py 从 results/_live 导出; 不进 matcher"
+}

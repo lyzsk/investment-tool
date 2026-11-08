@@ -1,0 +1,28 @@
+exit=0 subtype=success cost=$2.7870133999999998 errors=[]
+--- result ---
+MD_OK 2026-04-24
+MD_OK 2026-04-23
+MD_OK 2026-04-22
+MD_OK 2026-04-21
+
+All four days are done. In each day's md file the `#### 趋势天哥` section was completely replaced. The check for `#####` sub-headings returns 0 for every section. 20 seconds after the last write, all four sections were still in place, so nothing was rolled back. I did not call `markSummarized`.
+
+- **What was there before:** in all four files, `#### 趋势天哥` was an empty heading. There were no manual additions or "挂载注" carry-over blocks to keep, so each day is new content only.
+- **Sources and format:** each section is built from that day's `.pack.md`, following the 04-27 section's format. I copied the transcript text exactly and the snapshot numbers without recalculating. Where the pack was missing something or looked doubtful, I checked the OCR in `vision.json`. I also cross-checked against daily bars from the market database (`kline_db.py`, read-only) and the 财联社 telegrams, limit-up analysis and 龙虎榜 already in each day's md.
+- **Misread screen data I corrected:**
+  - 04-21: the "天宇通信" the pack lists is a VLM misread of 天孚通信 (same code 300394), so I merged them.
+  - 04-23: the "宁德时代 803.64 / +4.7%" holding the VLM read is actually the 公募 top-holdings table (holding value 803.64亿, 4.70% of float). It is not a price or a position.
+  - 04-21, 04-22 and 04-24: the "持仓" the VLM reported each day is really a sector-gain panel or a financial-report frame. None of them is a position.
+- **Price-basis gap:** the pack snapshots for 新易盛, 英维克 and 天孚通信 use forward-adjusted prices (about ×0.71–0.77 of the screen price). I noted this next to each one and did not compare them with on-screen prices.
+- **Still unconfirmed, marked [?] or 待核 in the sections:**
+  - 04-24: in the revenue bar charts for 新易盛 and 中际旭创, the bars can't be reliably matched to quarters.
+  - 04-24: the video's claim that DeepSeek V4 is "fully built on 昇腾 950PR" is stronger than the 财联社 report, which says it was validated on both NVIDIA GPU and 昇腾 NPU.
+  - 04-21: the video says 英维克's limit-down order queue was "over 5 billion"; the 09:30 telegram says 2.8 billion.
+  - Several words the speech-to-text garbled are unresolved, such as 罗勇, 挪拥 and 汇队.
+- **Cross-day links:** the 04-27 section had said its 昇腾 950PR spec card came from the "4.24 video" and was unverified. I checked it: the card is in the 04-24 video and the quote matches. Rule sample counts now link across days; for example, "一季报不是行情结束而是新一轮洗牌" now counts as sample 3 (04-21/04-23/04-24).
+- **Unrelated working-tree change:** `git diff` on 04-22.md shows 5 deleted lines in the 冲 5000w ledger block. That change was already uncommitted before this session and has nothing to do with this edit.
+
+My temporary files are deleted. The `qstg_*` files that were already in `scripts/temp/` are untouched.
+
+BATCH_DONE
+--- stderr ---

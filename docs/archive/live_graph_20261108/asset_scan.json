@@ -1,0 +1,1185 @@
+{
+ "date": "2026-10-20",
+ "assets": [
+  {
+   "name": "adjustment_factor.jsonl",
+   "where": "downloads/market/<日>/adjustment_factor.jsonl",
+   "writers": [],
+   "readers": [
+    "inv-stock/src/main/java/cn/sichu/market/service/IMarketImportService.java",
+    "inv-stock/src/main/java/cn/sichu/market/service/impl/MarketImportServiceImpl.java",
+    "scripts/services/market/internal/refresh_factors.py"
+   ],
+   "decision_readers": [],
+   "level": "只给报表/采集"
+  },
+  {
+   "name": "auction_live_close.json",
+   "where": "downloads/market/<日>/auction_live_close.json",
+   "writers": [],
+   "readers": [],
+   "decision_readers": [],
+   "level": "无人读"
+  },
+  {
+   "name": "auction_live_open.json",
+   "where": "downloads/market/<日>/auction_live_open.json",
+   "writers": [
+    "scripts/utils/lib/auction.mjs"
+   ],
+   "readers": [
+    "scripts/services/trade/dfcf/live_watch.mjs",
+    "scripts/paperline/vendor/facts.mjs",
+    "scripts/paperline/vendor/pack07.py",
+    "scripts/paperline/vendor/t_decide.py",
+    "scripts/dfcf/snapshots/order-skill/playbook.py",
+    "scripts/dfcf/snapshots/order-skill/playbook_wait.py",
+    "scripts/services/market/internal/collect_auction.py",
+    "scripts/services/market/internal/open_live.py",
+    "scripts/services/mentor/tzzb/case_log.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/facts.mjs",
+    "scripts/paperline/vendor/t_decide.py",
+    "scripts/services/market/internal/open_live.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "baseline",
+   "where": "scripts/paperline/vendor/baseline/",
+   "writers": [],
+   "readers": [
+    "scripts/paperline/vendor/ledger_limits.py",
+    "scripts/paperline/vendor/mimicry_score.py",
+    "scripts/paperline/vendor/override_stats.py",
+    "scripts/services/lhb/internal/render_seat_md.py",
+    "scripts/services/lhb/internal/seat_profile.py",
+    "scripts/services/lhb/internal/seat_style_llm.py",
+    "scripts/services/document/md/check_md_daily.py",
+    "scripts/services/mentor/skills_ver/persona_versions.py",
+    "scripts/chain/run_chain.py",
+    "scripts/services/mentor/tzzb/mentor_model.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/ledger_limits.py",
+    "scripts/chain/run_chain.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "baselines.json",
+   "where": "scripts/paperline/vendor/baselines.json",
+   "writers": [
+    "scripts/paperline/vendor/baselines.mjs"
+   ],
+   "readers": [
+    "scripts/paperline/vendor/matcher.mjs",
+    "scripts/paperline/vendor/mix_plans.py",
+    "scripts/paperline/vendor/report.mjs"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/matcher.mjs",
+    "scripts/paperline/vendor/mix_plans.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "baselines_0915_backfill.json",
+   "where": "scripts/paperline/vendor/baselines_0915_backfill.json",
+   "writers": [
+    "scripts/paperline/vendor/baselines.mjs"
+   ],
+   "readers": [
+    "scripts/paperline/vendor/report.mjs"
+   ],
+   "decision_readers": [],
+   "level": "只给报表/采集"
+  },
+  {
+   "name": "book_snap.jsonl",
+   "where": "downloads/market/<日>/book_snap.jsonl",
+   "writers": [
+    "scripts/services/market/internal/collect_book.py"
+   ],
+   "readers": [
+    "scripts/paperline/vendor/attribution.py",
+    "scripts/paperline/vendor/matcher.mjs",
+    "scripts/paperline/vendor/pack07.py",
+    "scripts/paperline/vendor/trigger_stats.py",
+    "scripts/paperline/vendor/t_event.py",
+    "scripts/dfcf/snapshots/order-skill/order_ctx.py",
+    "scripts/utils/lib/ctx_index.py",
+    "scripts/services/market/internal/open_live.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/attribution.py",
+    "scripts/paperline/vendor/matcher.mjs",
+    "scripts/paperline/vendor/t_event.py",
+    "scripts/utils/lib/ctx_index.py",
+    "scripts/services/market/internal/open_live.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "books",
+   "where": "scripts/paperline/vendor/books/",
+   "writers": [
+    "scripts/services/market/internal/collect_book.py",
+    "scripts/chain/run_chain.py",
+    "scripts/paperline/vendor/rerun_day.py",
+    "scripts/paperline/vendor/t_bot.py",
+    "scripts/paperline/vendor/t_decide.py",
+    "scripts/paperline/vendor/t_swing.py"
+   ],
+   "readers": [
+    "scripts/paperline/vendor/attribution.py",
+    "scripts/paperline/vendor/baselines.mjs",
+    "scripts/paperline/vendor/chain_t_stats.py",
+    "scripts/paperline/vendor/daily_digest.mjs",
+    "scripts/paperline/vendor/facts.mjs",
+    "scripts/paperline/vendor/ledger_limits.py",
+    "scripts/paperline/vendor/matcher.mjs",
+    "scripts/paperline/vendor/mimicry_score.py",
+    "scripts/paperline/vendor/mix_plans.py",
+    "scripts/paperline/vendor/override_stats.py",
+    "scripts/paperline/vendor/pack07.py",
+    "scripts/paperline/vendor/paper_idle_check.py",
+    "scripts/paperline/vendor/paper_trades_review.py",
+    "scripts/paperline/vendor/paper_vs_real.py",
+    "scripts/paperline/vendor/rand_baseline.py",
+    "scripts/paperline/vendor/real_vs_chain.mjs",
+    "scripts/paperline/vendor/rebuild_days.mjs",
+    "scripts/paperline/vendor/replay_daily.mjs",
+    "scripts/paperline/vendor/report.mjs",
+    "scripts/paperline/vendor/report_skills.mjs",
+    "scripts/paperline/vendor/reset_books.mjs",
+    "scripts/paperline/vendor/restate_fills.py",
+    "scripts/paperline/vendor/settle_decisions.py",
+    "scripts/paperline/vendor/trigger_stats.py",
+    "scripts/paperline/vendor/similarity.mjs",
+    "scripts/paperline/vendor/skill_weights.py",
+    "scripts/paperline/vendor/t_event.py",
+    "scripts/paperline/vendor/t_private_report.py",
+    "scripts/paperline/vendor/t_review.py",
+    "scripts/dfcf/snapshots/order-skill/eval_day.py",
+    "scripts/dfcf/snapshots/order-skill/real_log.py",
+    "scripts/services/market/internal/collect_auction.py",
+    "scripts/services/market/internal/collect_minute.py",
+    "scripts/services/mentor/skills_ver/persona_versions.py",
+    "scripts/chain/pre_market.py",
+    "scripts/services/mentor/tzzb/mentor_fingerprint.py",
+    "scripts/services/mentor/tzzb/mentor_model.py",
+    "scripts/services/mentor/tzzb/onboard_mentor.py",
+    "scripts/services/mentor/tzzb/regime_trades.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/attribution.py",
+    "scripts/paperline/vendor/facts.mjs",
+    "scripts/paperline/vendor/ledger_limits.py",
+    "scripts/paperline/vendor/matcher.mjs",
+    "scripts/paperline/vendor/mix_plans.py",
+    "scripts/paperline/vendor/t_event.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "call_auction_close.jsonl",
+   "where": "downloads/market/<日>/call_auction_close.jsonl",
+   "writers": [],
+   "readers": [
+    "inv-stock(Java importAuction 入行情库)"
+   ],
+   "decision_readers": [],
+   "level": "只给报表/采集"
+  },
+  {
+   "name": "call_auction_close_raw.jsonl",
+   "where": "downloads/market/<日>/call_auction_close_raw.jsonl",
+   "writers": [],
+   "readers": [],
+   "decision_readers": [],
+   "level": "无人读"
+  },
+  {
+   "name": "call_auction_open.jsonl",
+   "where": "downloads/market/<日>/call_auction_open.jsonl",
+   "writers": [],
+   "readers": [
+    "inv-stock(Java importAuction 入行情库 call_auction 表)"
+   ],
+   "decision_readers": [],
+   "level": "只给报表/采集"
+  },
+  {
+   "name": "call_auction_open_raw.jsonl",
+   "where": "downloads/market/<日>/call_auction_open_raw.jsonl",
+   "writers": [],
+   "readers": [],
+   "decision_readers": [],
+   "level": "无人读"
+  },
+  {
+   "name": "cb_facts.jsonl",
+   "where": "downloads/market/<日>/cb_facts.jsonl",
+   "writers": [
+    "scripts/services/market/internal/collect_cb_facts.py"
+   ],
+   "readers": [],
+   "decision_readers": [],
+   "level": "无人读"
+  },
+  {
+   "name": "cb_facts.md",
+   "where": "downloads/market/<日>/cb_facts.md",
+   "writers": [
+    "scripts/services/market/internal/collect_cb_facts.py"
+   ],
+   "readers": [
+    "scripts/chain/run_chain.py"
+   ],
+   "decision_readers": [
+    "scripts/chain/run_chain.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "consistency",
+   "where": "scripts/paperline/vendor/consistency/",
+   "writers": [],
+   "readers": [
+    "scripts/chain/run_chain.py"
+   ],
+   "decision_readers": [
+    "scripts/chain/run_chain.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "decisions",
+   "where": "scripts/paperline/vendor/decisions/",
+   "writers": [],
+   "readers": [
+    "scripts/paperline/vendor/decision_memory.py",
+    "scripts/paperline/vendor/pack07.py",
+    "scripts/paperline/vendor/settle_decisions.py",
+    "scripts/paperline/vendor/t_event.py",
+    "scripts/paperline/vendor/t_review.py",
+    "scripts/services/document/md/check_md_daily.py",
+    "scripts/chain/run_chain.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/t_event.py",
+    "scripts/chain/run_chain.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "edge_map",
+   "where": "scripts/paperline/vendor/edge_map/",
+   "writers": [
+    "scripts/paperline/vendor/edge_map.py"
+   ],
+   "readers": [
+    "scripts/paperline/vendor/mix_plans.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/mix_plans.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "facts",
+   "where": "scripts/paperline/vendor/facts/",
+   "writers": [
+    "scripts/chain/run_chain.py",
+    "scripts/paperline/vendor/facts.mjs"
+   ],
+   "readers": [
+    "scripts/services/trade/dfcf/holdings_ask.py",
+    "scripts/services/trade/dfcf/live_watch.mjs",
+    "scripts/paperline/vendor/paper_vs_real.py",
+    "scripts/paperline/vendor/rerun_day.py",
+    "scripts/paperline/vendor/t_decide.py",
+    "scripts/services/trade/dfcf/related_yao.mjs",
+    "scripts/utils/lib/auction.mjs",
+    "scripts/utils/lib/ctx_index.py",
+    "scripts/services/document/md/check_md_daily.py",
+    "scripts/chain/pre_market.py",
+    "scripts/services/mentor/tzzb/onboard_mentor.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/t_decide.py",
+    "scripts/utils/lib/ctx_index.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "global_kline.jsonl",
+   "where": "downloads/market/<日>/global_kline.jsonl",
+   "writers": [
+    "scripts/services/market/internal/collect_global.py"
+   ],
+   "readers": [
+    "inv-stock/src/main/java/cn/sichu/market/service/IMarketImportService.java",
+    "inv-stock/src/main/java/cn/sichu/market/service/impl/MarketImportServiceImpl.java",
+    "scripts/paperline/vendor/facts.mjs"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/facts.mjs"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "global_security.jsonl",
+   "where": "downloads/market/<日>/global_security.jsonl",
+   "writers": [
+    "scripts/services/market/internal/collect_global.py"
+   ],
+   "readers": [
+    "inv-stock/src/main/java/cn/sichu/market/service/IMarketImportService.java",
+    "inv-stock/src/main/java/cn/sichu/market/service/impl/MarketImportServiceImpl.java",
+    "scripts/paperline/vendor/facts.mjs"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/facts.mjs"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "indicators.jsonl",
+   "where": "downloads/market/<日>/indicators.jsonl",
+   "writers": [
+    "scripts/services/market/quotes/indicators_db.py"
+   ],
+   "readers": [
+    "scripts/services/trade/dfcf/live_watch.mjs",
+    "scripts/paperline/vendor/facts.mjs",
+    "scripts/paperline/vendor/mix_plans.py",
+    "scripts/paperline/vendor/quality_hooks.py",
+    "scripts/paperline/vendor/t_skill.py",
+    "scripts/paperline/vendor/t_swing.py",
+    "scripts/utils/lib/ctx_index.py",
+    "scripts/services/market/internal/open_live.py",
+    "scripts/services/document/md/check_md_daily.py",
+    "scripts/services/mentor/tzzb/regime_trades.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/facts.mjs",
+    "scripts/paperline/vendor/mix_plans.py",
+    "scripts/paperline/vendor/quality_hooks.py",
+    "scripts/utils/lib/ctx_index.py",
+    "scripts/services/market/internal/open_live.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "kline_day.jsonl",
+   "where": "downloads/market/<日>/kline_day.jsonl",
+   "writers": [
+    "scripts/paperline/vendor/settle_decisions.py"
+   ],
+   "readers": [
+    "inv-stock/src/main/java/cn/sichu/market/service/impl/MarketImportServiceImpl.java",
+    "scripts/services/trade/dfcf/live_settle.py",
+    "scripts/paperline/vendor/attribution.py",
+    "scripts/paperline/vendor/baselines.mjs",
+    "scripts/paperline/vendor/facts.mjs",
+    "scripts/paperline/vendor/mix_plans.py",
+    "scripts/paperline/vendor/pack07.py",
+    "scripts/paperline/vendor/report.mjs",
+    "scripts/paperline/vendor/restate_fills.py",
+    "scripts/paperline/vendor/trigger_stats.py",
+    "scripts/paperline/vendor/t_swing.py",
+    "scripts/dfcf/snapshots/order-skill/order_ctx.py",
+    "scripts/dfcf/snapshots/order-skill/quick_t.py",
+    "scripts/dfcf/snapshots/order-skill/real_log.py",
+    "scripts/services/lhb/internal/fetch_lhb.mjs",
+    "scripts/utils/lib/ctx_index.py",
+    "scripts/services/market/internal/backfill_history.py",
+    "scripts/services/market/internal/collect_auction.py",
+    "scripts/services/market/internal/collect_cb_facts.py",
+    "scripts/services/market/internal/collect_daily.mjs",
+    "scripts/services/market/internal/collect_minute.py",
+    "scripts/services/market/internal/collect_open15.py",
+    "scripts/services/market/internal/minute_supplement.py",
+    "scripts/services/market/internal/refresh_factors.py",
+    "scripts/services/market/internal/topology.py",
+    "scripts/chain/run_chain.py",
+    "scripts/services/mentor/tzzb/order_inference.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/attribution.py",
+    "scripts/paperline/vendor/facts.mjs",
+    "scripts/paperline/vendor/mix_plans.py",
+    "scripts/utils/lib/ctx_index.py",
+    "scripts/chain/run_chain.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "kline_minute.jsonl",
+   "where": "downloads/market/<日>/kline_minute.jsonl",
+   "writers": [
+    "scripts/services/market/internal/collect_minute.py"
+   ],
+   "readers": [
+    "inv-stock/src/main/java/cn/sichu/market/service/IMarketImportService.java",
+    "inv-stock/src/main/java/cn/sichu/market/service/impl/MarketImportServiceImpl.java",
+    "scripts/paperline/vendor/attribution.py",
+    "scripts/paperline/vendor/matcher.mjs",
+    "scripts/paperline/vendor/pack07.py",
+    "scripts/paperline/vendor/signal_lab.py",
+    "scripts/paperline/vendor/t_review.py",
+    "scripts/dfcf/snapshots/order-skill/order_ctx.py",
+    "scripts/services/market/internal/collect_open15.py",
+    "scripts/services/market/internal/minute_supplement.py",
+    "scripts/services/market/quotes/fetch_quotes.mjs",
+    "scripts/chain/run_chain.py",
+    "scripts/services/mentor/tzzb/backfill_fill_gaps.py",
+    "scripts/services/mentor/tzzb/backfill_fill_minutes.py",
+    "scripts/services/mentor/tzzb/order_inference.py",
+    "scripts/services/mentor/tzzb/reverse_lianghua_v2.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/attribution.py",
+    "scripts/paperline/vendor/matcher.mjs",
+    "scripts/chain/run_chain.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "ledger",
+   "where": "scripts/paperline/vendor/ledger/",
+   "writers": [
+    "scripts/chain/run_chain.py",
+    "scripts/services/mentor/tzzb/tzzb_guard.py"
+   ],
+   "readers": [
+    "inv-stock/src/main/java/cn/sichu/tzzb/entity/TzzbRecord.java",
+    "inv-stock/src/main/java/cn/sichu/tzzb/handler/TzzbFetchHandler.java",
+    "scripts/paperline/vendor/edge_map.py",
+    "scripts/paperline/vendor/mimicry_score.py",
+    "scripts/paperline/vendor/paper_vs_real.py",
+    "scripts/paperline/vendor/quality_hooks.py",
+    "scripts/paperline/vendor/reflect_trigger.py",
+    "scripts/paperline/vendor/slot_profile.py",
+    "scripts/paperline/vendor/slot_weekly.py",
+    "scripts/paperline/vendor/t_profile.py",
+    "scripts/services/lhb/internal/mentor_overlap.py",
+    "scripts/utils/lib/mentors.py",
+    "scripts/services/document/md/build_distill_pack.py",
+    "scripts/services/document/md/check_md_daily.py",
+    "scripts/services/mentor/tzzb/distill_history.py",
+    "scripts/services/mentor/tzzb/gen_tzzb_md.mjs",
+    "scripts/services/mentor/tzzb/gen_tzzb_negstats.py",
+    "scripts/services/mentor/tzzb/gen_tzzb_profile.py",
+    "scripts/services/mentor/tzzb/gen_tzzb_review.py",
+    "scripts/services/mentor/tzzb/llm_batch_tzzb.py",
+    "scripts/services/mentor/tzzb/mentor_fingerprint.py",
+    "scripts/services/mentor/tzzb/mentor_model.py",
+    "scripts/services/mentor/tzzb/mentor_scope.py",
+    "scripts/services/mentor/tzzb/onboard_mentor.py",
+    "scripts/services/mentor/tzzb/order_inference.py",
+    "scripts/services/mentor/tzzb/rank_screen.py",
+    "scripts/services/mentor/tzzb/reverse_lianghua.py",
+    "scripts/services/mentor/tzzb/reverse_lianghua_v2.py",
+    "scripts/services/mentor/tzzb/screen_candidates.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/quality_hooks.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "mimicry",
+   "where": "scripts/paperline/vendor/mimicry/",
+   "writers": [],
+   "readers": [
+    "scripts/paperline/vendor/mimicry_score.py",
+    "scripts/paperline/vendor/skill_weights.py",
+    "scripts/services/mentor/skills_ver/persona_versions.py"
+   ],
+   "decision_readers": [],
+   "level": "只给报表/采集"
+  },
+  {
+   "name": "mix_state.json",
+   "where": "scripts/paperline/vendor/mix_state.json",
+   "writers": [],
+   "readers": [
+    "scripts/paperline/vendor/mix_plans.py",
+    "scripts/paperline/vendor/rerun_day.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/mix_plans.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "names.json",
+   "where": "scripts/paperline/vendor/names.json",
+   "writers": [],
+   "readers": [
+    "scripts/paperline/vendor/attribution.py",
+    "scripts/paperline/vendor/mimicry_score.py",
+    "scripts/paperline/vendor/pack07.py",
+    "scripts/paperline/vendor/paper_trades_review.py",
+    "scripts/paperline/vendor/real_vs_chain.mjs",
+    "scripts/paperline/vendor/reflect_trigger.py",
+    "scripts/paperline/vendor/report.mjs",
+    "scripts/paperline/vendor/settle_decisions.py",
+    "scripts/paperline/vendor/top_chains_report.py",
+    "scripts/dfcf/snapshots/order-skill/holdings.py",
+    "scripts/utils/lib/ctx_index.py",
+    "scripts/chain/run_chain.py",
+    "scripts/services/mentor/tzzb/mentor_model.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/attribution.py",
+    "scripts/utils/lib/ctx_index.py",
+    "scripts/chain/run_chain.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "nav",
+   "where": "scripts/paperline/vendor/nav/",
+   "writers": [
+    "scripts/chain/run_chain.py",
+    "scripts/paperline/vendor/override_stats.py",
+    "scripts/paperline/vendor/settle_decisions.py"
+   ],
+   "readers": [
+    "scripts/services/document/bilibili/fetch_bilibili.mjs",
+    "scripts/paperline/vendor/attribution.py",
+    "scripts/paperline/vendor/ledger_limits.py",
+    "scripts/paperline/vendor/matcher.mjs",
+    "scripts/paperline/vendor/mimicry_score.py",
+    "scripts/paperline/vendor/mix_plans.py",
+    "scripts/paperline/vendor/paper_trades_review.py",
+    "scripts/paperline/vendor/paper_vs_real.py",
+    "scripts/paperline/vendor/quality_daily.py",
+    "scripts/paperline/vendor/quality_hooks.py",
+    "scripts/paperline/vendor/rand_baseline.py",
+    "scripts/paperline/vendor/rerun_day.py",
+    "scripts/paperline/vendor/reset_books.mjs",
+    "scripts/paperline/vendor/rule_tags.py",
+    "scripts/paperline/vendor/scorecard.mjs",
+    "scripts/paperline/vendor/similar_days.py",
+    "scripts/paperline/vendor/skill_weights.py",
+    "scripts/paperline/vendor/t_review.py",
+    "scripts/paperline/vendor/top_chains_report.py",
+    "scripts/services/mentor/skills_ver/persona_versions.py",
+    "scripts/services/mentor/tzzb/mentor_model.py",
+    "scripts/services/mentor/tzzb/onboard_mentor.py",
+    "scripts/services/mentor/tzzb/rank_screen.py",
+    "scripts/services/mentor/tzzb/reverse_lianghua.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/attribution.py",
+    "scripts/paperline/vendor/ledger_limits.py",
+    "scripts/paperline/vendor/matcher.mjs",
+    "scripts/paperline/vendor/mix_plans.py",
+    "scripts/paperline/vendor/quality_hooks.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "noise_band.json",
+   "where": "scripts/paperline/vendor/noise_band.json",
+   "writers": [],
+   "readers": [
+    "scripts/paperline/vendor/skill_weights.py"
+   ],
+   "decision_readers": [],
+   "level": "只给报表/采集"
+  },
+  {
+   "name": "open15_minute.jsonl",
+   "where": "downloads/market/<日>/open15_minute.jsonl",
+   "writers": [
+    "scripts/services/market/internal/collect_open15.py"
+   ],
+   "readers": [],
+   "decision_readers": [],
+   "level": "无人读"
+  },
+  {
+   "name": "open_live.json",
+   "where": "downloads/market/<日>/open_live.json",
+   "writers": [
+    "scripts/services/market/internal/open_live.py"
+   ],
+   "readers": [
+    "scripts/paperline/vendor/trigger_stats.py",
+    "scripts/utils/lib/ctx_index.py",
+    "scripts/chain/run_chain.py"
+   ],
+   "decision_readers": [
+    "scripts/utils/lib/ctx_index.py",
+    "scripts/chain/run_chain.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "overrides",
+   "where": "scripts/paperline/vendor/overrides/",
+   "writers": [],
+   "readers": [
+    "scripts/paperline/vendor/override_stats.py",
+    "scripts/chain/run_chain.py"
+   ],
+   "decision_readers": [
+    "scripts/chain/run_chain.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "panel_minute.jsonl",
+   "where": "downloads/market/<日>/panel_minute.jsonl",
+   "writers": [
+    "scripts/services/market/internal/collect_panel.py"
+   ],
+   "readers": [
+    "scripts/paperline/vendor/t_event.py",
+    "scripts/utils/lib/ctx_index.py",
+    "scripts/services/market/internal/open_live.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/t_event.py",
+    "scripts/utils/lib/ctx_index.py",
+    "scripts/services/market/internal/open_live.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "paper_vs_real.json",
+   "where": "scripts/paperline/vendor/paper_vs_real.json",
+   "writers": [
+    "scripts/paperline/vendor/paper_vs_real.py"
+   ],
+   "readers": [
+    "scripts/paperline/vendor/facts.mjs"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/facts.mjs"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "params.yaml",
+   "where": "scripts/paperline/vendor/params.yaml",
+   "writers": [],
+   "readers": [
+    "scripts/paperline/vendor/edge_map.py",
+    "scripts/paperline/vendor/mimicry_score.py",
+    "scripts/paperline/vendor/mix_plans.py",
+    "scripts/paperline/vendor/reflect_trigger.py",
+    "scripts/paperline/vendor/skill_weights.py",
+    "scripts/services/mentor/skills_ver/persona_versions.py",
+    "scripts/chain/pre_market.py",
+    "scripts/chain/run_chain.py",
+    "scripts/services/mentor/tzzb/distill_daily.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/mix_plans.py",
+    "scripts/chain/run_chain.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "plans",
+   "where": "scripts/paperline/vendor/plans/",
+   "writers": [],
+   "readers": [
+    "scripts/services/trade/dfcf/holdings_ask.py",
+    "scripts/paperline/vendor/mix_plans.py",
+    "scripts/paperline/vendor/replay_daily.mjs",
+    "scripts/paperline/vendor/rerun_day.py",
+    "scripts/paperline/vendor/settle_decisions.py",
+    "scripts/paperline/vendor/t_bot.py",
+    "scripts/services/market/internal/collect_book.py",
+    "scripts/services/market/internal/collect_minute.py",
+    "scripts/chain/pre_market.py",
+    "scripts/chain/run_chain.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/mix_plans.py",
+    "scripts/chain/run_chain.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "price_rules",
+   "where": "scripts/paperline/vendor/price_rules/",
+   "writers": [],
+   "readers": [
+    "scripts/paperline/vendor/quality_daily.py",
+    "scripts/paperline/vendor/quality_hooks.py",
+    "scripts/chain/run_chain.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/quality_hooks.py",
+    "scripts/chain/run_chain.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "quality_log",
+   "where": "scripts/paperline/vendor/quality_log/",
+   "writers": [],
+   "readers": [
+    "scripts/paperline/vendor/paper_idle_check.py",
+    "scripts/paperline/vendor/quality_hooks.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/quality_hooks.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "rand_baseline.json",
+   "where": "scripts/paperline/vendor/rand_baseline.json",
+   "writers": [
+    "scripts/paperline/vendor/rand_baseline.py"
+   ],
+   "readers": [
+    "scripts/paperline/vendor/report_skills.mjs"
+   ],
+   "decision_readers": [],
+   "level": "只给报表/采集"
+  },
+  {
+   "name": "real_vs_chain",
+   "where": "scripts/paperline/vendor/real_vs_chain/",
+   "writers": [
+    "scripts/paperline/vendor/real_vs_chain.mjs"
+   ],
+   "readers": [
+    "scripts/paperline/vendor/daily_digest.mjs",
+    "scripts/services/document/md/check_md_daily.py"
+   ],
+   "decision_readers": [],
+   "level": "只给报表/采集"
+  },
+  {
+   "name": "reflection",
+   "where": "scripts/paperline/vendor/reflection/",
+   "writers": [],
+   "readers": [
+    "scripts/paperline/vendor/reflect_trigger.py",
+    "scripts/chain/run_chain.py"
+   ],
+   "decision_readers": [
+    "scripts/chain/run_chain.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "regime_0915_backfill.json",
+   "where": "scripts/paperline/vendor/regime_0915_backfill.json",
+   "writers": [],
+   "readers": [
+    "scripts/paperline/vendor/report.mjs"
+   ],
+   "decision_readers": [],
+   "level": "只给报表/采集"
+  },
+  {
+   "name": "report.html",
+   "where": "scripts/paperline/vendor/report.html",
+   "writers": [
+    "scripts/paperline/vendor/report.mjs"
+   ],
+   "readers": [
+    "scripts/paperline/vendor/daily_digest.mjs",
+    "scripts/paperline/vendor/rand_baseline.py",
+    "scripts/paperline/vendor/replay_daily.mjs",
+    "scripts/paperline/vendor/report_skills.mjs",
+    "scripts/paperline/vendor/rerun_day.py",
+    "scripts/services/document/md/check_md_daily.py"
+   ],
+   "decision_readers": [],
+   "level": "只给报表/采集"
+  },
+  {
+   "name": "reports",
+   "where": "scripts/paperline/vendor/reports/",
+   "writers": [
+    "scripts/dfcf/snapshots/order-skill/state.py"
+   ],
+   "readers": [
+    "scripts/paperline/vendor/mix_plans.py",
+    "scripts/paperline/vendor/rand_baseline.py",
+    "scripts/paperline/vendor/signal_lab.py",
+    "scripts/paperline/vendor/slot_weekly.py",
+    "scripts/paperline/vendor/top_chains_report.py",
+    "scripts/dfcf/snapshots/order-skill/eval_day.py",
+    "scripts/dfcf/snapshots/order-skill/order_push.py",
+    "scripts/dfcf/snapshots/order-skill/playbook.py",
+    "scripts/dfcf/snapshots/order-skill/quick_t.py",
+    "scripts/dfcf/snapshots/order-skill/real_log.py",
+    "scripts/engine/review/health/daily_health.py",
+    "scripts/services/lhb/internal/mentor_overlap.py",
+    "scripts/services/lhb/internal/render_seat_md.py",
+    "scripts/utils/lib/claude_usage_report.py",
+    "scripts/services/document/md/check_md_daily.py",
+    "scripts/services/market/quotes/indicators_db.py",
+    "scripts/chain/collect_lessons.py",
+    "scripts/chain/run_chain.py",
+    "scripts/services/mentor/tzzb/backfill_fill_minutes.py",
+    "scripts/services/mentor/tzzb/hold_mining.py",
+    "scripts/services/mentor/tzzb/mentor_fingerprint.py",
+    "scripts/services/mentor/tzzb/mentor_model.py",
+    "scripts/services/mentor/tzzb/mentor_scope.py",
+    "scripts/services/mentor/tzzb/onboard_mentor.py",
+    "scripts/services/mentor/tzzb/order_inference.py",
+    "scripts/services/mentor/tzzb/rank_screen.py",
+    "scripts/services/mentor/tzzb/regime_trades.py",
+    "scripts/services/mentor/tzzb/reverse_lianghua.py",
+    "scripts/services/mentor/tzzb/reverse_lianghua_v2.py",
+    "scripts/services/mentor/tzzb/screen_candidates.py",
+    "scripts/services/mentor/tzzb/thicken.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/mix_plans.py",
+    "scripts/chain/run_chain.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "retry_log.jsonl",
+   "where": "scripts/paperline/vendor/retry_log.jsonl",
+   "writers": [],
+   "readers": [
+    "scripts/chain/run_chain.py"
+   ],
+   "decision_readers": [
+    "scripts/chain/run_chain.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "rule_tags",
+   "where": "scripts/paperline/vendor/rule_tags/",
+   "writers": [
+    "scripts/paperline/vendor/rule_tags.py"
+   ],
+   "readers": [
+    "scripts/paperline/vendor/attribution.py",
+    "scripts/paperline/vendor/quality_daily.py",
+    "scripts/paperline/vendor/quality_hooks.py",
+    "scripts/chain/run_chain.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/attribution.py",
+    "scripts/paperline/vendor/quality_hooks.py",
+    "scripts/chain/run_chain.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "scorecard.json",
+   "where": "scripts/paperline/vendor/scorecard.json",
+   "writers": [
+    "scripts/paperline/vendor/scorecard.mjs"
+   ],
+   "readers": [],
+   "decision_readers": [],
+   "level": "无人读"
+  },
+  {
+   "name": "scorecard.md",
+   "where": "scripts/paperline/vendor/scorecard.md",
+   "writers": [
+    "scripts/paperline/vendor/scorecard.mjs"
+   ],
+   "readers": [],
+   "decision_readers": [],
+   "level": "无人读"
+  },
+  {
+   "name": "security_master.jsonl",
+   "where": "downloads/market/<日>/security_master.jsonl",
+   "writers": [],
+   "readers": [
+    "inv-stock/src/main/java/cn/sichu/market/service/impl/MarketImportServiceImpl.java",
+    "scripts/services/document/bilibili/build_pack.py",
+    "scripts/dfcf/snapshots/order-skill/holdings.py",
+    "scripts/services/market/internal/backfill_history.py",
+    "scripts/services/market/internal/collect_auction.py",
+    "scripts/services/market/internal/collect_cb_facts.py",
+    "scripts/services/market/internal/collect_daily.mjs",
+    "scripts/services/market/internal/collect_minute.py",
+    "scripts/services/market/internal/collect_open15.py",
+    "scripts/services/market/internal/minute_supplement.py",
+    "scripts/services/market/internal/refresh_factors.py",
+    "scripts/services/market/internal/topology.py",
+    "scripts/chain/run_chain.py"
+   ],
+   "decision_readers": [
+    "scripts/chain/run_chain.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "signal_lab.json",
+   "where": "scripts/paperline/vendor/signal_lab.json",
+   "writers": [
+    "scripts/paperline/vendor/signal_lab.py"
+   ],
+   "readers": [],
+   "decision_readers": [],
+   "level": "无人读"
+  },
+  {
+   "name": "similar_days",
+   "where": "scripts/paperline/vendor/similar_days/",
+   "writers": [
+    "scripts/paperline/vendor/similar_days.py"
+   ],
+   "readers": [
+    "scripts/paperline/vendor/pack07.py",
+    "scripts/paperline/vendor/quality_daily.py",
+    "scripts/paperline/vendor/quality_hooks.py",
+    "scripts/utils/lib/ctx_index.py",
+    "scripts/chain/run_chain.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/quality_hooks.py",
+    "scripts/utils/lib/ctx_index.py",
+    "scripts/chain/run_chain.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "similarity.json",
+   "where": "scripts/paperline/vendor/similarity.json",
+   "writers": [
+    "scripts/paperline/vendor/similarity.mjs"
+   ],
+   "readers": [
+    "scripts/paperline/vendor/daily_digest.mjs",
+    "scripts/paperline/vendor/matcher.mjs",
+    "scripts/paperline/vendor/mix_plans.py",
+    "scripts/paperline/vendor/report.mjs",
+    "scripts/paperline/vendor/report_skills.mjs"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/matcher.mjs",
+    "scripts/paperline/vendor/mix_plans.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "slot_activity.json",
+   "where": "scripts/paperline/vendor/slot_activity.json",
+   "writers": [],
+   "readers": [
+    "scripts/paperline/vendor/slot_profile.py",
+    "scripts/paperline/vendor/slot_weekly.py",
+    "scripts/chain/run_chain.py",
+    "scripts/services/mentor/tzzb/onboard_mentor.py"
+   ],
+   "decision_readers": [
+    "scripts/chain/run_chain.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "slot_profile",
+   "where": "scripts/paperline/vendor/slot_profile/",
+   "writers": [
+    "scripts/paperline/vendor/slot_profile.py"
+   ],
+   "readers": [
+    "scripts/paperline/vendor/quality_daily.py",
+    "scripts/paperline/vendor/quality_hooks.py",
+    "scripts/chain/run_chain.py",
+    "scripts/services/mentor/tzzb/onboard_mentor.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/quality_hooks.py",
+    "scripts/chain/run_chain.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "state_digest.md",
+   "where": "scripts/paperline/vendor/state_digest.md",
+   "writers": [
+    "scripts/paperline/vendor/matcher.mjs"
+   ],
+   "readers": [
+    "scripts/paperline/vendor/facts.mjs",
+    "scripts/paperline/vendor/ledger_limits.py",
+    "scripts/paperline/vendor/rerun_day.py",
+    "scripts/chain/pre_market.py",
+    "scripts/chain/run_chain.py",
+    "scripts/services/mentor/tzzb/onboard_mentor.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/facts.mjs",
+    "scripts/paperline/vendor/ledger_limits.py",
+    "scripts/chain/run_chain.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "t_bot_state.json",
+   "where": "scripts/paperline/vendor/t_bot_state.json",
+   "writers": [
+    "scripts/paperline/vendor/t_bot.py"
+   ],
+   "readers": [
+    "scripts/paperline/vendor/t_decide.py",
+    "scripts/paperline/vendor/t_private_report.py",
+    "scripts/paperline/vendor/t_review.py",
+    "scripts/paperline/vendor/t_swing.py",
+    "scripts/dfcf/snapshots/order-skill/real_log.py",
+    "scripts/services/market/internal/collect_book.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/t_decide.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "t_decide_state.json",
+   "where": "scripts/paperline/vendor/t_decide_state.json",
+   "writers": [
+    "scripts/paperline/vendor/t_decide.py"
+   ],
+   "readers": [
+    "scripts/paperline/vendor/report_skills.mjs",
+    "scripts/paperline/vendor/t_private_report.py",
+    "scripts/paperline/vendor/t_review.py",
+    "scripts/paperline/vendor/t_swing.py"
+   ],
+   "decision_readers": [],
+   "level": "只给报表/采集"
+  },
+  {
+   "name": "t_knowledge.md",
+   "where": "scripts/paperline/vendor/t_knowledge.md",
+   "writers": [
+    "scripts/paperline/vendor/t_knowledge.py"
+   ],
+   "readers": [
+    "scripts/paperline/vendor/t_decide.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/t_decide.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "t_log",
+   "where": "scripts/paperline/vendor/t_log/",
+   "writers": [],
+   "readers": [
+    "scripts/paperline/vendor/report_skills.mjs",
+    "scripts/paperline/vendor/t_decide.py",
+    "scripts/paperline/vendor/t_private_report.py",
+    "scripts/paperline/vendor/t_review.py",
+    "scripts/dfcf/snapshots/order-skill/eval_day.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/t_decide.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "t_profile",
+   "where": "scripts/paperline/vendor/t_profile/",
+   "writers": [
+    "scripts/paperline/vendor/t_profile.py"
+   ],
+   "readers": [
+    "scripts/paperline/vendor/chain_t_stats.py",
+    "scripts/paperline/vendor/quality_daily.py",
+    "scripts/paperline/vendor/quality_hooks.py",
+    "scripts/paperline/vendor/report_skills.mjs",
+    "scripts/paperline/vendor/t_knowledge.py",
+    "scripts/chain/run_chain.py",
+    "scripts/services/mentor/tzzb/onboard_mentor.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/quality_hooks.py",
+    "scripts/chain/run_chain.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "t_swing_state.json",
+   "where": "scripts/paperline/vendor/t_swing_state.json",
+   "writers": [
+    "scripts/paperline/vendor/t_swing.py"
+   ],
+   "readers": [],
+   "decision_readers": [],
+   "level": "无人读"
+  },
+  {
+   "name": "tick_flow.jsonl",
+   "where": "downloads/market/<日>/tick_flow.jsonl",
+   "writers": [],
+   "readers": [
+    "scripts/paperline/vendor/signal_lab.py",
+    "scripts/services/market/internal/collect_minute.py"
+   ],
+   "decision_readers": [],
+   "level": "只给报表/采集"
+  },
+  {
+   "name": "topology.jsonl",
+   "where": "downloads/market/<日>/topology.jsonl",
+   "writers": [
+    "scripts/services/market/internal/topology.py"
+   ],
+   "readers": [
+    "scripts/paperline/vendor/pack07.py",
+    "scripts/paperline/vendor/paper_vs_real.py",
+    "scripts/utils/lib/ctx_index.py",
+    "scripts/services/market/internal/collect_book.py",
+    "scripts/chain/run_chain.py"
+   ],
+   "decision_readers": [
+    "scripts/utils/lib/ctx_index.py",
+    "scripts/chain/run_chain.py"
+   ],
+   "level": "进决策"
+  },
+  {
+   "name": "watchlist_info.jsonl",
+   "where": "downloads/market/<日>/watchlist_info.jsonl",
+   "writers": [],
+   "readers": [
+    "inv-stock/src/main/java/cn/sichu/market/service/IMarketImportService.java",
+    "inv-stock/src/main/java/cn/sichu/market/service/impl/MarketImportServiceImpl.java",
+    "scripts/services/market/internal/collect_auction.py",
+    "scripts/services/market/internal/collect_minute.py"
+   ],
+   "decision_readers": [],
+   "level": "只给报表/采集"
+  },
+  {
+   "name": "weights",
+   "where": "scripts/paperline/vendor/weights/",
+   "writers": [],
+   "readers": [
+    "scripts/paperline/vendor/daily_digest.mjs",
+    "scripts/paperline/vendor/edge_map.py",
+    "scripts/paperline/vendor/mix_plans.py",
+    "scripts/paperline/vendor/skill_weights.py",
+    "scripts/services/document/md/check_md_daily.py",
+    "scripts/services/mentor/tzzb/reverse_lianghua_v2.py"
+   ],
+   "decision_readers": [
+    "scripts/paperline/vendor/mix_plans.py"
+   ],
+   "level": "进决策"
+  }
+ ]
+}

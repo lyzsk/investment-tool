@@ -112,7 +112,7 @@ public class ProcessUtils {
     }
 
     /**
-     * 项目 python 解释器: 先 scripts/venv, 不存在再用 PATH 里的 python
+     * 项目 python 解释器: 先 scripts/.venv（11/7 迁移后的实际目录）, 再兼容旧 scripts/venv, 都不存在再用 PATH 里的 python
      *
      * @author sichu huang
      * @param rootDir 项目根目录
@@ -120,7 +120,10 @@ public class ProcessUtils {
      * @return java.lang.String
      **/
     public static String venvPython(String rootDir) {
-        Path venv = Paths.get(rootDir, "scripts", "venv", "Scripts", "python.exe");
+        Path venv = Paths.get(rootDir, "scripts", ".venv", "Scripts", "python.exe");
+        if (!Files.exists(venv)) {
+            venv = Paths.get(rootDir, "scripts", "venv", "Scripts", "python.exe");
+        }
         return Files.exists(venv) ? venv.toString() : "python";
     }
 

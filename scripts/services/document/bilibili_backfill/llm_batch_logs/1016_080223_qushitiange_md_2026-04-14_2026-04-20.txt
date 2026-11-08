@@ -1,0 +1,34 @@
+exit=0 subtype=success cost=$3.415035800000001 errors=[]
+--- result ---
+BATCH_DONE
+
+MD_OK 2026-04-20
+MD_OK 2026-04-17
+MD_OK 2026-04-16
+MD_OK 2026-04-15
+MD_OK 2026-04-14
+
+All five 趋势天哥 sections are written. Each one is formatted like the 10-15 section and built from its day's pack.md. I ran the days one at a time, and markSummarized was not called.
+
+- **Checks:** the quote block in each section matches the pack's transcript character for character (checked by script). There are no `#####` subheadings in any section, and the files keep their CRLF line endings. I re-read all five files 30 seconds after the last write and nothing had been reverted.
+- **Old sections:** all five days had only an empty skeleton under `#### 趋势天哥`. There was no hand-added content or 挂载注 block to keep.
+- **Fact-checking:** I checked the numbers he quotes against the read-only market database, the day's telegrams and limit-up tables in md, and the OCR text. For example:
+  - 中际旭创's April gain works out to +49.3%, matching his "50%".
+  - The ChiNext high he says was broken is 3576.12 on 2021-07-22.
+  - The 菜刀 company he mentions without naming it on 04-14 is 张小泉 (301055).
+
+**Errors in the source material that I corrected in the sections:**
+- **Wrong 04-15 snapshot:** the 上证指数 (000001) snapshot in the 04-15 pack was matched to a Shenzhen stock (price 10.601), not the index. I left it out and used the database value instead: 4027.21, +0.01%.
+- **Correction-layer misedits:** two words were changed wrongly before transcription reached the pack. "红吸" became "泓禧" (should be 虹吸) on 04-20, and "不涨" became "步长" on 04-14. I left the quote text as it is and gave the correct reading in the bullets.
+- **Watermark misread:** "彭顺" in the watchlist frames is part of the watermark (the advisor's name plus licence number), not a stock. My first drafts of 04-20 and 04-17 marked it as unknown; I fixed both.
+- **Misreads not used:** 茅台 1724 and 宁德 246.9 on 04-17 don't match that day's prices. The "B点" on 04-14 is the turnover figure "2.4万亿" misread as a buy marker. The 新能源 frame showing +2.06% on 04-15 is actually 04-14's close.
+- **Missed stock:** the 04-17 pack didn't pick up 新易盛 (transcribed as "新一圣"). I added it from the transcript; it has no technical snapshot.
+
+**Rule samples:** each rule's sample count includes the April 21–30 sections that already exist, so some carry counts like "样本2/3" with dates. The 04-28 note "04-20 原话待回填核对" (04-20 quote still to be checked) is now confirmed in the 04-20 section. The 04-14 warning about cooling-off and 节奏 (pacing) came true on 04-15, and both sections record this.
+
+Unclear items are marked [?] and left for distill to decide. The main ones:
+- 04-16: "阿里云四天连续发了三千的" — the telegram says three price notices, so "三千" is probably "三条/三次".
+- 04-15: he calls the 60-day line "支撑" (support), but that line was above the price, so he probably meant "压力" (resistance).
+
+In 04-17 there were already uncommitted changes in the tzzb section (兆易创新 trade lines) before I started. I didn't touch them.
+--- stderr ---

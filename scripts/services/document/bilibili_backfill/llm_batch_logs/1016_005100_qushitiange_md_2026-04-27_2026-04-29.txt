@@ -1,0 +1,33 @@
+exit=0 subtype=success cost=$2.5475088000000006 errors=[]
+--- result ---
+MD_OK 2026-04-29
+MD_OK 2026-04-28
+MD_OK 2026-04-27
+
+All three days are written. Each `#### 趋势天哥` section was an empty skeleton, so nothing written by hand had to be kept. The `#####` check returns 0 for each file, the CRLF line endings are unchanged, and git diff shows only insertions in these three files.
+
+**What each section contains**
+- **2026-04-29** (BV1rt9DByEEW, 9 min 45 s): ChiNext rebounds after four down days. He names two main lines, AI hardware and new energy, and says new energy "steps up whenever AI hardware rests". Also covers lithium prices and sources of demand, Q1 results at 天齐锂业 (Tianqi Lithium), and how PCB/CCL price rises pass down the chain.
+- **2026-04-28** (BV1Un9CBKE1U, 6 min 46 s): ChiNext closes down a fourth day and falls below its 10-day line. He says "the rally is not over at all" and that he is "turning optimistic". Also: only 中际旭创 (Zhongji Innolight) beat expectations among optical-module names, and 药明康德 (WuXi AppTec) hitting limit-up reads as a defensive signal.
+- **2026-04-27** (BV1MKoyBjEYW, 7 min 3 s): leadership shifts from overseas compute stocks to domestic ones. He warns about the end of earnings season plus 50-odd limit-down stocks. Also covers DeepSeek V4 support for Huawei Ascend 950PR, and the Philadelphia semiconductor index and Intel as catalysts.
+
+**Things worth knowing**
+- **The transcript-correction step made wrong edits on two days, so I used the raw transcript in the quotes:**
+  - 04-29: it changed "一吨" (per ton) to "依顿", and 六福林 to 六富临.
+  - 04-27: it changed 英伟达 (Nvidia) to 英纬达.
+  - Each case is noted in the section.
+- **Some vision-model readings were wrong and I didn't use them.** A sector-gainers table was labelled "持仓" (holdings), with codes and cost prices it invented. Some chart-axis or high/low labels were read as the latest price. Some codes were wrong, e.g. 中际旭创 read as 300376.
+- **I checked figures against the repo's daily price data.** It confirms the four straight down days and the break below the 10-day line on 04-28, Zhongji Innolight up about 45% for the month, and 新易盛 (Eoptolink) down 11.67% on 04-24. For each day I only used data up to that day's close.
+- **Cross-day links:** after writing all three, I edited the sample counts in the "规则沉淀" (rules) bullets on 04-28 and 04-29 so the days point to each other.
+- **Not checked, marked [?] or 待核 (to verify):** the exact limit-down counts (52 and 54, read from the end of an OCR number row), the "50亿左右微盘股" (~5 bn small-cap) claim, the two inconsistent multiples he gives for Zhongji Innolight ("40-plus times" vs "nearly 50 times"), and Nvidia's chart moving averages. The 4.20 and 4.24 videos he refers back to have no sections yet, so his quotes from them can't be checked.
+
+**Other notes**
+- In 2026-04-28.md there is a second, empty `#### 趋势天哥` heading under `### 同花顺投资账本`. I didn't touch it; it looks like a leftover from the template.
+- The 04-30 section says it is "本线最早一期" (this line's earliest episode), but downloads exist from 04-16 onward, so that wording is out of date.
+- As instructed, I didn't call markSummarized. The temporary helper scripts I made under `scripts/temp/` have been deleted.
+
+MD_OK 2026-04-29
+MD_OK 2026-04-28
+MD_OK 2026-04-27
+BATCH_DONE
+--- stderr ---

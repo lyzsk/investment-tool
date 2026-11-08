@@ -1,0 +1,27 @@
+exit=0 subtype=success cost=$4.279305 errors=[]
+--- result ---
+DISTILL_OK 2026-07-24
+
+BATCH_DONE
+
+DISTILL_OK 2026-09-07
+DISTILL_OK 2026-07-27
+DISTILL_OK 2026-07-24
+
+All three days are distilled into `skills/lubenyuan-skill/persona/`. No new rules were added, nothing was verified or refuted, and every change has an evidence anchor and a revision-log line. Each edit was checked for a unique match before writing.
+
+| Day | Verify step | Changes |
+|---|---|---|
+| **9/7** (Monday 08:10 morning report, newly attached; sits between 9/4 and 9/8 in the library) | None due. His "本周企稳博弈窗口" call hadn't expired by 9/7, so it's logged as an observation only | Anchors added to L1, L5, L9, L14, L19, L20, L23 and L24. Main additions: the US-market divergence → A-share reading, high-flyer pullback then stabilization bounce on laggards, separate 漫剧 anchors for the main board and ChiNext, and the non-farm data window added as an event type under L23. Profile: 9/4 trades (bought more 顺钠, trimmed 绿的), and "宏观数据看结构" as a new sample-1 judgment. The 绿的谐波 case gets a follow-up entry. The dictionary gains 21 entries and resolves the open 9/4 entry "医民" (= 一鸣) |
+| **7/27** (CXMT 长鑫 listing day; earliest day in library before this batch was 7/28) | None due. The "后续一两天虹吸" window falls after the cutoff | Earliest anchor moved up to 7/27 for L2, L8, L18, L19, L20, L23 and L24. L23 sample count goes 6→7 for holding his low-position stocks through the listing. New case: 长鑫上市抽血预期·低位持仓不动. The account P&L screen also moves up to 7/27 (+5.96%). Working back from that, the account was about 2.47M the day before, below his 2.6M stop line; that figure is my calculation, not something he said |
+| **7/24** (last trading day before the listing; now the earliest day in library) | None due | Earliest anchor moved up to 7/24 for L1, L8, L18, L22 and L24. L22 sample count goes 2→3 (held 顺钠 on day two after its first limit-up, based on that day's strength). This day is the source he meant on 7/27 when he said "我也说了 60 以上做T", so that open question in L18 is resolved. The 7/23 post's earliest on-screen appearance moves up to 7/24. The 长鑫 case gets a pre-history section |
+
+**Cutoff handling:** each day's md notes include closing data from later days, plus cross-references like "9/8 稿延续" or "7/27 稿同句复现". I left all of that out and recorded the exclusions in the revision logs without repeating the values.
+
+**Not done:**
+- **Index files:** I didn't regenerate `rules_index.md` or `profile_index.md`. With no new rules, `rules_index.md` doesn't need it. But `profile_index.md` records a hash of `profile.md`, so the sections I edited won't match it. Rerun `gen_profile_index.py --skill lubenyuan` before turning on `CHAIN_PROFILE_INDEX`.
+- **Sync:** I didn't run the sync to `.claude/skills/`.
+- **Commit:** nothing is committed yet.
+
+BATCH_DONE
+--- stderr ---

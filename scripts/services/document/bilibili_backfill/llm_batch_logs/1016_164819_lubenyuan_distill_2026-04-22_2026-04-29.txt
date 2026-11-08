@@ -1,0 +1,41 @@
+exit=0 subtype=success cost=$23.9322346 errors=[]
+--- result ---
+DISTILL_OK 2026-04-29
+DISTILL_OK 2026-04-27
+DISTILL_OK 2026-04-24
+DISTILL_OK 2026-04-23
+DISTILL_OK 2026-04-22
+
+All 5 days are distilled into `skills/lubenyuan-skill/persona/`. The earliest video in the library moved from 5/07 back to 4/22, and the profile now counts 59 videos over 57 days. No `[待验证]` rule could be verified or refuted (核销=零) on any of the 5 days, because every rule's anchors are dated after 4/22. No new L rule was created: each of the "规则沉淀" points had only one sample, so they went into existing L rules, the profile (marked 样本1), or cases.
+
+**Rule samples counted (+1 each, all actual trades or holdings)**
+- **L5 (stop-loss):** 4/22 中青旅 cut at −4.6%; 4/23 中嘉 cut at −7% on rule, even though he had said he'd hold to the next day.
+- **L6 (buy in two lots):** 4/24 中国卫星 bought in two lots, 98.02 and 96.15.
+- **L23 (earnings season):** 4/22 补仓三博 right after its annual report; 4/23 held 中文在线 after its Q1 report and checked it against the ChiNext delisting line. L23's rule text also gained one clause: in a dense earnings window, the gap between results and expectations decides the short term.
+- **L19 (trim on spikes):** 4/29 粤万年青 trimmed after a 7-point rise, with the fill shown on screen.
+- **L24 (small speculative size):** the 4/22 中嘉 position of 9万 is now the counted sample. The 4/24 anchor for the same position is no longer counted, so it isn't double-counted.
+
+Earliest-anchor moves without a counted sample: L10, L12, L14, L18, L20, L21.
+
+**Cases**
+- **New:** 马飞飞 (蓝色光标 sold too early → bought into ST臻镭 in anger; his friend's account, used as a counter-example).
+- **New:** 中嘉博创 (cut on rule, limit-up the next day; he called it "卖飞双赢").
+- **Extended:**
+  - 中文在线 earnings-trade case, back to 4/22.
+  - 汉威 sold-too-early case: earliest self-reported early sale is now 4/22.
+  - 飞飞爸 identity question: earliest third-person mention is now 4/23. Still not resolved.
+
+**Backfill fixes**
+- 4/29's "我说过" points to the 4/27 video.
+- "二十万宝贝" matches the 4/24 fan count of 22.3万.
+- The 中嘉 "亏 7 个点" [?] is resolved: from the 4.66 buy, the 4/23 close is −6.7%.
+
+**Things to know**
+- **Cutoff:** for each day, I excluded the later-date references in that day's md section and the later prices in the summary comment. Later facts appear only where the workflow allows (case follow-ups, or resolving an existing `[?]`).
+- **Open `[?]`s:** a few remain. The main ones are 零酸礼 = 铌酸锂 or 钽酸锂, which 圣阳/盛洋 stock (圣阳 is inferred), and 沪电股份 (inferred).
+- **Renumbering:** the in-library video and node ordinals in profile.md (在库最早/次早/第N) were renumbered by script each day, and the opening chain of earliest videos was cleaned up at the end.
+- **Not regenerated:** `rules_index.md` and `profile_index.md` are script-generated, and I didn't rebuild them. They'll catch up on the next index run.
+- **Nothing committed.**
+
+BATCH_DONE
+--- stderr ---

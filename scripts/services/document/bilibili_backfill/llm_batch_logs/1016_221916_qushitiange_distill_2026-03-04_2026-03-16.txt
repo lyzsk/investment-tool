@@ -1,0 +1,46 @@
+exit=0 subtype=success cost=$8.7421246 errors=[]
+--- result ---
+DISTILL_OK 2026-03-16
+DISTILL_OK 2026-03-11
+DISTILL_OK 2026-03-10
+DISTILL_OK 2026-03-05
+DISTILL_OK 2026-03-04
+
+All five days are distilled into `skills/qushitiange-skill/persona/`. No rules were verified, no new rules were created, and no cases were opened. Existing rules got 19 new evidence anchors in total.
+
+**Verification (核销): zero for all five days.** Every rule's earliest anchor dates from 07/01 or later, so none of these March days is eligible to verify one. This matches the earlier backfill batches.
+
+**New anchors by day.** Each anchor is a dated quote from that day's video. Each one became the rule's new earliest anchor, and the label moved off the old one.
+
+| Date | Rules (old → new sample count) | Profile / language |
+|---|---|---|
+| 03-16 GTC preview | A13 15→16, A10 12→13, B3 10→11, B4 38→39 | Handwritten board 12→13; quiz-style explainer 17→18; self-reference to earlier videos 38→39 |
+| 03-11 index lifted by heavyweights | A1 31→32, B5 7→8 | Yellow/white intraday line 1→2; median read of the real market 2→3 |
+| 03-10 Middle East news reversal | A13 16→17, A9 23→24, A1 32→33, A19 14→15, B4 39→40 | Earnings-season tail effect 2→3; AI hardware leads rebounds 2→3 |
+| 03-05 rally then afternoon fade | A1 33→34, B1 13→14, A15 7→8, A3 15→16, B4 40→41 | Historical analogy 5→6; new tech routes = concept hype 3→4 |
+| 03-04 Asia-Pacific crash | A6 20→21, A9 24→25, B4 41→42 | Shock spread 5→6; new "first shock is always the biggest" saying; consensus-reversal saying 1→2 |
+
+12 of the 19 anchors are marked 计入偏宽, meaning the fit to the rule is loose. Each rule entry says how.
+
+**Publish window changed.** The 03-05 video went out at 15:51, so the window's lower bound moves from 16:23 to 15:51. He says in the video he was posting early for a dental appointment, so it's a one-off and I noted that reason.
+
+**Where his claims didn't match the market data, I left those rules alone:**
+- **B5 (don't chase yesterday's leader):** on 03-04 he said oil, gas and shipping were the day's three worst sectors. In the md data, oil and gas actually opened among the top gainers and closed off their lows; only shipping fell hard.
+- **A22 (market-wide reversals):** on 03-04 he described an intraday swing from over 3,000 stocks recovering to 3,640 falling. The md midday report shows over 4,000 stocks down, with no broad-rally phase.
+
+Both are recorded as boundary cases in the revision log.
+
+**Waiting on your decision:**
+1. **B4:** its header is about Q3 reports, but it now has 19 Q1/annual-report anchors (5 from this batch). Should the header be generalised to cover all reporting seasons?
+2. **A9:** the two new anchors are driven by geopolitical news, not its oil → yields chain. Should A9 get a geopolitical sub-chain?
+3. **AI hardware candidate:** it now has 3 samples, covering both "leads rebounds" and "falls less". Should it be promoted to rules?
+4. **Market-median candidate:** its three anchors use different methods (single-day median, year-to-date median, heavyweight point breakdown). Should the header be broadened?
+
+**Also:**
+- `rules_index.md` and `profile_index.md` were not regenerated, so they still show the 13:00 sample counts.
+- `.claude/skills/` has not been synced.
+- I fixed one mistake along the way: the 03-16 verbal-tic counts were first taken from a transcript range that missed the last paragraphs, and are now corrected.
+- A re-check 90 seconds after the last write showed nothing had been overwritten.
+
+BATCH_DONE
+--- stderr ---

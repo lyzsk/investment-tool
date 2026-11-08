@@ -1,0 +1,24 @@
+exit=0 subtype=success cost=$2.7825121999999998 errors=[]
+--- result ---
+MD_OK 2026-07-20
+MD_OK 2026-07-16
+MD_OK 2026-07-15
+
+All three days are done. Each `#### 趋势天哥` section was an empty skeleton, so there was no hand-added content to carry over and no carried-over video blocks. Each date's md diff is insert-only (77 lines in total). None of the sections has a `#####` heading. A re-check 30 seconds after writing showed no rollback. I did not call markSummarized.
+
+- **07-20** (宽基ETF尾盘救市, BV1VAKm6MEMM): his main point is that only liquidity matters right now and this was the low point of the sell-off. I checked his numbers against the `kline_day` daily bars:
+  - "Down 20% this month" is right: 创业板 fell 20.7% since 06-30.
+  - "Big caps strong, small caps weak" is right: 上证50 +3.01% vs 中证1000 -2.83%.
+  - "Big drop into the close" is wrong as a closing figure. The index fell from +3.56% to -2.64% during the day, but ETF buying near the close pulled it back to +0.42%.
+  - The screen shows 185 limit-down stocks; the md close review says 237. I used 237.
+- **07-16** (上证再破年线, BV1vjKG6rEAi): I worked out the 250-day average myself. 沪指 first closed below it on 07-13 and broke it again on 07-16, so his "前天" was really 07-13. His "4th-largest monthly drop on record" is consistent within the data available (from 2018 on; 2015 and 2016 can't be checked). The md for this day has an empty close-review table and no daytime telegrams, so these checks rely on the daily bars and what's on screen.
+- **07-15** (长鑫上市 / 科创50 -4.25%, BV1KgNq6fEwJ): the "长薪" in the transcript is 长鑫科技 (688825), confirmed by the on-screen headline. The IPO figures match the screen. His "about 3万亿" market-cap estimate came true: first-day close of 49.00 implies about 3.3万亿.
+
+Two points the distill step should look at:
+- **Threshold conflict:** his "market has stabilised" limit-down threshold is under 10 on 07-15 but 50–100 on 07-20. I recorded both as unverified rather than picking one.
+- **Possible slip of the tongue:** on 07-15 he said 环比 where the rule context implies 同比. I marked it (待核).
+
+Temporary scripts are deleted.
+
+BATCH_DONE
+--- stderr ---

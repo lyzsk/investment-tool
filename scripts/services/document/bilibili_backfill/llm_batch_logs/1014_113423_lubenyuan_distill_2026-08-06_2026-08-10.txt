@@ -1,0 +1,40 @@
+exit=0 subtype=success cost=$3.2376824 errors=[]
+--- result ---
+DISTILL_OK 2026-08-10
+DISTILL_OK 2026-08-06
+
+Both days are distilled. I ran them one at a time, 8/10 first, then 8/06. All four persona files (rules/profile/cases/language) were updated and each got a new revision-log line for each day. A check about 20 seconds after writing confirmed nothing was rolled back: rules.md still has 25 rules, and each file has exactly one revision-log heading.
+
+**Check-offs (核销)**: zero on both days. Every [待验证] rule was first recorded after these two dates, so 8/10 and 8/06 can't confirm or falsify any of them.
+
+**2026-08-10** (10:18 morning video; the earliest video in the corpus moves from 8/11 to 8/10)
+- Mostly earlier anchors for existing rules:
+  - L20: the "anchor" jargon (锚定) and the dual-anchor setup now date from 8/10. Innovative drugs: 药明 is the anchor and 哈药 the sentiment stock; AI applications: 蓝标; power: 立新.
+  - L18: 中文在线's preset T price of 27, and the early T at 26.
+  - L1/L16: when high-position hardware counts as "right side"; only trade the most recognisable leader in each niche.
+  - L7: the nine-stock holdings count, and new positions funded by trimming old ones (三博 −150k → new long-term position in 爱尔眼科).
+  - L9: a "height board" stock (传智) is only a symbol of how high the theme has run; it doesn't decide the sector's direction.
+- The persona's existing [?] that 眼科 = 爱尔眼科 is now confirmed by the trade slip shown on screen.
+- No new rules. Four single-sample patterns went into profile: a separate discipline for long-term positions, switching to a secondary line when the tech right side is unclear, never using borrowed money for leveraged products, and macro tailwinds not deciding priority.
+
+**2026-08-06** (10:00 morning video; the earliest video moves again, to 8/06)
+- The "屁股号" (his second account that copies his own trades) has its earliest evidence here. It was already running on 7/20: on a broad down day it topped up all 7 holdings while the main account stayed put.
+- The "good T / good S" slogan is said aloud as "有利润就是好卖", so **S = sell** is now settled.
+- L18 gets a target-price trim (8/4: 中文 ×2500 and 绿的 ×207, everything else untouched). L19 gets the earliest intraday small T (8/6 trade slip). L20's earliest "anchor" use moves to 8/06.
+- New case: his own admission of "not selling 三博 in the 90s" plus entering too early. This is the earliest public self-criticism on record.
+- No new rule:
+  - "Hold robots as insurance while the hardware right side is unclear" now has two samples.
+  - But both are the same late-July decision explained in two videos, so it counts as one independent decision. I left it in profile and did not promote it to rules, so it stays out of the decision-chain rule set until another event shows it.
+
+**Things I'm not sure about**
+1. **"十八号" may be a mis-transcription of "实盘号".** On 8/06 the speech-to-text says "十八号能快新高" while the on-screen subtitle says "实盘号能快新高". The "account opened on 8/18" reading, from the 9/1, 9/4 and 10/8 videos, then becomes doubtful, and so do the existing [?] notes around it. I only flagged this in L7, profile and the dictionary and did not change existing anchors. Those later videos' subtitles need checking to settle it.
+2. The 7/29 绿的 buy: the trade slip reads "200 shares", but about 236k from selling 顺钠 should buy roughly 800 shares. Marked for checking.
+3. 三博's "cost after the cut is 5.72" doesn't fit a price around 57. In the 2025 跨境通 trades, "every round made money" depends on a top-up price that never appeared on screen, so it can't be checked independently.
+4. "抄过屁股的" could mean fans copying his trades or his own copy account. I read it as fans, marked as an inference.
+
+The source md sections cite 8/11 and 8/17 md files, which are later than the cutoff. I didn't use them. The index files (rules_index/profile_index) are regenerated automatically, so I didn't edit them by hand. The temporary edit scripts have been deleted.
+
+DISTILL_OK 2026-08-10
+DISTILL_OK 2026-08-06
+BATCH_DONE
+--- stderr ---

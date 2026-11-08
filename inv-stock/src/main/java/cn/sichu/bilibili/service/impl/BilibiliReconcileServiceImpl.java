@@ -264,12 +264,12 @@ public class BilibiliReconcileServiceImpl implements IBilibiliReconcileService {
     }
 
     private JsonNode readUps() throws Exception {
-        Path p = Paths.get(projectConfig.getRootDir(), "scripts", "backfill_bilibili", "ups.json");
+        Path p = Paths.get(projectConfig.getRootDir(), "scripts", "services", "document", "bilibili_backfill", "ups.json");
         return JsonUtils.objectMapper.readTree(p.toFile());
     }
 
     private Map<String, JsonNode> readIndex(JsonNode cfg) throws Exception {
-        Path p = Paths.get(projectConfig.getRootDir(), "scripts", "backfill_bilibili", cfg.path("index").asText());
+        Path p = Paths.get(projectConfig.getRootDir(), "scripts", "services", "document", "bilibili_backfill", cfg.path("index").asText());
         Map<String, JsonNode> out = new LinkedHashMap<>();
         if (Files.exists(p)) {
             for (JsonNode v : JsonUtils.objectMapper.readTree(p.toFile())) {
@@ -280,7 +280,7 @@ public class BilibiliReconcileServiceImpl implements IBilibiliReconcileService {
     }
 
     private Set<LocalDate> readDistilled(JsonNode cfg) throws Exception {
-        Path p = Paths.get(projectConfig.getRootDir(), "scripts", "backfill_bilibili",
+        Path p = Paths.get(projectConfig.getRootDir(), "scripts", "services", "document", "bilibili_backfill",
             cfg.path("distill_state").asText("distill_state.json"));
         Set<LocalDate> out = new TreeSet<>();
         if (Files.exists(p)) {

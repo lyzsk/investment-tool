@@ -54,7 +54,7 @@ public class MarketAuctionHandler implements JobHandler {
         }
         String rootDir = projectConfig.getRootDir();
         ProcessBuilder pb = new ProcessBuilder(ProcessUtils.venvPython(rootDir), "-X", "utf8",
-            Paths.get(rootDir, "scripts", "market", "collect_auction.py").toString(), "--phase", phase, "--date",
+            Paths.get(rootDir, "scripts", "services", "market", "internal", "collect_auction.py").toString(), "--phase", phase, "--date",
             today.format(DateTimeUtils.YYYY_MM_DD));
         pb.directory(Paths.get(rootDir).toFile());
         ProcessUtils.runChecked(pb, TIMEOUT_MIN, "collect_auction.py");

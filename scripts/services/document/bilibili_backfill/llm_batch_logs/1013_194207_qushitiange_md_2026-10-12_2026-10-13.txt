@@ -1,0 +1,20 @@
+exit=0 subtype=success cost=$2.8098610000000006 errors=[]
+--- result ---
+MD_OK 2026-10-12
+BATCH_DONE
+
+MD_OK 2026-10-13
+MD_OK 2026-10-12
+
+Both days are written. Each `#### 趋势天哥` section was replaced in full, using the 10-09 section as the format template.
+
+- **What I checked before overwriting:** both old sections were empty headings. There were no manual notes or corrections to keep and no carried-over video blocks from other days. I confirmed each video's publish date from its `downloads/…json` file, and both match their folder dates.
+- **Format check:** both sections pass the sum.md check (zero `#####` lines). Each date has exactly one 趋势天哥 section, and a re-check after about 20 seconds showed neither had been reverted.
+- **2026-10-13** (BV1Popq6uEC5, published 18:19, 7m55s): A-shares made a deep-V rebound after global markets fell sharply. He credits a change in ETF buying: money moved from the 沪深300/中证500 ETFs into the 创业板 and 科创50 ETFs. Still, he calls it "a short pause in the fall, not a trend reversal," because the 创业板 index is still below its 5-day line. The one direction he names is the earnings line (PCB), which relaxes his 10/12 view that "earnings and logic don't matter right now."
+- **2026-10-12** (BV1syp96HEUd, published 18:01, 5m00s): 4,325 stocks fell, and the 创业板 dropped below 3000 (2963.82). He says "watch only whether money keeps flowing into the broad-market ETFs," and that a long lower wick followed by a medium down candle means no bottom yet. His advice is very low positions or staying out.
+- **Codes:** 中际旭创, 新易盛, 寒武纪 and 科创50ETF华夏 (588000) were not readable on screen, so I took their codes from `downloads/market` security_master. Where the vision model read a code that didn't match the name (for example 512460), I dropped it. Words I couldn't identify are marked `[?]` ("互动板", "互联纳"). On 10-13, his "科创版ETF" looks like a slip for the 创业板 ETF and is marked (待核).
+- **Rule sample counts:** both days are counted in date order (10/8 → 10/9 → 10/12 → 10/13). For example, "outside force = ETF inflows" is sample 3 on 10/12 and sample 4 on 10/13.
+- I did not call markSummarized, as you asked. Both dates are historical backfills, so no database write is needed. I deleted the temporary files I created under `scripts/temp/`.
+
+BATCH_DONE
+--- stderr ---

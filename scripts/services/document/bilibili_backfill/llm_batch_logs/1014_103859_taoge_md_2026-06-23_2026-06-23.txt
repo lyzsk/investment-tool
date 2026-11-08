@@ -1,0 +1,30 @@
+exit=0 subtype=success cost=$2.3424772000000007 errors=[]
+--- result ---
+MD_OK 2026-06-23
+
+I rewrote the `#### 股市 - 桃哥复盘` section in `md/2026S2/2026-06-23.md` in the 10-13 format. Both raw files were there, so it has transcript quotes plus all six bullets. A recheck 45 seconds later showed the file unchanged and the section still in place. There are no `#####` headings, and nothing outside the section changed. This was a backfill date, so I did not call markSummarized.
+
+**Comparison with the old section:**
+- The old section was only a transcript from an earlier speech-to-text pass, with no manual additions or corrections. It had no extra information that the current files can't reproduce, so nothing was carried over.
+- I quoted the current transcript word for word. In the glossary below it I corrected the misheard words using the subtitles burned into the video frames.
+- Two of the automatic corrections were wrong: "卖得" was changed to "迈得", and 山东玻纤 was changed to "博迁". The subtitles take priority over both.
+
+**Things to know about the content:**
+- **No intraday data:** the 5-minute bars only go back to 08-24. The order of events within the day is marked 待核 (unconfirmed), for example whether *ST美芝 hit the upper limit before dropping to the lower one.
+- **Sold or still held:** he says he sold 黄河旋风 and 山东玻纤, but both are still highlighted purple (held) on screen. For *ST美芝 it's the reverse: he says he bought a little, but it isn't highlighted. A pop-up on that screen ("买入后上涨 / 操作很棒！晒一晒") supports that he did buy. I listed both readings for each and didn't pick one.
+- **Missing data:** that day's 午评/收评 tables in the md are empty, so turnover and up/down counts are marked missing.
+- **Price adjustment:** prices for 中国电影, 风华高科 and 中信建投 were converted back to the on-screen closing prices using `--scale`.
+- **Fixes after self-review:** I corrected a few facts in my own draft before writing:
+  - *ST美芝 had 6 straight limit-down days, not 5.
+  - 中信建投's open and high were +4.41% and +9.22%.
+  - I weakened rule 6: 黄河旋风 and 利和兴 closed up, so it's wrong to say all his tech holdings fell.
+
+**Side effect:** I fetched daily price files for 605006, 002856, 301071 and 000783 into `downloads/quotes/daily/` (3 new, 1 updated).
+
+**Where I'm least sure:**
+- I estimated his sell prices for 黄河旋风 and 山东玻纤 from his percentage remarks.
+- The holding reasons for 利和兴, which he never mentions, are low confidence.
+
+MD_OK 2026-06-23
+BATCH_DONE
+--- stderr ---

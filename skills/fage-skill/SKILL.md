@@ -28,6 +28,9 @@ node scripts/wechat/fetch_wechat.mjs --url <url> --write
 #    exit 0=ok / 2=文章被GG(回执用户"已删, 下次早点贴") / 5=反爬(过5分钟重试1次) / 6=未知公众号(回执用户登记)
 # 2. 读 downloads/wechat/<account>/<date>/text.md, 按下面「蒸馏口径」产出【推演要点】
 # 3. 写进 downloads/wechat/<account>/<date>/spec.md(纯文本, 每行一条)
+# 3b. 写方向标签 downloads/wechat/<account>/<date>/forecast.json(11/4 起, 供机械核销; 只给发哥线写)
+#     {"指数":"走强|走弱|不确定","情绪":"修复|退潮|不确定","依据":"支撑该方向的原文片段"}
+#     只判断当日方向; 结构分化/双向表述/看不出来 → 写"不确定"(不猜)。由 scripts/lib/forecast_fage.py 消费
 # 4. 重挂载: node scripts/wechat/fetch_wechat.mjs --remount --account <account> --date <date> --write
 
 ```
@@ -74,6 +77,13 @@ node scripts/wechat/fetch_wechat.mjs --url <url> --write
 | 蒸馏层 | 同目录 `spec.md` → md 小节【推演要点】 | hermes(LLM) |
 | 核销层 | md 小节【核销 当日】行(10/12 前为【核销 T+1】) | Claude(LLM) |
 | 沉淀层 | `skills/fage-skill/persona/rules.md` | Claude(周期性) |
+| 机械账本层 | `results/forecast/ledger.db`(source=fage: 指数/情绪 + 提到的票) | check md ⑥ 步 `forecast_fage.py`(零 token, 每晚) |
+
+**机械账本口径(11/4 用户批 A+B)**:
+- 指数/情绪: **只认 `forecast.json`**, 没有就不记(关键词从推演原文猜方向实测会判反, 已废)
+- 提到的票 正向/反向(A): 当日涨跌 vs 上证——正向命中=跑赢且收涨, 反向命中=收跌或跑输 3pt 以上
+- 提到的票 情绪标的(B): 断板(昨涨停今未涨停) / 炸板 / 当日跌 >5% 任一 = 命中; **仅原话含 不看好/回避/别碰/退潮 才判**, 否则跳过
+- 基线一律=大盘同向(大盘也涨/跌 ⇒ 命中不值钱); 情绪标的只核发哥看空的那部分, 与他看好时不核
 | 账号清单 | `scripts/wechat/wechat_accounts.json` | 人工(加公众号=加一行) |
 
 ## 纪律

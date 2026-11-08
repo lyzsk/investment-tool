@@ -1,0 +1,6 @@
+--- v016_20261030-0801/PROCESS.md
++++ v017_20261102-2119/PROCESS.md
+@@ -68,2 +68,3 @@
+ - 2026-10-27(10-30 蒸馏): buchitudou0 当日增量核销; 机械层 gen_tzzb_profile/review + cases --all 重跑, 无 ±3pp/±5pp 漂移, 双尾无新增。福新连续第 3 日主做, 1 RT +1.89%/12 秒/名义 10.6 万后日内清零; R0/R1/R2/R4/R5/R26/R29 兑现, R30 连续第 2 日首笔走追单而非默认竞价(方向不利、样本不足); 无新增/否定规则。profile/rule_log 已增补, rules_index/profile_index 已刷新。
+ - 2026-10-27(10-30 蒸馏): hanxiao/meiyuelu/xingjianye/zjwzlclf 串行当日核销, 均重跑 as-of profile + review。hanxiao=md 源缺不记空仓或规则样本; meiyuelu=长电满仓零操作(R4/R21/R37, R45 仅出金观察); xingjianye=骑士/嘉盛持 1 日全清(R2 字面证伪 1/2, R14/R15/R16/R19/R29/R38, R39 保持已否定); zjwzlclf=md 源缺但原始腿档补出鼎泰高科两笔递降新买(R8 兑现/R21 反例 1/10/R24 部分同向)。四人均无新增规则, profile/rules/rule_log 按需增补, xingjianye/zjwzlclf 增 cases 卡, 索引已刷新。
++- 2026-10-30(11-02 蒸馏): buchitudou0 当日增量核销; 机械层 gen_tzzb_profile/review + cases --all 重跑, 另以 tzzb_profile_asof.py 截 ≤10-30 留档, 无 ±3pp/±5pp 漂移。福新同日 09:25 竞价买→09:30:10 卖 +1.90%, R0/R1/R2/R4/R5/R8/R18/R22/R24/R25/R26/R29/R30 兑现或样本 +1; 无新增/否定规则、无 curated 立案。profile 机械段与当日行为节、rule_log 已增补。口径核对: md 硬数据只列卖腿且写"跨日卖出", change_bs 原始档有同日 09:25 买腿, 不记隔夜反例; language.md 沿行为型线决定不新建。

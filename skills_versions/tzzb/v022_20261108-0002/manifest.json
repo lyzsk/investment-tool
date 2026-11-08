@@ -1,0 +1,126 @@
+{
+ "skill": "tzzb",
+ "unit": "skill",
+ "version": {
+  "v": 22,
+  "id": "v022_20261108-0002",
+  "ts": "2026-11-08T00:02:42",
+  "effective_from": "2026-11-07T16:51:13",
+  "unit": "skill",
+  "version_hash": "014a3259d4f43ea95be41d90ebfd33ffb7be7f9e011e0af3ab265fd2b8da35cc",
+  "cat_hash": {
+   "提示词": "014a3259d4f43ea95be41d90ebfd33ffb7be7f9e011e0af3ab265fd2b8da35cc"
+  },
+  "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "parent": "v021_20261106-1918",
+  "changed": {
+   "added": [],
+   "modified": [
+    "PROCESS.md",
+    "SKILL.md",
+    "references/ledgers.md",
+    "workflows/distill.md",
+    "workflows/sum.md"
+   ],
+   "removed": []
+  },
+  "changed_by_cat": {
+   "提示词": [
+    "PROCESS.md",
+    "SKILL.md",
+    "references/ledgers.md",
+    "workflows/distill.md",
+    "workflows/sum.md"
+   ]
+  },
+  "data_changed": [],
+  "lines": {
+   "added": 236,
+   "removed": 7
+  },
+  "bytes_weight": 79609,
+  "why": "check-md 2026-11-06 00:02",
+  "code": {
+   "chain": "c40e2373c378",
+   "distill": "f49d00eef569"
+  }
+ },
+ "files": {
+  "PROCESS.md": {
+   "sha256": "2cfaea5a5d4143cbdd7ae7a33923b0135914f87b24e65389782527da421915a3",
+   "bytes": 47690,
+   "lines": 77,
+   "mtime": "2026-11-07T11:13:50",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/ledgers.md": {
+   "sha256": "1a71f804309bc64145844c4af553ca6ae4404cec7b543c4f57112f759ba3e43e",
+   "bytes": 4867,
+   "lines": 50,
+   "mtime": "2026-11-07T11:13:50",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/negstats.md": {
+   "sha256": "0c8ab2f704db67265f6e432e0139a1ef597c921b073ebd2410d8044debad22a4",
+   "bytes": 1503,
+   "lines": 24,
+   "mtime": "2026-10-08T23:23:32",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/reject_rules.md": {
+   "sha256": "1504af9a6d164389e0b5bb43dab6dc679efbab2153fa41c4cefb70156ccc176c",
+   "bytes": 1670,
+   "lines": 19,
+   "mtime": "2026-10-09T22:19:24",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "SKILL.md": {
+   "sha256": "8a2617249fe637e8cc87bd986ddf8a530864ee67e18409ed2a728f8ee358492e",
+   "bytes": 2244,
+   "lines": 26,
+   "mtime": "2026-11-07T16:51:13",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "workflows/distill.md": {
+   "sha256": "26b03f93d1308199ef84ddea00ca98cf7d855f852f55270e3940afdcc14abf64",
+   "bytes": 14049,
+   "lines": 93,
+   "mtime": "2026-11-07T16:47:59",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "workflows/sum.md": {
+   "sha256": "1b2d55698106ad29dc9f7ab13cdf1dbc94cd21fb54017704f2e3f2f5b40e81b0",
+   "bytes": 7586,
+   "lines": 109,
+   "mtime": "2026-11-07T16:47:59",
+   "cls": "提示词",
+   "bulk": false
+  }
+ },
+ "code": {
+  "chain": "c40e2373c378",
+  "distill": "f49d00eef569",
+  "chain_files": {
+   "scripts/chain/run_chain.py": "cdf15376d204",
+   "skills/tzzb-skill/workflows/chain.md": null,
+   "skills/tzzb-skill/SKILL.md": "8a2617249fe6",
+   "scripts/paperline/vendor/params.yaml": "58b89a0d0de5"
+  },
+  "distill_files": {
+   "skills/tzzb-skill/workflows/distill.md": "26b03f93d130",
+   "scripts/services/mentor/tzzb/distill_daily.py": "ee2051f97133",
+   "scripts/services/mentor/tzzb/llm_batch_tzzb.py": "65b4b02dc744",
+   "scripts/services/mentor/tzzb/mentor_fingerprint.py": "c3ea15a6e096",
+   "scripts/services/document/bilibili_backfill/backfill_bilibili.py": "1fb078bbe883",
+   "scripts/services/document/md/gen_profile_index.py": "c7852e516428",
+   "scripts/services/document/md/gen_rules_index.mjs": "791016b5f6b8",
+   "scripts/services/document/md/check_md_daily.py": "842187abe030"
+  }
+ }
+}

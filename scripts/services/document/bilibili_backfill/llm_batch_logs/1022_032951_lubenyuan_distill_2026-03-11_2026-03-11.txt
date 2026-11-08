@@ -1,0 +1,42 @@
+exit=0 subtype=success cost=$1.7644158000000003 errors=[]
+--- result ---
+DISTILL_OK 2026-03-11
+
+DISTILL_OK 2026-03-11
+
+The 3/11 distill is done. All edits were small exact-string replacements plus one new line at the end of each file's revision log.
+
+**Verification:** none. 3/11 is earlier than every rule's creation date, and the rules with time words (L27/L28) are about later dates, so nothing could be confirmed or disproven. Where 3/11 is a new earliest anchor, I left "最后验证" unchanged.
+
+**rules.md**
+- **L21** (龙头盘口强度定后排去留): earliest anchor moved 3/17→3/11. Changhong (长飞) hit the limit and then opened, so they sold the 15,000 Tefa (特发) shares at 17.670. The trade slip was on screen, so this counts as a sample (7→8).
+- **L26** (获利仓兑现补亏损底仓): earliest anchor moved 3/30→3/11. Ten seconds after selling Tefa they bought 9,200 Chinese Online (中文在线) at 28.710 against a 30.13 cost. Counted as a sample (2→3), recorded as the simple form: one stock swapped for one, no either-or choice, not split in two.
+- **L24**: earliest anchor moved 3/16→3/11 (oil/gas not touched, and bottom-fishing judged poor value this week). Wording only, no sample counted.
+- **New L29** "板块主力未撤只减不清(留仓等拉升)" [待验证][单样本]: Changshan Beiming (常山北明) was cut from about 20% to about 10% of the position on 3/10, and 3/11 explained why.
+- Risk section: the earliest mention of the 3-million account target moved 4/02→3/11 ("还差 2.4 万").
+
+**profile.md**
+- Data base: 76→77 videos, 74→75 days.
+- 3/11 is now the earliest video; 3/12 becomes second, and 3/16–3/31 shift to third through seventh.
+- Added 3/11 entries for:
+  - the trading timeline;
+  - the holdings disclosure (two trade slips plus same-day P&L on screen);
+  - the three reasons given for fibre rotation;
+  - the disclaimer badge and the "don't curse the stock that lost you money" mindset line;
+  - fan badge chain plus the "control tower" joke;
+  - screen-page breakdown.
+- The 3-million account target's earliest mention moved to 3/11.
+
+**cases.md**
+- New case: Changshan Beiming, "sector money hasn't left, so trim but don't clear" (single sample).
+- Earlier-history entries for 3/11 added to the Tefa case and the Chinese Online case.
+
+**language.md**
+- 7 new catchphrases and 20 new ASR corrections, 4 of them marked [?].
+
+**Cutoff and stale indexes**
+- Under the 3/11 cutoff, I did not use any facts that point forward from the 3/18 section (the 7,200 / 22,900 share counts). The 7,200 remaining Tefa shares appear only as an estimate, 22200−15000, marked [推断].
+- `rules_index.md` and `profile_index.md` are not regenerated yet. They still list 27 rules and the old line numbers (the 3/12 L28 is missing too). If they need updating, run `gen_rules_index.mjs` and `gen_profile_index.py`.
+
+BATCH_DONE
+--- stderr ---

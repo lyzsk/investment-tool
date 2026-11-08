@@ -1,0 +1,32 @@
+exit=0 subtype=success cost=$3.0515334000000003 errors=[]
+--- result ---
+DISTILL_OK 2026-06-23
+BATCH_DONE
+
+DISTILL_OK 2026-06-23
+
+**2026-06-23 distill is done.** It's the first distill of this day, using only information up to 06-23. That day the Korean index fell 9.99% and ChiNext fell 3.84%.
+
+- **Verifying pending rules:** none verified. None of the [待验证] rules born on or before 06-23 hit their verification condition that day. The rules born on or after 06-24 (B86, C29, C30) were read only, not checked, and I didn't cite any stock's price moves from 06-24 on.
+- **Sample added to an already-verified rule:** B40 goes from 1 sample to 2. On 黄河旋风, a big sell order hit when the limit-up broke and he panic-sold; he said "卖了一个虚空的低点". The stock re-sealed limit-up at 14:29 and he said "气死". This is the same self-criticism wording as 2025-10-16. I marked it as a situation extension, because this was a panic sell and not a T sell.
+- **Four notes added to rules (no sample increase):**
+  - **C5:** 风华 added a position at around -8 and did a T, saying "只能减亏". Doing a T here only reduces the loss on a base position that is underwater.
+  - **C17:** on the down day he handled his holdings three ways (trend positions held, a theme position panic-sold, a bottom-fishing position exited on price). The deciding factor looks more like the type of position than whether the thesis broke.
+  - **C20:** two holdings broke limit-up the same day and he sold one but not the other. As of 06-23 he has no consistent way of handling a broken limit-up.
+  - **B80 background note:** *ST美芝 bought at the limit-down price after six straight limit-downs ("图很漂亮"). B80 was created after 06-23, so this goes in as background only, with no sample added.
+- **New rules:** none. On the six "规则沉淀" items in the md: three were summary-layer generalisations, not things he said, and the "sample 2" claims relied on 06-22, which hasn't been distilled yet. So each counts as one sample and none became a rule.
+- **cases.md:**
+  - New 误判 case for 黄河旋风.
+  - The 6/25 中国电影 case got a note with his own words from 06-23: he didn't sell because he expected it to re-seal, and he put the profit he gave up at about 20 points.
+  - I corrected that case's touch price from 15.61 to 15.64, the limit-up price.
+- **profile.md:** §2.3 gets a counterexample to "doesn't fret about selling too early". He is calm when he sold at his target, but annoyed ("气死") when the tape scared him out.
+- **language.md:** a batch of new ASR errors (for example 富华=风华, 正确=证券, 迈得专=卖得赚, 高炮DC=高抛低吸). "虚空位置/虚空的低点" now has two separate days of use, so I added it to the §5 term table.
+
+Points I'm not sure about:
+- For both 黄河旋风 and 山东玻纤, he says he sold, but the 自选 page still highlights them in 21 frames. I recorded both versions as unresolved.
+- I counted the B40 sample from his own words only. No sale price was given, so it isn't confirmed that he actually sold near the day's low.
+
+I edited only the four persona files, and each one has a line in its revision log. I didn't regenerate `rules_index.md`, so the B40 entry there still shows 1 sample until the index is rebuilt (by `scripts/md/gen_rules_index.mjs`).
+
+BATCH_DONE
+--- stderr ---

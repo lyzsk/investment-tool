@@ -5,7 +5,7 @@
         行情库 kline_minute 里没有的, 用通达信历史分时补(get_history_minute_time_data: 每分钟价格 + 量, 没有分钟内高低)
 存哪: downloads/market/telegraph_min/<日>.json  {代码: [[HH:MM, 价, 量], ...]} —— 只写本地文件, 不写业务库
 节奏: 单连接串行, 每次请求后睡 0.15 秒(约 6 次 / 秒以内, 通达信这个量级历来没封过); 连不上换服务器; pid 锁防双开; --stop HH:MM 到点停(幂等, 下次接着补)
-用法: scripts/venv/Scripts/python.exe -X utf8 scripts/test/telegraph_backfill.py [--since 2026-01-14] [--stop 23:30]
+用法: scripts/.venv/Scripts/python.exe -X utf8 scripts/test/telegraph_backfill.py [--since 2026-01-14] [--stop 23:30]
 """
 import argparse
 import datetime as dt

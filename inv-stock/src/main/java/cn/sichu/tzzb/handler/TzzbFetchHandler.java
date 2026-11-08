@@ -85,19 +85,19 @@ public class TzzbFetchHandler implements JobHandler {
     private List<String> loadLedgers() {
         try {
             JsonNode arr = om.readTree(
-                Paths.get(projectConfig.getRootDir(), "scripts", "tzzb", "tzzb_ledgers.json").toFile());
+                Paths.get(projectConfig.getRootDir(), "scripts", "services", "mentor", "tzzb", "tzzb_ledgers.json").toFile());
             List<String> out = new ArrayList<>();
             for (JsonNode n : arr) {
                 out.add(n.get("ledger").asText());
             }
             return out;
         } catch (Exception e) {
-            throw new BusinessException("读 scripts/tzzb_ledgers.json 失败: " + e.getMessage());
+            throw new BusinessException("读 scripts/services/mentor/tzzb/tzzb_ledgers.json 失败: " + e.getMessage());
         }
     }
 
     private void runNode(String ledger) {
-        Path script = Paths.get(projectConfig.getRootDir(), "scripts", "tzzb", "fetch_tzzb.mjs");
+        Path script = Paths.get(projectConfig.getRootDir(), "scripts", "services", "mentor", "tzzb", "fetch_tzzb.mjs");
         ProcessBuilder pb = new ProcessBuilder("node", script.toString(), "--ledger", ledger);
         pb.directory(Paths.get(projectConfig.getRootDir()).toFile());
         pb.redirectErrorStream(true);

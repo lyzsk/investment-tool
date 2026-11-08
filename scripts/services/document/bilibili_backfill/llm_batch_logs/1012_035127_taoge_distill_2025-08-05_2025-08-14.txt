@@ -1,0 +1,28 @@
+exit=0
+--- stdout ---
+DISTILL_OK 2025-08-05
+
+All four days are distilled into `skills/taoge-skill/persona/`. All four md sections were rewritten tonight (02:02–02:13) from the sum template and had already been distilled before, so I only added what the new text contains.
+
+**Verification:** none of the pending rules was confirmed on any of the four days. The only already-confirmed rule that changed is **B14** (只给主营自研高估值), which goes from 1 sample to 2 using the 08-13 evidence: "只是有这个产品，不是主要做这个的" and "有但基本不做就不看". I rebuilt the rules index after that change. No new rules were created and no new cases were opened.
+
+**Main changes per day:**
+- **08-14:** observation notes on B17, B18 and B85. A note on B20 says the three "新通过测试" stocks had already hit limit-up before he named them, so his "提前埋伏" advice had no advance example that day. Subtitle fixes for 5 mis-edits by the correction layer, including 埋不进去 = 埋伏进去 (the opposite meaning).
+- **08-13:** corrected a first-round mistake in profile §1.10. The numbers in front of stock names are his **scores**, not "2年涨停数"; limit-up counts are a separate column at the end of each row. Also added boundary notes:
+  - **B16:** for power and diesel-generator stocks, a domestic leader or high market share counts even without Nvidia supply; for optical and connector stocks, mostly-domestic revenue gets downgraded.
+  - **B17:** he did not downgrade 天孚, a supplier like 生益, which sits inside the 易中天 group.
+- **08-08:** counter-example on B14. 东芯, which he called 不正宗, was the strongest GPU limit-up streak the day before (8天4板). His 正宗 test covers long-term valuation, not short-term moves. Also: his pre-IPO estimate for 摩尔线程 was "估个2000个亿" (the correction layer had turned this into 谷歌个亿).
+- **08-05:** birth-day support notes on B85 and C6. Earliest-source notes on C4 (CoWoP 一日游, matching md 07-28 → 07-29), C7 and C10. Added a third scoring factor to the profile: whether profits have shown up yet (拓荆 scored 85 because "利润没有起来").
+
+**Decision for you:** B85's test condition currently counts only cases where he uses limit-up history to *exclude* a stock. On 08-08, 08-13 (two videos) and 08-14 he quoted limit-up counts orally, but each time to describe a stock or keep it in view, e.g. 川润 "50多个涨停", 华脉 "40个涨停". If you widen the condition to "以涨停史为取舍依据", B85 can be marked verified. I left it unchanged because that condition was set when the rule was created on 10/11.
+
+**Things I'm not sure about:**
+- The "研究动作与市场热点同向" first-sample date moved twice in one session (to 08-14, then 08-13). For 08-13 I only claim it at the series level, because the episode order was planned in advance.
+- Pairing limit-up counts to stocks by OCR row order still needs checking (PCB episode).
+- Five ASR phrases on 08-05 are still unexplained (e.g. 挂弧楼菜20块钱).
+
+One process note: one of my edits cut off the start of the 08-14 revision line in rules.md. I fixed it and moved the 08-08 line into the right order, then re-checked after a short wait that all four files still had every edit. The 10/12 edits to rules/profile/language/cases are not committed.
+
+BATCH_DONE
+
+--- stderr ---

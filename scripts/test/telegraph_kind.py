@@ -13,7 +13,7 @@ v1(上一版: 票名前后 30 字找关键词)一并算出, 给 v1 → v2 对照
 盘中能算的"见顶"代理: 点名那一分钟离当天此前最高回落了多少(< 1% = 还在高点附近, ≥ 2% = 已回落)、点名时涨了多少
 口径: 买点 = 点名后下一分钟收盘, 那一分钟封死在板上的买不进、剔除(同 telegraph_nextday / telegraph-skill T1); 次日 = 相对买点
 产物: docs/research/telegraph_kind.md + docs/research/telegraph_kind_samples.md(每类随机示例, 人工核对分类用)
-用法: scripts/venv/Scripts/python.exe -X utf8 scripts/test/telegraph_kind.py [--days 100]
+用法: scripts/.venv/Scripts/python.exe -X utf8 scripts/test/telegraph_kind.py [--days 100]
 """
 import argparse
 import collections

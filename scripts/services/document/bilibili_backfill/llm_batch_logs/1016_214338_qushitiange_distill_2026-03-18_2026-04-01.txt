@@ -1,0 +1,49 @@
+exit=0 subtype=success cost=$7.0169356 errors=[]
+--- result ---
+DISTILL_OK 2026-04-01
+DISTILL_OK 2026-03-30
+DISTILL_OK 2026-03-25
+DISTILL_OK 2026-03-24
+DISTILL_OK 2026-03-18
+
+All 5 days are distilled into `skills/qushitiange-skill/persona/`. Each day added one revision-log line to rules.md, profile.md and language.md. cases.md was not changed, because none of the five videos contained a misjudgment or missed move that can be checked with information up to that day.
+
+**核销:** none on any day. Every rule in the file was first created from content on or after 7/01, which is later than all five dates, so none were eligible to be checked against these days.
+
+**rules.md:** 15 new evidence anchors on existing rules, no new rules.
+- 04-01: A9, A6, B1
+- 03-30: B4, A6
+- 03-25: A11, B4
+- 03-24: A9, A6, A19, B4
+- 03-18: A1, B1, B4, B5
+
+Each new anchor became the rule's earliest evidence, and I removed the "earliest" label from the anchor it replaced.
+
+**profile.md:**
+- Video and disclosure counts went from 95 to 100 issues. All 100 still show no trades disclosed.
+- Three new single-anchor candidates:
+  - No main theme and fast rotation → outside money stays out → volume can't expand (04-01)
+  - Position and expectations decide how a stock reacts to news (03-25)
+  - Funds cash out earlier ahead of weekends (03-25)
+- Existing candidates that gained anchors include the quant-driven one (2→5) and the geopolitical-shock-fading one (3→5).
+- One counter-example noted without changing any text: the "rebound quality by intraday shape" candidate calls an afternoon-only rebound weak, but on 03-24 he called that exact pattern "非常好的走势".
+
+**language.md:**
+- 84 ASR typo notes added across the five days.
+- The catchphrase sample count went from 89 to 94.
+- New entries: the "框框框" sound effect (2 samples) and the "高开就是原罪" saying.
+
+**Decisions for you:**
+- **B4:** it now has 14 Q1/annual-report anchors, but its title still says Q3. Should the title be widened to all earnings seasons?
+- **A6:** three of its new anchors are the mirror case (abroad fell, A-shares held up), which goes against the title's "A股走弱". Should the title become two-way relative strength?
+- **A11, A1, B5:** this batch's anchors stretch past each title (A11: a 上证 price level, not the ChiNext annual line; A1: no volume threshold given; B5: mirror case on main-theme sectors). Should the titles be widened or the anchors kept narrow?
+- **Two profile candidates moved from one anchor to two:** "AI hardware falls less" and "read the market by the median". In both, the two anchors measure different things.
+- **Quant-driven candidate:** it is at 5 samples, but two of them don't fit its next-day timing. Should it be generalized?
+
+**Loose ends:**
+- language.md's "非常非常" entry still names 4/08 as earliest, though all five of this batch's days are earlier. I recorded it as a to-do and didn't reorder that entry.
+- Some facts in the source md have no independent source and are marked 待核, e.g. the H200 Reuters report, the 美团 regulator report, and the US 10-year at 4.5.
+- My edit scripts are in a new temp folder, `%TEMP%\qstg_b0401\`. At first I put one helper in the older `qstg_distill` folder by mistake, then moved it out. The older scripts there were not changed.
+
+BATCH_DONE
+--- stderr ---

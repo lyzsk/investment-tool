@@ -1,120 +1,63 @@
-### 目录一律写 xxx/** (只认仓库根下这一处) 或 **/xxx/** (任意层同名目录都忽略), 不写裸 xxx/
+# 统一约定：目录用 **/name/**；隐私、运行态、环境和大缓存不进 git
 
-### Java / Maven ###
+### Java / IDE ###
 **/target/**
-!.mvn/wrapper/maven-wrapper.jar
 *.class
 *.jar
 *.war
 *.ear
-*.log
-.DS_Store
-**/logs/**
-
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-
-### IntelliJ IDEA ###
+!.mvn/wrapper/maven-wrapper.jar
 .idea
 *.iws
 *.iml
 *.ipr
+.classpath
+.project
+.settings
+.apt_generated
+.factorypath
+.springBeans
+.sts4-cache
+.DS_Store
 
-### NetBeans ###
-/nbproject/private/**
-/build/**
-/nbbuild/**
-/dist/**
-/nbdist/**
-/.nb-gradle/**
-
-### uploads / downloads(行情库 / 语料 / 拓扑 等全部数据) ###
+### 日志 / 缓存 / 运行产物 ###
+**/logs/**
+**/__pycache__/**
+node_modules
+**/node_modules/**
+**/results/**
+**/temp/**
 **/uploads/**
 **/downloads/**
-
-**/pom.xml.versionsBackup
-
-tree.txt
-
-### npm ###
-**/node_modules/**
+**/backups/**
+**/tessdata/**
+*.log
+*.lock
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 .npm
 .yarn
-**/results/**
-**/tessdata/**
-**/backups/**
+tree.txt
 
-### dfcf 实盘语料(隐私: 成交 / 持仓 / order-skill / 实盘决策日志) ###
-scripts/dfcf/snapshots/**
-
-### paper 模拟盘: 白名单 —— 只跟踪代码(*.py / *.mjs) + README + params.yaml
-### 其余全是运行态: 账本 / 净值 / 计划 / 事实包 / 决策日志 decisions / 基线 / 报告 / 状态 json
-scripts/dfcf/paper/**
-!scripts/dfcf/paper/**/
-!scripts/dfcf/paper/*.py
-!scripts/dfcf/paper/*.mjs
-!scripts/dfcf/paper/README.md
-!scripts/dfcf/paper/params.yaml
-
-### 环境和模型
-scripts/venv/**
+### 环境 / 模型 / 本地状态 ###
+**/.venv/**
 scripts/models/**
-**/__pycache__/**
-
-### backfill_bilibili 追溯(只在本机跑, 索引/状态/日志/备份全本地) ###
-scripts/backfill_bilibili/**
-
-### temp文件
-**/temp/**
-scripts/hermes/state/**
+scripts/utils/hermes/state/**
 scripts/chain/.claude_slots/**
-scripts/claude_profile/rotation.txt
-scripts/claude_profile/.rotation_state.json
-scripts/claude_profile/.rotation_state.*.tmp
-scripts/claude_profile/profile_log.csv
-scripts/lib/claude_cost.csv
-scripts/claude_profile/max_concurrency.txt
-scripts/quotes/sources_health.json
-scripts/md/*.lock
-
-### local state & regenerable caches (可重算的大缓存只留本地) ###
+scripts/services/mentor/tzzb/reverse_lianghua/open_ticks/**
+scripts/services/mentor/tzzb/tudou_select/cache/**
+scripts/services/mentor/tzzb/model_out/orders_recs/**
+**/seat_profile.json
+scripts/services/market/quotes/sources_health.json
+scripts/utils/lib/claude_cost.csv
+scripts/services/document/md/review07_queue.jsonl
+scripts/paperline/catalog/catalog_stats.json
 .claude/**
-scripts/tzzb/reverse_lianghua/open_ticks/**
-scripts/tzzb/tudou_select/cache/**
-scripts/tzzb/model_out/orders_recs/**
-scripts/lhb/seat_profile.json
 
-### 本地 .git 备份
-.git.bak
-.git.bak/**
-.git.bak-*/**
-
-# 10/21 晚: scripts/taoge-chain 改名 scripts/chain; 旧名是指向新目录的目录联接(junction), 只为应用重启前 Java 旧路径不断, 重启后删除, 不进 git
-scripts/taoge-chain
-
-# paper v3 资料目录的自动统计(每晚生成)
-scripts/paper_line/catalog/catalog_stats.json
-
-### 10/23 凌晨隐私审计(用户令: 彩排后确认隐私都在 gitignore 里)
-# 归档快照: 含 paper 运行态账本, 其中 A-dmuyuan / A-tmuyuan / A-hmuyuan 跟随用户实盘(真实股数), 不进 git
-_archive/**
-# 实盘盯价 / 竞价提示脚本: 里面写的是用户实盘的止损价 / 分笔卖价(实盘只进 snapshots + 记忆)
-scripts/dfcf/*_alert*.py
-# 自测 / 回放用的假日期产物
-scripts/tzzb/mentor_cards/2099-*.json
-
-# 10/25: 含实盘持仓 / 成本的页面(实盘线从真实持仓起步), 放 docs 方便看但不进 git(实盘隐私立法)
-docs/private/
-
-# 10/26 用户批移出 git: 07 复盘运行时队列
-scripts/md/review07_queue.jsonl
+### 实盘隐私（成交 / 持仓 / 成本 / 止损价 / 订单） ###
+scripts/dfcf/snapshots/**
+scripts/services/trade/dfcf/*_alert*.py
+docs/private/**
+**/mentor_cards/2099-*.json

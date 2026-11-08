@@ -1,0 +1,31 @@
+exit=0 subtype=success cost=$2.0299882 errors=[]
+--- result ---
+MD_OK 2026-06-26
+
+BATCH_DONE
+
+---
+
+MD_OK 2026-06-26
+
+**What I did for 2026-06-26 (BV1Nm736QEcf, "韩国熔断 A股百点长阴", posted 16:07, 2.9 min):**
+- **Write:** I replaced the whole `#### 股市 - 桃哥复盘` section in `md/2026S2/2026-06-26.md`, using the same format as the 10/13 anchor. Both raw files were present (txt plus vision.json with pages), so the section has every bullet: 大盘, 今日操作, 提及个股, 画面增量, 持仓逆向 and 规则沉淀.
+- **Checks:** the format check found 0 `#####` headings, and all six main bullets are present. I re-read the section 20 seconds after writing it and it was still intact, so nothing rolled it back. Line endings are unchanged.
+- **The old section** was the old format: transcript text only, from an earlier ASR run. I compared it line by line:
+  - "京东方" matches the on-screen subtitle text, so I used it in the ASR note. The current txt wrongly has "金东方".
+  - "ST麦趣" and "惠康的话它毕竟还算个科技股" don't match the subtitles or the raw transcript, so I dropped them.
+  - There was nothing else added or corrected by hand, and no carried-over video blocks marked 挂载注.
+- **ASR fixes from the subtitles:** about 20 mis-transcriptions are corrected. Examples: "跳到89点" is really "跳到八九个点", "仅价-300金去" is "竞价-3买进", "摇转" is "腰斩", and "主摆" is "主板". The full list is in the ASR note at the top of the section.
+
+**Main content:**
+- **Trades:** 桃哥 added to the 科创芯片 ETF (588200) when the Shanghai index neared 4000. His plan to day-trade 风华高科 (buy at the open at −3%, sell at the high) didn't fill on either side. He explained why: the abnormal-move threshold is relative to the index, so on a day the index fell 3.44%, the stock was already over the line at +1%.
+- **Silent holdings:** 沪电股份 and 京东方A are highlighted as held on screen but he never mentioned them. 美光 (USMU) is also highlighted; I've listed two possible readings and marked it as needing confirmation.
+- **New-stock story:** the 惠科 IPO "惨案" is checked against the screen. It peaked at 76 (about 554.6 billion yuan market cap), closed at 42, and the 76 buyers lost 44.7%. His earlier example, 惠康 (5/22 to 5/25), checks out too.
+- **Two things that don't line up**, both marked 待核 in the section:
+  - He said the abnormal-move line was 1.7 today, but on 6/25 he said 1.9.
+  - He said "50进的亏20个点", but the actual loss from 50 to 42 is 16%.
+
+**Not done:** no curl to `markSummarized`, because this is a backfill date. I also left a temporary copy of the section at `scripts/temp/taoge_0626_section.md`.
+
+BATCH_DONE
+--- stderr ---

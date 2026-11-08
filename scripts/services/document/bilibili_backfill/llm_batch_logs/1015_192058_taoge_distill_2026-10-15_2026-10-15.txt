@@ -1,0 +1,30 @@
+exit=0 subtype=success cost=$2.1772249999999995 errors=[]
+--- result ---
+DISTILL_OK 2026-10-15
+
+The 2026-10-15 distill is done. One pending rule was closed, nothing was disproven, and no new rules were added. Every edit carries an evidence anchor and a revision-log line in its file. The video's publish time (2026-10-15 16:14) is confirmed from the downloads json. I checked the key prices against the 1-minute bars. Nothing dated after 10-15 was used. All edits were written to `skills/taoge-skill/persona/`, and a re-check 30 seconds later shows they stuck.
+
+**Rule closed**
+- **B80 反核** confirmed again, now at sample 6 and marked verified for 10/08, 10/13 and 10/15. He said "利空的反核" himself.
+  - 星网宇达 opened at its limit-down price, 14.71, and the chart shows his buy mark there. It closed +2.8% above that price.
+  - For 国恩, the buy is inferred: it opened at limit-down 50.15 and closed 8.4% above that.
+  - Both still closed down for the day, so the profit came entirely from buying at the limit-down price, not from the stocks turning strong.
+  - He sold most of ST皇庭 near the open, then it ran to +8.49%. That is logged as the sell side going wrong again.
+
+**Notes added without changing rule status**
+- **A5 ("October sets the low")**: he didn't repeat the claim today, and both the Shanghai index and ChiNext broke their 10/13 lows. Recorded as further evidence against.
+- **A17**: the low of 3674 matched the 924-rally high of 3674.40. He only described this after the fact, without setting a level-plus-deadline trigger, so it doesn't count as a sample.
+- **A20**: he treated "Korea has to stabilise first" as a precondition for A-shares stabilising.
+- **A24, day 3**: short-drama stocks still hit limit-up, but he didn't mention them.
+- **B59**: 兴森 lagged while small PCB names hit limit-up. Not closed, because the "市值有点大了" wording is an ASR guess that the subtitles don't show.
+- **B8 / B76**: 国恩 matches B8's limit-down-then-open shape, but he never said whether the limit-down queue cleared, which is B8's actual buy signal. For 中国电影, the down candle he was waiting for came, but he didn't say whether he added.
+
+**Other files**
+- **cases.md**: added a new 误判 case, ST皇庭 sold on the low open and then ran to +8.49%. It mirrors 10/14 (金迪克 opened higher and he didn't sell). It also matches the 2025-11-10 合富中国 case, but the two are a year apart in different settings, so it stays a case and isn't promoted to a rule.
+- **profile.md**: §2.3 gets a sell-on-low-open example. §2.5 gets a counterexample: the most-watched stock was one he bought, which breaks the two-day pattern of it being one he didn't buy.
+- **language.md**: added "棒子国" (=Korea) to the forms-of-address table. The ASR corrections go in the revision log only, the same way 10/14 was handled.
+
+`rules_index.md` is generated from rules.md and wasn't rebuilt, so the B80 entry there still says sample 5 until `gen_rules_index.mjs` is run again.
+
+BATCH_DONE
+--- stderr ---

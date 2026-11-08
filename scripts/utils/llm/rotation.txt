@@ -1,0 +1,6 @@
+# 本机自动化 claude -p 的 key 管理真源（2026-10-31 用户批）
+# off = investment-tool 内不再选 key、叠加 profile 或自动切换；全部跟随 key-switcher/auto-switcher-kimi 管理的默认 settings。
+off
+
+# 仅供沙盒显式设置 CLAUDE_PROFILE_PIN=<配置名> 时固定配置；生产不读取此名单，pin 模式也不会自动轮换。
+kimi-code, kimi-api

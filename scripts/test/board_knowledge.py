@@ -9,7 +9,7 @@
       "开板时接(开板那一分钟的价) → 当天收盘 / 次日最高 / 次日收盘"相对接的价
 局限(写进报告): 分钟路径只有每分钟价格, 没有分钟内高低 → "开板最深"偏浅、1 分钟内开板又回封会漏; 封单量 / 漏单只有 3 秒盘口(10/19 起, 只覆盖盯盘名单)才有, 这里不算
 产物: docs/research/board_reseal_20261023.md
-用法: scripts/venv/Scripts/python.exe -X utf8 scripts/test/board_knowledge.py
+用法: scripts/.venv/Scripts/python.exe -X utf8 scripts/test/board_knowledge.py
 """
 import collections
 import json

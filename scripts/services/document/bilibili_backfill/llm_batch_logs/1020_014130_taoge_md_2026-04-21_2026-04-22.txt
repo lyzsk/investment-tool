@@ -1,0 +1,30 @@
+exit=0 subtype=success cost=$2.8233688000000003 errors=[]
+--- result ---
+MD_OK 2026-04-22
+MD_OK 2026-04-21
+
+Both days are done. In each md file I replaced the whole `#### 股市 - 桃哥复盘` section with the format of the 10-19 anchor section. The format check (no `#####` subheadings inside the section) passes for both files, and the next heading `#### 趋势天哥` is still in place.
+
+**What was written**
+- **2026-04-22** (BV1gsopBREB9, the C盛合 IPO-stock video): six-bullet layout covering the market, his trades, stocks mentioned, extra info from the screen, the reverse analysis of his five holdings (中国电影 / ST臻镭 / C盛合 / 华电辽能 / 通鼎互联) and five rules.
+- **2026-04-21** (BV1GedmBfEYV, the 算电协同 video): his trades (华电辽能 bought at -6 then limit-up, C盛合 bought on listing day, ST臻镭 bought on its first ST day, 特发信息 sold at the open, holding 通鼎互联). Reverse analysis of six holdings and five rules. Only data up to that day is used; nothing from 04-22 or later.
+
+**Sources and checks**
+- Snapshot numbers are copied from the `pack.md` files, not recalculated.
+- Unadjusted daily prices came from the read-only market DB (`kline_day`). Market context came from the telegrams, limit-up analysis and 龙虎榜 data already in each day's md.
+- Speech-to-text errors are corrected against the on-screen subtitle text. For example, 华联聊聊 is 华电辽能, 英雷克 is 英维克, and 害气 is 氦气 (the last is backed by a 华特气体 announcement that evening).
+- Titles, publish times and durations were checked against the download json files.
+
+**Old sections**
+Both old sections were plain transcripts from an earlier correction pass. They had no manual additions that the results files couldn't reproduce. Their different wordings are noted in the speech-to-text notes, so nothing had to be carried over separately.
+
+**What can't be verified**
+- There is no minute or opening-auction data for April (that data starts on 10-09), so his trade prices are estimated from daily highs and lows plus what he said. They are all marked "推断" (inferred).
+- Some stocks are still highlighted purple (held) on screen even though he says he sold them: 盛合 and 华电辽能 on 04-22, 特发信息 on 04-21. Both versions are listed side by side and marked 待核 (to be checked).
+- Some items are marked `[?]`: the "678个点" phrase, the specific OCS stocks, and the 04-21 "卖" (probably 买).
+- The 04-21 screen showing 摩尔线程 was confirmed from daily prices to be a replay of the 2025-12-10 page, not that day's data.
+
+Following the backfill rule, I did not curl markSummarized. The temporary scripts I made under `scripts/temp/sum_tmp/` have been deleted, and nothing has been committed.
+
+BATCH_DONE
+--- stderr ---

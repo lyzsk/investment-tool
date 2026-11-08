@@ -1,0 +1,514 @@
+{
+ "source": "A-mix-eq",
+ "cash": 93663.27,
+ "positions": {
+  "603197": {
+   "qty": 200,
+   "cost": 33.655
+  }
+ },
+ "orders": [
+  {
+   "id": "2026-10-19-A-mix-eq-001",
+   "date": "2026-10-19",
+   "time": "09:15",
+   "side": "BUY",
+   "code": "000530",
+   "price": 7.48,
+   "qty": 500,
+   "valid": "day",
+   "anchor": 7.62,
+   "anchorPct": 0.03,
+   "cond": {},
+   "note": "mix[eq] 2链共识; 目标3.96%nav(上限19%); 链: liuyiqing4%、zhiyingjuexin4%",
+   "status": "filled",
+   "fillPrice": 7.01,
+   "fee": 5,
+   "fillWhy": "现价7.01≤挂7.48"
+  },
+  {
+   "id": "2026-10-19-A-mix-eq-002",
+   "date": "2026-10-19",
+   "time": "09:15",
+   "side": "BUY",
+   "code": "510300",
+   "price": 4.219,
+   "qty": 900,
+   "valid": "day",
+   "anchor": 4.236,
+   "anchorPct": 0.03,
+   "cond": {},
+   "note": "mix[eq] 2链共识; 目标4.11%nav(上限25%); 链: lianghuaxiaohao4%、meiyuelu4% | import防重CXL(被同日新单取代)",
+   "status": "cxl"
+  },
+  {
+   "id": "2026-10-19-A-mix-eq-003",
+   "date": "2026-10-19",
+   "time": "09:27",
+   "side": "BUY",
+   "code": "510300",
+   "price": 4.217,
+   "qty": 1100,
+   "valid": "day",
+   "anchor": 4.229,
+   "anchorPct": 0.03,
+   "cond": {},
+   "note": "mix[eq] 2链共识; 目标4.76%nav(上限25%); 链: lianghuaxiaohao4%、meiyuelu4% | import防重CXL(被同日新单取代)",
+   "status": "cxl"
+  },
+  {
+   "id": "2026-10-19-A-mix-eq-004",
+   "date": "2026-10-19",
+   "time": "10:00",
+   "side": "BUY",
+   "code": "510300",
+   "price": 4.224,
+   "qty": 1100,
+   "valid": "day",
+   "anchor": 4.228,
+   "anchorPct": 0.03,
+   "cond": {},
+   "note": "mix[eq] 2链共识; 目标4.86%nav(上限25%); 链: lianghuaxiaohao4%、meiyuelu4%",
+   "status": "filled",
+   "fillPrice": 4.224,
+   "fee": 5,
+   "fillWhy": "现价4.224≤挂4.224"
+  },
+  {
+   "id": "2026-10-20-A-mix-eq-005",
+   "date": "2026-10-20",
+   "time": "09:15",
+   "side": "BUY",
+   "code": "000576",
+   "price": 9.67,
+   "qty": 300,
+   "valid": "day",
+   "anchor": 9.65,
+   "anchorPct": 0.03,
+   "cond": {},
+   "note": "mix[eq] 2链共识; 目标3.73%nav(上限24%); 链: zhiyingjuexin7%、wudaokongfang7%",
+   "status": "filled",
+   "fillPrice": 9.12,
+   "fee": 5,
+   "fillWhy": "现价9.12≤挂9.67 → 立即成交按现价9.12"
+  },
+  {
+   "id": "2026-10-20-A-mix-eq-006",
+   "date": "2026-10-20",
+   "time": "09:15",
+   "side": "SELL",
+   "code": "000530",
+   "price": 7.8,
+   "qty": 500,
+   "valid": "day",
+   "anchor": null,
+   "anchorPct": 0.03,
+   "cond": {},
+   "note": "mix[eq] 卖v1: 已无任何导师链持有(前几日已卖光), 按昨收挂卖",
+   "status": "filled",
+   "restedAt": "09:30",
+   "fillPrice": 7.8,
+   "fee": 6.95,
+   "fillWhy": "现价7.89≥挂7.8"
+  },
+  {
+   "id": "2026-10-20-A-mix-eq-007",
+   "date": "2026-10-20",
+   "time": "09:15",
+   "side": "SELL",
+   "code": "510300",
+   "price": 4.24,
+   "qty": 1100,
+   "valid": "day",
+   "anchor": 4.24,
+   "anchorPct": 0.03,
+   "cond": {},
+   "note": "mix[eq] 卖v1: 持有它的 2 条导师链全部已出卖单: lianghuaxiaohao、meiyuelu",
+   "status": "filled",
+   "restedAt": "09:30",
+   "fillPrice": 4.24,
+   "fee": 5,
+   "fillWhy": "现价4.24≥挂4.24"
+  },
+  {
+   "id": "2026-10-20-A-mix-eq-008",
+   "date": "2026-10-20",
+   "time": "09:27",
+   "side": "BUY",
+   "code": "603197",
+   "price": 33.63,
+   "qty": 200,
+   "valid": "day",
+   "anchor": 32.33,
+   "anchorPct": 0.03,
+   "cond": {},
+   "note": "mix[eq] 2链共识; 目标7.62%nav(上限21%); 链: liuyiqing7%、zhiyingjuexin7%",
+   "status": "filled",
+   "fillPrice": 33.63,
+   "fee": 5,
+   "fillWhy": "现价32.8≤挂33.63"
+  },
+  {
+   "id": "2026-10-21-A-mix-eq-009",
+   "date": "2026-10-21",
+   "time": "09:15",
+   "side": "SELL",
+   "code": "000576",
+   "price": 9.17,
+   "qty": 300,
+   "valid": "day",
+   "anchor": null,
+   "anchorPct": 0.03,
+   "cond": {},
+   "note": "mix[eq] 卖v1: 已无任何导师链持有(前几日已卖光), 按昨收挂卖",
+   "status": "filled",
+   "placedAt": "09:20:02",
+   "restedAt": "09:30",
+   "fillPrice": 9.17,
+   "fee": 6.38,
+   "fillWhy": "现价9.17≥挂9.17(盘口 09:30:54)"
+  },
+  {
+   "id": "2026-10-21-A-mix-eq-010",
+   "date": "2026-10-21",
+   "time": "09:15",
+   "side": "SELL",
+   "code": "603197",
+   "price": 31.05,
+   "qty": 200,
+   "valid": "day",
+   "anchor": null,
+   "anchorPct": 0.03,
+   "cond": {},
+   "note": "mix[eq] 卖v1: 已无任何导师链持有(前几日已卖光), 按昨收挂卖",
+   "status": "void",
+   "placedAt": "09:20:02",
+   "restedAt": "09:30"
+  }
+ ],
+ "trades": [
+  {
+   "id": "2026-10-19-A-mix-eq-001",
+   "side": "BUY",
+   "code": "000530",
+   "price": 7.01,
+   "qty": 500,
+   "fee": 5,
+   "why": "现价7.01≤挂7.48 | 10/19 重算: 盘前单按开盘价7.01"
+  },
+  {
+   "id": "2026-10-19-A-mix-eq-004",
+   "side": "BUY",
+   "code": "510300",
+   "price": 4.224,
+   "qty": 1100,
+   "fee": 5,
+   "why": "现价4.224≤挂4.224"
+  },
+  {
+   "id": "2026-10-20-A-mix-eq-005",
+   "side": "BUY",
+   "code": "000576",
+   "price": 9.12,
+   "qty": 300,
+   "fee": 5,
+   "why": "现价9.12≤挂9.67 → 立即成交按现价9.12"
+  },
+  {
+   "id": "2026-10-20-A-mix-eq-006",
+   "side": "SELL",
+   "code": "000530",
+   "price": 7.8,
+   "qty": 500,
+   "fee": 6.95,
+   "why": "现价7.89≥挂7.8"
+  },
+  {
+   "id": "2026-10-20-A-mix-eq-008",
+   "side": "BUY",
+   "code": "603197",
+   "price": 33.63,
+   "qty": 200,
+   "fee": 5,
+   "why": "现价32.8≤挂33.63"
+  },
+  {
+   "id": "2026-10-20-A-mix-eq-007",
+   "side": "SELL",
+   "code": "510300",
+   "price": 4.24,
+   "qty": 1100,
+   "fee": 5,
+   "why": "现价4.24≥挂4.24"
+  },
+  {
+   "id": "2026-10-21-A-mix-eq-009",
+   "side": "SELL",
+   "code": "000576",
+   "price": 9.17,
+   "qty": 300,
+   "fee": 6.38,
+   "why": "现价9.17≥挂9.17(盘口 09:30:54)"
+  }
+ ],
+ "nav": [
+  {
+   "date": "2026-10-16",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0,
+   "restated": true
+  },
+  {
+   "date": "2026-10-19",
+   "cash": 91838.6,
+   "mv": 8564,
+   "nav": 100402.6,
+   "orders": 4,
+   "filled": 2,
+   "voided": 0,
+   "blocked": 0,
+   "restated": true
+  },
+  {
+   "date": "2026-10-20",
+   "cash": 90918.65,
+   "mv": 8961,
+   "nav": 99879.65,
+   "orders": 4,
+   "filled": 4,
+   "voided": 0,
+   "blocked": 0
+  },
+  {
+   "date": "2026-10-21",
+   "cash": 93663.27,
+   "mv": 5980,
+   "nav": 99643.27,
+   "orders": 2,
+   "filled": 1,
+   "voided": 1,
+   "blocked": 0
+  }
+ ],
+ "chain": [
+  {
+   "at": "2026-10-16T11:39:18.112Z",
+   "why": "init 10万(mix_plans)",
+   "prev": "GENESIS",
+   "hash": "591cc3d308c1fb0c"
+  },
+  {
+   "at": "2026-10-16T13:26:01.588Z",
+   "why": "EOD 2026-10-16 nav=100000",
+   "prev": "591cc3d308c1fb0c",
+   "hash": "ee9503b5380f0b45"
+  },
+  {
+   "at": "2026-10-17T11:17:16.932Z",
+   "why": "EOD 2026-10-16 nav=100000 (restate, 旧值100000留痕 navRestated)",
+   "prev": "ee9503b5380f0b45",
+   "hash": "7cd84b1d7604a117"
+  },
+  {
+   "at": "2026-10-19T01:20:00.993Z",
+   "why": "挂单 BUY 000530@7.48x500",
+   "prev": "7cd84b1d7604a117",
+   "hash": "fd43cc0226ed2b16"
+  },
+  {
+   "at": "2026-10-19T01:20:01.277Z",
+   "why": "挂单 BUY 510300@4.219x900",
+   "prev": "fd43cc0226ed2b16",
+   "hash": "0d60bc5e9f3b0db7"
+  },
+  {
+   "at": "2026-10-19T01:30:08.213Z",
+   "why": "成交 2026-10-19-A-mix-eq-001",
+   "prev": "0d60bc5e9f3b0db7",
+   "hash": "d1c3a3a9f4e15fb9"
+  },
+  {
+   "at": "2026-10-19T01:45:00.919Z",
+   "why": "挂单 BUY 510300@4.217x1100",
+   "prev": "d1c3a3a9f4e15fb9",
+   "hash": "dc7c7082df24ad8e"
+  },
+  {
+   "at": "2026-10-19T02:15:11.999Z",
+   "why": "挂单 BUY 510300@4.224x1100",
+   "prev": "dc7c7082df24ad8e",
+   "hash": "247860e8f9a842a4"
+  },
+  {
+   "at": "2026-10-19T02:17:08.193Z",
+   "why": "成交 2026-10-19-A-mix-eq-004",
+   "prev": "247860e8f9a842a4",
+   "hash": "70ec475749106c87"
+  },
+  {
+   "at": "2026-10-19T07:05:00.258Z",
+   "why": "EOD 2026-10-19 nav=100167.6",
+   "prev": "70ec475749106c87",
+   "hash": "42206457a694c748"
+  },
+  {
+   "at": "2026-10-19T11:38:12.786Z",
+   "why": "EOD 2026-10-19 nav=100402.6 (restate, 旧值100167.6留痕 navRestated)",
+   "prev": "42206457a694c748",
+   "hash": "8c8ad97f0842b240"
+  },
+  {
+   "at": "2026-10-20T01:20:09.028Z",
+   "why": "挂单 BUY 000576@9.67x300",
+   "prev": "8c8ad97f0842b240",
+   "hash": "741d9f2c7994b75f"
+  },
+  {
+   "at": "2026-10-20T01:20:17.349Z",
+   "why": "挂单 SELL 000530@7.8x500",
+   "prev": "741d9f2c7994b75f",
+   "hash": "1f212458e76b44d7"
+  },
+  {
+   "at": "2026-10-20T01:20:25.641Z",
+   "why": "挂单 SELL 510300@4.24x1100",
+   "prev": "1f212458e76b44d7",
+   "hash": "ed0e79f44be1e18d"
+  },
+  {
+   "at": "2026-10-20T01:30:00.218Z",
+   "why": "成交 2026-10-20-A-mix-eq-005",
+   "prev": "ed0e79f44be1e18d",
+   "hash": "4a5e40e2b8e8c318"
+  },
+  {
+   "at": "2026-10-20T01:30:00.219Z",
+   "why": "挂单在排队 2026-10-20-A-mix-eq-006",
+   "prev": "4a5e40e2b8e8c318",
+   "hash": "34537ec7f64cad1d"
+  },
+  {
+   "at": "2026-10-20T01:30:00.220Z",
+   "why": "挂单在排队 2026-10-20-A-mix-eq-007",
+   "prev": "34537ec7f64cad1d",
+   "hash": "33a05d72f5843aff"
+  },
+  {
+   "at": "2026-10-20T01:34:00.210Z",
+   "why": "成交 2026-10-20-A-mix-eq-006",
+   "prev": "33a05d72f5843aff",
+   "hash": "7d5393252fe52030"
+  },
+  {
+   "at": "2026-10-20T01:45:00.916Z",
+   "why": "挂单 BUY 603197@33.63x200",
+   "prev": "7d5393252fe52030",
+   "hash": "75eb7d3c843ad21d"
+  },
+  {
+   "at": "2026-10-20T01:46:00.204Z",
+   "why": "成交 2026-10-20-A-mix-eq-008",
+   "prev": "75eb7d3c843ad21d",
+   "hash": "414f5781b449b49c"
+  },
+  {
+   "at": "2026-10-20T02:45:00.212Z",
+   "why": "成交 2026-10-20-A-mix-eq-007",
+   "prev": "414f5781b449b49c",
+   "hash": "c7ebfbaac473ff4b"
+  },
+  {
+   "at": "2026-10-20T07:05:00.237Z",
+   "why": "EOD 2026-10-20 nav=99879.65",
+   "prev": "c7ebfbaac473ff4b",
+   "hash": "5862e2e2fb09d888"
+  },
+  {
+   "at": "2026-10-21T01:20:02.006Z",
+   "why": "挂单 SELL 000576@9.17x300",
+   "prev": "5862e2e2fb09d888",
+   "hash": "237a06ebbc753318"
+  },
+  {
+   "at": "2026-10-21T01:20:02.290Z",
+   "why": "挂单 SELL 603197@31.05x200",
+   "prev": "237a06ebbc753318",
+   "hash": "2d9d8c14f9ad92e7"
+  },
+  {
+   "at": "2026-10-21T01:30:00.485Z",
+   "why": "挂单在排队 2026-10-21-A-mix-eq-009",
+   "prev": "2d9d8c14f9ad92e7",
+   "hash": "9efa56b7666cb287"
+  },
+  {
+   "at": "2026-10-21T01:30:00.486Z",
+   "why": "挂单在排队 2026-10-21-A-mix-eq-010",
+   "prev": "9efa56b7666cb287",
+   "hash": "f84603405009e514"
+  },
+  {
+   "at": "2026-10-21T01:31:00.460Z",
+   "why": "成交 2026-10-21-A-mix-eq-009",
+   "prev": "f84603405009e514",
+   "hash": "2240d72f184ec2f1"
+  },
+  {
+   "at": "2026-10-21T07:05:00.500Z",
+   "why": "EOD 2026-10-21 nav=99643.27",
+   "prev": "2240d72f184ec2f1",
+   "hash": "780968642ca6c2b8"
+  }
+ ],
+ "lastHash": "780968642ca6c2b8",
+ "navRestated": [
+  {
+   "date": "2026-10-16",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0,
+   "restatedAt": "2026-10-17T11:17:16.932Z"
+  },
+  {
+   "date": "2026-10-19",
+   "cash": 91603.6,
+   "mv": 8564,
+   "nav": 100167.6,
+   "orders": 4,
+   "filled": 2,
+   "voided": 0,
+   "blocked": 0,
+   "restatedAt": "2026-10-19T11:38:12.786Z"
+  }
+ ],
+ "imported": [
+  "fbfb3be36cd4",
+  "03d946e92982",
+  "3d15b55704a0",
+  "47cc42bcb6b1",
+  "2eae8fb2cca2",
+  "8b63e998e5d3",
+  "15ad9e11aba0",
+  "22bbc3095209",
+  "48ad98bf067f",
+  "2129922e675c"
+ ],
+ "restated_fills": [
+  {
+   "at": "2026-10-19T19:38:10",
+   "date": "2026-10-19",
+   "notes": [
+    "买 000530 500: 7.48 → 开盘价 7.01(多记 +235 元)"
+   ]
+  }
+ ]
+}

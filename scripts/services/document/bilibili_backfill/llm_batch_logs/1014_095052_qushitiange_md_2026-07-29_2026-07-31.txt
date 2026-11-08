@@ -1,0 +1,22 @@
+exit=0 subtype=success cost=$2.2808604000000003 errors=[]
+--- result ---
+MD_OK 2026-07-31
+MD_OK 2026-07-30
+MD_OK 2026-07-29
+
+All three days are written. Each `#### 趋势天哥` section was an empty skeleton beforehand, so there was no manual addition, correction or carry-over note to keep. In git diff all three files show only added lines (25 / 29 / 29), and every line outside the section is byte-for-byte unchanged, including the original mixed CRLF/LF endings. The `#####` check returns 0 for each file. I re-checked size and modified time 20 seconds after the writes and nothing had been rolled back. I did not curl markSummarized.
+
+- **2026-07-31** ("外围市场全线大涨！A股创业板高开低走", 16:41, 2 分 51 秒): a 7月 month-end review — 科创 -25.9% / 创业板 -23% / 韩国 -22.19%, and all 9 rebounds this month were wiped out the next day. On screen: the US tech watchlist, 微软 +15.51%, 亚马逊's premarket +12.33%, the 亚马逊 Q2 call infographic, and the 创业板指 intraday chart (≈ +3.2%). 韩国 "+18%" has no frame of its own; it is cross-checked against the 桃哥 section for the same day (+17.91%). The 科大讯飞 / 中钢 watchlist that VLM read has no OCR support, so it is treated as a hallucination and left out.
+- **2026-07-30** ("创业板再度大跌，企稳的信号需要看什么？", 18:12, 5 分 41 秒): a hand-drawn chart episode. The whole video is one K-line page with no readable numbers, so the screen-only section says there is nothing substantive. The ASR is corrected from the hard subtitles (年线 / 光互联 / 叙事 / 止跌). Index numbers are cross-referenced from the same-day 桃哥 section (创业板指 -3.97%). The handwritten words that only VLM read are marked [?] and nothing relies on them.
+- **2026-07-29** ("韩国指数暴跌探底回升，全球科技企稳了吗？", 17:56, 5 分 58 秒): the richest of the three on screen. It covers KOSPI (-5.98%, intraday low ≈ -12.63%), the CLSA telegram on SK海力士 earnings, the SK海力士 long-term contract and HBM4 telegrams, 创业板指 +1.55% with its MAs, C长鑫 +12.66%, the ETF trading-volume telegram and the Korea emergency-meeting flash. In the storage four-company table only the 2025 revenue row reads reliably; the other three rows have unstable column order, so I marked their company mapping as needing a check. Two claims appear only in the voiceover and not on screen — "PE 只有 3 倍" and "HBM 售价低于市场价" — and are labelled as single-source.
+
+Uncertain points:
+1. On 07-31 the 创业板指 daily K shows MA5 3377.02. I can't confirm whether that already includes the 7/31 bar, and the rule note says so.
+2. On 07-29, "美联储的一系" might be "议息", and "表率" is kept as the original audio; both are marked [?].
+3. Every rule entry is sample 1, pending validation. The cross-date comparisons I added (07-30 / 07-31 / 08-03 / 10-13) are marked as same-type comparisons and are not counted as extra samples.
+
+MD_OK 2026-07-31
+MD_OK 2026-07-30
+MD_OK 2026-07-29
+BATCH_DONE
+--- stderr ---

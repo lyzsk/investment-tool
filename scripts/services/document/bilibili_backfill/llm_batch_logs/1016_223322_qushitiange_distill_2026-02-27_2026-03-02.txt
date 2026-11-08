@@ -1,0 +1,43 @@
+exit=0 subtype=success cost=$5.536014999999999 errors=[]
+--- result ---
+DISTILL_OK 2026-03-02
+DISTILL_OK 2026-02-27
+
+Both days are done. No `[待验证]` rules could be checked on either day, because every rule in the account was first recorded on 7/01 or later. All new material was added as extra evidence on existing rules plus some profile and language notes. No new rules and no new cases. Each change cites the original quote, and each file's revision log has a new line. I checked the files 20 seconds after writing and nothing else had changed them.
+
+**2026-03-02** (video BV1eAPjzFEvm, first trading day after the geopolitical shock)
+- **rules.md**, 5 new evidence anchors:
+  - A1: the 500 billion of extra volume went into heavyweight stocks, and as long as it stays the outlook is optimistic.
+  - A3: commodities that benefit from the geopolitical event (oil, shipping, resources) depend purely on how the event develops.
+  - A6: the A-share market was the strongest globally on the day of the shock.
+  - A17: optical modules recovering ground is good for the whole market.
+  - B3: the PCB upgrade story is not finished ahead of the 3/16 GTC.
+- **profile.md**:
+  - New candidate rule: the HALO split. Heavy, hard-to-replace assets benefit, while software and internet stocks with no earnings fall on fears of AI disruption.
+  - The "spread of bad news" and "handwritten notes on screen" sections each got one more example.
+- **language.md**: 13 new speech-to-text error notes. One new catchphrase: "A-share money is the most cutthroat in the world."
+
+**2026-02-27** (video BV1GZAUzUEXj, Friday after-close video on Nvidia's earnings)
+- **rules.md**, 1 new anchor:
+  - B4: March is when the market trades annual reports, and first-quarter reports may start appearing from mid-March, so stocks with good results can be bought ahead.
+- **profile.md**, 4 candidate rules got one more example each:
+  - Domestic vs overseas chips: the two moved in opposite directions on the same day.
+  - "Narrative bad news is not real bad news": Nvidia's drop was put down to option hedging, a healthy pullback rather than panic.
+  - "High bar for stocks that have already risen": being excellent becomes taken for granted. This line's inner sample count was out of date and is now corrected to match.
+  - The HALO split: now 2 examples, so it is ready for review.
+- **language.md**: 14 new speech-to-text error notes. One new catchphrase: "too excellent gets taken for granted."
+
+**Decisions for you:**
+1. **HALO candidate.** Its two examples come from consecutive videos, so it may be a short-lived theme. Should it become an A-category rule?
+2. **B4 scope.** The heading still says "Q3 reports", but it now holds 20 examples from annual and Q1 reports. This question is still open from earlier batches.
+
+**What I'm unsure about:**
+- In A6, he says the A-share market was strong "compared with the world" without naming which markets. The md only has Hong Kong data.
+- On 3/02 he says CPO stocks "dived from a high". The midday report says CPO "rose against the trend". I haven't checked whether these refer to different times of day.
+- The "North American trading desk option hedging" explanation is second-hand, and the md has no independent support for it.
+- I inferred the name "Seedance 2.0" from the on-screen subtitle "CDS2.0".
+
+The automatic typo-correction step changed "英伟达" (Nvidia) to "英纬达" in both transcripts (6 places in total). I quoted from the raw transcripts instead.
+
+BATCH_DONE
+--- stderr ---

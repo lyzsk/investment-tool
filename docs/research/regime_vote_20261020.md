@@ -1,7 +1,7 @@
 # 10/20 mix 市况「无主线退潮」判断链路全记录（10/20 午间，用户问"明显不对，怎么会判成这样"）
 
 ## 链路
-1. 07:xx~08:06 驱动器生成 0915 事实包 `scripts/dfcf/paper/facts/2026-10-20/0915/facts.md`（隔夜外围 + 期货 08:06 现拉 + 昨日 A 股全景 + 今日早报 / 发哥推演 / 天哥 T-1 评盘）
+1. 07:xx~08:06 驱动器生成 0915 事实包 `scripts/paperline/vendor/facts/2026-10-20/0915/facts.md`（隔夜外围 + 期货 08:06 现拉 + 昨日 A 股全景 + 今日早报 / 发哥推演 / 天哥 T-1 评盘）
 2. 08:05 起 16 条导师链各跑 02 市况，产出 `results/<skill>_chain/live-20261020/slots/0915/02_analysis.md` 合同里的 `market_state`（三选一：有主线 / 无主线退潮 / 普跌）
 3. `mix_plans.py` `day_regime()`：把各链 market_state 计票，多数票 = 当日市况（10 : 5 → 无主线退潮），用于混合账本按市况调权重（`regime_mult`）
 

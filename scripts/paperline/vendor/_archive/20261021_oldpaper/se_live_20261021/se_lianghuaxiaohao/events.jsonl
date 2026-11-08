@@ -1,0 +1,29 @@
+{"t": "09:15:02", "kind": "重定", "why": "开盘前首版策略", "n": 0}
+{"t": "09:30:07", "kind": "重定", "why": "本链成交 SELL301550,SELL600938", "n": 0}
+{"t": "09:32:18", "kind": "续跑恢复", "ver": 2, "n_re": 0, "n_all": 2, "last_re": "09:30:07", "capped": false, "flips_seen": [], "interrupted": null, "fired": 0}
+{"t": "09:33:26", "kind": "起点修复", "old": {}, "new": {"301550": {"qty": 300, "cost": 116.00899999999999, "sellable": 300}, "600938": {"qty": 1600, "cost": 35.553887499999995, "sellable": 1600}}}
+{"t": "09:33:26", "kind": "续跑恢复", "ver": 2, "n_re": 0, "n_all": 2, "last_re": "09:30:07", "capped": false, "flips_seen": [], "interrupted": null, "fired": 0}
+{"t": "09:35:46", "kind": "续跑恢复", "ver": 2, "n_re": 0, "n_all": 2, "last_re": "09:30:07", "capped": false, "flips_seen": [], "interrupted": null, "fired": 0}
+{"t": "09:35:55", "kind": "重定", "why": "手动: 第2版定策略时事实包缺失(07:57 链被停), 现已补上今日事实包, 用户要保证抢救版正常运行", "n": 0}
+{"t": "09:35:55", "kind": "事实包", "ok": true, "src": "scripts/dfcf/paper/facts/2026-10-21/0927/facts.md", "note": "复用最近一份"}
+{"t": "09:45:57", "kind": "重定", "why": "301486 211.35 出区间 188.0~210.0", "n": 1}
+{"t": "09:45:57", "kind": "事实包", "ok": true, "src": "scripts/dfcf/paper/facts/2026-10-21/0935/facts.md", "note": "复用最近一份"}
+{"t": "09:47:21", "kind": "重定", "why": "本链成交 BUY688018", "n": 1}
+{"t": "09:47:21", "kind": "事实包", "ok": true, "src": "scripts/dfcf/paper/facts/2026-10-21/0935/facts.md", "note": "复用最近一份"}
+{"t": "09:54:09", "kind": "重定失败", "errors": ["claude 报错 rc=1 subtype=success: API Error: Connection dropped (ECONNRESET)", "result 里无 ```json 代码块"]}
+{"t": "10:04:05", "kind": "续跑恢复", "ver": 4, "n_re": 1, "n_all": 5, "last_re": "09:47:21", "capped": false, "flips_seen": ["09:53"], "interrupted": null, "fired": 1}
+{"t": "10:04:20", "kind": "重定", "why": "手动: 上次重定(成交后)遇 API 断连失败, 新持仓没有对应策略, 补定一次", "n": 1}
+{"t": "10:04:20", "kind": "事实包", "ok": true, "src": "scripts/dfcf/paper/facts/2026-10-21/1000/facts.md", "note": "复用最近一份"}
+{"t": "10:09:09", "kind": "重定", "why": "开盘实况 震荡→偏弱", "n": 2}
+{"t": "10:09:09", "kind": "事实包", "ok": true, "src": "scripts/dfcf/paper/facts/2026-10-21/1000/facts.md", "note": "复用最近一份"}
+{"t": "10:30:31", "kind": "续跑恢复", "ver": 6, "n_re": 2, "n_all": 7, "last_re": "10:09:09", "capped": false, "flips_seen": ["09:53", "10:06", "10:09"], "interrupted": null, "fired": 0}
+{"t": "11:09:11", "kind": "重定", "why": "心跳 60 分钟", "n": 3}
+{"t": "11:09:11", "kind": "事实包", "ok": true, "src": "scripts/dfcf/paper/facts/2026-10-21/1048/facts.md", "note": "复用最近一份"}
+{"t": "11:15:12", "kind": "重定失败", "errors": ["stdout 不是 JSON 信封(rc=-1): claude -p 超时 360s", "result 里无 ```json 代码块"], "n_fail": 1}
+{"t": "11:16:44", "kind": "重定", "why": "(失败重试) 心跳 60 分钟", "n": 3}
+{"t": "11:16:44", "kind": "事实包", "ok": true, "src": "scripts/dfcf/paper/facts/2026-10-21/1048/facts.md", "note": "复用最近一份"}
+{"t": "12:05:59", "kind": "续跑恢复", "ver": 7, "n_re": 3, "n_all": 9, "last_re": "11:16:44", "capped": false, "flips_seen": ["09:53", "10:06", "10:09"], "interrupted": null, "fired": 0}
+{"t": "13:46:47", "kind": "重定", "why": "心跳 60 分钟", "n": 4}
+{"t": "13:46:47", "kind": "事实包", "ok": true, "src": "scripts/dfcf/paper/facts/2026-10-21/1339/facts.md", "note": "复用最近一份"}
+{"t": "14:46:47", "kind": "重定", "why": "心跳 60 分钟", "n": 5}
+{"t": "14:46:47", "kind": "事实包", "ok": true, "src": "scripts/dfcf/paper/facts/2026-10-21/1439/facts.md", "note": "复用最近一份"}

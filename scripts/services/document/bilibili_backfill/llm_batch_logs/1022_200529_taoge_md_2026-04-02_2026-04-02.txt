@@ -1,0 +1,21 @@
+exit=0 subtype=success cost=$1.3447757999999996 errors=[]
+--- result ---
+MD_OK 2026-04-02
+
+I rewrote the `#### 股市 - 桃哥复盘` section in `md/2026S2/2026-04-02.md` (BV17HXfBZEkf, "金毛又嚎叫，全球下跌") following the 2026-10-22 format. Both format checks pass: 0 `#####` sub-headings and all 6 bullets present. This is a backfill date, so I did not curl markSummarized.
+
+- **Inputs:** Both the transcript (txt) and the vision.json screen data were there, and I wrote mainly from the pack.md material bundle. Title, publish time (15:35) and length (119s) match the download metadata.
+- **Old section vs. new:** The old section held only the transcript. It differed from results txt in a few speech-to-text words. "收不完盘" reads better than the txt's "说不完盘", so I kept it in the speech-to-text correction note with its source. I found no other manual additions to keep.
+- **Speech-to-text fixes:** These are mostly confirmed by the on-screen subtitles. 极有 = ST集友, 斯尔特 = ST司特, 插架/城门 = 差价/成本, 远游 = 原油, 选选 = 玄学.
+- **Holdings:**
+  - Highlighted as held on screen: 雪人集团, 中国电影, 大胜达. 大胜达 was never mentioned aloud.
+  - Held by his own account: ST集友 and 科创芯片ETF.
+  - I wrote a full technical snapshot and a reverse-engineered holding rationale for each of these five.
+  - ST司特 is only a plan to buy if it opens sharply lower tomorrow, not a trade made today.
+- **Gaps and caveats:**
+  - **Missing data:** The pack missed ST司特, so I computed its snapshot with the pack's own `build_pack` code. There is no minute data for 4/2, so all timing guesses rely on daily bars.
+  - **Adjusted prices:** The daily bars for 588200, 中国电影 and ST司特 are price-adjusted. 588200 comes out at about 1/3 of the on-screen price, probably from a later fund unit split. I labelled this in the section.
+  - **Unconfirmed:** He gave no trade prices or share counts, so cost and price-difference figures are all my estimates. The ST集友 buy marker at 7.70 shows in only one frame. It's also unclear whether that stock is still fully held.
+
+BATCH_DONE
+--- stderr ---

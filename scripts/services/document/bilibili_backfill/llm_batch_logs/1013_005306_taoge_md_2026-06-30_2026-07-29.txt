@@ -1,0 +1,29 @@
+exit=0 subtype=success cost=$4.023421 errors=[]
+--- result ---
+MD_OK 2026-07-29
+MD_OK 2026-06-30
+
+I rewrote both days' 桃哥复盘 sections in the current format (anchor: the 10-12 section). Each passes the no-`#####` check, and I re-checked afterwards that neither file had been overwritten. Following the batch-backfill branch, I did not call markSummarized. For both videos the publish date in the downloads json matches the folder date, so neither is a misfiled old video.
+
+**2026-07-29** (BV1sv3C6tEpN, "韩国比15年跌的都快")
+- The old section was an empty skeleton, so there was nothing to carry over.
+- **Trade:** he bought 科创芯片ETF (588200) at -3% and -6% in the morning, in his words "赌韩国5000点反弹". The on-screen subtitle says "跌到5,200", and I used that over the ASR's "5000点".
+- **Silent holding:** 华力创通 is purple-highlighted in 8 frames but never mentioned in the audio.
+- **Not his holdings:** the 持仓 screens near the end are other contestants' accounts from a trading contest (谷宇, 小袋鼠). The vision output's `持仓快照` field stored them as his holdings; the section labels them as other people's accounts.
+- **Stale note in another file:** the 07-30 section still says 华力创通's first purple frame was 7/30 because no 7/29 output existed at the time. The real first sighting is now 7/29. I didn't edit 07-30; that's your call.
+
+**2026-06-30** (BV1nNKZ62EdZ, "6月结束，科创芯片月涨36.75％")
+- The old section was the legacy plain-transcript format. The only manual fix in it that the results can't reproduce is "都删→东山" (东山精密). I kept it in the ASR notes and marked where it came from.
+- **Correction-layer error:** it changed "山东波签" to "博迁". The subtitle reads "我就撬了一个山东玻纤", and code 605006 is on screen, so the section uses 山东玻纤. This is another case of the already-recorded correction-layer misedit problem.
+- **Trades:**
+  - Trimmed 588200 twice in the afternoon.
+  - Sold 风华高科 at the limit-down price.
+  - Trimmed 东山精密.
+  - Bought 山东玻纤 at the limit-down price and closed +4.35% from there.
+  - Bought 东方锆业 at -8% and it closed limit-up.
+  - 兴业科技 hit limit-down while he held it.
+- **Unresolved:** he says he sold 风华高科, yet it is still purple-highlighted in 27 frames. The section records both and marks it 待核 (needs checking).
+- **Unscaled prices:** 沪电股份 and 京东方A have no on-screen price, so their snapshots use the raw 前复权 values and are marked as unscaled.
+
+BATCH_DONE
+--- stderr ---

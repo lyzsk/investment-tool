@@ -1,0 +1,49 @@
+exit=0 subtype=success cost=$7.729269399999998 errors=[]
+--- result ---
+DISTILL_OK 2026-10-21
+
+BATCH_DONE
+
+DISTILL_OK 2026-10-21
+
+The 2026-10-21 趋势天哥 distill is done. It changed four persona files (rules.md, profile.md, language.md, rules_index.md); cases.md is unchanged because the day had no misjudgment or missed move to record.
+
+**核销**
+- **A24 上证 3700 = ETF 护盘位: [待验证] → [md 验证 2026-10-21], 样本 2→3.** This was the first independent test after the rule was set up on 10-20, and the outcome matched what the rule predicts:
+  - 上证 hit its low of 3703.22 at 14:49.
+  - 510300 traded 27.9 亿 after 14:50, 47% of its full-day volume.
+  - 上证 closed at 3713, still above 3700, while 创业板 made another new low. So the support defended the price line without changing the trend, as the rule says.
+  - Confidence is medium. He has been describing the late-session ETF inflow as an every-day "剧本", so the low lining up with 3700 could be timing habit rather than a deliberate defence of the level. Today's data can't separate the two. The "跌破 3700 且无放量" side was not tested.
+- **A14 re-checked (already verified), 样本 17→18.** His 10-20 stance of "no 右侧大阳, keep positions cautious" held up: on 10-21 创业板 closed −1.62% and its intraday low of 2682.71 was a new low. Most of the drop came from one stock, 宁德时代 (−12.03%), which I recorded as a limitation.
+- **No other 待验证 rule was confirmed or contradicted.**
+  - A20 (sample 9→10): the late ETF buying only defended the price level, and good news did not lift A 股 while bad news was priced in fully. The positive side of the rule has still not appeared, so it stays [待验证].
+  - A6 (22→23) and A1 (38→39): added as same-day anchors only, not counted as checks.
+  - A23 did not trigger: banks did not fall in step with the index (512800 −0.46%, 农行 and 工行 closed up).
+  - B2's 10-20 prediction ("机器人/消费电子 would be in the losers' list within two days") has not resolved. On day one 机器人 still had 5 limit-ups; the window runs to 10-23.
+
+**Rule anchors added (all same-day, not counted as checks)**
+- A5: ETF buying after 14:30, 12th anchor.
+- A15: a rally to +1% that faded does not count as the right-side signal, 12th anchor.
+- B1: early high before 10:00 then fade, 16th anchor.
+- A21: boundary note ④ on SpaceX's compute plan. A 股 did not respond while Korean memory stocks rallied. This is the third example supporting a precondition: the rule only works outside macro-dominated or "logic-failure" periods.
+- B5: boundary note ⑩. 10-20's leader (机器人) stayed strong, so the strict version of the rule now stands at 1 hit in 10 tests.
+
+**New rules: none.** Of the eight rule ideas in the md section:
+- "One heavyweight's earnings miss sets the index" went to profile as the mirror side of 双核心+权重集中, sample 8→9. The step "look at heavyweights stopping their fall to call the bottom" was inferred in the md layer; he never said it.
+- "Bad news amplified, good news ignored" in a weak market is my inference. It went into A20 and A21 as anchor and boundary note, not a new rule.
+- "Bottom requires holding up against overseas markets", reverse case: not recorded. He did not link overseas moves to the bottom today, so there is no quote to anchor it.
+
+**profile.md / language.md**
+- Profile: publishing/disclosure stats now 119 episodes. New viewing habit "个股贡献度表拆指数涨跌", sample 1.
+- 历史分位定位法: sample 26→27. He said the drop was "接近25%", but the on-screen max drawdown was 22.74% and his own handwritten outline said −20%. His spoken extremes run high, so later references should use the on-screen figures.
+- Language: 11 new ASR error entries.
+
+**Index note:** I rebuilt rules_index.md. I did not regenerate profile_index.md, because that runs a `claude -p` call per changed section. The chain driver skips stale sections, so nothing is broken. If you want it refreshed now, run:
+`scripts/.venv/Scripts/python.exe -X utf8 scripts/md/gen_profile_index.py --skill qushitiange`
+
+**Decisions for you:**
+1. Should A21's precondition (not in macro-dominated or logic-failure periods) be written into the rule header? It now has three examples.
+2. Should B5's wording be narrowed? It has 1 strict hit in 10 tests.
+
+BATCH_DONE
+--- stderr ---

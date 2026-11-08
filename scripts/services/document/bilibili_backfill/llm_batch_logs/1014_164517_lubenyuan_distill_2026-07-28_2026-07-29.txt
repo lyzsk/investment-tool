@@ -1,0 +1,38 @@
+exit=0 subtype=success cost=$2.938214 errors=[]
+--- result ---
+DISTILL_OK 2026-07-28
+
+BATCH_DONE
+
+DISTILL_OK 2026-07-29
+DISTILL_OK 2026-07-28
+
+Both days are distilled into `skills/lubenyuan-skill/persona/`, newest first. Each of the four persona files got a revision line per day. After a 20-second wait I checked again: both days' revision lines are there, and the line endings are unchanged.
+
+**Verification step:** nothing was verified or disproven on either day. Every `[待验证]` rule's evidence is dated after the target day, so no time-bound prediction could resolve there. No new rules either: each item in the 规则沉淀 bullets was either added as evidence to an existing rule or had only one sample, so it went into profile.md.
+
+**2026-07-29** (10:51 morning video; it's now the earliest video in the library)
+- **Rules:**
+  - L1 (US market read-across), L23 (positioning before an event: "8月机器人消息多，先铺10万") and L19 (trading T within a swing position) each get an earlier first anchor.
+  - L19's count goes from 17+ to 18+. The 三博 T trade on 7/28 counts on his own word plus a fan comment; the fill was never shown on screen.
+  - L10's switch from 顺钠 to 绿的 now has same-day audio, replacing the earlier secondhand sources.
+  - L22 gets an earliest example of trimming the day after a limit-up, not counted because he didn't state the criterion.
+- **Unresolved conflict on share count:** the 7/29 screenshot shows 400 shares of 绿的谐波 (about ¥115k), which matches "先铺10万". That undercuts the old estimate of about 800 shares. The 8/11 reading of "200 shares" still conflicts and stays marked [?].
+- **Cases:** no new case. Added the 7/29 audio and fill to the 绿的谐波 case, and a 7/28–7/29 lead-in to the 三博 case. He planned another ¥100k into 三博 that day, it closed -9.71%, and he never said whether he bought.
+- **Profile and language:** first same-day fill shown on screen moved 8/03→7/29, and his first "trade records can be checked" statement moved 8/16→7/29. Also added his earliest livestream (the night of 7/28), his on-air denial of "earned 2.7M this year", 6 new catchphrases and 32 dictionary entries.
+
+**2026-07-28** (10:05 morning video; earliest again)
+- **Rules:** L1, L9, L18, L24 and the plan side of L19 and L23 each get an earliest anchor. None of these count as samples (statements of view, no trades).
+- **New case: 立新能源.** That morning he called it the leader of short-term sentiment with strong staying power ("韧性足"). It opened +9.49% and closed limit-down the same day. He held no position and had said "我只是在讲一个盘面", so the wrong call cost him nothing. I filed it as a misjudgment.
+- **Profile and language:** added his earliest promise to post every trade "精确到秒". Also added a self-imposed exception: he won't disclose his cost on stocks with consecutive limit-ups (the "注意大数据" wording is unclear, marked [?]). He blamed the US AI-hardware drop on a domestic DUV lithography breakthrough; I logged that as single-source because the md telegrams don't mention it. Language got 7 catchphrases and 21 dictionary entries; AMG=AI漫剧 and 利息能源=立新能源 are now confirmed by the burned-in subtitles.
+
+**Where I'm least sure:**
+- The ¥100k he planned to add to 三博 on 7/29: I can't tell whether it was executed.
+- The 7/28 title says "4连板" but he says "三连板" in the audio.
+- How much weight to put on the 立新 case: it's one sample, and without a position it may not be a strong record of his judgment.
+- Whether the "7 只" holdings on 7/28 are the same 7 stocks bought in the 7/20 account is my inference.
+
+The edit scripts are in `scripts/temp/lby_distill_0729.py` and `lby_distill_0728.py`. I didn't touch `rules_index.md` or `profile_index.md`, and nothing is committed.
+
+BATCH_DONE
+--- stderr ---

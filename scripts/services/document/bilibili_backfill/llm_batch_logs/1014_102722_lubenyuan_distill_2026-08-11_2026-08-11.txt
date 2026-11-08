@@ -1,0 +1,38 @@
+exit=0 subtype=success cost=$1.841265 errors=[]
+--- result ---
+DISTILL_OK 2026-08-11
+
+I finished the 2026-08-11 卢本圆 distill. This early-session video (11:02) is now the earliest one in the library, ahead of 8/13. I only used material dated on or before 8/11. Two things in the md section were left out: the "样本2" note that points to the 8/13 md, and 百花, which comes from an 8/10 video that isn't in the library.
+
+**Verification:** nothing was verified or falsified. None of the L9–L25 [待验证] rules has a time-word prediction that falls on 8/11. 哈药 did re-seal its limit-up that day, but he said that as an intraday observation, not as a rule's prediction, so it was only logged as an anchor.
+
+**rules.md** (no new rules; the seven candidates in the 规则沉淀 bullet each have 1 sample, so they were merged into existing rules or sent to profile):
+- L4: earliest anchor moved to 8/11 (药明 as the 容量中军 that supports 医药 情绪票).
+- L7: earliest original-audio anchor for the "不加钱的这个模式" applied to the 实盘号. The 8/10 post already counts 9 holdings, which is before the 8/18 account setup. Whether that is the same "十八号九支" portfolio is marked [?].
+- L9: 哈药's third limit-up re-sealing as a positive signal for short-term 情绪, plus 立新's 伪地天 helping it. Count 11→12.
+- L10: earliest real example moved from 8/28 to 7/29 (screenshot shown on 8/11: sold 顺钠 20000 shares, bought 绿的 200). Count 5→6.
+- L18: the 中文 29–30 T point is now first anchored on 8/11. On 8/13 he only repeated it, so it isn't counted again.
+- L19: 粤万 trade-confirmation chain from 1/29 to 4/29 (buy back 18.79, sell 20.00, never switch out of a winning stock). Count 14+.
+- L8 and L16: anchors added. 风险特征: earliest disclosure of a losing day is now 8/11 (a small loss of −1.19万).
+
+**profile.md:**
+- 数据底座 is now 28 videos over 27 days.
+- New earliest leg in the trade chain: 神剑→粤万, starting 2026-01.
+- 超捷 held through the 航天 bad-news day. 顺钠 shows +33%, and the cost I back-calculated is consistent with the 实盘号's 9.94 cost (marked [推算]).
+- 形势判断 entries, each with 1 sample: 伪地天, 容量中军 support, 题材 bad-news day without cutting a profitable small position, 光刻机≠航天, and the US-stock hardware-to-software style shift.
+- He admits he doesn't post every T trade (marked as a possible conflict with his "有操作发动态" pledge). He also posts on losing days to win back old fans.
+
+**cases.md:** one new case, the 实盘号 under the 不加钱模式 missing 光刻机 (right direction, no cash to switch in). I also added the 7/29 entry trade to the 绿的 case. 超捷's further drop was only on 8/11 itself, so I didn't open a case for it.
+
+**language.md:** about 30 new dictionary entries (5 uncertain), and 10 word clusters now first appear on 8/11. Five new catchphrases, including "大家好才是真的好" and "不加钱的这个模式".
+
+**Where I'm not confident:**
+- The 7/29 顺钠 sell direction comes from a single frame showing "卖出", so it's inferred.
+- 4/17→4/29 being one T round is my reading of the cards.
+- "DZ", "三bo", "cW" and "股在熬过来的" are not decoded.
+- The title's "下午：机器人拉起来了" doesn't match an 11:02 upload. He may have edited the title after posting; still to check.
+
+I didn't touch rules_index.md or profile_index.md; they get regenerated nightly. The persona files show the edits held after a 20-second recheck, and the temp scripts are deleted.
+
+BATCH_DONE
+--- stderr ---

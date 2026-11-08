@@ -10,7 +10,7 @@ import java.time.LocalDate;
 
 /**
  * 指数成分时点区间: 一行 = [inDate, outDate) 半开区间; 日期 D 是成分 ⇔ inDate &lt;= D 且 (outDate 为空或 &gt; D)
- * 由 scripts/market/index_constituents.py 整表重建, Java 只读
+ * 由 scripts/services/market/internal/index_constituents.py 整表重建, Java 只读
  *
  * @author sichu huang
  * @since 2026/10/16

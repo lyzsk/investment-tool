@@ -1,0 +1,22 @@
+exit=0 subtype=success cost=$6.2222562 errors=[]
+--- result ---
+MD_OK 2026-04-13
+MD_OK 2026-04-10
+MD_OK 2026-04-09
+MD_OK 2026-04-08
+MD_OK 2026-04-07
+
+**Summary**
+
+All 5 days are written. Each `#### 趋势天哥` section in `md/2026S2/2026-04-{07,08,09,10,13}.md` was replaced, using the 10-15 section as the format model. Each has the header line from the pack, the transcript quote block, and the 5 required bullets. I checked every file again after a delay: no `#####` headings, the section is still there, and the existing CRLF/LF line endings are unchanged. All 5 old sections were empty, with no manual notes and no 挂载注 blocks to keep. I did not call markSummarized.
+
+**Things to know:**
+- **The correction layer broke words that were right in the raw transcript.** It changed 董王/懂王 to "东望" in all 4 videos that mention him, 英伟达 to "英纬达" (04-07 and 04-08), 积怨 to "技源", and 不掌 (= 不涨) to "步长". The quote blocks use the raw.txt wording for these words, and the bullets note each case as "纠错层误改". The 04-13 word the correction log marked as ambiguous ("重荣", guessed as 中熔/中荣) is actually **从容** according to the burned-in subtitles.
+- **Some numbers didn't match between the speech and the screen.** On 04-08 he says "原油暴跌16%", but that is Brent's intraday low (−16.08%); the screen shows the close at −13.33%. Pack T2 codes were wrong in places: 创业板指 got the code "344879", which is really its index level; 04-07's 中国建筑 appears in only one VLM frame that OCR doesn't back up, so I didn't treat it as a stock he mentioned. VLM "持仓" readings were subtitles or the watermark, so 今日操作 is "无" on all 5 days.
+- **I fixed the order of date references.** My first drafts cited later days in the 样本 counts, which breaks the 10/15 rule against citing later days. I changed all 5 so each day only cites itself or earlier days. Separately, the existing 04-14 section (not part of this batch) cites 04-15/21/22, which breaks the same rule. I left it alone.
+- **One back-fill into a finished day:** after doing 04-08, I updated 04-09's "跌幅未达昨天一半" check, which had been left as 待核, using 04-08's on-screen 创业板 +5.91%.
+- 04-10's md 收评 and 涨停分析 tables are empty, so that day could only be checked against the screen data.
+- I added this batch's correction-layer cases to the existing memory note `taoge-correct-layer-misedits-subtitle-ocr.md`.
+
+BATCH_DONE
+--- stderr ---

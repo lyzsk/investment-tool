@@ -15,7 +15,7 @@
    ④区间最窄: 区间半宽 < k·σ 时放宽到 k·σ
    ③冷却: 用 v2 真实"重定"时刻, 看不同冷却分钟数会压掉几次自由触发
 产物: results/inv-stock/test/cooldown_validate.md + 打印
-用法: scripts/venv/Scripts/python.exe -X utf8 scripts/test/cooldown_validate.py [--move 0.3] [--horizon 15]
+用法: scripts/.venv/Scripts/python.exe -X utf8 scripts/test/cooldown_validate.py [--move 0.3] [--horizon 15]
 """
 import argparse
 import bisect

@@ -10,7 +10,7 @@ import java.time.LocalDate;
 
 /**
  * 个股行业时点区间(申万优先, 证监会兜底): 一行 = [inDate, outDate) 内的行业归属
- * 由 scripts/market/index_constituents.py 整表重建, Java 只读
+ * 由 scripts/services/market/internal/index_constituents.py 整表重建, Java 只读
  *
  * @author sichu huang
  * @since 2026/10/16

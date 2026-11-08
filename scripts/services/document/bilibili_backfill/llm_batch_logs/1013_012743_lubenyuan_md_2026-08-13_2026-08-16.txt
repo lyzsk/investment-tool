@@ -1,0 +1,45 @@
+exit=0 subtype=success cost=$4.725154600000001 errors=[]
+--- result ---
+MD_OK 2026-08-13
+
+BATCH_DONE
+
+MD_OK 2026-08-16
+MD_OK 2026-08-13
+
+Both days are written into the md files. I didn't call markSummarized, as you asked. Neither md had a `#### 卢本圆复盘` section before, so there was no old content to compare or keep.
+
+**1. 2026-08-16 → `md/2026S3/2026-08-17.md`**
+- **Timing:** published Sunday 2026-08-16 at 16:43 Beijing time (from the downloads json pubdate). The title says "周一计划", which matches moving it to Monday 8/17.
+- **Where it went:** relative to Monday it comes before 09:15, so I added `### bilibili` + `#### 卢本圆复盘` under `## 盘前`, after the 发哥 section. It has a mount note and is the only video block. Prices are as of Friday 8/14's close.
+- **Main content:**
+  - Two trade slips. The 屁股号 account added about 30万 of 顺钠股份 (000533) on 8/14: four buys, 25,300 shares, about 29.25万. The 实盘号 account has a cost of 9.94 and its next T point is about 13.5.
+  - He trimmed 200 绿的谐波 at 352.68 on 8/11.
+  - He reads DeepSeek V4-Pro's peak/off-peak pricing as a short-term trade in compute hardware, with no swing trade yet. He is staying out of 白酒.
+- **Correction-layer errors fixed:** 罗牛山 had been split into "罗 牛 山", and 打赏 was changed to 大商. I used `raw.txt` for both.
+- **Speech-to-text vs. on-screen text:** he says "8月17号也就是今天", but the on-screen card says "周一". I treated it as a slip of the tongue.
+
+**2. 2026-08-13 → `md/2026S3/2026-08-13.md`**
+- **Where it went:** published 10:17, inside the 09:15–11:30 window, so I created a new `## 早盘` section before `## 午评` with `### bilibili` + `#### 卢本圆复盘`.
+- **Main content:**
+  - 哈药 is about to hit the abnormal-move limit (卡异动), so he won't chase it.
+  - 百花医药's first down day (首阴) is only a risk warning.
+  - He sold another 200 绿的谐波 at 09:58:52 while it was up. The slip shows 365.72 and 366.00 side by side; which is the order price and which the fill is unclear, so I marked it 待核.
+  - 中文在线's next T point is 29–30, and he made a small add to 爱尔眼科.
+  - The on-screen "8月参考盈亏 +262,755 / 9.35%" matches his spoken "这个月已经9个多点".
+- **Closing prices kept out of the body:** the section reads as of 10:17. The 8/13 closing check (e.g. 百花 turned positive and closed +3.35%; 绿的谐波 closed -2.53%, so his sell was near the day's high) is only in the HTML footer comment, for later 核销.
+
+**How I checked**
+- Every price was checked against the `downloads/market/history/kline_day` daily bars.
+- Where the vision model's numbers disagreed, they're marked as not used, e.g. 网宿科技 "+4.65%" (actually +20.01%) and the "持仓" pages, which were really the drinking-scene frames.
+- Neither section uses a `#####` heading. I re-checked both files about 20 seconds after writing: timestamps unchanged, nothing rolled back.
+
+**Things I'm not sure about**
+- **8/17 placement:** I put the Sunday 16:43 video under 盘前 rather than the ≥15:00 复盘 area. That's my reading of the move-to-next-trading-day rule, and I noted the reasoning in the footer. Move it to 复盘区 if that's what you want.
+- **Words I couldn't resolve:** "马和洋", "利益恋" and "当作了企业" are marked 待核. "Ice盾 = 埃斯顿" is a guess.
+- **Earlier sum.md typo:** `sum.md` still has the old heading "#### 卢本圆复盘复盘". I followed the latest md's `#### 卢本圆复盘` format, as you specified. The typo in `sum.md` is still there.
+
+Two small helper scripts are left in `scripts/temp/lby_batch/`.
+
+BATCH_DONE
+--- stderr ---

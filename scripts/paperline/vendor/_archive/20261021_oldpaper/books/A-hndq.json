@@ -1,0 +1,136 @@
+{
+ "source": "A-hndq",
+ "cash": 94980.9,
+ "positions": {
+  "159941": {
+   "qty": 2900,
+   "cost": 1.7307241379310345
+  }
+ },
+ "orders": [
+  {
+   "id": "2026-10-20-A-hndq-001",
+   "date": "2026-10-20",
+   "time": "09:30",
+   "side": "BUY",
+   "code": "159941",
+   "price": 1.732,
+   "qty": 2900,
+   "valid": "day",
+   "anchor": 1.723,
+   "anchorPct": 0.03,
+   "cond": {},
+   "note": "做T 建底仓(开盘后按现价)",
+   "status": "filled",
+   "fillPrice": 1.729,
+   "fee": 5,
+   "fillWhy": "现价1.729≤挂1.732 → 立即成交按现价1.729"
+  }
+ ],
+ "trades": [
+  {
+   "id": "2026-10-20-A-hndq-001",
+   "side": "BUY",
+   "code": "159941",
+   "price": 1.729,
+   "qty": 2900,
+   "fee": 5,
+   "why": "现价1.729≤挂1.732 → 立即成交按现价1.729"
+  }
+ ],
+ "nav": [
+  {
+   "date": "2026-10-19",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0,
+   "restated": true
+  },
+  {
+   "date": "2026-10-20",
+   "cash": 94980.9,
+   "mv": 4953.2,
+   "nav": 99934.1,
+   "orders": 1,
+   "filled": 1,
+   "voided": 0,
+   "blocked": 0
+  },
+  {
+   "date": "2026-10-21",
+   "cash": 94980.9,
+   "mv": 4964.8,
+   "nav": 99945.7,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0
+  }
+ ],
+ "chain": [
+  {
+   "at": "2026-10-18T13:37:37.855Z",
+   "why": "init 10万",
+   "prev": "GENESIS",
+   "hash": "591cc3d308c1fb0c"
+  },
+  {
+   "at": "2026-10-19T07:05:00.265Z",
+   "why": "EOD 2026-10-19 nav=100000",
+   "prev": "591cc3d308c1fb0c",
+   "hash": "ee9503b5380f0b45"
+  },
+  {
+   "at": "2026-10-19T11:38:12.792Z",
+   "why": "EOD 2026-10-19 nav=100000 (restate, 旧值100000留痕 navRestated)",
+   "prev": "ee9503b5380f0b45",
+   "hash": "7cd84b1d7604a117"
+  },
+  {
+   "at": "2026-10-20T01:30:02.268Z",
+   "why": "挂单 BUY 159941@1.732x2900",
+   "prev": "7cd84b1d7604a117",
+   "hash": "fd43cc0226ed2b16"
+  },
+  {
+   "at": "2026-10-20T02:31:00.211Z",
+   "why": "成交 2026-10-20-A-hndq-001",
+   "prev": "fd43cc0226ed2b16",
+   "hash": "a8f882a6f660f341"
+  },
+  {
+   "at": "2026-10-20T07:05:00.245Z",
+   "why": "EOD 2026-10-20 nav=99934.1",
+   "prev": "a8f882a6f660f341",
+   "hash": "72dc8c7e9c9fff6e"
+  },
+  {
+   "at": "2026-10-21T07:05:00.507Z",
+   "why": "EOD 2026-10-21 nav=99945.7",
+   "prev": "72dc8c7e9c9fff6e",
+   "hash": "dac397f6622b1208"
+  }
+ ],
+ "lastHash": "dac397f6622b1208",
+ "navRestated": [
+  {
+   "date": "2026-10-19",
+   "cash": 100000,
+   "mv": 0,
+   "nav": 100000,
+   "orders": 0,
+   "filled": 0,
+   "voided": 0,
+   "blocked": 0,
+   "restatedAt": "2026-10-19T11:38:12.792Z"
+  }
+ ],
+ "imported": [
+  "e12bae11bc3e"
+ ],
+ "_t_base": 2900
+}

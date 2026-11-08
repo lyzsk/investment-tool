@@ -1,0 +1,32 @@
+exit=0
+--- stdout ---
+MD_OK 2025-10-24
+MD_OK 2025-10-23
+MD_OK 2025-10-22
+MD_OK 2025-10-21
+MD_OK 2025-10-20
+BATCH_DONE
+
+I rewrote all five days' `#### 股市 - 桃哥复盘` sections in the 2026-10-09 five-bullet format, one day at a time. Each file has exactly one section, no `#####` headings, and CRLF line endings kept. The sections were all still in place when I re-checked them about 20 seconds after the last write. I did not call markSummarized.
+
+**Before writing**
+- **Publish dates:** each video's download json date matches its folder (10/20–10/24). None of the misfiled 2020 videos turned up this time.
+- **Old sections:** all five were earlier AI output with no manual additions. Everything in them could be rebuilt from results, so nothing needed carrying over with a source note.
+
+**Old content I corrected**
+- **Purple highlights:** the old sections said "no holdings / purple unknown" on every day. The new vision.json shows holdings each day (6–7 stocks), so each section now has a full holdings-reverse write-up. This settles the old "is 七匹狼 actually held?" question on 10/20.
+- **10/21 太原重工:** the old "设了一个本 (maybe a base position)" is really "吃了一个板". The subtitles say so, there's a buy marker at the 2.65 open, and a trade popup shows "+9.43% since buy".
+- **10/22 通源石油:** the old "already sold before today" is wrong. There's a sell marker at the open around 6.5, against a 10/21 buy around 6.1.
+- **10/23 闻泰:** the old text said he bought at the day's high of 42.29. The chart marker is at about 40.2, so I listed both readings of "挂了最高点" and marked it unconfirmed.
+- **Heatmap and OCR numbers:** several old figures came from heatmap OCR where labels and values don't line up, so I replaced them with the VLM readings. Where OCR had dropped a minus sign, I used the VLM reading.
+
+**Things worth knowing**
+- **Stock code checks:** I confirmed 建研设计, 群兴玩具, 锦富技术 and 和而泰 by name lookup.
+- **Holding colour isn't reliable after a sale:** stocks with a sell marker at that day's open still showed as purple holdings (10/22 闻泰/通源, 10/24 鹏辉/合锻). I wrote those as two possible readings rather than picking one.
+- **New ASR misfixes:** the correction layer wrongly changed 不涨→步长 and 同花顺→通化顺. On 10/22 a whole spoken sentence ("这个持续性比想象的要好啊") is missing from the transcript; I added it to the transcription notes from the subtitles.
+- **Snapshot price drift:** the price-adjusted daily-bar file has drifted for some stocks since then. 德石股份 needed a ×1.31 factor to match prices at the time. I first wrote the 10/23 德石 line with unadjusted prices, then fixed it using a factor taken from the 10/22 on-screen price. A few stocks with no on-screen price are marked "日线档原值，画面无价未 scale".
+- **Later dates:** the sections give no market results from after each day. The 10/22 section does cite the 10/23 video for the 群兴 buy marker and the volume figure, labelled as "次日" (next day). On-screen schedule dates such as earnings release days stay as they appear.
+
+I saved two notes to memory: the snapshot price-drift trap, and the new ASR misfix and purple-highlight cases.
+
+--- stderr ---

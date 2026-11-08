@@ -1,0 +1,194 @@
+{
+ "version": 2,
+ "prepare": {
+  "time": "08:59:00",
+  "note": "发哥盘前蒸馏后准备；session文件零token，真实base调用另计"
+ },
+ "tasks": [
+  {
+   "id": "0924_zhiying_zhangyue",
+   "date": "2026-11-04",
+   "time": "09:24:00",
+   "skill": "zhiyingjuexin",
+   "code": "603533",
+   "question": "掌阅科技怎么看：给当前BS点位(可限价单或条件单)、条件、置信和失效点；按我账户的等比例仓位给建议",
+   "stage": "auto",
+   "push": true,
+   "enabled": true
+  },
+  {
+   "id": "0925_tudou_cb",
+   "date": "2026-11-04",
+   "time": "09:25:00",
+   "skill": "buchitudou0",
+   "code": "AUTO",
+   "question": "今天要参与的转债：结合竞价结果和转债池，给方向、条件、仓位比例、预期收益和失效点；明确哪些不做",
+   "stage": "auto",
+   "push": true,
+   "enabled": true
+  },
+  {
+   "id": "0935_liuyiqing_shanghai900",
+   "date": "2026-11-04",
+   "time": "09:35:00",
+   "skill": "liuyiqing",
+   "code": "600838",
+   "question": "上海九百怎么看：给当前BS点位(可限价单或条件单)、条件、置信和失效点；按我账户的等比例仓位给建议",
+   "stage": "auto",
+   "push": true,
+   "enabled": true
+  },
+  {
+   "id": "0940_taoge_geer",
+   "date": "2026-11-04",
+   "time": "09:40:00",
+   "skill": "taoge",
+   "code": "002241",
+   "question": "歌尔股份怎么看：给当前BS点位(可限价单或条件单)、条件、置信和失效点；按我账户的等比例仓位给建议",
+   "stage": "auto",
+   "push": true,
+   "enabled": true
+  },
+  {
+   "id": "1430_liuyiqing_shanghai900",
+   "date": "2026-11-04",
+   "time": "14:30:00",
+   "skill": "liuyiqing",
+   "code": "600838",
+   "question": "上海九百怎么看：给当前BS点位(可限价单或条件单)、条件、置信和失效点；按我账户的等比例仓位给建议",
+   "stage": "auto",
+   "push": true,
+   "enabled": true
+  },
+  {
+   "id": "1430_taoge_ciwen",
+   "date": "2026-11-04",
+   "time": "14:30:00",
+   "skill": "taoge",
+   "code": "002343",
+   "question": "慈文传媒怎么看：给当前BS点位(可限价单或条件单)、条件、置信和失效点；按我账户的等比例仓位给建议",
+   "stage": "auto",
+   "push": true,
+   "enabled": true
+  },
+  {
+   "id": "0922_tudou_fuxin_aohong",
+   "date": "2026-11-05",
+   "time": "09:22:00",
+   "skill": "buchitudou0",
+   "code": "111012",
+   "compare_codes": ["111024"],
+   "question": "福新转债(111012)和澳弘转债(111024)二选一：开盘后先做哪只、什么价位买卖、仓位比例、预期收益和失效点；给可执行条件，明确哪些不做",
+   "stage": "auto",
+   "push": true,
+   "enabled": true
+  },
+  {
+   "id": "0933_zhiying_longban_xihua_qingyuan",
+   "date": "2026-11-05",
+   "time": "09:33:00",
+   "skill": "zhiyingjuexin",
+   "code": "605577",
+   "compare_codes": ["603248", "603628"],
+   "question": "龙版传媒、锡华科技、清源股份怎么看：给当前BS点位(可限价单或条件单)、条件、置信和失效点；按我账户的等比例仓位给建议",
+   "stage": "auto",
+   "push": true,
+   "enabled": true
+  },
+  {
+   "id": "0935_liuyiqing_guangyang_fengyuan",
+   "date": "2026-11-05",
+   "time": "09:35:00",
+   "skill": "liuyiqing",
+   "code": "002708",
+   "compare_codes": ["002805"],
+   "question": "光洋股份和丰元股份怎么看：今天是获利了结还是继续持有？给卖出点位/分批、条件、置信和失效点；按我账户的等比例仓位给建议",
+   "stage": "auto",
+   "push": true,
+   "enabled": true
+  },
+  {
+   "id": "0940_taoge_jiuyang_qingdao_dongfang_haiyangwang",
+   "date": "2026-11-05",
+   "time": "09:40:00",
+   "skill": "taoge",
+   "code": "002242",
+   "compare_codes": ["001219", "002086", "002724"],
+   "question": "九阳股份、青岛食品、东方海洋、海洋王怎么看：给当前BS点位(可限价单或条件单)、条件、置信和失效点；按我账户的等比例仓位给建议",
+   "stage": "auto",
+   "push": true,
+   "enabled": true
+  },
+  {
+   "id": "0941_liuyiqing_jiuyang_qingdao_dongfang_haiyangwang",
+   "date": "2026-11-05",
+   "time": "09:41:00",
+   "skill": "liuyiqing",
+   "code": "002242",
+   "compare_codes": ["001219", "002086", "002724"],
+   "question": "九阳股份、青岛食品、东方海洋、海洋王怎么看：给当前BS点位(可限价单或条件单)、条件、置信和失效点；按我账户的等比例仓位给建议",
+   "stage": "auto",
+   "push": true,
+   "enabled": true
+  },
+  {
+   "id": "0952_liuyiqing_fengyuan",
+   "date": "2026-11-05",
+   "time": "09:52:00",
+   "skill": "liuyiqing",
+   "code": "002805",
+   "question": "丰元股份(002805)怎么看：现在是获利了结还是继续持有？给卖出点位/分批、条件、置信和失效点；按我账户的等比例仓位给建议",
+   "stage": "auto",
+   "push": true,
+   "enabled": true
+  },
+  {
+   "id": "0924_tudou_cb_1106",
+   "date": "2026-11-06",
+   "time": "09:24:00",
+   "skill": "buchitudou0",
+   "code": "111012",
+   "compare_codes": ["118075", "123275", "123263", "113694", "110095", "111024", "127045"],
+   "question": "今天外围AI硬件重挫(费半-12%、KOSPI-8.55%)，A股预计低开。转债池里福新(111012)、奥普(118075)、肇民(123275)、鼎捷(123263)、清源(113694)、双良(110095)、澳弘(111024)、牧原(127045)今天先做哪只/哪些能做T+0或低吸？结合09:15-09:24竞价和正股强弱，给具体买卖点、仓位比例、预期收益和失效点；明确哪些不做、哪些只观察，不要追高溢价。",
+   "stage": "auto",
+   "push": true,
+   "enabled": true
+  },
+  {
+   "id": "0933_zhiying_yang_consumer_1106",
+   "date": "2026-11-06",
+   "time": "09:33:00",
+   "skill": "zhiyingjuexin",
+   "code": "600261",
+   "compare_codes": ["002086", "605188", "600865"],
+   "question": "外围重挫后的早盘情绪接力：阳光照明(600261, yang字辈/5板)、东方海洋(002086, 7板)、国光连锁(605188)、百大集团(600865)这几只高标，今天竞价/开盘什么档位才可接力或打板？给具体买点、封单/换手/板块条件、仓位、失效点；如果低开或核按钮，明确不做。按我账户的等比例仓位给建议。",
+   "stage": "auto",
+   "push": true,
+   "enabled": true
+  },
+  {
+   "id": "0935_taoge_pv_robot_1106",
+   "date": "2026-11-06",
+   "time": "09:35:00",
+   "skill": "taoge",
+   "code": "002309",
+   "compare_codes": ["002529", "002487", "003033", "600501"],
+   "question": "外围重挫后，光伏(中利集团002309/海源复材002529/大金重工002487)、机器人(征和工业003033)和商业航天(航天晨光600501)今天哪个方向能做？走七步链：给主线判断、低吸/右侧的具体点位、仓位、失效点和最坏情况；如果指数低开不收回，明确空仓不做。",
+   "stage": "auto",
+   "push": true,
+   "enabled": true
+  },
+  {
+   "id": "0940_liuyiqing_gap_default_1106",
+   "date": "2026-11-06",
+   "time": "09:40:00",
+   "skill": "liuyiqing",
+   "code": "002708",
+   "compare_codes": ["603955", "600838", "600261"],
+   "question": "外围重挫，今天开盘档大概率-2~-4%。按你的R39默认动作表：光洋股份(002708, 昨封/浮盈)、大千生态(603955, 昨未封/被套)、上海九百(600838, 昨未封/被套)今天各自该在什么时点、什么价位走？阳光照明(600261, 5板/yang)如果低开，能不能按首板次日/连板接力做？给具体条件和失效点，按我账户的等比例仓位。",
+   "stage": "auto",
+   "push": true,
+   "enabled": true
+  }
+ ]
+}

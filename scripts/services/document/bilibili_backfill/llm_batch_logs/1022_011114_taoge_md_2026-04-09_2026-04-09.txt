@@ -1,0 +1,21 @@
+exit=0 subtype=success cost=$1.566549 errors=[]
+--- result ---
+MD_OK 2026-04-09
+
+I rewrote the `#### 股市 - 桃哥复盘` section in `md/2026S2/2026-04-09.md` (it was lines 673–686, now ends at 719) to match the 2026-10-21 format. The format check passes (0 `#####` headings), and the `#### 趋势天哥` section after it is unchanged.
+
+- **What I used:** the pack (txt and vision.json pages were all present). The header line and transcript blocks are copied exactly from the pack. The ASR typo notes are checked against the on-screen subtitle text, which settles 传辉光签 = 长飞光纤 and 新东东 = 鑫多多 (the 游资 seat "多多").
+- **Old section:** it was only transcript, with no manual additions or corrections, so nothing needed to be carried over.
+- **Pack errors I fixed:**
+  - The pack lists 美诺转债 as 123132, with a snapshot dated 2025-05-15. That code is wrong. The on-screen watchlist shows 113618 at 213.312 (-5.60%), and 不吃土豆0's trades in the same md that day use 113618. I recomputed the snapshot with the pack's own `build_pack.snapshot`.
+  - Pack prices are forward-adjusted. 美诺华 shows 32.389 in the pack but 45.50 on screen, about 1.405× apart. I noted this where it matters, and kept the screen price for the trade prices.
+- **Added from other parts of the md:** the 收评 up/down counts, 涨停分析 (圣阳 and 长飞 first limit-ups), the 龙虎榜 for 美诺华 and 通鼎, and the 竞价看龙头 telegram (美诺华 "13天7板", gap-up 7.54%). I also used the 04-07 and 04-08 桃哥 sections for 中国电影's earlier buy and trim, the "多多" seat context, and *ST集友.
+- **Left open, marked 待核:**
+  - Whether he bought the 美诺华 stock or the convertible bond at -3%. The narration names the stock, but that line plays over the bond's chart.
+  - Whether *ST集友 and 科创芯片ETF were sold, since neither is highlighted as a holding today.
+  - The 上证 open: he says it opened about 1% down, but the screen shows only about -0.4% to -0.7%.
+- **Not done, per your rules:** I did not curl `markSummarized`. I deleted only the temporary scripts I made myself.
+
+MD_OK 2026-04-09
+BATCH_DONE
+--- stderr ---

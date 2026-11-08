@@ -3,7 +3,7 @@
 
 每晚 check md 在 telegraph_nextday.py 之后跑(零 token): 用"电报次日"的可成交事件重算统计规则 → skills/telegraph-skill/persona/rules.md(T1~Tn, 每条带 n / 置信 / 截至日)
 + cases.md(次日冲高最多 / 跌最多的点名事件各 5 个, 当正反面案例) + 重建两个索引
-用法: scripts/venv/Scripts/python.exe -X utf8 scripts/test/telegraph_skill.py
+用法: scripts/.venv/Scripts/python.exe -X utf8 scripts/test/telegraph_skill.py
 """
 import statistics as st
 import subprocess
@@ -78,8 +78,8 @@ def main():
             C += [f"### {r['D']} {r.get('t')} {r.get('name') or ''} {r['sym']}（{tag}）", "",
                   f"- 点名时已涨 {(r.get('up') or 0) * 100:+.2f}%，{'已见顶' if r['peaked'] else '还没见顶'}；次日 开 {r['gap']:+.2f}% / 高 {r['hi']:+.2f}% / 低 {r['lo']:+.2f}% / 收 {r['co']:+.2f}%（相对买点）", ""]
     (SK / "cases.md").write_text("\n".join(C) + "\n", encoding="utf-8")
-    subprocess.run(["node", "scripts/md/gen_rules_index.mjs", "--skill", "telegraph"], cwd=ROOT, capture_output=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-    subprocess.run([sys.executable, "-X", "utf8", "scripts/md/gen_cases_index.py", "--skill", "telegraph"], cwd=ROOT, capture_output=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    subprocess.run(["node", "scripts/services/document/md/gen_rules_index.mjs", "--skill", "telegraph"], cwd=ROOT, capture_output=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    subprocess.run([sys.executable, "-X", "utf8", "scripts/services/document/md/gen_cases_index.py", "--skill", "telegraph"], cwd=ROOT, capture_output=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     print(f"telegraph-skill: {len(days)} 天 / {len(rows)} 事件, 规则 {sum(1 for x in L if x.startswith('### '))} 条 → {SK}")
 
 

@@ -1,0 +1,39 @@
+exit=0 subtype=success cost=$2.8736043999999996 errors=[]
+--- result ---
+MD_OK 2026-06-22
+MD_OK 2026-06-17
+MD_OK 2026-06-16
+
+All three days are synthesized in the format of the latest 10-13 `#### 趋势天哥` section. I used the batch-rewrite branch, so I did not call `curl markSummarized`. I re-checked all three files 90 seconds after writing. Each still has its section, with no `#####` sub-headings and no rollback or concurrent overwrite.
+
+**Old sections:** all three were empty skeletons. There were no manual notes to keep and no carried-over video blocks with a 挂载注.
+
+**Per day:**
+- **06-22** ("A股历史天量！券商板块底部暴涨"): what drove the record volume (brokerages plus new energy/lithium; tech volume didn't grow), the question of whether the brokerage rally is a catch-up move or a trigger, and a three-way split for mid-year reports. 东方财富, 宁德时代, the indices and the brokerage ETF all match kline_day.
+  - His "上周五" (last Friday), 6/19, was a Dragon Boat Festival holiday, so he means Thursday 6/18. I added that note.
+  - The repo has no daily data for the brokerage sector index, so his "-4%" is marked (待核, needs checking).
+  - The rules list notes what happened afterwards: ChiNext fell 3.84% the next day, and the brokerage ETF didn't keep rising.
+- **06-17** ("PCB上游疯狂涨价"): the 建滔 price-increase letters (fifth hike, 20 days after the last, 5–10% → 10–15%; the letter dates in the video match), Wu Qing saying tech is over 30% of A-share market value, the 国家大基金 concept index, and the upcoming 长鑫存储 listing.
+  - The VLM read one frame of a watchlist (茅台/五粮液 etc.) that the OCR doesn't support, so I left it out.
+  - A 中国巨石 announcement the same day undercuts the "all 电子布 is booming" story. He didn't mention it; I listed it under 画面增量.
+- **06-16** ("消费承压…中报行情拉开序幕"): the National Bureau of Statistics May data split (retail sales -0.6%, property investment -16.2%, computers/communications +17%, chips +22.9%), 铠侠 overtaking 丰田 in market value, and mid-year reports beginning.
+  - He said "意味着能"; I identified it as **亿纬锂能**. The screen shows 14.46亿 + 18.04亿 = 32.50亿 and +102.50%, which are the midpoints of its 6/15 forecast (31.30–33.71亿, +95–110%). The stock closed +13.80% that day.
+
+**Two bad edits by the transcript-correction layer.** The quoted transcript is left as transcribed; the corrections are noted in the bullets, using the burned-in subtitles:
+- 06-17: "掌架" was changed to "张家" (should be 涨价), and "蓝轴" to "兰州" (should be 蓝筹).
+- 06-16: "树子" was changed to "数字" (should be 树脂).
+
+**Least certain:**
+- Which items the 长鑫存储 earnings-forecast table rows refer to.
+- What "升级到711万美元" on the 06-16 screen refers to.
+- Which month each of the two values (17.0 / 14.6) in the electronics row of the industry table belongs to.
+
+All are marked [?]. Every rule is marked "(样本1, 待验证)" except 06-16's mid-year report rule, marked "(样本2)" because 06-22 says the same thing. The 06-22 section is unchanged and still says 样本1 for that rule.
+
+The helper scripts and drafts are in `scripts/temp/qstg_sum_batch/` and can be deleted.
+
+MD_OK 2026-06-22
+MD_OK 2026-06-17
+MD_OK 2026-06-16
+BATCH_DONE
+--- stderr ---

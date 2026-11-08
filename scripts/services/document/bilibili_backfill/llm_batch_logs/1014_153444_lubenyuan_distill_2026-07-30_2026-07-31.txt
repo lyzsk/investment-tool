@@ -1,0 +1,32 @@
+exit=0 subtype=success cost=$3.2303707999999998 errors=[]
+--- result ---
+DISTILL_OK 2026-07-31
+DISTILL_OK 2026-07-30
+
+Both days are distilled. Neither day retired any rule, because every `[待验证]` rule's anchors are dated after 7/30–7/31. Neither day produced a new rule either. The earliest video in the library is now 7/30, and the source count went 33 → 35 videos (32 → 34 days). All four persona files are updated, each with a revision line per day. I re-checked them 90 seconds after writing and nothing had been rolled back. The edit scripts are kept in `scripts/temp/lby_distill_0731/` in case anything needs re-running.
+
+**7/31 (67-second clip, little content)**
+- **rules:** three rules get earlier anchors, none counted as new samples:
+  - L1: earliest wording of "no clear right-side signal in high-position tech, so buy the robotics leaders instead".
+  - L8: earliest title case. The title "中文涨停" was posted at 09:49, but 中文在线 first hit limit-up at 10:47, so the title was probably changed after posting.
+  - L10: he says the 绿的谐波 position was "二十几万". That supports the ~236k figure over the "200 shares" reading, but the conflict is still open.
+- **profile:** the earliest "抄屁股" (copying someone's buy point) example moves to 7/31. He was copying a fan, 飞哥, and his own followers were copying him in turn. That narrows the meaning to "following another person's buy point", not a fan picking up shares below his cost. The account-related screenshots in this video (order, position and chart pages) all belong to 飞哥's account, not his.
+
+**7/30 (more substantial)**
+- **New case:** on 6/18 he posted that his mid-to-long-term account would cut its high-position tech holdings by half. Daily prices bear this out: from the 6/18 close to the 7/30 close, 中际旭创 fell 36.8%, 华工科技 48.7% and 中微公司 3.8%. Their later highs were at most 6% above that day's close, so the call was close to the top. The actual trades were never shown on screen; only the post and his own later account exist.
+- **rules:**
+  - L10: sample count 6 → 7, from that 6/18 shift out of high-position tech into low-position stocks.
+  - L19: the original source of his T-trading discipline ("有差价就是好T, 永远有底仓") is now 7/30. The 8/03 and 8/06 videos reuse the segment word for word, so they are marked as copies.
+  - L23: earliest mention of the 8/19 Beijing World Robot Conference.
+  - L25: a boundary note. He kept his existing position despite the US restriction on Chinese humanoid-robot imports, calling it pressure that pushes domestic firms toward the home market. That is the holding side, so it doesn't conflict with the rule's "don't buy the rebound" (new-position side).
+  - Risk section: the 2.6M "stop-loss / buy-a-car line" (from the 6/18 post) and the earliest loss-day disclosure (−1.65%) are recorded.
+- **Not made a new rule:** "track overnight US stocks to trade optical modules" now has two samples (7/30 and 8/04), but it is just the external-style criterion already in L1, so I left it inside L1.
+
+**Points I'm unsure of**
+1. **Whose account 马飞飞 is:** on 7/30–7/31 he always refers to 马飞飞 in the third person. That account's balance runs continuously into the account behind the 8/21 statement "飞飞爸是我", so it is probably the same account. Whether it is one of his own accounts is still unresolved; I recorded the conflict in the 宇树 case and left it open.
+2. **Units unknown:** "减了26个" (顺钠) and "加起来也有120个" (the two software stocks) never state a unit; both are marked `[?]`.
+3. **打野号 dating:** reading the transcribed "打野好" as 打野号 would put that account before its supposed 8/18 creation date. I marked the reading as an inference and noted that the 8/18 date needs re-checking.
+4. **Indexes not rebuilt:** I did not regenerate `rules_index.md` / `profile_index.md`. The workflow doesn't call for it, and previous batches didn't either.
+
+BATCH_DONE
+--- stderr ---
