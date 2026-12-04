@@ -65,7 +65,7 @@ def main():
             L += heads[:6]
     L.append("")
     try:
-        t = (ROOT / "skills" / "meiyuelu-skill" / "persona" / "profile.md").read_text(encoding="utf-8")
+        t = (ROOT / "skills" / "meiyuelu111hao-skill" / "persona" / "profile.md").read_text(encoding="utf-8")
         i = t.index("## 【专题: 银行股与ETF")
         j = t.find("\n## ", i + 5)
         L += ["## ③ 梅月路111号 银行 / ETF 专题(同类标的, 最贴近; 注意他银行不做 T、纳指基本不做 T——反面也要看)", "", t[i:j if j > 0 else i + 3000][:3000], ""]

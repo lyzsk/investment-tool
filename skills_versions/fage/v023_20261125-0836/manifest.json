@@ -1,0 +1,103 @@
+{
+ "skill": "fage",
+ "unit": "skill",
+ "version": {
+  "v": 23,
+  "id": "v023_20261125-0836",
+  "ts": "2026-11-25T08:36:23",
+  "effective_from": "2026-11-25T08:20:07",
+  "unit": "skill",
+  "version_hash": "2fc63f7bec195a46b116454ab9361b2ef667b36e0ef2d00972033e082dcc6085",
+  "cat_hash": {
+   "提示词": "81fb0f9986321daeccbdbd6f4f32920a126e59fbfc3339cd1e680387b90b28f7",
+   "画像": "35c7f23569959c81adccffabd7ef05c0d5ce1644641a555ae08814dae766d5d4"
+  },
+  "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "parent": "v022_20261123-1923",
+  "changed": {
+   "added": [],
+   "modified": [
+    "PROCESS.md"
+   ],
+   "removed": []
+  },
+  "changed_by_cat": {
+   "提示词": [
+    "PROCESS.md"
+   ]
+  },
+  "data_changed": [],
+  "lines": {
+   "added": 1,
+   "removed": 0
+  },
+  "bytes_weight": 32006,
+  "why": "check-md 2026-11-24 08:36",
+  "code": {
+   "chain": "39290f2294e2",
+   "distill": "389eeec5726f"
+  }
+ },
+ "files": {
+  "persona/aliases.json": {
+   "sha256": "1d7289bc950fb67b8de365a8b8968f6fdf50ef6f9606af1614619f5ab5ee91d0",
+   "bytes": 532,
+   "lines": 27,
+   "mtime": "2026-11-20T08:20:20",
+   "cls": "画像",
+   "bulk": false
+  },
+  "persona/rules.md": {
+   "sha256": "82b2164ceecd6d458b2620874100425ff3d5b1eedfb77a061d01c571eda3ef53",
+   "bytes": 2655,
+   "lines": 35,
+   "mtime": "2026-10-02T20:21:27",
+   "cls": "画像",
+   "bulk": false
+  },
+  "persona/score.json": {
+   "sha256": "1f3b350339c80026fc5639f08b3e526fb4ab5cc9f54972f868c9f309ed8ddde6",
+   "bytes": 10855,
+   "lines": 494,
+   "mtime": "2026-10-02T21:04:35",
+   "cls": "画像",
+   "bulk": false
+  },
+  "PROCESS.md": {
+   "sha256": "4e9dc2662b682ab64535b98ffa2255bb6f3e3236cd6d9a732ca3589bfd205251",
+   "bytes": 10223,
+   "lines": 29,
+   "mtime": "2026-11-25T08:20:07",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "SKILL.md": {
+   "sha256": "83595dda00099bc97b01892e1becd89cd86861bc32924a52bfc22ae156cfff3d",
+   "bytes": 7741,
+   "lines": 99,
+   "mtime": "2026-11-11T20:30:58",
+   "cls": "提示词",
+   "bulk": false
+  }
+ },
+ "code": {
+  "chain": "39290f2294e2",
+  "distill": "389eeec5726f",
+  "chain_files": {
+   "scripts/chain/run_chain.py": "674349500735",
+   "skills/fage-skill/workflows/chain.md": null,
+   "skills/fage-skill/SKILL.md": "83595dda0009",
+   "scripts/paperline/vendor/params.yaml": "58b89a0d0de5"
+  },
+  "distill_files": {
+   "skills/fage-skill/workflows/distill.md": null,
+   "scripts/services/mentor/tzzb/distill_daily.py": "4b93ab6f0efe",
+   "scripts/services/mentor/tzzb/llm_batch_tzzb.py": "65b4b02dc744",
+   "scripts/services/mentor/tzzb/mentor_fingerprint.py": "c3ea15a6e096",
+   "scripts/services/document/bilibili_backfill/backfill_bilibili.py": "9782f7384503",
+   "scripts/services/document/md/gen_profile_index.py": "c7852e516428",
+   "scripts/services/document/md/gen_rules_index.mjs": "6ee6d0e16332",
+   "scripts/services/document/md/check_md_daily.py": "a0cf20c3ea26"
+  }
+ }
+}

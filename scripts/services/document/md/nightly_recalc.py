@@ -60,6 +60,10 @@ def steps(D, N, prevD):
          ("samples", [PY, "-X", "utf8", "scripts/ontology/core/sample_lib.py", "build"], 1800),
          ("rule_health", [PY, "-X", "utf8", "scripts/ontology/core/rule_health.py"], 600),
          ("rules_lint", [PY, "-X", "utf8", "scripts/services/document/md/rules_lint.py"], 120),
+         ("market_knowledge", [PY, "-X", "utf8", "scripts/services/market/internal/market_knowledge.py", "--build"], 180),
+         ("rule_index", [PY, "-X", "utf8", "scripts/services/liveline/internal/rule_parser.py", "--build"], 180),
+         ("review_pool", [PY, "-X", "utf8", "scripts/services/document/md/review_mentions_pool.py", "--date", D], 120),   # 11/11 用户令: 复盘提到的票自动进采集池 T3
+         ("review_tzzb", [PY, "-X", "utf8", "scripts/services/document/md/review_tzzb_crosscheck.py", "--date", D], 180),   # 11/11 用户令: 复盘提到票 × tzzb skill 同票对照
          ("user_found", [PY, "-X", "utf8", "scripts/services/market/internal/user_found_check.py"], 900),
          ("telegraph", [PY, "-X", "utf8", "scripts/test/telegraph_kind.py"], 2400),
          ("pattern_bt_cb", [PY, "-X", "utf8", "scripts/paperline/tools/pattern_scan.py", "--backtest", "cb"], 900),

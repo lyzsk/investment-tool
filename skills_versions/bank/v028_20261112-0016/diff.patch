@@ -1,0 +1,17 @@
+--- v027_20261108-0002/SKILL.md
++++ v028_20261112-0016/SKILL.md
+@@ -10,5 +10,4 @@
+ 
+ - 结构: SKILL.md 薄路由 + persona/{profile,rules,cases}.md + workflows/distill.md; **品种 skill, 不是导师 skill**: 不进 tzzb_ledgers.json、没有 chain.md、不跑导师链
+-- 消费方: `scripts/dfcf/paper/t_decide.py` 的 A-dbank 账本每次决策内联读本 skill(profile 数据画像 + rules + cases 最近 10 张) + 共用的 `t_knowledge.md`(全体导师做 T 正反面)
+ - 三本对照: 决策T A-dbank(花 token) / 机械T A-tbank(t_bot.py 零 token) / 不T A-hbank(只拿底仓); 每天收盘 t_review.py 算事后最优 T → 追加一张日卡进 persona/cases.md
+ - 进化: persona/profile.md 的 AUTO 数据画像每晚 t_skill.py 重算(零 token); rules.md 每周按 workflows/distill.md 用日卡复核(LLM, 一周一次)
+--- v027_20261108-0002/persona/rules_index.md
++++ v028_20261112-0016/persona/rules_index.md
+@@ -2,5 +2,5 @@
+ > 源: rules.md(30 条/17KB)。本索引=常驻; **禁全量读 rules.md**。
+ > 捞全文: grep -n "<编号> " skills/bank-skill/persona/rules.md 得行号, 读到下一条规则前(10/11 修: 原写死 taoge 路径)。
+-> 标记: ✅=已验证(md/plan-a) ⏳=待验证/话术 ❌=已证伪/已失效(反例优先, 保留); ⏱验MM-DD·状态=最近证据日 + 活跃/待复核(20 个交易日没新证据, 用时降权)/已否定(保留不删)
++> 标记: ✅=已验证(md) ⏳=待验证/话术 ❌=已证伪/已失效(反例优先, 保留); ⏱验MM-DD·状态=最近证据日 + 活跃/待复核(20 个交易日没新证据, 用时降权)/已否定(保留不删)
+ 
+ ## R 类(30 条)

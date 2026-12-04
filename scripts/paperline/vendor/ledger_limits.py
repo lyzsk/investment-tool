@@ -36,6 +36,7 @@ TZZB = ROOT / "scripts" / "services" / "mentor" / "tzzb"
 PAPER = ROOT / "scripts" / "paperline" / "vendor"
 sys.path.insert(0, str(ROOT / "scripts" / "utils" / "lib"))
 import mentors  # noqa: E402  10/17 二B-4: 导师登记表
+from skill_aliases import skill_id  # noqa: E402
 
 WINDOW, MIN_DAYS, P_HI = 60, 15, 0.8
 LOW_FREQ = 0.6          # 出手日占比 < 60%(不到六成交易日有成交) = 低频导师(导师不动链也不动); 10/16 实测: A658 58%/边学 33%/星见野 38%/宣秋 53%/土豆 55%/冲5000w 30%
@@ -236,7 +237,7 @@ def _scope(skill):
 
 def fingerprint_meta(skill):
     """fingerprint.md(只读)→ 打法分布/清晰度/越池比例/首笔占总资产中位/先小仓试错日占比"""
-    f = ROOT / "skills" / f"{skill}-skill" / "persona" / "fingerprint.md"
+    f = ROOT / "skills" / f"{skill_id(skill)}-skill" / "persona" / "fingerprint.md"
     try:
         t = f.read_text(encoding="utf-8")
     except OSError:

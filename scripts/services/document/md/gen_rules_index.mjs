@@ -45,6 +45,13 @@ for (const raw of text.split("\n")) {
         cur.ts = `⏱${lv ? "验" + lv[1] : ""}${st ? "·" + st[1] : ""}`;
         continue;
     }
+    const sim = cur && line.match(/^\s*-\s*\*\*情境卡\*\*[:：]\s*`([^`]+)`/);   // 11/11: 情境卡=主索引
+    if (sim) {
+        try { cur.sit = JSON.parse(sim[1]); } catch { /* 坏卡不影响索引 */ }
+        continue;
+    }
+    const rm = cur && line.match(/^\s*-\s*规则[:：]\s*(.*)$/);   // 11/11: 动作行全文(不被 notes 的 48 字截断)
+    if (rm) cur.rule = rm[1].trim();
     if (!cur || cur.notes.length >= 2) continue;
     const s = line.replace(/^\s*-\s*/, "").replace(/\*\*/g, "").trim();
     if (!s || s.startsWith("出生日") || s.startsWith("![")) continue;   // 画面回填/图片=溯源噪声
@@ -52,18 +59,30 @@ for (const raw of text.split("\n")) {
 }
 if (!rows.length) { console.error("未解析到任何 ### Xnn 规则头, rules.md 格式变了?"); process.exit(1); }
 
-// 状态标签归并: md验证/plan-a=已验证, 待验证/话术=未验证, 已证伪/已失效=反例(索引里保留=反例优先立法)
-const cls = (tags) => /已证伪|已失效/.test(tags) ? "❌" : /md 验证|plan-a|回测/.test(tags) ? "✅" : "⏳";
+// 状态标签归并: md验证=已验证, 待验证/话术=未验证, 已证伪/已失效=反例(索引里保留=反例优先立法)
+const cls = (tags) => /已证伪|已失效/.test(tags) ? "❌" : /md 验证|回测/.test(tags) ? "✅" : "⏳";
 const groups = {};
 for (const r of rows) (groups[r.id[0]] = groups[r.id[0]] || []).push(r);
 
 const out = [`# rules_index.md — ${SKILL} 决策规则索引(B3 分级加载; 生成于 ${new Date().toISOString().slice(0, 16).replace("T", " ")})`,
     `> 源: rules.md(${rows.length} 条/${(text.length / 1024).toFixed(0)}KB)。本索引=常驻; **禁全量读 rules.md**。`,
     `> 捞全文: grep -n "<编号> " ${RULES} 得行号, 读到下一条规则前(10/11 修: 原写死 taoge 路径)。`,
-    `> 标记: ✅=已验证(md/plan-a) ⏳=待验证/话术 ❌=已证伪/已失效(反例优先, 保留); ⏱验MM-DD·状态=最近证据日 + 活跃/待复核(20 个交易日没新证据, 用时降权)/已否定(保留不删)`, ""];
+    `> 标记: ✅=已验证(md) ⏳=待验证/话术 ❌=已证伪/已失效(反例优先, 保留); ⏱验MM-DD·状态=最近证据日 + 活跃/待复核(20 个交易日没新证据, 用时降权)/已否定(保留不删)`, ""];
+const sitText = (sit) => Object.keys(sit)
+    .filter((k) => k !== "exclude" && Array.isArray(sit[k]) && sit[k].length)
+    .map((k) => `${k}=${sit[k].join(",")}`).join(" / ");
 for (const letter of Object.keys(groups).sort()) {
     out.push(`## ${letter} 类(${groups[letter].length} 条)`);
-    for (const r of groups[letter]) out.push(`- ${r.id} ${cls(r.tags)} ${r.title}｜${r.tags}${r.ts ? "｜" + r.ts : ""}${r.notes.length ? " → " + r.notes.join("；") : ""} [→正文](rules.md#L${r.line})`);
+    for (const r of groups[letter]) {
+        if (SKILL === "market" && r.sit) {   // 11/11 用户令: 情境卡升主索引; ⏱ 降为末尾元数据
+            const ex = (r.sit.exclude || []).length ? `；不适用=${r.sit.exclude.join(",")}` : "";
+            const act = (r.rule || r.notes[0] || "").replace(/^规则[:：]\s*/, "").slice(0, 160);
+            const meta = r.ts ? ` (${r.ts})` : "";
+            out.push(`- ${r.id} ${cls(r.tags)} 情境: ${sitText(r.sit)}${ex}｜标题: ${r.title} → 动作: ${act}${meta} [→正文](rules.md#L${r.line})`);
+        } else {
+            out.push(`- ${r.id} ${cls(r.tags)} ${r.title}｜${r.tags}${r.ts ? "｜" + r.ts : ""}${r.notes.length ? " → " + r.notes.join("；") : ""} [→正文](rules.md#L${r.line})`);
+        }
+    }
     out.push("");
 }
 const _qi = process.argv.indexOf("--query");

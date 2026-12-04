@@ -1,0 +1,10 @@
+exit=0 subtype=success cost=$1.057016 errors=[]
+--- result ---
+MD_OK 2026-12-03
+
+- 已按最新 `sum.md` 及 12 月 2 日锚点格式，覆盖 `md/2026S4/2026-12-03.md:1037` 的“趋势天哥”小节。
+- 使用素材包合成，快照数字照抄；从视频元数据补齐标题、17:06 发布时间和 7 分 15 秒时长。旧小节为空骨架，无人工补充或挂载注需要保留。
+- 校验通过：`ASSERT_OK`，共 13 段逐字稿、无 `#####` 子标题、必需字段齐全。未调用 `markSummarized`，未执行 git 写操作。
+BATCH_DONE
+--- stderr ---
+[claude-code:unrecognized_model] {"model":"k3.1-pro[1m]","query_source":"sdk"}

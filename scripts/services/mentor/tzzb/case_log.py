@@ -31,6 +31,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "utils" / "lib"))
 sys.path.insert(0, str(ROOT / "scripts" / "services" / "market" / "quotes"))
 import a_rules as AR        # noqa: E402
 import mentors as M         # noqa: E402
+from skills_sync import sync as sync_skills  # 11/11 用户令: 沉淀后刷新 .claude/skills
 from kline_db import db     # noqa: E402
 
 OP = {"0": "持有", "3": "新开", "4": "清仓", "7": "加仓", "8": "减仓", "9": "有买有卖", "1": "买入", "2": "卖出"}
@@ -677,6 +678,8 @@ def main():
         print(f"{sk}: 日卡 {len(R['cards'])}, 空仓 {len(R['flats'])}, 月 {len(files) - 1}, 改写 {nw} 文件, 数据问题 {dict(iss)} ({time.time() - t1:.1f}s)")
     print(f"总耗时 {time.time() - t0:.1f}s")
     print("JSON:" + json.dumps(summ, ensure_ascii=False))
+    if not a.dry:
+        sync_skills("case_log")
 
 
 if __name__ == "__main__":

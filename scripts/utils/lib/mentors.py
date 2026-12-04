@@ -25,10 +25,12 @@ def ids(*types):
 def excluded():
     """10/18 用户定: 退出 paper 的导师(scripts/services/mentor/tzzb/paper_excluded.json) → 只保留零 token 的机械维护(抓数 / 日志卡 / 名片 / 指纹 / 挖掘),
     花 token 的(每日【推测】层 / 蒸馏 / 加厚 / 日卡解读)一律跳过。{id: 原因}"""
+    from skill_aliases import skill_id
     try:
-        return json.loads((_T / "paper_excluded.json").read_text(encoding="utf-8")).get("excluded") or {}
+        raw = json.loads((_T / "paper_excluded.json").read_text(encoding="utf-8")).get("excluded") or {}
     except (OSError, ValueError):
         return {}
+    return {skill_id(k): v for k, v in raw.items()}
 
 
 def active_ids(*types):

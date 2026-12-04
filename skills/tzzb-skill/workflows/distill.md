@@ -23,20 +23,20 @@
 - 改 rules.md/profile.md/cases.md 一律用 Edit 局部替换/追加, 不用 Write 整文件重写。
 - **核销过程记录写 rule_log.md(10/26 用户批)**: rules.md 只留规则本身(规则 / 方向 / 触发 / 动作 / 消费提示 / 证据链 / 时间状态 / 一行验证状态); 竞争假设、证伪条件、反例、"MM-DD 登记后样本 n"这类过程记录写进同目录 `persona/rule_log.md` 对应的 `### R<n> <标题>` 节末尾(没有该节就新建)。读某条规则的证伪条件 / 历史登记样本也去 rule_log.md 查。写错地方也没关系: check md 末尾 rules_split_log.py 会把 rules.md 里这类行挪过去。
 - 过程说明与最终回复不复述小节/素材包内容; 最终回复每人只列改动清单(如 `R6 样本+1 / 新增 R11 [待验证] / 无改动`) + 哨兵行。
-- 规则时间状态(10/17 晚用户批): 每条规则头下第一行是 `- **时间状态**: 建立 YYYY-MM-DD · 最后验证 YYYY-MM-DD · 状态 活跃|待复核|已否定(...)`(列表式规则写成下一行缩进子项 `  - 时间状态: ...`)。新增规则→写这一行(建立=目标日, 最后验证=最近证据日); 本次核销兑现或打脸了某条→把它的「最后验证」改成目标日; 导师的新做法否定了旧规则→旧规则**不删不改正文**, 只把状态改成 `已否定(YYYY-MM-DD, 由 Rxx 取代)`, 新做法另起一条; 活跃/待复核两态由 scripts/md/rule_time_state.py 每晚按最近证据日机械刷新, 不用手改。
+- 规则时间状态(10/17 晚用户批): 每条规则头下第一行是 `- **时间状态**: 建立 YYYY-MM-DD · 最后验证 YYYY-MM-DD · 状态 活跃|待复核|已否定(...)`(列表式规则写成下一行缩进子项 `  - 时间状态: ...`)。新增规则→写这一行(建立=目标日, 最后验证=最近证据日); 本次核销兑现或打脸了某条→把它的「最后验证」改成目标日; 导师的新做法否定了旧规则→旧规则**不删不改正文**, 只把状态改成 `已否定(YYYY-MM-DD, 由 Rxx 取代)`, 新做法另起一条; 活跃/待复核两态由 scripts/services/document/md/rule_time_state.py 每晚按最近证据日机械刷新, 不用手改。
 
 ## LLM 提取流程(--ledger 五人版)
 
-0. **机械层先行(10/6 立法, "超越 K3"重构)**: `python scripts/tzzb/gen_tzzb_profile.py --ledger <ledger>` 重跑统计底座——规则里的数字必须来自此输出(手写数字=违规); 桶胜率/出手率/首买通道漂移超阈才进 LLM 审议(对齐土豆分支形态: 机械日常, LLM 审漂移)
-0.3 **素材包先行(10/17 A14②)**: 会话开头一次 Bash 生成本会话全部账本的素材包 `scripts/.venv/Scripts/python.exe -X utf8 scripts/md/build_distill_pack.py --skill <ledger1>,<ledger2>,... --date <目标日>`(零 token, 秒级); 会话开头先 Read 一次同日公共包 `downloads/distill_pack/<目标日>/_common.md`(收评等人人相同的部分, 10/17 晚起不再放进每人的包); 逐人处理时再 Read `downloads/distill_pack/<目标日>/<ledger>.md`, 内含 ①当天本人小节全文 ②收评 + 涨停分析/龙虎榜同票行 ③近 5 个交易日本人同票记录 ④同票规则全文(带 rules.md 行号) + 待验证规则索引 ⑤画像目录。包里有的不再自己 grep/cat md 与 rules; 包里标"未展开/截断"的、或核销还需要的其他规则, 再按 0.5 的索引法按行号补读。某人 PACK_FAIL/脚本非 0 退出 = 该人照旧按 0.5 读原件。
-0.5 **读取走索引(10/15 A13②)**: 先读 `persona/rules_index.md`(每条规则一行+行号)与 `persona/profile_index.md`(画像目录+行号), 对照目标日小节判断本次要核销/修改哪几条规则、哪几节画像, 再用 `grep -n "^#\{3,4\} R<n> " persona/rules.md` 定位、按行区间 Read 只打开这些节; **禁止整文件读 rules.md/profile.md/cases.md**(cases.md 只 grep 目标日日期, 机械双尾区很大: antoo 200KB); 新增规则写在 rules.md 规则区末尾; 改完 rules.md 后跑 `node scripts/md/gen_rules_index.mjs --skill <ledger>` 刷新索引(索引缺失的账本才允许读全文)
+0. **机械层先行(10/6 立法, "超越 K3"重构)**: `python scripts/services/mentor/tzzb/gen_tzzb_profile.py --ledger <ledger>` 重跑统计底座——规则里的数字必须来自此输出(手写数字=违规); 桶胜率/出手率/首买通道漂移超阈才进 LLM 审议(对齐土豆分支形态: 机械日常, LLM 审漂移)
+0.3 **素材包先行(10/17 A14②)**: 会话开头一次 Bash 生成本会话全部账本的素材包 `scripts/.venv/Scripts/python.exe -X utf8 scripts/services/document/md/build_distill_pack.py --skill <ledger1>,<ledger2>,... --date <目标日>`(零 token, 秒级); 会话开头先 Read 一次同日公共包 `downloads/distill_pack/<目标日>/_common.md`(收评等人人相同的部分, 10/17 晚起不再放进每人的包); 逐人处理时再 Read `downloads/distill_pack/<目标日>/<ledger>.md`, 内含 ①当天本人小节全文 ②收评 + 涨停分析/龙虎榜同票行 ③近 5 个交易日本人同票记录 ④同票规则全文(带 rules.md 行号) + 待验证规则索引 ⑤画像目录。包里有的不再自己 grep/cat md 与 rules; 包里标"未展开/截断"的、或核销还需要的其他规则, 再按 0.5 的索引法按行号补读。某人 PACK_FAIL/脚本非 0 退出 = 该人照旧按 0.5 读原件。
+0.5 **读取走索引(10/15 A13②)**: 先读 `persona/rules_index.md`(每条规则一行+行号)与 `persona/profile_index.md`(画像目录+行号), 对照目标日小节判断本次要核销/修改哪几条规则、哪几节画像, 再用 `grep -n "^#\{3,4\} R<n> " persona/rules.md` 定位、按行区间 Read 只打开这些节; **禁止整文件读 rules.md/profile.md/cases.md**(cases.md 只 grep 目标日日期, 机械双尾区很大: antoo 200KB); 新增规则写在 rules.md 规则区末尾; 改完 rules.md 后跑 `node scripts/services/document/md/gen_rules_index.mjs --skill <ledger>` 刷新索引(索引缺失的账本才允许读全文)
 1. 核销: 该高手 rules.md `[待验证]` vs 目标日 md(小节+收评/涨停分析/电报)——兑现/打脸/不动三态+样本数
 2. 提取: 硬数据+【推测】行分流——行为节奏→profile; 带态度操作→rules(市场/入场/出场/仓位四区); 反常操作→cases; 推测层择优并入证据链
 3. **五闸门准入(10/6 对齐 buchitudou0-skill)**: 竞争假设≥2 并列/证据链三环/置信度三级/证伪条款机械可判/反例优先; 每条规则标消费分级 [可跟]/[画像]/[教训]——速览行只输出[可跟]
    - **逆推动机一律给概率分布(10/16 晚用户立法)**: 从成交逆推"为什么"(如同日先后买两只=换方向/走势拿不准两边押/本来就计划试两只…)时, 列出互斥且穷尽的竞争假设, 各给百分比, **合计必须=100%**, 且必含一项"其他/证据不足"(不许为凑整把它压成 0, 证据弱就让它大); 每个假设写①支持证据(时间间隔/仓位大小/板块关系/先买那只后来卖没卖/当日大盘与热点)②它若成立后续应看到什么(可证伪的后果, 如"换方向→首只 1~2 日内卖出"); 后续数据验证了哪个后果, 在 cases/rules 里回写概率修正(样本累计后按命中率校准), 不改原始记录
 3.5 **准入闸(10/26 用户批 A3; 新增规则, 或改了已有规则的方向 / 机械触发 / 适用面时必走; 只刷样本数、加验证行不用走)**:
-   ① 先改触发条件: 把新增 / 改动规则的机器可判触发写成补丁 `results/skill_exam/<YYYYMMDD>/cand_<ledger>.json`, 内容 `{"rules": [ {"id": "R40", "kind": "pos|open|day", "when": {...}, "act": "...", "by": "10:15", "note": "..."} ]}`(DSL 见 `scripts/skills_ver/rule_dsl.py` 文件头, 写法照抄同目录 `persona/rule_triggers.json` 已有条目; 改已有规则就用同一个 id 覆盖; `"remove": true` = 删除); when 只许用决策时刻已知的字段(脚本会把含当日信息的自动标出、不计入)
-   ② 跑闸: `scripts/.venv/Scripts/python.exe -X utf8 scripts/skills_ver/rule_exam.py --skill <ledger> --candidate results/skill_exam/<YYYYMMDD>/cand_<ledger>.json --trigger-dates <触发这条规则的那几天, 逗号分隔>`(零 token, 约 30 秒); 产物 `docs/review/rule_exam_candidate_<YYYYMMDD>_<ledger>.md`
+   ① 先改触发条件: 把新增 / 改动规则的机器可判触发写成补丁 `results/skill_exam/<YYYYMMDD>/cand_<ledger>.json`, 内容 `{"rules": [ {"id": "R40", "kind": "pos|open|day", "when": {...}, "act": "...", "by": "10:15", "note": "..."} ]}`(DSL 见 `scripts/services/mentor/skills_ver/rule_dsl.py` 文件头, 写法照抄同目录 `persona/rule_triggers.json` 已有条目; 改已有规则就用同一个 id 覆盖; `"remove": true` = 删除); when 只许用决策时刻已知的字段(脚本会把含当日信息的自动标出、不计入)
+   ② 跑闸: `scripts/.venv/Scripts/python.exe -X utf8 scripts/services/mentor/skills_ver/rule_exam.py --skill <ledger> --candidate results/skill_exam/<YYYYMMDD>/cand_<ledger>.json --trigger-dates <触发这条规则的那几天, 逗号分隔>`(零 token, 约 30 秒); 产物 `docs/review/rule_exam_candidate_<YYYYMMDD>_<ledger>.md`
    ③ 退出码 0 = **通过**(四条全满足: 一致率不降 / 冲突不升 / 误报不升 / 赢过「默认动作」「开盘档查表」两个基线中至少一个) → 把补丁里的条目合进 `persona/rule_triggers.json`(同 id 覆盖), 规则正文写进 rules.md 主体(规则区末尾)
    ④ 退出码 2 = **不通过** → 规则正文写进 rules.md **末尾**的 `## 观察池(候选假设·未过准入闸, chain 不读)` 节(没有就新建; 标题里的「候选假设」四个字不能删, 简表 rules_brief 靠它跳过这一节; 做手德融文件中部已有的「## 观察池（样本<2 或欠定…）」是旧的另一节, 简表不跳过它, 别往里写), 写明不通过的原因(照抄报告"结论"下的几行); 补丁条目也合进 rule_triggers.json, 但每条加 `"pool": true`(体检不计入整套, 只单列观察); **不许为了过闸改阈值去贴触发它的那几天**
    ⑤ 报告里"去掉触发日后"那一行是防样本内调参的: 候选只在触发日上好、去掉就变差 → 在规则的"验证状态"里写"样本内, 待核销", 出生后样本 <3 不下结论
@@ -66,9 +66,9 @@
 ### 第一步: 机械层(零 token, 每日必跑)
 
 ```bash
-scripts/.venv/Scripts/python.exe scripts/tzzb/gen_tzzb_profile.py --ledger buchitudou0          # 画像全量重跑(435 腿统计+T-1联动)
-scripts/.venv/Scripts/python.exe scripts/tzzb/gen_tzzb_review.py --ledger <ledger> --json scripts/temp/review_<ledger>_<MMDD>.json   # 10/8 修: 原 scripts/backfill_taoge/ 目录已随重构删除(写彼路径=FileNotFoundError); 现 JSON 工件落 scripts/temp/(如 review_buchitudou0_1008.json)
-scripts/.venv/Scripts/python.exe scripts/tzzb/gen_tzzb_cases.py --all            # 六人 cases.md 双尾区(直连 review 引擎; 土豆 curated/五人 LLM 叙事区保留)
+scripts/.venv/Scripts/python.exe scripts/services/mentor/tzzb/gen_tzzb_profile.py --ledger buchitudou0          # 画像全量重跑(435 腿统计+T-1联动)
+scripts/.venv/Scripts/python.exe scripts/services/mentor/tzzb/gen_tzzb_review.py --ledger <ledger> --json scripts/temp/review_<ledger>_<MMDD>.json   # 10/8 修: 原 scripts/backfill_taoge/ 目录已随重构删除(写彼路径=FileNotFoundError); 现 JSON 工件落 scripts/temp/(如 review_buchitudou0_1008.json)
+scripts/.venv/Scripts/python.exe scripts/services/mentor/tzzb/gen_tzzb_cases.py --all            # 六人 cases.md 双尾区(直连 review 引擎; 土豆 curated/五人 LLM 叙事区保留)
 ```
 
 比对 rules.md 各 R 的记录值, 漂移阈值(任一命中→第二步):

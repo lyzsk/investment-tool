@@ -1,4 +1,4 @@
-<!-- 由 scripts/kline_study/backtest_minute_box.py 生成 -->
+<!-- 由 scripts/services/kline/internal/backtest_minute_box.py 生成 -->
 
 数据: kline_minute 1 分钟, 2026-10-09~2026-10-23, 1131 只, 11 个交易日(前几日覆盖股票少)。入场 = 信号 K 线收盘价; 收益 = 后 4/8 根 K 线收盘; 未扣成本; **A 股 T+1: 当日买入当日不能卖, 分钟级结论只适用于有底仓做 T 或次日了结。** 单位 %。
 

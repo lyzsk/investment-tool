@@ -140,14 +140,14 @@ def _hermes(msg):
     try:
         if "MEDIA:" in msg:
             # hermes send --file 是纯文本路径；MEDIA 附件必须走正文/stdin 才会被解析。
-            r = subprocess.run([HERMES, "send", "--to", "weixin"], input=msg, capture_output=True, text=True,
+            r = subprocess.run([HERMES, "send", "--to", "weixin", "--json"], input=msg, capture_output=True, text=True,
                                encoding="utf-8", errors="replace", creationflags=NOWIN, timeout=120)
         else:
             fd, p = tempfile.mkstemp(suffix=".txt", prefix="wx_")
             try:
                 with os.fdopen(fd, "w", encoding="utf-8") as f:
                     f.write(msg)
-                r = subprocess.run([HERMES, "send", "--to", "weixin", "--file", p], capture_output=True, text=True,
+                r = subprocess.run([HERMES, "send", "--to", "weixin", "--file", p, "--json"], capture_output=True, text=True,
                                    encoding="utf-8", errors="replace", creationflags=NOWIN, timeout=90)
             finally:
                 try:
@@ -155,7 +155,17 @@ def _hermes(msg):
                 except OSError:
                     pass
         out = (r.stdout or "") + (r.stderr or "")
-        return ("ok" if "Sent to" in out else ("rate" if "rate limited" in out else "fail")), out.strip()[-200:]
+        # 11/10：hermes send 支持 JSON；记录 success/error/message_id，不再把 "Sent to" 当作唯一证据。
+        try:
+            payload = json.loads((r.stdout or "").strip())
+            if isinstance(payload, dict) and payload.get("error"):
+                err = str(payload["error"])
+                return ("rate" if "rate" in err.lower() else "fail"), err[-500:]
+            if isinstance(payload, dict) and (payload.get("success") or payload.get("skipped")):
+                return "ok", json.dumps({k: payload.get(k) for k in ("message_id", "chat_id", "context_token_used")}, ensure_ascii=False)
+            return "fail", out.strip()[-500:]
+        except (json.JSONDecodeError, ValueError):
+            return ("ok" if "Sent to" in out else ("rate" if "rate limited" in out else "fail")), out.strip()[-500:]
     except Exception as e:   # noqa: BLE001
         return "fail", str(e)[-200:]
 
@@ -196,8 +206,13 @@ def send_one(msg, src="", kind="", wait=600, verbose=True):
                 break
         t0 = last_inbound() or t0
         st, out = _hermes(msg)
+    try:
+        delivery = json.loads(out) if st == "ok" and out.strip().startswith("{") else ({"raw": out} if out else None)
+    except (json.JSONDecodeError, ValueError):
+        delivery = {"raw": out}
     _log(SENT, {"ts": dt.datetime.now().isoformat(timespec="seconds"), "src": src, "kind": kind, "chars": len(msg), "ok": st == "ok",
-                "st": st, "hash": hashlib.md5(msg.encode("utf-8")).hexdigest(), "err": "" if st == "ok" else out})
+                "st": st, "hash": hashlib.md5(msg.encode("utf-8")).hexdigest(), "err": "" if st == "ok" else out,
+                "delivery": delivery})
     return st
 
 
@@ -221,7 +236,16 @@ def conf_lint(text, src=""):
     return "、".join(miss)
 
 
+_SRC_MUTE = {"theme_board_push", "auction_result", "flip_green", "live_watchcard", "live_digest", "fuxin_alert"}   # 2026-11-23: 只静音“盘中非三态”直发源; 09:00聚焦/23:00对账/自选截图/fage提醒/换会话/日报挂单等不在此列, 照发
+
+
 def send(text, src="", raw=False, kind=None, wait=600, mx=1800, dry=False, force=False, verbose=True):
+    if src in _SRC_MUTE or (src.startswith("live_") and src not in ("live_bus", "live_signal")):
+        # 2026-11-23 用户令: 盘中非三态(watch/进池/盯盘卡/主题/竞价/翻绿等)只记录, 不进微信/outbox; live_bus/live_signal 已由 push_bus action 闸过滤
+        _log(SENT, {"ts": dt.datetime.now().isoformat(timespec="seconds"), "src": src, "kind": kind or "", "chars": len(text or ""), "ok": False, "st": "record-only", "err": "intraday-non3-mute"})
+        if verbose:
+            print(f"[推送静音] src={src!r} 盘中非三态, 只记录", file=sys.stderr)
+        return "record-only"
     # 10/20 用户令: 测试推送一律 --dry, 不许真发到微信 —— src / 正文里带 test / selftest / 自测 / 测试推送 的自动转 dry(防忘加 --dry)
     if not dry and re.search(r"(?i)\b(self)?test\b|自测|测试推送", f"{src} {text[:80]}"):
         print(f"[自动 dry] src={src!r} 像测试推送, 不真发(10/20 用户令); 真要发请换 src", file=sys.stderr)

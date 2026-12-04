@@ -1,0 +1,24 @@
+{
+  "_说明": "分层统计维度配置（2026-11-10）。加维度只需在这里加一行 + 在 layered_stats.py 注册分档函数；不在代码里硬编码维度列表。",
+  "_window_note": "窗口按票型动态：短线票（连板/首板/炸板）看近5/20/60；趋势/箱体看近60/全期。越近不一定越好，必须多窗口对照。",
+  "dimensions": [
+    {"name": "市况", "key": "reg", "source": "regime_day.分级", "bins": ["分化", "普跌", "普涨", "冰点"]},
+    {"name": "题材角色", "key": "theme_bin", "source": "feat.th_in_md", "bins": ["主线", "非主线"]},
+    {"name": "票型", "key": "typ_name", "source": "feat.typ", "bins": ["连板中", "首板", "炸板", "断板", "跌停", "跌停失败", "大涨", "大跌", "箱体震荡", "趋势"]},
+    {"name": "板数", "key": "board_bin", "source": "feat.boards", "bins": ["0板", "1板", "2板", "3板+"]},
+    {"name": "龙虎榜", "key": "lhb_bin", "source": "feat.lhb_on/lhb_inst/lhb_net", "bins": ["无榜", "机构净买", "机构净卖", "游资净买", "游资净卖"]},
+    {"name": "位置", "key": "pos_bin", "source": "feat.pos20", "bins": ["低位", "中位", "高位"]},
+    {"name": "股性", "key": "vol_bin", "source": "feat.atr_pct", "bins": ["低波", "中波", "高波"]}
+  ],
+  "_candidates": [
+    {"name": "量能", "source": "feat.vr5", "why": "放量/缩量是两种票", "status": "待用户确认"},
+    {"name": "换手", "source": "feat.turnover_rate", "why": "高换手=分歧", "status": "待用户确认"},
+    {"name": "距上次涨停", "source": "feat.days_since_zt", "why": "昨天涨停 vs 10天前涨停", "status": "待用户确认"},
+    {"name": "近期涨停数", "source": "feat.zt_n5/zt_n10/zt_n20", "why": "首板 vs 老妖", "status": "待用户确认"},
+    {"name": "市值", "source": "feat.amount", "why": "小票 vs 大票", "status": "待用户确认"},
+    {"name": "前一日形态", "source": "feat.prev_pct_k/prev_zt", "why": "昨天涨停 vs 炸板", "status": "待用户确认"},
+    {"name": "时段", "source": "分钟线", "why": "早盘/上午/下午/尾盘", "status": "需分钟线补"},
+    {"name": "T+1先后顺序", "source": "分钟线", "why": "先冲高 vs 先回踩", "status": "需分钟线补"},
+    {"name": "席位", "source": "lhb 席位明细", "why": "每个席位对次日的影响", "status": "待建"}
+  ]
+}

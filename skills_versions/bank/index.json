@@ -1071,6 +1071,48 @@
     "chain": "938af2092066",
     "distill": "267408dc0c72"
    }
+  },
+  {
+   "v": 28,
+   "id": "v028_20261112-0016",
+   "ts": "2026-11-12T00:16:17",
+   "effective_from": "2026-11-11T23:15:59",
+   "unit": "skill",
+   "version_hash": "1fcfed7a784093030f5006a8e37165a1eb65c17e4f1efabfa2389898ad83f251",
+   "cat_hash": {
+    "提示词": "1097c92bbd639865943eb56d41ead281397881c32df3e189e6932edcc3e197de",
+    "数据": "86d59a5ea9bd9562d15eeba54cdd5d48abce448ba08379dea4fb050273af63c0",
+    "画像": "8d3afef47323daf6029db201471521b1b19df4eee4904ce5bce0915e16d74e60"
+   },
+   "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "parent": "v027_20261108-0002",
+   "changed": {
+    "added": [],
+    "modified": [
+     "SKILL.md",
+     "persona/rules_index.md"
+    ],
+    "removed": []
+   },
+   "changed_by_cat": {
+    "提示词": [
+     "SKILL.md"
+    ],
+    "数据": [
+     "persona/rules_index.md"
+    ]
+   },
+   "data_changed": [],
+   "lines": {
+    "added": 1,
+    "removed": 2
+   },
+   "bytes_weight": 62054,
+   "why": "check-md 2026-11-11 00:16",
+   "code": {
+    "chain": "7d7c560c26df",
+    "distill": "27d5a1a2b3c1"
+   }
   }
  ],
  "events": [],

@@ -142,17 +142,26 @@ def seal_story(code, D, up):
 
 
 def user_legs(code, d0, d1):
-    """用户实盘成交(隐私): snapshots/<日>_成交_*.txt 里这只票的成交行 → [(日, 时刻, 方向, 价, 数量)]"""
+    """用户实盘成交(隐私): snapshots/<日>_成交_*.txt 里这只票的成交行 → [(日, 时刻, 方向, 价, 数量)]
+
+    11/20 修: 原正则只认"买|卖", 券商导出写的是"证券买入/证券卖出"→ 全部漏读;
+    改为复用 broker_trades 容错解析(它只认带成交价的成交行, 委托行"已成 委托价"不会误读)。
+    """
+    import sys as _sys
+    lib = str(ROOT / "scripts" / "utils" / "lib")
+    if lib not in _sys.path:
+        _sys.path.insert(0, lib)
+    import broker_trades as BT
     out = []
     for f in sorted(SNAP.glob("20*_成交_*.txt")):
         d = f.name[:10]
         if not (d0 <= d <= d1):
             continue
         for l in f.read_text(encoding="utf-8", errors="replace").splitlines():
-            m = re.match(r"^(\d\d:\d\d:\d\d)(?:~\d\d)?\s+(\d{6})\s+\S+\s+(买|卖)\s+([\d/]+)(?:\(=(\d+)\))?\s+([\d.]+)", l.strip())
-            if m and m.group(2) == code:
-                q = int(m.group(5) or sum(int(x) for x in m.group(4).split("/")))
-                out.append((d, m.group(1), m.group(3), float(m.group(6)), q))
+            r = BT.parse_trade_line(l)
+            if r and r[1] == code:
+                tm, _, _, side, px, q = r
+                out.append((d, tm, "买" if side == "BUY" else "卖", float(px), int(q)))
     return out
 
 

@@ -1,0 +1,9 @@
+--- v025_20261116-2320/PROCESS.md
++++ v026_20261203-0847/PROCESS.md
+@@ -3,4 +3,6 @@
+ > 追加约定: 每次跑批、格式变更、立法、事故, 在最上方加一行 `YYYY-MM-DD 事件: 经过 → 结果/产物`。
+ > 本文件只记"过程", 规则结论去 `skills/buchitudou0-skill/persona/rules.md`, 管线知识去 Claude 记忆。
++
++- 2026-12-02(12-03 蒸馏): buchitudou0 当日增量；as-of 卡 0 张，md 仅交叉核对。机械层 gen_tzzb_profile/review + gen_tzzb_cases --all 已跑；1049 腿/506 RT/185 出手日/52 标的，胜率 57.1%，仅空仓日 36→37，无漂移、无新标的。当日零腿/零非逆回购仓，R26 记待归属核销，不改默认、不新增规则；profile 增 S46，rules/rule_log 增补，language.md 沿行为型线不新建。
+ 
+ - 2026-10-02 **tzzb-distill 建立**(串行链第三棒, 对齐 taoge 侧): 机械层零token必跑

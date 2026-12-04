@@ -66,7 +66,7 @@ from pathlib import Path
 
 
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "utils" / "lib"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "scripts" / "utils" / "lib"))   # 11/10 修复: 原 parents[4]/utils 缺 scripts 层
 
 from claude_call import call as claude_call, LEAN_ARGS  # noqa: E402  10/12 §5.3: claude -p 统一走公共模块(stdin/json 信封/哨兵/成本账本)
 
@@ -80,9 +80,9 @@ sys.stderr.reconfigure(encoding="utf-8")
 
 SCRIPT_DIR = Path(__file__).resolve().parent          # scripts/services/document/bilibili_backfill/(2026-10-02 迁入, 桃哥追溯整合)
 
-ROOT = SCRIPT_DIR.parents[4]                       # 项目根
+ROOT = SCRIPT_DIR.parents[3]                       # 项目根（11/10 修复：原来 parents[4] 指向 dev/ 上一级，导致 inv-common 找不到、节假日降级）
 
-SCRIPTS = SCRIPT_DIR.parent                           # scripts/
+SCRIPTS = SCRIPT_DIR.parents[2]                       # scripts/ (bilibili_backfill→document→services→scripts)
 
 
 
@@ -152,11 +152,11 @@ apply_up("taoge")  # 模块级缺省(向后兼容 import)
 
 LOG_FILE = SCRIPT_DIR / "backfill.log"
 
-FETCH_JS = SCRIPTS / "bilibili" / "fetch_bilibili.mjs"  # 10/6 由 fetch_bilibili_taoge.mjs 更名(旧名已是死路径, 10/7 修)
+FETCH_JS = SCRIPTS / "services" / "document" / "bilibili" / "fetch_bilibili.mjs"  # 10/6 由 fetch_bilibili_taoge.mjs 更名(旧名已是死路径, 10/7 修)
 
-PROCESS_PY = SCRIPTS / "bilibili" / "process_video.py"  # 10/2 域目录化
+PROCESS_PY = SCRIPTS / "services" / "document" / "bilibili" / "process_video.py"  # 10/2 域目录化
 
-VENV_PY = SCRIPTS / ".venv" / "Scripts" / "python.exe"
+VENV_PY = SCRIPT_DIR.parents[2] / ".venv" / "Scripts" / "python.exe"   # 11/10 修复: 原 SCRIPTS/.venv 指向 document/.venv(不存在), 应为 scripts/.venv
 
 HOLIDAY_DIR = ROOT / "inv-common" / "src" / "main" / "resources" / "holiday"
 

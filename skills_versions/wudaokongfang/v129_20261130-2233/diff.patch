@@ -1,0 +1,11 @@
+--- v128_20261130-0123/persona/profile_index.md
++++ v129_20261130-2233/persona/profile_index.md
+@@ -1,6 +1,6 @@
+-# profile_index.md — wudaokongfang 导师画像目录(链改造 F; 生成于 2026-11-30 00:38)
++# profile_index.md — wudaokongfang 导师画像目录(链改造 F; 生成于 2026-11-30 19:06)
+ > 源: skills/wudaokongfang-skill/persona/profile.md sha12=dd5c1fb86f5e · 425 行 · 108.2KB · 43 节(超长节按行切片≤6KB)
+ > 用途: 链驱动器开 `CHAIN_PROFILE_INDEX=1` 时, 按当前步把「适用步骤」含本步的节原文机械拼进 prompt(按 节+sha8 在当前 profile.md 重新定位, 改过的节跳过+告警); 其余节模型按行号补读。默认关闭=不读本文件。
+-> 标注来源: claude -p 标注 1/43 节($0.92, 144s); 节划分/行号/KB/sha8=机械。重跑: `scripts/.venv/Scripts/python.exe -X utf8 scripts/services/document/md/gen_profile_index.py --skill wudaokongfang`(未变节复用标注)
++> 标注来源: 复用旧标注, 原标注=claude -p 标注 1/43 节($0.92, 144s); 节划分/行号/KB/sha8=机械。重跑: `scripts/.venv/Scripts/python.exe -X utf8 scripts/services/document/md/gen_profile_index.py --skill wudaokongfang`(未变节复用标注)
+ > 各步注入量(全部适用节原文合计, 驱动器另有单步上限): 02 21.8KB / 03 4.7KB / 04 23.0KB / 05 24.0KB / 06 24.3KB
+ 

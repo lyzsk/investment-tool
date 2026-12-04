@@ -1,0 +1,292 @@
+{
+ "skill": "gjieshenqiangshou",
+ "unit": "skill",
+ "version": {
+  "v": 67,
+  "id": "v067_20261118-2144",
+  "ts": "2026-11-18T21:44:10",
+  "effective_from": "2026-11-18T19:38:01",
+  "unit": "skill",
+  "version_hash": "25d339979607a7b704cb5f9024f5ada9846b6f6b3b5540204957579fca6d6aa5",
+  "cat_hash": {
+   "提示词": "09965efaafa7f214b2114b4d89e24389e73070e8b714dbb1cc91b96cc3506d00",
+   "数据": "f543d062593a48ef042b9410efe5f087369f3f4e933bc9c1824439306569ef44",
+   "画像": "e67dbedb07b98aa3ed0d769d57227c27c6b8c530e04ee0f3b4bfddabcdb177a0"
+  },
+  "data_hash": "d523b5d0a1652d1cf7658704f48ebe7f13293fd3b31846fc90e9f7348bc5dd71",
+  "parent": "v066_20261118-0835",
+  "changed": {
+   "added": [],
+   "modified": [
+    "persona/profile.md",
+    "persona/profile_index.md",
+    "persona/rule_log.md",
+    "persona/rules.md",
+    "persona/rules_index.md"
+   ],
+   "removed": []
+  },
+  "changed_by_cat": {
+   "画像": [
+    "persona/profile.md",
+    "persona/rule_log.md",
+    "persona/rules.md"
+   ],
+   "数据": [
+    "persona/profile_index.md",
+    "persona/rules_index.md"
+   ]
+  },
+  "data_changed": [
+   "persona/samples.jsonl"
+  ],
+  "lines": {
+   "added": 56,
+   "removed": 38
+  },
+  "bytes_weight": 276639,
+  "why": "check-md 2026-11-18 21:44",
+  "code": {
+   "chain": "46232809f0e7",
+   "distill": "b29c8a8bf61f"
+  }
+ },
+ "files": {
+  "persona/case_log/2026-04.md": {
+   "sha256": "48aa4df3d632d188398e352e5d25d6cfe2644e780f54929750c82a085a1e5679",
+   "bytes": 9633,
+   "lines": 123,
+   "mtime": "2026-11-09T18:47:29",
+   "cls": "数据",
+   "bulk": true
+  },
+  "persona/case_log/2026-05.md": {
+   "sha256": "f16153979bad50c088e64689eb6c7760142dcdbe2607c73033ba19bb1db77dee",
+   "bytes": 11530,
+   "lines": 148,
+   "mtime": "2026-11-09T18:47:29",
+   "cls": "数据",
+   "bulk": true
+  },
+  "persona/case_log/2026-06.md": {
+   "sha256": "1ca6fb8f8d3f3398c1393e73f917ff8ab0df0242add2ed7c53cc9a897bf89bd1",
+   "bytes": 19794,
+   "lines": 202,
+   "mtime": "2026-11-09T18:47:29",
+   "cls": "数据",
+   "bulk": true
+  },
+  "persona/case_log/2026-07.md": {
+   "sha256": "3745a70e959a31decbcfa8e855a4158e65bc8455391c271c4dde1a5e8d931bd1",
+   "bytes": 19932,
+   "lines": 213,
+   "mtime": "2026-11-08T00:02:47",
+   "cls": "数据",
+   "bulk": true
+  },
+  "persona/case_log/2026-08.md": {
+   "sha256": "ce5bfcb6b39b75b94373bf407a852e8743d59c9b7cab8c984d11709e3035537f",
+   "bytes": 12912,
+   "lines": 169,
+   "mtime": "2026-11-08T00:02:47",
+   "cls": "数据",
+   "bulk": true
+  },
+  "persona/case_log/2026-09.md": {
+   "sha256": "d172df14e14c6c6feac0476f413e25e85687db5b1f2a6138403c5c69395e7351",
+   "bytes": 21926,
+   "lines": 200,
+   "mtime": "2026-11-08T00:02:47",
+   "cls": "数据",
+   "bulk": true
+  },
+  "persona/case_log/2026-10.md": {
+   "sha256": "73185cce46a1ad41546ace3f164f9bf83c8acf5ef2f224e5e5135e0c76ed5754",
+   "bytes": 17320,
+   "lines": 169,
+   "mtime": "2026-11-08T00:02:47",
+   "cls": "数据",
+   "bulk": true
+  },
+  "persona/case_log/2026-11.md": {
+   "sha256": "da59a1f9545373c3b0f25d715fc723ba3575a230799233e79e0d797c541f4243",
+   "bytes": 11900,
+   "lines": 82,
+   "mtime": "2026-11-14T00:02:51",
+   "cls": "数据",
+   "bulk": true
+  },
+  "persona/case_log/annotations.jsonl": {
+   "sha256": "3d37a4017ca9d35078d7f26c8d7602616ea64413db428d9736cb37b150f430d8",
+   "bytes": 18289,
+   "lines": 31,
+   "mtime": "2026-11-12T23:11:09",
+   "cls": "数据",
+   "bulk": true
+  },
+  "persona/case_log/index.md": {
+   "sha256": "7022918b56885759268743f44b5efd316260c1fd59f37d5a63fdf6597b0e09df",
+   "bytes": 13066,
+   "lines": 148,
+   "mtime": "2026-11-12T23:11:09",
+   "cls": "数据",
+   "bulk": true
+  },
+  "persona/cases.md": {
+   "sha256": "491160e10b2cb46a689d2f3d74e12cc6f40cb8408a091b17efcc954fdda58649",
+   "bytes": 35195,
+   "lines": 441,
+   "mtime": "2026-11-16T22:03:08",
+   "cls": "画像",
+   "bulk": false
+  },
+  "persona/cases_auto.jsonl": {
+   "sha256": "7bc0875dd351883afc8e1c83a3fd9b805e6b3b1548e2d5744f128593318dfcb5",
+   "bytes": 198670,
+   "lines": 204,
+   "mtime": "2026-11-18T04:02:02",
+   "cls": "数据",
+   "bulk": true
+  },
+  "persona/cases_index.md": {
+   "sha256": "db1aa082f5b6f76170f92539422d2704e5c92208c4fcfd4f6967c376dbdd3cc1",
+   "bytes": 6896,
+   "lines": 68,
+   "mtime": "2026-11-16T22:17:07",
+   "cls": "数据",
+   "bulk": false
+  },
+  "persona/fills_rt.jsonl": {
+   "sha256": "f120ea943f5f349a480cc6706ec344ed28612bf1a9c19a92fd48a2a92d68b0d9",
+   "bytes": 39448,
+   "lines": 133,
+   "mtime": "2026-10-28T23:58:56",
+   "cls": "数据",
+   "bulk": true
+  },
+  "persona/fingerprint.md": {
+   "sha256": "637a18e7b5acaaac41c6d7d96ecc94dc25a581cbbc94f7c8670cdca12c73da0b",
+   "bytes": 17110,
+   "lines": 250,
+   "mtime": "2026-11-18T04:02:02",
+   "cls": "数据",
+   "bulk": false
+  },
+  "persona/orders_inferred.json": {
+   "sha256": "140bbeaf16fe68f0407dcbf50e710ebe1a9c20cd04c72726525123c914a9d65c",
+   "bytes": 7069,
+   "lines": 294,
+   "mtime": "2026-11-11T22:50:33",
+   "cls": "数据",
+   "bulk": false
+  },
+  "persona/profile.md": {
+   "sha256": "cbea37c97cc90e464d9636ffea2f4fd87f0fc9352e405d8af714046782d09b0d",
+   "bytes": 42969,
+   "lines": 205,
+   "mtime": "2026-11-18T18:43:11",
+   "cls": "画像",
+   "bulk": false
+  },
+  "persona/profile_index.md": {
+   "sha256": "da4d1b402ffa854b3dd9c5f268011bbe3e5945e6cab1c7c166e70a9e76ee8d4c",
+   "bytes": 13223,
+   "lines": 49,
+   "mtime": "2026-11-18T19:03:51",
+   "cls": "数据",
+   "bulk": false
+  },
+  "persona/rule_log.md": {
+   "sha256": "f4c6d1278819bd70aadc0ca159b45dc7ca6a78ed7ba925dc4f94311e7cd1066c",
+   "bytes": 28719,
+   "lines": 149,
+   "mtime": "2026-11-18T18:43:28",
+   "cls": "画像",
+   "bulk": false
+  },
+  "persona/rule_triggers.json": {
+   "sha256": "231232fcda08f16aa3961b26fb7ad34362f0ccb3ef3857031cd03e50761ab3c0",
+   "bytes": 445,
+   "lines": 17,
+   "mtime": "2026-10-30T00:15:03",
+   "cls": "画像",
+   "bulk": false
+  },
+  "persona/rules.md": {
+   "sha256": "31d61956819693cb9c4334c01ab9b15be0baf2b48e476800b25ac63118577c1e",
+   "bytes": 56015,
+   "lines": 324,
+   "mtime": "2026-11-18T19:38:01",
+   "cls": "画像",
+   "bulk": false
+  },
+  "persona/rules_index.md": {
+   "sha256": "827138e1dcd62321ff7bb86ceb418962ed87c284520d2368b8d8da1c7dd0f5e7",
+   "bytes": 15192,
+   "lines": 41,
+   "mtime": "2026-11-18T19:38:01",
+   "cls": "数据",
+   "bulk": false
+  },
+  "persona/samples.jsonl": {
+   "sha256": "4c56bdabaf44674fba1c19470a3e96f18ae38948e1375440672048eccc2f4236",
+   "bytes": 452500,
+   "lines": 161,
+   "mtime": "2026-11-18T21:28:03",
+   "cls": "数据",
+   "bulk": true
+  },
+  "SKILL.md": {
+   "sha256": "c24d72c19c2c79dad7bfd32abdc24ed9fa4f910ee814b50056e4ce96543e0f3e",
+   "bytes": 848,
+   "lines": 11,
+   "mtime": "2026-10-28T23:56:20",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "workflows/chain.md": {
+   "sha256": "91cabf636af267d1e80f597cf6f6fa6cece3bbfb19847820f545136d1cd8f652",
+   "bytes": 52047,
+   "lines": 367,
+   "mtime": "2026-11-11T23:15:53",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "workflows/distill.md": {
+   "sha256": "61672e24e31bdcf6f788aa65db1d12fd396df8ce4210dac901a8a79997ed0657",
+   "bytes": 399,
+   "lines": 8,
+   "mtime": "2026-11-11T22:50:33",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "workflows/sum.md": {
+   "sha256": "f112ef38f556781ca2b7fd42eae27aa5d9ee007ad4aac9a6ce8bb35505412419",
+   "bytes": 512,
+   "lines": 12,
+   "mtime": "2026-11-11T22:50:33",
+   "cls": "提示词",
+   "bulk": false
+  }
+ },
+ "code": {
+  "chain": "46232809f0e7",
+  "distill": "b29c8a8bf61f",
+  "chain_files": {
+   "scripts/chain/run_chain.py": "674349500735",
+   "skills/gjieshenqiangshou-skill/workflows/chain.md": "91cabf636af2",
+   "skills/gjieshenqiangshou-skill/SKILL.md": "c24d72c19c2c",
+   "scripts/paperline/vendor/params.yaml": "58b89a0d0de5"
+  },
+  "distill_files": {
+   "skills/gjieshenqiangshou-skill/workflows/distill.md": "61672e24e31b",
+   "scripts/services/mentor/tzzb/distill_daily.py": "4b93ab6f0efe",
+   "scripts/services/mentor/tzzb/llm_batch_tzzb.py": "65b4b02dc744",
+   "scripts/services/mentor/tzzb/mentor_fingerprint.py": "c3ea15a6e096",
+   "scripts/services/document/bilibili_backfill/backfill_bilibili.py": "0d06fa89b944",
+   "scripts/services/document/md/gen_profile_index.py": "c7852e516428",
+   "scripts/services/document/md/gen_rules_index.mjs": "6ee6d0e16332",
+   "scripts/services/document/md/check_md_daily.py": "8535026307f6"
+  }
+ }
+}

@@ -1,7 +1,7 @@
 {
  "ledger": "antoo",
  "generated": "2026-10-17 13:16",
- "script": "scripts/tzzb/order_inference.py",
+ "script": "scripts/services/mentor/tzzb/order_inference.py",
  "method": "成交方式=tick test+分钟K位置+穿价检查的打分(每笔概率); 被动单挂单时刻窗口=上次穿价之后; 深度 d=(τ0价-挂价)/τ0价(卖取反), τ0 规则由用户实盘真值选; 去偏=1/π 加权, π=本导师交易过的(票,日)分钟路径上假想挂单 H 分钟内首达概率(σ√H 归一)",
  "assumptions": {
   "alpha_tempered": 0.5,

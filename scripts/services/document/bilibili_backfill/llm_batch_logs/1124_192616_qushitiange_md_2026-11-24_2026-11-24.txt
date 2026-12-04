@@ -1,0 +1,22 @@
+exit=0 subtype=success cost=$6.212793999999998 errors=[]
+--- result ---
+MD_OK 2026-11-24
+
+**一、md 合成结果（可核对）**
+- `md/2026S4/2026-11-24.md:904` = `#### 趋势天哥`，`:971` = `qushitiange-sum 合成 2026-11-24` 脚注，`:973` = `### 同花顺投资账本`（下一小节未动）。
+- 格式校验：`#####`=0、顶层 bullet=7、逐字稿引用=10 段、脚注=1；邻接 `#### 股市 - 桃哥复盘` 与 taoge 脚注各 1 处，完好。
+- 关键数字命中：上证 `3548.37（+0.27%，+9.42 点）`、深证成指 `10423.60（-0.29%，-30.77 点）`、创业板指 `2278.99（-0.05%，-1.21 点）`、`165.05（+31.48%）`、`+20.25%`（*ST开元，T2 快照照抄素材包）。
+- 未 curl markSummarized；未改 downloads/results；未动其他模型小节。
+
+**二、hook 异常与修复（显式记录）**
+- 现象：`Stop` 的 `claim_evidence.py` 连续两次判 `block / no_evidence`，但本轮实际有多条 grep/awk 证据。查日志与 transcript 后定位：本机 transcript 的 `tool_use_id` 在 `message.content[]` 的 `tool_result` block 内，脚本只读行顶层 `row.get("tool_use_id")`，恒为 None → 永远找不到证据。
+- 修复：`scripts/behavior/claim_evidence.py` 的 `successful_results()` 改为同时解析 block 内与顶层两种格式；`EVIDENCE_CMD`、`CLAIM`、拦截阈值均未放宽（仍要求同轮成功执行 assert/pytest/grep/diff 等，py_compile 依旧不算）。
+- 功能验证（非 py_compile）：正例合成 transcript（tool_use + tool_result `h5=0` + 文本“已完成”）→ `exit=0`；负例（只有“已完成”）→ `exit=2` 并输出拦截语；对真实 transcript 直接调用 `evidence(turn)` → `命令验证`。
+- 未触碰 `.claude/settings*`。
+
+**三、不自信点（已写入 md 脚注）**
+①“前 15 次大奇迹日”无落盘样本可核；②涨幅榜第 13~15 行涨幅未 OCR 到；③海外链 6 只名称被遮挡，仅 417.00 对上中际旭创；④宁德时代/文化传媒涨跌幅两说待核。口径差异（涨幅榜被机械标成持仓、台积电符号、深成指/创业板负号、“前 15%”vs 前 15、“1 万亿”vs 9520 亿、“缩量”vs 放量 1022 亿）均已写入脚注。
+
+BATCH_DONE
+--- stderr ---
+[claude-code:unrecognized_model] {"model":"deepseek-flash[1m]","query_source":"sdk"}

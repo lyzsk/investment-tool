@@ -31,6 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts" / "services" / "document" / "bilibili_backfill"))
 sys.path.insert(0, str(ROOT / "scripts" / "utils" / "lib"))   # dist_full
+from skill_aliases import skill_id  # noqa: E402
 OUT = ROOT / "downloads" / "market" / "similar"
 LIB = OUT / "stock_strong.jsonl"
 META = OUT / "stock_strong.meta.json"   # 建库时用到的日线最新日期
@@ -297,7 +298,7 @@ def mentor_sell_pct(skill, D, recent=60):
     for v in HI.values():
         v.sort()
     IDX = {(r["code"], r["d"]): r for r in L if r["d"] < D}
-    f = ROOT / "skills" / f"{skill}-skill" / "persona" / "cases_auto.jsonl"
+    f = ROOT / "skills" / f"{skill_id(skill)}-skill" / "persona" / "cases_auto.jsonl"
     C = [json.loads(l) for l in f.read_text(encoding="utf-8").splitlines() if l.strip()] if f.exists() else []
     C = [c for c in C if c.get("side") in ("买", "卖") and str(c.get("code", ""))[:1] in ("0", "3", "6") and c.get("date", "") < D and c.get("vwap")]
     out = {"recent": [], "all": [], "by_state": collections.defaultdict(list), "HI": HI, "n_all": 0}

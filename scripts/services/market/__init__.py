@@ -53,6 +53,37 @@ def rotation(action="digest", days=40, asof=None, code=None, **kw):
     return run("node", "scripts/services/market/rotation/rotation.mjs", args)
 
 
+def situation_match(query=None, date=None, top=5, **kw):
+    """market-skill 规则按情境倒序检索 top-k（零 token，只读 rules.md + md 历史；11/11 用户批）。"""
+    import json as _json
+    if query is None:
+        return {"ok": False, "error": "situation_match 需要 query"}
+    if not isinstance(query, str):
+        query = _json.dumps(query, ensure_ascii=False)
+    args = ["--query", query, "--top", str(top)]
+    if date:
+        args += ["--date", str(date)]
+    return run("python", "scripts/services/market/internal/situation_match.py", args)
+
+
+def knowledge(query=None, top=3, families=None, **kw):
+    """market-skill 统一语义层（M/KD/KS/U）按情境检索；零 token，只读。"""
+    import json as _json
+    if query is None:
+        return {"ok": False, "error": "knowledge 需要 query"}
+    if not isinstance(query, str):
+        query = _json.dumps(query, ensure_ascii=False)
+    args = ["--query", query, "--top", str(top)]
+    if families:
+        args += ["--families", str(families)]
+    return run("python", "scripts/services/market/internal/market_knowledge.py", args)
+
+
+def knowledge_build(**kw):
+    """重建 market-skill 统一语义层 JSONL（零 token）。"""
+    return run("python", "scripts/services/market/internal/market_knowledge.py", ["--build"])
+
+
 def compute(feature, date=None, **kw):
     if feature == "regime":
         # 11/7: 规则版 baseline 继续产出（兼容旧统计），状态向量是新的主输出。
@@ -63,6 +94,9 @@ def compute(feature, date=None, **kw):
         return out
     if feature == "topology":
         return run("python", "scripts/services/market/internal/topology.py")
+    if feature == "auction_pattern":
+        # 竞价 gap 分档后的当日/次日分布；数据底座只读计算，不写业务库。
+        return run("python", "scripts/services/market/internal/auction_pattern.py", ["--build"])
     if feature == "factors":
         return run("python", "scripts/services/market/internal/refresh_factors.py", ["--date", date] if date else [])
     if feature == "indicators":

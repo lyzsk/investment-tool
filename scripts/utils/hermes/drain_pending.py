@@ -71,6 +71,70 @@ def _save_state(s):
     STATE_F.write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def _local_date(ts):
+    """outbox 行 ts → 本地日期 'YYYY-MM-DD'(取不到返回 '')"""
+    try:
+        return dt.datetime.fromisoformat(str(ts)[:19]).date().isoformat()
+    except ValueError:
+        return ""
+
+
+def _today():
+    return dt.date.today().isoformat()
+
+
+# 11/24 立法: 昨天的盘中卡片今天绝不补发(11/20、11/23 各发生一次);
+# 今天当天被限频的照补, 盘中推送链不受影响。
+DROP = HERE / "state" / "wx_outbox.archive.jsonl"
+
+
+def drop_old_rows():
+    """把 outbox 里非今天的行搬进 archive, 只留今天的 → (搬走条数, 剩余条数)"""
+    if not W.OUTBOX.exists():
+        return 0, 0
+    rows = [json.loads(l) for l in W.OUTBOX.read_text(encoding="utf-8").splitlines() if l.strip()]
+    t = _today()
+    keep = [r for r in rows if _local_date(r.get("ts", "")) >= t]
+    old = [r for r in rows if r not in keep]
+    if old:
+        DROP.parent.mkdir(exist_ok=True)
+        with DROP.open("a", encoding="utf-8") as f:
+            for r in old:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        # 写回前重读一次: 期间别人新写进来的今天行不能丢(wx_send 失败时会追加)
+        now_rows = [json.loads(l) for l in W.OUTBOX.read_text(encoding="utf-8").splitlines() if l.strip()]
+        keep = keep + [r for r in now_rows if _local_date(r.get("ts", "")) >= t and r not in keep]
+        W.OUTBOX.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in keep), encoding="utf-8")
+    return len(old), len(keep)
+
+
+_LOCK_FH = None
+
+
+def _acquire_lock():
+    """watch 单实例: 同文件 flock, 进程死掉系统自动释放(不留陈旧锁)。
+    11/24 事故: 04:00 与 04:01 各起 2 个 watcher, 4 个进程抢着补发同一批 → 重复推送。"""
+    global _LOCK_FH
+    if _LOCK_FH is not None:
+        return True
+    import msvcrt
+    p = HERE / "state" / "drain_watch.lock"
+    p.parent.mkdir(exist_ok=True)
+    fh = open(p, "a+")
+    try:
+        fh.seek(0)
+        msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
+    except OSError:
+        fh.close()
+        return False
+    fh.seek(0)
+    fh.truncate()
+    fh.write(f"{os.getpid()}\n")
+    fh.flush()
+    _LOCK_FH = fh
+    return True
+
+
 # ================================================================ 扫 jsonl
 def interactive_files(hours=24):
     """最近 hours 小时写过的交互会话(entrypoint=cli; 后台 claude -p 是 sdk-cli)"""
@@ -264,11 +328,13 @@ def _local(ts):
 
 # ================================================================ outbox
 def fresh_outbox(cut):
-    """cut = (起, 止) 本地时间 'YYYY-MM-DDTHH:MM:SS'(和 outbox 的 ts 同格式); → (窗口内的, 窗口外的)"""
+    """cut = (起, 止) 本地时间 'YYYY-MM-DDTHH:MM:SS'(和 outbox 的 ts 同格式); → (窗口内且是今天的, 其余)
+    11/24: 加"今天"闸——窗口里混着昨天的行(睡觉空档跨天)一律不算 fresh, 避免昨天盘中卡片今天再推一遍。"""
     if not W.OUTBOX.exists():
         return [], []
     rows = [json.loads(l) for l in W.OUTBOX.read_text(encoding="utf-8").splitlines() if l.strip()]
-    inw = [r for r in rows if cut[0] <= r.get("ts", "") < cut[1]]
+    t = _today()
+    inw = [r for r in rows if cut[0] <= r.get("ts", "") < cut[1] and _local_date(r.get("ts", "")) >= t]
     return inw, [r for r in rows if r not in inw]
 
 
@@ -293,17 +359,33 @@ def flush_fresh(cut, dry=False, wait=20):
 
 
 def spawn_watch(until, cut):
+    """只有窗口落在今天才起 watcher: 昨天的窗口起了只会把旧卡片重推一遍(11/20、11/23 事故)"""
+    if cut[1][:10] < _today():
+        log(f"watch: 窗口 {cut[0]} ~ {cut[1]} 不是今天, 不起 watcher")
+        return False
     subprocess.Popen([sys.executable, "-X", "utf8", str(Path(__file__)), "--watch", "--watch-until", until, "--since", cut[0], "--to", cut[1]],
                      cwd=str(ROOT), creationflags=DETACH, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return True
 
 
-def watch(until, cut):
-    """outbox 有被限频的: 等你在微信回消息(额度恢复)就补发, 最长到 until"""
+def watch(until, cut, keepalive=False):
+    """outbox 有被限频的: 等你在微信回消息(额度恢复)就补发, 最长到 until
+    keepalive=True(盘中用): outbox 空了也不退出, 守到 until, 期间新被限频的今天卡片(盘中信号)随时补。"""
+    if not _acquire_lock():
+        log("watch: 已有 watcher 在跑(单实例锁), 本进程直接退出")
+        return 0
+    if cut[1][:10] < _today():
+        log(f"watch: 窗口 {cut[0]} ~ {cut[1]} 属于过去, 不补发旧卡片, 退出")
+        return 0
+    dropped, _ = drop_old_rows()
+    if dropped:
+        log(f"watch: 非今天的 outbox 行已归档 {dropped} 条(不进推送)")
     end = dt.datetime.combine(dt.date.today(), dt.time.fromisoformat(until))
     t0 = W.last_inbound()
-    log(f"watch: 等微信新消息后补发 outbox({cut[0]} ~ {cut[1]}), 最长到 {until}")
+    tick = 0
+    log(f"watch: 等微信新消息后补发 outbox({cut[0]} ~ {cut[1]}), 最长到 {until}" + ("(keepalive)" if keepalive else ""))
     while dt.datetime.now() < end:
-        if not fresh_outbox(cut)[0]:
+        if not fresh_outbox(cut)[0] and not keepalive:
             log("watch: outbox 已空, 退出")
             return 0
         t1 = W.last_inbound()
@@ -311,6 +393,11 @@ def watch(until, cut):
             sent, left = flush_fresh(cut)
             log(f"watch: 你 {t1:%H:%M} 回了消息 → 补发 {sent} 条, 剩 {left}")
             t0 = t1
+            tick = 0
+        tick += 1
+        if keepalive and tick % 40 == 0 and fresh_outbox(cut)[0]:   # 约 10 分钟无人回话也试一次(额度按时间恢复)
+            sent, left = flush_fresh(cut)
+            log(f"watch: 定时补发 → {sent} 条, 剩 {left}")
         time.sleep(15)
     log(f"watch: 到 {until} 还剩 {len(fresh_outbox(cut)[0])} 条没发出去(手动 wx_send.py --flush)")
     return 0
@@ -320,6 +407,9 @@ def watch(until, cut):
 def run(mode, gap=3, dry=False, watch_until="10:00"):
     """→ {"carry": [没答完 / 没送进会话的消息], "pushed": n, "outbox_left": n, "lines": [给交接用的说明]}"""
     st = _state()
+    dropped, kept = drop_old_rows()
+    if dropped:
+        log(f"{mode}: outbox 里非今天的旧行归档 {dropped} 条, 留今天的 {kept} 条")
     files, start, end = window(gap)
     cut = _cut(start, end)
     log(f"{mode}: 扫你睡着那段 {start:%m-%d %H:%M}(睡前最后一条) ~ {end:%m-%d %H:%M}(早上第一条 / 现在), 会话 {len(files)} 个")
@@ -403,10 +493,11 @@ def main():
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--report", action="store_true", help="只看: 列出每条消息的判定, 不推不记")
     ap.add_argument("--watch", action="store_true")
+    ap.add_argument("--keepalive", action="store_true", help="watch 用: outbox 空了也不退, 守到 --watch-until(盘中今天卡片被限频随时补)")
     ap.add_argument("--watch-until", default="10:00")
     a = ap.parse_args()
     if a.watch:
-        return watch(a.watch_until, (a.since, a.to) if a.since and a.to else _cut(*window(a.gap)[1:]))
+        return watch(a.watch_until, (a.since, a.to) if a.since and a.to else _cut(*window(a.gap)[1:]), keepalive=a.keepalive)
     if a.report:
         files, start, end = window(a.gap)
         print(f"窗口(你睡着那段): {start:%m-%d %H:%M} 睡前最后一条 ~ {end:%m-%d %H:%M} 早上第一条 / 现在")

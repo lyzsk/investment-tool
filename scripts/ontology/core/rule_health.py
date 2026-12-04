@@ -23,6 +23,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / "scripts" / "services" / "document" / "bilibili_backfill"), str(ROOT / "scripts" / "paperline"), str(ROOT / "scripts" / "paperline" / "tools")]
+sys.path.insert(0, str(ROOT / "scripts" / "utils" / "lib"))
+from skill_aliases import skill_id  # noqa: E402
 LIVE = ROOT / "results" / "_live"
 OUT_MD = ROOT / "docs" / "review" / "rule_suspects.md"
 OUT_JS = ROOT / "downloads" / "ontology" / "rule_health.json"
@@ -77,7 +79,7 @@ def label(code, d, px, cache):
 
 
 def all_rules(skill):
-    p = ROOT / "skills" / f"{skill}-skill" / "persona" / "rules.md"
+    p = ROOT / "skills" / f"{skill_id(skill)}-skill" / "persona" / "rules.md"
     try:
         t = p.read_text(encoding="utf-8")
     except OSError:

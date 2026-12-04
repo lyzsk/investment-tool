@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "utils" / "lib"))
 import line_dirs as LDS   # noqa: E402  10/25 账本目录命名(live_<skill> / paper_<id>)
+from skill_aliases import skill_id  # noqa: E402
 V3 = ROOT / "scripts" / "paperline"
 sys.path[:0] = [str(V3 / "tools"), str(ROOT / "scripts" / "services" / "market" / "internal"), str(ROOT / "scripts" / "services" / "document" / "bilibili_backfill"), str(ROOT / "scripts" / "utils" / "lib")]
 MAX_CHECK = 20   # 10/24: 15 → 20(全量每只约 8KB; 其余用 ./q)
@@ -223,7 +224,7 @@ def prev_day(D):
 
 def skill_text(skill):
     """skill 全文: 每类先索引后全文(10/22 用户定: 索引放前面当目录, 不设上限)"""
-    d = ROOT / "skills" / f"{skill}-skill"
+    d = ROOT / "skills" / f"{skill_id(skill)}-skill"
     p = d / "persona"
     order = [("SKILL.md", d / "SKILL.md"), ("画像索引 profile_index.md", p / "profile_index.md"), ("规则索引 rules_index.md", p / "rules_index.md"),
              ("案例目录 cases_index.md", p / "cases_index.md"), ("画像 profile.md", p / "profile.md"), ("规则全文 rules.md", p / "rules.md"),
@@ -333,7 +334,7 @@ def md_digest(t, mentor_name=""):
 
 def skill_text_slim(skill):
     """常驻版 skill: SKILL / 三个索引 / 画像 / 规则简表 / 指纹; 案例全文和工作流文档不常驻(./q cases / 资料目录)"""
-    d = ROOT / "skills" / f"{skill}-skill"
+    d = ROOT / "skills" / f"{skill_id(skill)}-skill"
     p = d / "persona"
     order = [("SKILL.md", d / "SKILL.md"), ("画像索引 profile_index.md", p / "profile_index.md"), ("规则索引 rules_index.md", p / "rules_index.md"),
              ("案例目录 cases_index.md", p / "cases_index.md"), ("画像 profile.md", p / "profile.md"), ("指纹 fingerprint.md", p / "fingerprint.md")]
@@ -453,7 +454,7 @@ def _similar_line(code, D, gap=None):
 
 
 def _same_line(skill, code):
-    p = ROOT / "skills" / f"{skill}-skill" / "persona" / "cases_auto.jsonl"
+    p = ROOT / "skills" / f"{skill_id(skill)}-skill" / "persona" / "cases_auto.jsonl"
     rows = [json.loads(l) for l in rd(p).splitlines() if l.strip()]
     rows = [r for r in rows if str(r.get("code")) == code and r.get("side") in ("买", "卖")]
     if not rows:

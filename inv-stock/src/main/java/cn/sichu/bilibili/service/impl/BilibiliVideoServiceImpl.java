@@ -298,7 +298,7 @@ public class BilibiliVideoServiceImpl extends ServiceImpl<BilibiliVideoMapper, B
         /* 10/11 修: 必须透传本行 author_mid——fetch_bilibili.mjs 缺 --mid 时默认按桃哥(625315686)校验归属,
            天哥/卢本圆的稿下载全被归属闸拒绝(10/6~10/9 共 14 稿 retry=3 沉底)。
            mid 对照表(B站 card 接口 10/11 实核): 625315686=股市-桃哥复盘 / 550494308=卢本圆复盘 / 1372241958=趋势天哥 */
-        runNode("bilibili/fetch_bilibili.mjs", "--bvid", v.getBvid(), "--mid", v.getAuthorMid(),
+        runNode("services/document/bilibili/fetch_bilibili.mjs", "--bvid", v.getBvid(), "--mid", v.getAuthorMid(),
             "--out", outDir.toString());
         v.setStep("DOWNLOADED");
         v.setStatus(0);
@@ -327,7 +327,7 @@ public class BilibiliVideoServiceImpl extends ServiceImpl<BilibiliVideoMapper, B
             return true;
         }
         if (fullVision) {
-            runPython("bilibili/process_video.py", "--bvid", v.getBvid(), "--mp4",
+            runPython("services/document/bilibili/process_video.py", "--bvid", v.getBvid(), "--mp4",
                 rawDir.resolve(v.getBvid() + ".mp4").toString(), "--m4a",
                 rawDir.resolve(v.getBvid() + ".m4a").toString(), "--out", outDir.toString());
             /* 成败判据=产物校验不是 exit 0: txt(纠错后) + vision.json 含 pages 段 */
@@ -340,7 +340,7 @@ public class BilibiliVideoServiceImpl extends ServiceImpl<BilibiliVideoMapper, B
         }
         /* 仅 CPU: 只跑 asr+correct(txt 照出), 视觉等全配机器; txt 已有则本轮无事可做 */
         if (!Files.isRegularFile(txt)) {
-            runPython("bilibili/process_video.py", "--bvid", v.getBvid(), "--m4a",
+            runPython("services/document/bilibili/process_video.py", "--bvid", v.getBvid(), "--m4a",
                 rawDir.resolve(v.getBvid() + ".m4a").toString(), "--out", outDir.toString(),
                 "--stage", "asr,correct");
         }

@@ -1,4 +1,4 @@
-<!-- 由 scripts/kline_study/factor_quintile.py 生成 -->
+<!-- 由 scripts/services/kline/internal/factor_quintile.py 生成 -->
 
 口径: 每个交易日横截面按因子分 5 组, Q1 = 因子值最高; T+1 开盘买、T+h 收盘卖; 超额 = 减同日全池均值; 按日 = 先按日期平均再平均; t = 按日均值 / 标准误; **未扣成本**(往返约 0.2%)。信号日 2024-10-24~2026-10-15(h20 实际截至约 2026-09-15)。单位 %。
 

@@ -1,7 +1,7 @@
-# profile_index.md — meiyuelu111hao 导师画像目录(链改造 F; 生成于 2026-11-08 00:00)
-> 源: skills/meiyuelu111hao-skill/persona/profile.md sha12=76f20057b5cd · 192 行 · 34.0KB · 23 节(超长节按行切片≤6KB)
+# profile_index.md — meiyuelu111hao 导师画像目录(链改造 F; 生成于 2026-11-11 22:02)
+> 源: skills/meiyuelu111hao-skill/persona/profile.md sha12=cb0f563b58d9 · 213 行 · 40.0KB · 25 节(超长节按行切片≤6KB)
 > 用途: 链驱动器开 `CHAIN_PROFILE_INDEX=1` 时, 按当前步把「适用步骤」含本步的节原文机械拼进 prompt(按 节+sha8 在当前 profile.md 重新定位, 改过的节跳过+告警); 其余节模型按行号补读。默认关闭=不读本文件。
-> 标注来源: 复用旧标注, 原标注=--no-llm: 3 节未标注(只按需补读); 节划分/行号/KB/sha8=机械。重跑: `scripts/.venv/Scripts/python.exe -X utf8 scripts/services/document/md/gen_profile_index.py --skill meiyuelu111hao`(未变节复用标注)
+> 标注来源: 复用旧标注, 原标注=--no-llm: 2 节未标注(只按需补读); 节划分/行号/KB/sha8=机械。重跑: `scripts/.venv/Scripts/python.exe -X utf8 scripts/services/document/md/gen_profile_index.py --skill meiyuelu111hao`(未变节复用标注)
 > 各步注入量(全部适用节原文合计, 驱动器另有单步上限): 02 0.0KB / 03 7.7KB / 04 14.9KB / 05 6.4KB / 06 20.4KB
 
 ## 核心摘要
@@ -44,3 +44,5 @@ T法(S16): 「空仓当天来回」33次, 全部在基金/转债上, 个股0次;
 | S21 | 10-27 当日行为(硬数据锚点; 2026-10-30 蒸馏) | (未标注: --no-llm) | L175-179 | 0.7 | — | 3 | 98a81870 |
 | S22 | 10-29 当日行为(硬数据锚点; 2026-10-30 蒸馏) | (未标注: --no-llm) | L181-185 | 0.7 | — | 3 | 6f01218b |
 | S23 | 10-30 当日行为(硬数据锚点; 2026-10-31 蒸馏) | (未标注: --no-llm) | L187-191 | 0.6 | — | 3 | ff3ac153 |
+| S24 | 11-09 当日行为(硬数据锚点; 2026-11-11 蒸馏) | (未标注: --no-llm) | L193-201 | 2.4 | — | 3 | ac5fc7d7 |
+| S25 | 11-10 当日行为(硬数据锚点; 2026-11-11 蒸馏) | (未标注: --no-llm) | L203-212 | 3.6 | — | 3 | 730fe614 |

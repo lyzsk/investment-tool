@@ -1,0 +1,126 @@
+{
+ "skill": "bianbenling",
+ "unit": "skill",
+ "version": {
+  "v": 178,
+  "id": "v178_20261204-0845",
+  "ts": "2026-12-04T08:45:37",
+  "effective_from": "2026-12-04T04:00:53",
+  "unit": "skill",
+  "version_hash": "0b6d5b0d06a3bb607ba741243c2e2fb2ac1fab69c522c4ffea7448351631cd63",
+  "cat_hash": {
+   "数据": "9b217fa93edfe9cb26a9e0859f6e34c28ddeeda785c10b3660ead48d6b0a2369",
+   "画像": "988d085349ee78c8116bcd212ccf50246bfbed32068e1011fee9c48c54570cb8"
+  },
+  "data_hash": "7decd2b67f261bb485a983e799f6dee4f6d6499ff0faacd6301f583f294e6301",
+  "parent": "v177_20261204-0155",
+  "changed": {
+   "added": [],
+   "modified": [
+    "persona/cases.md",
+    "persona/cases_index.md",
+    "persona/fingerprint.md"
+   ],
+   "removed": [
+    "SKILL.md",
+    "persona/orders_inferred.json",
+    "persona/profile.md",
+    "persona/profile_index.md",
+    "persona/rule_log.md",
+    "persona/rules.md",
+    "persona/rules_index.md",
+    "workflows/chain.md",
+    "workflows/distill.md",
+    "workflows/sum.md"
+   ]
+  },
+  "changed_by_cat": {
+   "画像": [
+    "persona/cases.md",
+    "persona/profile.md",
+    "persona/rule_log.md",
+    "persona/rules.md"
+   ],
+   "数据": [
+    "persona/cases_index.md",
+    "persona/fingerprint.md",
+    "persona/orders_inferred.json",
+    "persona/profile_index.md",
+    "persona/rules_index.md"
+   ],
+   "提示词": [
+    "SKILL.md",
+    "workflows/chain.md",
+    "workflows/distill.md",
+    "workflows/sum.md"
+   ]
+  },
+  "data_changed": [
+   "persona/cases_auto.jsonl"
+  ],
+  "lines": {
+   "added": 14,
+   "removed": 1716
+  },
+  "bytes_weight": 17528,
+  "why": "check-md 2026-12-03 08:45",
+  "code": {
+   "chain": "a5376511d9f6",
+   "distill": "1d7406e6b83f"
+  }
+ },
+ "files": {
+  "persona/cases.md": {
+   "sha256": "0906011d6981de7c7c097b02eab848f6f14f3213094c4c528df62d648d23f327",
+   "bytes": 1015,
+   "lines": 21,
+   "mtime": "2026-12-03T00:30:21",
+   "cls": "画像",
+   "bulk": false
+  },
+  "persona/cases_auto.jsonl": {
+   "sha256": "2f00f8f365af5c2887a65cdf0bd6fad0843fc6fec4c81db9f653bb9d100e27fb",
+   "bytes": 96915,
+   "lines": 103,
+   "mtime": "2026-12-04T04:00:53",
+   "cls": "数据",
+   "bulk": true
+  },
+  "persona/cases_index.md": {
+   "sha256": "f95ef4f5e9af89a0a559f4d8440154add8f6a97835c9667566c10a37a1e73894",
+   "bytes": 552,
+   "lines": 6,
+   "mtime": "2026-12-03T01:17:48",
+   "cls": "数据",
+   "bulk": false
+  },
+  "persona/fingerprint.md": {
+   "sha256": "f1241b84b264ee3b881ced05bb96f8ee0ca7dd0b7c766dc0acc7e644d9b71413",
+   "bytes": 15961,
+   "lines": 240,
+   "mtime": "2026-12-04T04:00:53",
+   "cls": "数据",
+   "bulk": false
+  }
+ },
+ "code": {
+  "chain": "a5376511d9f6",
+  "distill": "1d7406e6b83f",
+  "chain_files": {
+   "scripts/chain/run_chain.py": "674349500735",
+   "skills/bianbenling-skill/workflows/chain.md": null,
+   "skills/bianbenling-skill/SKILL.md": null,
+   "scripts/paperline/vendor/params.yaml": "58b89a0d0de5"
+  },
+  "distill_files": {
+   "skills/bianbenling-skill/workflows/distill.md": null,
+   "scripts/services/mentor/tzzb/distill_daily.py": "4b93ab6f0efe",
+   "scripts/services/mentor/tzzb/llm_batch_tzzb.py": "65b4b02dc744",
+   "scripts/services/mentor/tzzb/mentor_fingerprint.py": "c3ea15a6e096",
+   "scripts/services/document/bilibili_backfill/backfill_bilibili.py": "9782f7384503",
+   "scripts/services/document/md/gen_profile_index.py": "c7852e516428",
+   "scripts/services/document/md/gen_rules_index.mjs": "6ee6d0e16332",
+   "scripts/services/document/md/check_md_daily.py": "c8b07f991870"
+  }
+ }
+}

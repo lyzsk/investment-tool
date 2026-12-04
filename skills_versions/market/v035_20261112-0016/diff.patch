@@ -1,0 +1,177 @@
+--- v034_20261111-2002/SKILL.md
++++ v035_20261112-0016/SKILL.md
+@@ -16,12 +16,12 @@
+ - `persona/rules.md` M 系列: 全市场统计(强势股次日 / 涨停回调 / 情绪 / 炸板次日)
+ - `persona/kline_rules.md` KD 定义(箱体 = 段式, 级别 日线 / 1 / 5 / 15 / 30 / 60 / 120 分钟; 涨跌停; 威科夫事件; 蜡烛图形态; 10/25 并入原 docs/knowledge: KD7 箱体五阶段 / KD8 威科夫区间阶段 / KD9 缠论 / KD10 波浪)+ KS 统计(10/25 用户点头, KS7 仍是假设)
+-- `persona/kline_cases.md` K 线案例: 学习来源索引 + 用户考题 + 看图收件箱(`scripts/kline_study/kline_inbox.py`)每晚自动对答案追加
++- `persona/kline_cases.md` K 线案例: 学习来源索引 + 用户考题 + 看图收件箱(`scripts/services/kline/internal/kline_inbox.py`)每晚自动对答案追加
+ - `persona/user_found.md` U 系列: 用户发现的盘面规律(状态 = 假设, 每晚零 token 核销, 够样本升 M / KS)
+-- `references/kline_study/` K 线研究证据底稿(10/25 从 docs/kline_study 搬来, 用户定 docs/ 只放给人读的和交互衔接): 读书笔记 book_*.md / 回测 backtest*.md / 定义 definitions.md / 统计推断 / 图 img/; KS 结论的「来源」指向这里; `scripts/kline_study/*` 往这里写; **不进实盘线材料**(pack 只读 persona/ 下指定文件)
++- `references/kline_study/` K 线研究证据底稿(10/25 从 docs/kline_study 搬来, 用户定 docs/ 只放给人读的和交互衔接): 读书笔记 book_*.md / 回测 backtest*.md / 定义 definitions.md / 统计推断 / 图 img/; KS 结论的「来源」指向这里; `scripts/services/kline/internal/*` 往这里写; **不进实盘线材料**(pack 只读 persona/ 下指定文件)
+ - 隐私: 只写规律和全市场数据, 不写用户持仓 / 成交
+ ## 工具(零 token)
+ - `scripts/paper_line/tools/kline_struct.py`: 必查「K线结构」(日线 + 15 分钟段式箱体 / ATR / 近 60 日结构), 盘中每次触发重算
+-- `scripts/kline_study/`: draw_box(箱体图)/ annotate_shot(截图标注)/ scen_next(次日 + 3 日情景)/ draw_future(原图续画 3 日)/ tape(买卖腿 × 3 秒盘口)/ intake + kline_inbox(截图收件 → 案例 → 三次核销)/ ocr_shot(截图 OCR)
+-- `scripts/tzzb/board_entry.py`: 导师板型买点(写进各导师 fingerprint.md 第十节)
++- `scripts/services/kline/internal/`: draw_box(箱体图)/ annotate_shot(截图标注)/ scen_next(次日 + 3 日情景)/ draw_future(原图续画 3 日)/ tape(买卖腿 × 3 秒盘口)/ intake + kline_inbox(截图收件 → 案例 → 三次核销)/ ocr_shot(截图 OCR)
++- `scripts/services/mentor/tzzb/board_entry.py`: 导师板型买点(写进各导师 fingerprint.md 第十节)
+ - `scripts/test/board_knowledge.py`: 炸板 / 回封 / 反包板知识卡(`docs/research/board_reseal_20261023.md`)
+ - `scripts/services/market/internal/situation_match.py`(`market.situation_match`): 按情境卡倒序检索 M 规则 top-k; `--date` 自动补 season 并带回去年同月同日 md 题材历史; **截至日只做末尾元数据, 不按它过滤历史**
+--- v034_20261111-2002/persona/kline_cases.md
++++ v035_20261112-0016/persona/kline_cases.md
+@@ -5,5 +5,5 @@
+ ### 2026-10-24 K 线 / 威科夫学习与日线回测(D1~D5、K1~K5 的来源)
+ - 报告: `docs/research/kline_study_20261024.md`
+-- 定义: `skills/market-skill/references/kline_study/definitions.md`; 代码 `scripts/kline_study/kline_defs.py`
++- 定义: `skills/market-skill/references/kline_study/definitions.md`; 代码 `scripts/services/kline/internal/kline_defs.py`
+ - 回测: `skills/market-skill/references/kline_study/backtest.md`(结论) · `backtest_tables.md`(17 定义 × 全期/P1/P2 × h1/3/5 + 每个定义 h5 最好/最差 3 例) · `backtest_extra.md`(背景依赖/收盘位置/确认-异常) · `backtest_minute.md`(分钟箱体 11 天)
+ - 书中图例(代表图 `skills/market-skill/references/kline_study/img/`): 孟洪涛 图 2-1 熊市终止 4 步 · 图 2-4 吸筹 3 个进场点 · 图 2-28 终极震仓 · 图 3-7 派发 UT/SOW · 图 3-8 深振业A(000006)2015-09~2016-02 派发实例 · 图 4-2 三类 Spring; 尼森 图 3-3 弹簧线 · 图 2-38 十字星位置 · 图 3-76 迭创新高计数; 库林 图 7.14 孤立支点开箱 · 图 7.16 突破量能 · 图 6.17 放量止跌
+@@ -1444,2 +1444,9 @@
+ - 看图判断: (无)
+ - 真实 3 日: 11-05 收 -0.3%(高 +0.8 低 -1.7)；11-06 收 -4.1%(高 +0.6 低 -4.1)；11-09 收 +4.6%(高 +5.2 低 -2.2) → 落在 **震荡**(当时给 None%); 次日收盘落在 P25~P75: None
++
++### 2026-10-08 冰山冷热(000530) 看图案例 · 自动对答案 2026-11-11
++- 图: 日K(最右一根 2026-10-08, 颜色对不上 20%)
++- 截止日: 未触板 · 连板 0 · 涨跌 2.14% · 收位 75% · 量比 1.18 · 首封 None · 开板 None · 箱体 {'上沿': 5.65, '下沿': 4.77, '起': '2026-06-03', '位置%': 55}
++- 当时 3 日情景: 
++- 看图判断: (无)
++- 真实 3 日: 10-09 收 +1.3%(高 +1.5 低 -2.3)；10-12 收 -1.0%(高 +1.5 低 -1.1)；10-13 收 +8.9%(高 +8.9 低 -3.0) → 落在 **强**(当时给 None%); 次日收盘落在 P25~P75: None
+--- v034_20261111-2002/persona/kline_rules.md
++++ v035_20261112-0016/persona/kline_rules.md
+@@ -1,5 +1,5 @@
+ # market-skill · K 线 / 量价 / 箱体 / 威科夫 / 波浪(10/25 原 kline-skill 并入; KD = 定义, KS = 统计; 每条 = 规则 + 来源 + n + 置信 + 截至日 + 失效条件）
+ 
+-> 读法: KD 是识别口径, 可直接用; KS 是统计结论, **10/25 用户点头**(KS7 仍是假设, 待全市场回测), 不当风控刹车(10/25 用户定: K 线是 06 输出的一部分 —— 写后市看法 + 概率时可引用, 必须带 n / 置信)。参数唯一出处 `scripts/kline_study/kline_defs.py` 的 `P`。
++> 读法: KD 是识别口径, 可直接用; KS 是统计结论, **10/25 用户点头**(KS7 仍是假设, 待全市场回测), 不当风控刹车(10/25 用户定: K 线是 06 输出的一部分 —— 写后市看法 + 概率时可引用, 必须带 n / 置信)。参数唯一出处 `scripts/services/kline/internal/kline_defs.py` 的 `P`。
+ 
+ ## D 类 · 定义
+@@ -9,5 +9,5 @@
+ - 规则(段式箱体): 横盘 ≥8 根起箱; 上沿 = 箱内实体顶的 90% 分位、下沿 = 实体底的 10% 分位(去单根长影线); 宽度 1.5~8 ATR; 收盘越出边界 0.5 ATR 连续 >2 根才算离箱, 1~2 根就收回 = 假突破(UT)/ 假跌破(Spring), 箱体不断; 每延伸一根重算上下沿
+ - 引用必须写级别: `日线箱体上沿 43.22`
+-- 代码: `scripts/kline_study/draw_box.py seg_boxes`; 图例 `skills/market-skill/references/kline_study/img/box_002714_2026-10-23.png`(三个箱体: 06-22~07-13 / 07-14~08-26 / 08-27~10-23)
++- 代码: `scripts/services/kline/internal/draw_box.py seg_boxes`; 图例 `skills/market-skill/references/kline_study/img/box_002714_2026-10-23.png`(三个箱体: 06-22~07-13 / 07-14~08-26 / 08-27~10-23)
+ - 旧口径(摆动点中位数 + 60 根包含率 ≥80%)作废: 趋势段和横盘段混在 60 根里包含率过不了, 牧原 3 个月只认出 4 天
+ - 失效 / 不足: 起箱段如果其实是缓涨趋势也会被框进来(牧原箱体 1 偏斜); 宽度 1.5~8 ATR 是拍的, 待参数敏感性
+@@ -33,5 +33,5 @@
+ ### KD7 箱体五阶段(市况位置层, 20 日收盘箱体) [定义 · 10/20 市况改造 R 系列; 10/25 从 docs/knowledge/box.md 并入]
+ - **时间状态**: 建立 2026-10-20 · 最后验证 2026-10-25 · 状态 活跃(事实包「多指数箱体位置」在用)
+-- 口径(和 KD1 段式箱体不是一回事, 引用要写清): `scripts/quotes/indicators_db.py` 的 box_hi / box_lo = 近 20 日**收盘价**最高 / 最低(不用影线, 单日长影不撑大箱子); box_pos = (收盘 − box_lo)/(box_hi − box_lo); regime = er20 低 + 箱宽小 + 上下沿各触碰够次数 → 交易区间 / er20 高 + 均线排列 → 上涨 / 下跌趋势 / 其余无规则
++- 口径(和 KD1 段式箱体不是一回事, 引用要写清): `scripts/services/market/quotes/indicators_db.py` 的 box_hi / box_lo = 近 20 日**收盘价**最高 / 最低(不用影线, 单日长影不撑大箱子); box_pos = (收盘 − box_lo)/(box_hi − box_lo); regime = er20 低 + 箱宽小 + 上下沿各触碰够次数 → 交易区间 / er20 高 + 均线排列 → 上涨 / 下跌趋势 / 其余无规则
+ - 五阶段: 向下破位(收盘 < 前一日 box_lo 且 er20 走高 → 不接刀, 等 3 日不创新低的新箱底)· 下沿超跌反弹(box_pos ≤ 0.2 + 止跌迹象: SC/ST、长下影、量能衰竭 → 左侧轻仓, 失效 = 箱底 − 0.5 ATR)· 中部震荡(0.2~0.8 → 高抛低吸 / 做 T, 不追)· 上沿超涨回踩(≥ 0.8 未突破, 或突破后 ≤ 2 日回箱 → 减仓 / 高抛, 突破失败按 UTAD)· 向上突破(收盘 > box_hi 且量 ≥ 20 日均量 × 1.5、次日不回箱 → 右侧跟进, 止损 = 原箱顶下方)
+ - 达瓦斯原版: 新高后连续 3 天不再创新高 = 箱顶; 回落低点连续 3 天不再创新低 = 箱底; 放量破箱顶买, 止损在新箱底下
+@@ -124,4 +124,4 @@
+ - 证据: n=126; 次日开 P10/P25/中位/P75/P90 = −9.9 / −5.0 / +0.1 / +5.2 / +9.7%; 次日继续涨停 40%; 3 日收 P10/P25/中位/P75/P90 = −25.6 / −18.2 / −10.5 / +8.9 / +33.1%; 3 日 强(≥+5%)29% / 震荡 12% / 弱(≤−5%)60%。地天子集 n=36: 3 日中位 −15.0%, 弱 61%
+ - 对照: 不区分分歧的"三板+ 封死"(strong_next)3 日 强 44% / 弱 37% —— 加上"盘中大分歧"这个条件后明显变差, 说明**分时形态(当天怎么封的)比日 K 一根涨停更有信息**
+-- 来源: 本库日线(scripts/kline_study/intake.py diverge_stat); 孟洪涛"上升趋势末端放量宽幅震荡 = 派发迹象(BC / UT)"
++- 来源: 本库日线(scripts/services/kline/internal/intake.py diverge_stat); 孟洪涛"上升趋势末端放量宽幅震荡 = 派发迹象(BC / UT)"
+ - 置信: 中 · 失效: 没区分题材地位(总龙头 / 补涨)、当天情绪(涨停家数)、龙虎榜席位; 牛市主升浪里可能是"分歧转一致"的加速
+--- v034_20261111-2002/persona/rules_index.md
++++ v035_20261112-0016/persona/rules_index.md
+@@ -2,5 +2,5 @@
+ > 源: rules.md(4 条/4KB)。本索引=常驻; **禁全量读 rules.md**。
+ > 捞全文: grep -n "<编号> " skills/market-skill/persona/rules.md 得行号, 读到下一条规则前(10/11 修: 原写死 taoge 路径)。
+-> 标记: ✅=已验证(md/plan-a) ⏳=待验证/话术 ❌=已证伪/已失效(反例优先, 保留); ⏱验MM-DD·状态=最近证据日 + 活跃/待复核(20 个交易日没新证据, 用时降权)/已否定(保留不删)
++> 标记: ✅=已验证(md) ⏳=待验证/话术 ❌=已证伪/已失效(反例优先, 保留); ⏱验MM-DD·状态=最近证据日 + 活跃/待复核(20 个交易日没新证据, 用时降权)/已否定(保留不删)
+ 
+ ## M 类(4 条)
+--- v034_20261111-2002/references/kline_study/README.md
++++ v035_20261112-0016/references/kline_study/README.md
+@@ -47,5 +47,5 @@
+ - `open_questions.md` 冲突、不确定、读不到的材料、待拍板事项
+ - `img/` 21 张代表图(含《Python 金融大数据分析》qq 图与 VaR 对比图; 含《量化投资策略》图 2.3 回测模板、图 9.1 计算周期扫描、图 9.9 52 周范围滚动超额)(威科夫结构/Spring 三类/派发、尼森弹簧线/十字位置/迭创新高、库林孤立支点/突破量能/放量止跌、莫里斯统计表)
+-- 脚本 `scripts/kline_study/`: extract_epub.py · db_ro.py(只读连接) · load_daily.py · kline_defs.py · backtest_daily.py · analysis_extra.py · backtest_minute_box.py · factor_quintile.py · backtest_zwquant.py · stat_tails_amplitude.py · stat_inference.py
++- 脚本 `scripts/services/kline/internal/`: extract_epub.py · db_ro.py(只读连接) · load_daily.py · kline_defs.py · backtest_daily.py · analysis_extra.py · backtest_minute_box.py · factor_quintile.py · backtest_zwquant.py · stat_tails_amplitude.py · stat_inference.py
+ - 本地缓存(不入库): `C:\Users\admin\dev\_kline_extract\`(书的全文抽取、图片、行情 parquet)
+ - skill 草稿(建议, 等用户看完报告再定): `skills/kline-skill/`
+--- v034_20261111-2002/references/kline_study/backtest.md
++++ v035_20261112-0016/references/kline_study/backtest.md
+@@ -1,5 +1,5 @@
+ # K 线 / 威科夫定义 日线回测结论(只读验证)
+ 
+-- 截至 2026-10-24。脚本: `scripts/kline_study/load_daily.py`(从 `investment_market.kline_day` SELECT 到本地 parquet) → `backtest_daily.py`(17 个定义 + 12 个条件基准) → `analysis_extra.py`(背景依赖/收盘位置/确认-异常格子) → `backtest_minute_box.py`(分钟箱体)。**业务库只做了 SELECT, 连接设为会话只读**。
++- 截至 2026-10-24。脚本: `scripts/services/kline/internal/load_daily.py`(从 `investment_market.kline_day` SELECT 到本地 parquet) → `backtest_daily.py`(17 个定义 + 12 个条件基准) → `analysis_extra.py`(背景依赖/收盘位置/确认-异常格子) → `backtest_minute_box.py`(分钟箱体)。**业务库只做了 SELECT, 连接设为会话只读**。
+ - 原始表: `backtest_tables.md`(每个信号 × 全期/P1/P2 × h=1/3/5, 含最好最差案例) · `backtest_extra.md` · `backtest_minute.md`
+ 
+--- v034_20261111-2002/references/kline_study/backtest_extra.md
++++ v035_20261112-0016/references/kline_study/backtest_extra.md
+@@ -1,3 +1,3 @@
+-<!-- 由 scripts/kline_study/analysis_extra.py 生成 -->
++<!-- 由 scripts/services/kline/internal/analysis_extra.py 生成 -->
+ 
+ 口径同 backtest_tables.md: T+1 开盘买, 超额=减同日全股票池均值, 按日=先按日期平均再平均, t=按日均值/标准误; 单位 %。
+--- v034_20261111-2002/references/kline_study/backtest_factor.md
++++ v035_20261112-0016/references/kline_study/backtest_factor.md
+@@ -1,3 +1,3 @@
+-<!-- 由 scripts/kline_study/factor_quintile.py 生成 -->
++<!-- 由 scripts/services/kline/internal/factor_quintile.py 生成 -->
+ 
+ 口径: 每个交易日横截面按因子分 5 组, Q1 = 因子值最高; T+1 开盘买、T+h 收盘卖; 超额 = 减同日全池均值; 按日 = 先按日期平均再平均; t = 按日均值 / 标准误; **未扣成本**(往返约 0.2%)。信号日 2024-10-24~2026-10-15(h20 实际截至约 2026-09-15)。单位 %。
+--- v034_20261111-2002/references/kline_study/backtest_minute.md
++++ v035_20261112-0016/references/kline_study/backtest_minute.md
+@@ -1,3 +1,3 @@
+-<!-- 由 scripts/kline_study/backtest_minute_box.py 生成 -->
++<!-- 由 scripts/services/kline/internal/backtest_minute_box.py 生成 -->
+ 
+ 数据: kline_minute 1 分钟, 2026-10-09~2026-10-23, 1131 只, 11 个交易日(前几日覆盖股票少)。入场 = 信号 K 线收盘价; 收益 = 后 4/8 根 K 线收盘; 未扣成本; **A 股 T+1: 当日买入当日不能卖, 分钟级结论只适用于有底仓做 T 或次日了结。** 单位 %。
+--- v034_20261111-2002/references/kline_study/backtest_tables.md
++++ v035_20261112-0016/references/kline_study/backtest_tables.md
+@@ -1,3 +1,3 @@
+-<!-- 由 scripts/kline_study/backtest_daily.py 生成; 行数 2240635; 生成于 2026-10-24 19:49 -->
++<!-- 由 scripts/services/kline/internal/backtest_daily.py 生成; 行数 2240635; 生成于 2026-10-24 19:49 -->
+ 
+ P1 = 信号日 2024-10-24~2025-10-23; P2 = 2025-10-24~2026-10-15。收益单位 %, 未扣成本(往返约 0.2%)。
+--- v034_20261111-2002/references/kline_study/backtest_zwquant.md
++++ v035_20261112-0016/references/kline_study/backtest_zwquant.md
+@@ -1,3 +1,3 @@
+-<!-- 由 scripts/kline_study/backtest_zwquant.py 生成 -->
++<!-- 由 scripts/services/kline/internal/backtest_zwquant.py 生成 -->
+ 
+ 口径: 信号首次成立日; T+1 开盘买、T+h 收盘卖; 超额 = 减同日全池均值; 按日 = 先按日期平均; t = 按日均值/标准误; 收盘入场 = 信号日收盘买(书中口径, 涨停收盘剔除)的按日超额; **未扣成本**; 单位 %。
+--- v034_20261111-2002/references/kline_study/book_quant_strategy.md
++++ v035_20261112-0016/references/kline_study/book_quant_strategy.md
+@@ -31,5 +31,5 @@
+ ## 五、能落到 A 股短线 / 做 T / 我们回测口径的部分
+ 1. **价格动量因子**(本库可算, 已回测, 见 `backtest_factor.md`): 52 周价格范围位置 R52、7 个月相对强弱 RS7、28 周 RSI, 另加 A 股短线对照 20 日价格范围位置 R20。
+-2. **五分位 + 单调性**检验框架: 已实现为 `scripts/kline_study/factor_quintile.py`, 可复用于以后任何连续因子(换手、乖离、情绪等)。
++2. **五分位 + 单调性**检验框架: 已实现为 `scripts/services/kline/internal/factor_quintile.py`, 可复用于以后任何连续因子(换手、乖离、情绪等)。
+ 3. "1 年胜率 / 滚动胜率"思想 → 我们用"P1/P2 两段同号"做简化版。
+ 4. 基本面因子(ROIC、FCF/价格等)本地行情库没有财务表, **无法验证**。
+--- v034_20261111-2002/references/kline_study/book_zero_quant.md
++++ v035_20261112-0016/references/kline_study/book_zero_quant.md
+@@ -21,5 +21,5 @@
+ 
+ ## 二、书中策略规则(第 4、8、9 章原文)及在我们口径下的表现
+-`scripts/kline_study/backtest_zwquant.py` → `backtest_zwquant.md`: 信号**首次成立日** T+1 开盘买, 2024-10-24~2026-10-15, 未扣成本。
++`scripts/services/kline/internal/backtest_zwquant.py` → `backtest_zwquant.md`: 信号**首次成立日** T+1 开盘买, 2024-10-24~2026-10-15, 未扣成本。
+ | 书中规则 | 书中结果(单股) | 我们: n | h5 按日超额(t) | h20 按日超额(t) | P1 / P2(h5) | 收盘入场 h5 |
+ |---|---|---|---|---|---|---|
+--- v034_20261111-2002/references/kline_study/definitions.md
++++ v035_20261112-0016/references/kline_study/definitions.md
+@@ -1,5 +1,5 @@
+ # 机械定义草案(K 线 / 威科夫 / 箱体)
+ 
+-> **草案, 未接入实盘线, 等用户审。** 代码实现: `scripts/kline_study/kline_defs.py`(参数唯一出处是其中的 `P` 字典, 本文与之一一对应)。回测见 `backtest.md`。
++> **草案, 未接入实盘线, 等用户审。** 代码实现: `scripts/services/kline/internal/kline_defs.py`(参数唯一出处是其中的 `P` 字典, 本文与之一一对应)。回测见 `backtest.md`。
+ > 截至 2026-10-24。来源缩写: 【尼森】《日本蜡烛图技术新解》 【莫里斯】《蜡烛图精解》第 3 版 【孟】《威科夫操盘法》 【库林】《量价分析》 【WP】WyckoffPro 代码 【WA】WyckoffTradingAgent 代码。
+ 
+@@ -37,5 +37,5 @@
+ - 包含率: 回看期内 ≥80% 收盘落在 [下沿−0.5ATR, 上沿+0.5ATR](过滤趋势段)。
+ - 边界是"橡皮筋"【库林】: 突破/跌破一律要求**收盘越界 ≥ 0.3 ATR**("清晰水流"), 盘中刺破不算。
+-- 项目现有两种口径(待统一): `scripts/quotes/indicators_db.py` = 20 日**收盘价**最高/最低 + ER20<0.30 + 上下沿各触 2 次; `scripts/dfcf/paper/t_swing.py`(做 T 工具)。提案与前者差异: 用摆动点而非 20 日极值(极值会被单根影线/单日撑大, 也会随窗口机械滚动), 用 ATR 而非 25% 固定宽度。
++- 项目现有口径: `scripts/services/market/quotes/indicators_db.py` = 20 日**收盘价**最高/最低 + ER20<0.30 + 上下沿各触 2 次。提案与前者差异: 用摆动点而非 20 日极值(极值会被单根影线/单日撑大, 也会随窗口机械滚动), 用 ATR 而非 25% 固定宽度。
+ ### 2.2 分钟级箱体(1/15/30 分钟)
+ - 同一算法, 参数按 K 线根数换算: 15 分钟 k=2、回看 32 根(≈2 天); 30 分钟 k=2、回看 24 根(≈3 天); 5 分钟 k=2、回看 48 根(≈1 天); 1 分钟建议 k=3、回看 60 根(≈1 小时)。宽度 1.5~8 ATR(分钟 ATR 用 14 根)。
+--- v034_20261111-2002/references/kline_study/stat_inference.md
++++ v035_20261112-0016/references/kline_study/stat_inference.md
+@@ -1,3 +1,3 @@
+-<!-- 由 scripts/kline_study/stat_inference.py 生成 -->
++<!-- 由 scripts/services/kline/internal/stat_inference.py 生成 -->
+ 
+ h5 超额(T+1 开盘买, 第 5 日收盘卖, 减同日全池均值), 未扣成本。单位 %。块自助: 按日平均超额序列, 块长 10 日, 2000 次; 安慰剂: 每个样本换成同日随机一只股票, 1000 次。
+--- v034_20261111-2002/references/kline_study/stat_tails_amplitude.md
++++ v035_20261112-0016/references/kline_study/stat_tails_amplitude.md
+@@ -1,3 +1,3 @@
+-<!-- 由 scripts/kline_study/stat_tails_amplitude.py 生成 -->
++<!-- 由 scripts/services/kline/internal/stat_tails_amplitude.py 生成 -->
+ 
+ 股票池同 backtest_daily, 2024-10-24~2026-10-15, 2241239 个股票日。单位 %。

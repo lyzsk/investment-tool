@@ -11,13 +11,17 @@ import org.springframework.stereotype.Component;
 import utils.ProcessUtils;
 import utils.TradingDayUtils;
 
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 
 /**
  *
@@ -29,6 +33,11 @@ import java.util.concurrent.TimeUnit;
 public class TzzbFetchHandler implements JobHandler {
     /* 10/2 起含 change_bs 全历史分页(51标的~400请求), 5min 不够 */
     private static final long TIMEOUT_MIN = 15;
+    /* 11/29 用户令: tzzb 晚到入库后自动重建统一回看页(零 token); 实测全量 5 天约 2m43s, 留 8min */
+    private static final long VIEWER_TIMEOUT_MIN = 8;
+    /* syncFromRawJson 的返回形如 "trade新1/跳216, nav新1/跳217, snap新0, bs_leg新6/跳1032";
+       snap 每小时都可能新增、trade 不进 viewer 的 BS 图, 都不作为重建触发, 只认 nav/bs_leg */
+    private static final Pattern NEW_DATA = Pattern.compile("(?:nav|bs_leg)新([1-9]\\d*)");
     private final ITzzbRecordService tzzbRecordService;
     private final ProjectConfig projectConfig;
     private final ObjectMapper om = new ObjectMapper();
@@ -41,6 +50,7 @@ public class TzzbFetchHandler implements JobHandler {
            改为: 凭证失效=跳过该账本继续; IP 被封=立即停本轮(再抓只会延长封禁); 其余失败=记下继续 */
         List<String> failed = new ArrayList<>();
         boolean first = true;
+        boolean newData = false;
         for (String ledger : loadLedgers()) {
             if (tzzbRecordService.hasNavDay(ledger, expect)) {
                 sb.append(ledger).append("已最新,跳过; ");
@@ -54,14 +64,23 @@ public class TzzbFetchHandler implements JobHandler {
             try {
                 runNode(ledger);
             } catch (IpBannedException e) {
+                if (newData) {
+                    sb.append(rebuildViewer(expect));
+                }
                 throw new BusinessException("tzzb[" + expect + "] 同花顺封 IP 或当日请求预算用完(见输出尾部), 本轮停止(已完成: " + sb + "): " + e.getMessage());
             } catch (BusinessException e) {
                 failed.add(ledger);
                 sb.append(ledger).append(": 失败(").append(e.getMessage()).append("); ");
                 continue;
             }
-            sb.append(ledger).append(": ").append(tzzbRecordService.syncFromRawJson(ledger))
-                .append("; ");
+            String sync = tzzbRecordService.syncFromRawJson(ledger);
+            sb.append(ledger).append(": ").append(sync).append("; ");
+            if (NEW_DATA.matcher(sync).find()) {
+                newData = true;
+            }
+        }
+        if (newData) {
+            sb.append(rebuildViewer(expect));
         }
         if (!failed.isEmpty()) {
             throw new BusinessException("tzzb[" + expect + "] 有 " + failed.size() + " 个账本失败 " + failed + ", 其余已抓: " + sb);
@@ -94,6 +113,50 @@ public class TzzbFetchHandler implements JobHandler {
         } catch (Exception e) {
             throw new BusinessException("读 scripts/services/mentor/tzzb/tzzb_ledgers.json 失败: " + e.getMessage());
         }
+    }
+
+    /**
+     * tzzb 晚到入库后重建统一回看页(docs/private/replay_viewer.html)。
+     * 零 token; 失败只记日志, 不影响 tzzb 抓取结果。
+     */
+    private String rebuildViewer(LocalDate day) {
+        String status;
+        try {
+            Path script = Paths.get(projectConfig.getRootDir(), "scripts", "ontology", "knowledge", "replay_viewer.py");
+            ProcessBuilder pb = new ProcessBuilder(ProcessUtils.venvPython(projectConfig.getRootDir()), "-X", "utf8",
+                script.toString(), "--date", day.toString());
+            pb.directory(Paths.get(projectConfig.getRootDir()).toFile());
+            ProcessUtils.Result res = ProcessUtils.run(pb, VIEWER_TIMEOUT_MIN);
+            if (res.timedOut()) {
+                status = "超时(" + VIEWER_TIMEOUT_MIN + "min)";
+            } else if (res.exit() != 0) {
+                status = "失败 exit=" + res.exit() + " " + tail(res.tail(), 300);
+            } else {
+                status = "已重建 " + day;
+            }
+        } catch (Exception e) {
+            status = "异常 " + e.getMessage();
+        }
+        appendViewerLog(day, status);
+        return " viewer: " + status + "; ";
+    }
+
+    private void appendViewerLog(LocalDate day, String status) {
+        try {
+            Path log = Paths.get(projectConfig.getRootDir(), "scripts", "temp", "tzzb_viewer_auto.log");
+            Files.createDirectories(log.getParent());
+            Files.writeString(log, LocalDateTime.now() + " " + day + " " + status + System.lineSeparator(),
+                StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+        } catch (Exception ignored) {
+            /* 日志失败不影响主流程 */
+        }
+    }
+
+    private String tail(String text, int max) {
+        if (text == null) {
+            return "";
+        }
+        return text.length() <= max ? text : text.substring(text.length() - max);
     }
 
     private void runNode(String ledger) {

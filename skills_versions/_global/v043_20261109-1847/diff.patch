@@ -1,0 +1,36 @@
+--- v042_20261108-0002/scripts/chain/run_chain.py
++++ v043_20261109-1847/scripts/chain/run_chain.py
+@@ -16,5 +16,5 @@
+ """
+ import argparse, json, os, re, shutil, subprocess, sys, time
+-sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "claude_profile"))
++sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "utils" / "llm"))
+ import rotation  # 10/11 多 key 轮换(scripts/utils/llm/rotation.py)
+ 
+@@ -64,5 +64,5 @@
+         return v == "1"
+     try:
+-        for line in (Path(__file__).resolve().parents[1] / "claude_profile" / "chain_flags.txt").read_text(encoding="utf-8").splitlines():
++        for line in (Path(__file__).resolve().parents[1] / "utils" / "llm" / "chain_flags.txt").read_text(encoding="utf-8").splitlines():
+             k, _, val = line.split("#")[0].partition("=")
+             if k.strip() == name:
+@@ -501,5 +501,5 @@
+     if v is None:
+         try:
+-            for line in (Path(__file__).resolve().parents[1] / "claude_profile" / "chain_flags.txt").read_text(encoding="utf-8").splitlines():
++            for line in (Path(__file__).resolve().parents[1] / "utils" / "llm" / "chain_flags.txt").read_text(encoding="utf-8").splitlines():
+                 k, _, val = line.split("#")[0].partition("=")
+                 if k.strip() == name:
+@@ -2538,5 +2538,5 @@
+     if os.environ.get("CLAUDE_MAX_CONCURRENCY"):
+         return int(os.environ["CLAUDE_MAX_CONCURRENCY"])
+-    f = Path(__file__).resolve().parents[1] / "claude_profile" / "max_concurrency.txt"
++    f = Path(__file__).resolve().parents[1] / "utils" / "llm" / "max_concurrency.txt"
+     try:
+         v = f.read_text(encoding="utf-8").split()[0]
+--- v042_20261108-0002/scripts/utils/llm/chain_flags.txt
++++ v043_20261109-1847/scripts/utils/llm/chain_flags.txt
+@@ -214,2 +214,3 @@
+ LIVE_HARD_MAX_VERSIONS=30   # 10/29 凌晨(切 kimi 烧 token): 每条线每天总版本数硬上限(含必判; 首版 / 尾盘版不算); 10/28 刘忆青 68 版 / 芷影 67 / 桃哥 61; 0 = 不限
+ LIVE_MODEL=   # 10/30 用户令: live line 模型 / key 都跟随 auto-switcher-kimi 管理的默认 settings, 不再由总控覆盖; 非空 = CLAUDE_MODEL_OVERRIDE(目前禁用)
++PICKER_DEBUG=1

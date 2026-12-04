@@ -8,13 +8,16 @@
       summary(skill, code) → 一行文本(必查 "导师同票" 用): 每次买卖带标签, 负样本醒目标出
 """
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "scripts" / "utils" / "lib"))
+from skill_aliases import skill_id  # noqa: E402
 
 
 def _rows(skill):
-    p = ROOT / "skills" / f"{skill}-skill" / "persona" / "cases_auto.jsonl"
+    p = ROOT / "skills" / f"{skill_id(skill)}-skill" / "persona" / "cases_auto.jsonl"
     try:
         return [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
     except OSError:

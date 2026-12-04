@@ -102,6 +102,8 @@ python scripts/api/cli.py call liveline.decide '{"kind":"focus","date":"2026-11-
 - `paperline/pack.py`：只公开 `real_start` / `mentor_pos_pct` / `skill_text` 等已被实际使用的只读函数。
 - `paperline/q.py`：公共只读查询 CLI；模型经 `./q` 调用，不得写业务库/下单。
 - `services/liveline/runtime/world_snapshot.py`：跨域只读世界快照；`persist=False` 或 `WORLD_SNAPSHOT_PERSIST=0` 时回放不写正式 `_live`。
+- `services/market/internal/market_knowledge.py`：market-skill 统一语义层（M/KD/KS/U → `results/_live/market_knowledge.jsonl`，带 tags/status/evidence/source）；信号、蒸馏、自选卡、聚焦共用 `match/brief`。
+- `services/liveline/internal/kline_similar_daily.py`：K 线相似度日更（候选池分钟路径 + 当日四桶预计算）；盘中由 `runtime.py` 在 10:00/10:30/11:30/14:00 前预计算。
 - `utils/lib/req_guard.py/.mjs`：HTTP 外网统一限速/预算/熔断；`utils/lib/tdx_guard.py`：通达信 TCP 同等防护。
 
 字段、输入输出、允许调用方和修改规则以本文件、函数签名、harness/schema 和契约测试为准。

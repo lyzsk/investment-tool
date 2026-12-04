@@ -9,7 +9,7 @@
 import json, re, sys, os, argparse, difflib
 from pypinyin import pinyin, Style
 
-BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # investment-tool/scripts/ (11/7 迁移后多一层 services/document/bilibili)
+BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))  # investment-tool/scripts/ (bilibili→document→services→scripts)
 MODELS = os.path.join(BASE, "models")
 sys.path.insert(0, MODELS)
 from local_llm import chat as llm_chat  # 10/7 统一客户端(去 requests 依赖; 剥<think>/超时一致)

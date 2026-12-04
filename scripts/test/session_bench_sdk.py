@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT / "scripts" / "test"), str(ROOT / "scripts" / "lib"), str(ROOT / "scripts" / "claude_profile")]
+sys.path[:0] = [str(ROOT / "scripts" / "test"), str(ROOT / "scripts" / "lib"), str(ROOT / "scripts" / "utils" / "llm")]
 import session_bench as SB   # noqa: E402  复用同一份材料和问题
 from claude_agent_sdk import ClaudeAgentOptions, ClaudeSDKClient, ResultMessage   # noqa: E402
 

@@ -14,7 +14,7 @@ from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 
-ROOT = SCRIPT_DIR.parents[4]
+ROOT = SCRIPT_DIR.parents[3]   # 11/24 修复: SCRIPT_DIR=目录 → parents[3]=项目根
 
 MID = "625315686"
 

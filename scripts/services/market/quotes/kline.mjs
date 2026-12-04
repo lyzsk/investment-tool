@@ -27,7 +27,7 @@ const secid = (code) => isIdx(code) ? code : (/^(60|68|11[0138]|5)/.test(code) ?
 import { spawnSync } from "node:child_process";
 import { fileURLToPath as _f2p } from "node:url";
 const _QDIR = path.dirname(_f2p(import.meta.url));
-const _PY = path.resolve(_QDIR, "../venv/Scripts/python.exe");
+const _PY = path.resolve(_QDIR, "../../../.venv/Scripts/python.exe");
 const dbSym = (code) => isIdx(code) ? mktSym(code) : (/^(8|4|920)/.test(code) ? "bj" + code : mktSym(code));
 async function dbDaily(code, { beg = "19900101", klt = 101 } = {}) {
     if (+klt !== 101) throw new Error("db 只有日线");

@@ -1,0 +1,99 @@
+{
+ "skill": "liurenih",
+ "unit": "skill",
+ "version": {
+  "v": 14,
+  "id": "v014_20261116-2320",
+  "ts": "2026-11-16T23:20:34",
+  "effective_from": "2026-11-16T22:17:07",
+  "unit": "skill",
+  "version_hash": "a108d9c0aba125f59faf7ef6b5c33089f814b51adca06b320e45254efd8cbc8f",
+  "cat_hash": {
+   "数据": "9d91849fa50de3ae948f20bbf7af871190569a1dce1a49a4ffbe47db86c254c3",
+   "画像": "80984a37023ea44f12e0c87ab392a7e1ba8dc66ac8c6cf2d6d16773131980634"
+  },
+  "data_hash": "1b1257ba5bc068c1820ac7e336f9b93144c72491299777a7584f572b2771650f",
+  "parent": "v013_20261112-0016",
+  "changed": {
+   "added": [],
+   "modified": [
+    "persona/cases.md",
+    "persona/cases_index.md"
+   ],
+   "removed": []
+  },
+  "changed_by_cat": {
+   "画像": [
+    "persona/cases.md"
+   ],
+   "数据": [
+    "persona/cases_index.md"
+   ]
+  },
+  "data_changed": [],
+  "lines": {
+   "added": 5,
+   "removed": 4
+  },
+  "bytes_weight": 24585,
+  "why": "check-md 2026-11-16 23:20",
+  "code": {
+   "chain": "96f0d70f9cd2",
+   "distill": "4d54db1e2e41"
+  }
+ },
+ "files": {
+  "persona/cases.md": {
+   "sha256": "fa5b0e22ba978948741c42a6443f6f9a55bfaed8e2d5c6f50940987ab7d140ea",
+   "bytes": 5298,
+   "lines": 65,
+   "mtime": "2026-11-16T22:03:08",
+   "cls": "画像",
+   "bulk": false
+  },
+  "persona/cases_auto.jsonl": {
+   "sha256": "e86eed37c6b892723839958d3cfca75ea63f107f7ea33f9e560a65f7695a345a",
+   "bytes": 810853,
+   "lines": 916,
+   "mtime": "2026-11-06T21:49:15",
+   "cls": "数据",
+   "bulk": true
+  },
+  "persona/cases_index.md": {
+   "sha256": "21496a458923e8dd906b80f5d2ad85e3b596916573a8037619fff3ef61eab47a",
+   "bytes": 847,
+   "lines": 6,
+   "mtime": "2026-11-16T22:17:07",
+   "cls": "数据",
+   "bulk": false
+  },
+  "persona/fingerprint.md": {
+   "sha256": "8fcda5571dac681cb148dbf371438a541dc212574c45f82b74ebbf293b29b918",
+   "bytes": 18440,
+   "lines": 266,
+   "mtime": "2026-11-11T22:50:33",
+   "cls": "数据",
+   "bulk": false
+  }
+ },
+ "code": {
+  "chain": "96f0d70f9cd2",
+  "distill": "4d54db1e2e41",
+  "chain_files": {
+   "scripts/chain/run_chain.py": "674349500735",
+   "skills/liurenih-skill/workflows/chain.md": null,
+   "skills/liurenih-skill/SKILL.md": null,
+   "scripts/paperline/vendor/params.yaml": "58b89a0d0de5"
+  },
+  "distill_files": {
+   "skills/liurenih-skill/workflows/distill.md": null,
+   "scripts/services/mentor/tzzb/distill_daily.py": "4b93ab6f0efe",
+   "scripts/services/mentor/tzzb/llm_batch_tzzb.py": "65b4b02dc744",
+   "scripts/services/mentor/tzzb/mentor_fingerprint.py": "c3ea15a6e096",
+   "scripts/services/document/bilibili_backfill/backfill_bilibili.py": "0d06fa89b944",
+   "scripts/services/document/md/gen_profile_index.py": "c7852e516428",
+   "scripts/services/document/md/gen_rules_index.mjs": "6ee6d0e16332",
+   "scripts/services/document/md/check_md_daily.py": "8535026307f6"
+  }
+ }
+}

@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT / "scripts" / "backfill_bilibili"), str(ROOT / "scripts" / "test"), str(ROOT / "scripts" / "market")]
+sys.path[:0] = [str(ROOT / "scripts" / "services" / "document" / "bilibili_backfill"), str(ROOT / "scripts" / "test"), str(ROOT / "scripts" / "services" / "market" / "internal")]
 OUT = ROOT / "results" / "inv-stock" / "test" / "telegraph"
 FEE = 0.15
 

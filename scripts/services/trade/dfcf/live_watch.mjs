@@ -252,6 +252,16 @@ function render() {
     }
     L.push("", "## ① 大盘");
     L.push((m.indexes || []).map((x) => `${x.name} ${x.last}(${x.pct}%, 额${x.amtYi}亿)`).join(" | ") || `指数失败 ${m.indexErr || ""}`);
+    // 11/9 晚: 昨日大盘日内形态（regime_intraday.json 数据底座；signals / 自选 / 盯盘共用同一份）
+    try {
+        const ri = JSON.parse(fs.readFileSync(path.join(ROOT, "downloads", "market", "regime", "regime_intraday.json"), "utf8"));
+        const pdays = Object.keys(ri).filter((d) => d < day).sort();
+        const pd = pdays[pdays.length - 1];
+        if (pd && ri[pd]?.market_tag) {
+            const r = ri[pd];
+            L.push(`昨日(${pd})大盘形态: **${r.market_tag}**${r.分水岭 ? ` 分水岭 ${r.分水岭}` : ""} | 上证 ${r.上证?.tag || "-"} / 深成 ${r.深成?.tag || "-"} / 创业板 ${r.创业板?.tag || "-"}`);
+        }
+    } catch { /* 数据还没有就算了，不拖垮盯盘 */ }
     if (m.futures) L.push("", "期货: " + m.futures.split(String.fromCharCode(10)).join(String.fromCharCode(10) + "  "));
     if (hm() >= 915) {   // 10/18 用户定: 竞价过程给实盘用(9:15~9:20 可撤 / 9:20~9:25 不可撤 / 9:25 撮合; 9:25~9:30 想挂单就看这节)
         L.push("", "## ⓐ 集合竞价(持仓/关注票 + 名单里 9:20 后抬价/压价最多)", auctionMd(loadAuction(day), CODES, { top: 3 }));

@@ -1,0 +1,99 @@
+{
+ "skill": "huweigang",
+ "unit": "skill",
+ "version": {
+  "v": 14,
+  "id": "v014_20261116-2320",
+  "ts": "2026-11-16T23:20:34",
+  "effective_from": "2026-11-16T22:17:07",
+  "unit": "skill",
+  "version_hash": "fb8bfed9b395e60358fcbde970232afe34fe595bf46a5f450154abfee6783d91",
+  "cat_hash": {
+   "数据": "ba2e8107d4f5b7bb63cac3060209054ee1a90147ac8001556bdd8a93a4efac5f",
+   "画像": "8d983047cca5e1bfde2ffb7d553ec2afe2e907a253dafc8d26c7b2cdff7a6f03"
+  },
+  "data_hash": "7879f8416987d7e5368bd828e3a47df5ebad220e756a16f10a1a904680a0ac81",
+  "parent": "v013_20261112-0016",
+  "changed": {
+   "added": [],
+   "modified": [
+    "persona/cases.md",
+    "persona/cases_index.md"
+   ],
+   "removed": []
+  },
+  "changed_by_cat": {
+   "画像": [
+    "persona/cases.md"
+   ],
+   "数据": [
+    "persona/cases_index.md"
+   ]
+  },
+  "data_changed": [],
+  "lines": {
+   "added": 6,
+   "removed": 5
+  },
+  "bytes_weight": 34480,
+  "why": "check-md 2026-11-16 23:20",
+  "code": {
+   "chain": "924f9ac6c0d3",
+   "distill": "3f71da11cc2e"
+  }
+ },
+ "files": {
+  "persona/cases.md": {
+   "sha256": "cd79360238e1b593e01ce8b19b155311d2b3b1ea4fc4c4c64298f21aba242db5",
+   "bytes": 15331,
+   "lines": 168,
+   "mtime": "2026-11-16T22:03:08",
+   "cls": "画像",
+   "bulk": false
+  },
+  "persona/cases_auto.jsonl": {
+   "sha256": "314072f4a1663ba7f896de693c3a08ef647ec603a0f66fbc57b4746b7f002596",
+   "bytes": 1503309,
+   "lines": 1673,
+   "mtime": "2026-11-06T21:50:14",
+   "cls": "数据",
+   "bulk": true
+  },
+  "persona/cases_index.md": {
+   "sha256": "2fb79898280b855fb7c0ea749aeaa8c43fa4501fd77c4c90e0dc38c4c165cfb6",
+   "bytes": 872,
+   "lines": 6,
+   "mtime": "2026-11-16T22:17:07",
+   "cls": "数据",
+   "bulk": false
+  },
+  "persona/fingerprint.md": {
+   "sha256": "fbbb5a7a22dc9e5a4d5e27d66c1fa78c0dabd638cb9fb857d0bf58bafaf3276d",
+   "bytes": 18277,
+   "lines": 263,
+   "mtime": "2026-11-11T22:50:33",
+   "cls": "数据",
+   "bulk": false
+  }
+ },
+ "code": {
+  "chain": "924f9ac6c0d3",
+  "distill": "3f71da11cc2e",
+  "chain_files": {
+   "scripts/chain/run_chain.py": "674349500735",
+   "skills/huweigang-skill/workflows/chain.md": null,
+   "skills/huweigang-skill/SKILL.md": null,
+   "scripts/paperline/vendor/params.yaml": "58b89a0d0de5"
+  },
+  "distill_files": {
+   "skills/huweigang-skill/workflows/distill.md": null,
+   "scripts/services/mentor/tzzb/distill_daily.py": "4b93ab6f0efe",
+   "scripts/services/mentor/tzzb/llm_batch_tzzb.py": "65b4b02dc744",
+   "scripts/services/mentor/tzzb/mentor_fingerprint.py": "c3ea15a6e096",
+   "scripts/services/document/bilibili_backfill/backfill_bilibili.py": "0d06fa89b944",
+   "scripts/services/document/md/gen_profile_index.py": "c7852e516428",
+   "scripts/services/document/md/gen_rules_index.mjs": "6ee6d0e16332",
+   "scripts/services/document/md/check_md_daily.py": "8535026307f6"
+  }
+ }
+}

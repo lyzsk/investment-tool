@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT / "scripts" / "claude_profile"), str(ROOT / "scripts" / "lib")]
+sys.path[:0] = [str(ROOT / "scripts" / "utils" / "llm"), str(ROOT / "scripts" / "lib")]
 import claude_call as CC  # noqa: E402
 import rotation  # noqa: E402
 

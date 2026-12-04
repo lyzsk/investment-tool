@@ -18,10 +18,12 @@
   - 其余: signals.py 口径 + 现有 10/19~11/06 回放, 样本不足标 v0
 """
 import json
+import sys
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(ROOT / "scripts" / "services" / "market" / "internal"))
 RULE_INDEX = ROOT / "results" / "_live" / "rule_index.jsonl"
 ODDS = ROOT / "results" / "_live" / "signal_odds.json"
 T1DIR = ROOT / "results" / "_live"
@@ -32,7 +34,8 @@ _KL = {}
 
 # ---------------------------------------------------------------- 基础特征
 def _features(ev, ctx):
-    regime = ctx.get("prev_regime")
+    ir = ctx.get("intraday_regime") or {}
+    regime = ir.get("state") or ctx.get("prev_regime")   # 11/9: 盘中实时优先, 没有回退 T-1
     market_green = None
     mn = ctx.get("market_now") or ""
     if "上证" in mn:
@@ -463,10 +466,11 @@ def _t1(ev):
 
 
 def _kline_score(kl):
-    """K 线相似度加分（11/8 用户令: 很有用, 先接打分）
+    """K 线相似度加分（11/8 用户令: 很有用, 先接打分；11/13 加中档）
     kl = build_kline_similar 的单票结果；样本 >=20 才用，避免小样本噪声。
-    相似样本次日最高中位 >=2% 且 >0 比例 >=70% → +1；中位 <0 → -1；其余 0。
-    只作加分项，不改变信号本身的三档结构。
+    强: 次日最高中位 >=2% 且 >0 比例 >=70% → +1；中: 中位 >=1% 且 >0 >=65% → +0.5；
+    负: 中位 <0 → -0.5；强负: 中位 <-1% 且 >0 <40% → -1。
+    只作加分项，不改变信号本身的三档结构；档位未做样本外校准。
     """
     if not kl or int(kl.get("样本") or 0) < 20:
         return 0.0, None
@@ -476,8 +480,12 @@ def _kline_score(kl):
         return 0.0, None
     if med >= 2.0 and pos >= 0.7:
         return 1.0, f"kline=相似次日最高中位{med:+.1f}%,>0比例{pos:.0%}(+1)"
+    if med >= 1.0 and pos >= 0.65:
+        return 0.5, f"kline=相似次日最高中位{med:+.1f}%,>0比例{pos:.0%}(+0.5)"
+    if med < -1.0 and pos < 0.4:
+        return -1.0, f"kline=相似次日最高中位{med:+.1f}%,>0比例{pos:.0%}(-1)"
     if med < 0:
-        return -1.0, f"kline=相似次日最高中位{med:+.1f}%(-1)"
+        return -0.5, f"kline=相似次日最高中位{med:+.1f}%(-0.5)"
     return 0.0, None
 
 
@@ -488,8 +496,9 @@ def _kline(ev, ctx):
         return None
     at = "10:00" if t < "10:30" else "10:30" if t < "11:30" else "11:30" if t < "14:00" else "14:00"
     key = (D, at)
-    if key not in _KL:
-        p = T1DIR / f"kline_similar_{D}_{at.replace(':', '')}.json"
+    p = T1DIR / f"kline_similar_{D}_{at.replace(':', '')}.json"
+    # 文件可能在本进程启动后才生成；None 不能永久缓存
+    if key not in _KL or (_KL[key] is None and p.exists()):
         try:
             _KL[key] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
         except (OSError, ValueError):
@@ -565,6 +574,71 @@ def _rules_for(ev, ctx):
     return rules[:3]
 
 
+_CASE = {}
+_MARKET = {}
+
+
+def _market_for(ev, ctx):
+    """market-skill 统一语义层：按当前市况/题材/板高/时段/信号名取 top2。
+    只作情境提示与失效提醒，不在未校准时改分数/方向（项目 11/10 约束）。"""
+    key = (str(ev.get("sig") or ""), str(ev.get("sig_name") or ""), str(ev.get("detail") or "")[:120],
+           str(ctx.get("theme_name") or ""), str(ctx.get("theme_phase") or ""), int(ctx.get("board") or 0),
+           str(ctx.get("time_slot") or ""), str((ctx.get("intraday_regime") or {}).get("market_tag") or ""))
+    if key in _MARKET:
+        return _MARKET[key]
+    try:
+        import market_knowledge as MK
+        ir = ctx.get("intraday_regime") or {}
+        b = ctx.get("board")
+        try:
+            bn = int(str(b).replace("板", "")) if b not in (None, "", 0, "0") else 0
+        except ValueError:
+            bn = 0
+        q = {
+            "market": ir.get("market_tag") or ctx.get("market_now") or "",
+            "emotion": ir.get("market_tag") or ctx.get("theme_phase") or "",
+            "theme": ctx.get("theme_name") or "",
+            "theme_stage": ctx.get("theme_phase") or "",
+            "board": f"{bn}板" if bn else "",
+            "timing": ctx.get("time_slot") or "",
+            "pattern": ev.get("sig_name") or "",
+            "text": " ".join(str(x) for x in (ev.get("sig_name"), ev.get("detail"),
+                                              ctx.get("theme_name"), ctx.get("theme_phase")) if x),
+        }
+        rows = MK.match(q, top=2)
+        _MARKET[key] = [{"id": r["id"], "title": r["title"][:120], "status": r["status"],
+                         "action": (r.get("action") or r.get("rule") or "")[:240],
+                         "why": r.get("why") or [], "evidence": r.get("evidence") or {},
+                         "polarity": r.get("polarity")} for r in rows]
+    except Exception as e:  # noqa: BLE001
+        _MARKET[key] = [{"error": f"{type(e).__name__}: {e}"[:160]}]
+    return _MARKET[key]
+
+
+def _case_hint(ev, ctx, action):
+    """11/10：只在实际买/卖信号上查相似案例；复用 ontology.case_retrieval，不另造检索。
+    输出含同情境格子、正负样本、T+1/T+3 结果；失败显式记录，不静默。"""
+    if action not in ("buy", "sell"):
+        return None
+    code, D = str(ev.get("code") or ""), str(ctx.get("D") or "")
+    if not code or not D:
+        return None
+    key = (code, D, action, ev.get("px"), str(ctx.get("time_slot") or ""))
+    if key not in _CASE:
+        try:
+            sys.path.insert(0, str(ROOT / "scripts" / "ontology" / "core"))
+            import case_retrieval as CR
+            q = CR.query_situation(code, D, side="买" if action == "buy" else "卖",
+                                   px=ev.get("px"), t=ctx.get("t"))
+            R = CR.retrieve(q)
+            text = CR.render(R)
+            _CASE[key] = {"text": text[:1400], "n": R.get("n_dp"),
+                          "summary": next((x for x in text.splitlines() if "正率" in x), "")}
+        except Exception as e:   # noqa: BLE001
+            _CASE[key] = {"error": repr(e)}
+    return _CASE[key]
+
+
 def grade(ev, ctx):
     """事件 + 情境 → 分级判决"""
     sig = ev.get("sig") or ""
@@ -581,15 +655,35 @@ def grade(ev, ctx):
     if ks:
         score += ks
         reasons.append(kr)
+    elif kl:
+        hi = kl.get("之后最高") or {}
+        reasons.append(f"K线相似 n={kl.get('样本')} 之后最高中位{hi.get('中位')}%（>0 {hi.get('>0比例')}）")
     if score >= spec["a"]:
         g = "a"
     elif score <= spec["c"]:
         g = "c"
     else:
         g = "b"
+    # 11/10：新底座只补充情境理由与失效提醒，不在未校准前改分数/方向。
+    mt = ctx.get("prev_market_tag")
+    if mt in ("冲高回落", "跳水"):
+        reasons.append(f"昨日大盘{mt}")
+    t1o = ctx.get("t1_order_prev") or {}
+    if t1o.get("hi_in_first30") and (t1o.get("pullback") or 0) < -1:
+        reasons.append(f"昨日早盘冲高后回落{t1o['pullback']:+.1f}%")
+    ac = ctx.get("auction_ctx") or {}
+    if ac.get("条件"):
+        reasons.append(f"{ac['条件']} 当日收{ac.get('当日收')}")
     d = spec["dir"]
     action = "buy" if (d == "buy" and g == "a") else "sell" if (d == "sell" and g == "a") else \
              "watch" if g == "b" else ("avoid" if d == "buy" else "hold")
+    case_hint = _case_hint(ev, ctx, action)
+    if case_hint and case_hint.get("summary"):
+        reasons.append("相似案例 " + case_hint["summary"])
+    market_rules = _market_for(ev, ctx)
+    if market_rules and not market_rules[0].get("error"):
+        reasons.append("市场统计 " + "；".join(
+            f"{x['id']} {x['title'][:36]}" for x in market_rules))
     if d == "buy" and g == "a" and ev.get("hold") and spec.get("a_hold"):
         action = spec["a_hold"]   # 11/8: 弱买点持仓时只持有, 不加仓
     if d == "buy" and g == "c" and ev.get("hold") and spec.get("c_hold"):
@@ -599,6 +693,16 @@ def grade(ev, ctx):
         action = spec["c_hold"] if ok else "hold"   # 持仓但不该卖 -> 不卖出
     # 置信: 分值与样本无关, 只是规则置信; 真概率由 signal_odds 提供
     conf = 0.5 + max(-0.3, min(0.3, score / 10))
+    opponent_levels = None
+    try:
+        import opponent_model as OM
+        px0 = float(ev.get("px") or 0)
+        pct0 = ctx.get("pct")
+        prev0 = px0 / (1 + pct0 / 100) if px0 and pct0 is not None and pct0 > -99 else None
+        opponent_levels = OM.mechanical_levels(px0, prev=prev0,
+                                               vw=(ctx.get("intraday_path") or {}).get("vwap")) if px0 else None
+    except Exception as e:   # noqa: BLE001
+        reasons.append(f"对手盘模型失败:{type(e).__name__}")
     return {
         "grade": g,
         "action": action,
@@ -616,4 +720,7 @@ def grade(ev, ctx):
         "n": None,
         "note": spec.get("note", ""),
         "features": f,
+        "case_hint": case_hint,
+        "market_rules": market_rules,
+        "opponent_levels": opponent_levels,
     }

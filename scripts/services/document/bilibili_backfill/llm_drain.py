@@ -22,7 +22,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
-ROOT = HERE.parents[4]
+ROOT = HERE.parents[3]   # 11/24 修复: HERE=目录 → parents[3]=项目根
 
 sys.path.insert(0, str(HERE))
 

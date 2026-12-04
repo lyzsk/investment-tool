@@ -1,6 +1,6 @@
 # tzzb 账本来源与选拔规则（references/ledgers.md, 2026-10-07 建档/晚二改审阅版）
 
-> 机器可读版=`scripts/tzzb/tzzb_ledgers.json`。⚠**本表为待用户复核的终稿候选**——json 已按此改（可回滚：信阳谷神一条命令加回；鳄狼King 若否决则出列仅留档案）。
+> 机器可读版=`scripts/services/mentor/tzzb/tzzb_ledgers.json`。⚠**本表为待用户复核的终稿候选**——json 已按此改（可回滚：信阳谷神一条命令加回；鳄狼King 若否决则出列仅留档案）。
 > 直查链接点开=该账本当日流水 JSON（`position_change_by_share` 端点，浏览器直接看）。
 
 ## 六个比赛（key → 名称）

@@ -1281,6 +1281,7 @@ def main():
     g.add_argument("--all", action="store_true", help="全部 skill + 全局件")
     g.add_argument("--global", dest="glob", action="store_true", help="只存全局件")
     a.add_argument("--why", default="manual")
+    a.add_argument("--no-sync", action="store_true", help="快照后不刷新 .claude/skills")
     a = sub.add_parser("log")
     a.add_argument("--skill", required=True, help=f"skill 名; {GLOBAL} = 全局件")
     for name in ("metrics", "check"):
@@ -1340,6 +1341,9 @@ def main():
                 else:
                     print(f"{s}: 无变化")
         print(f"JSON:{json.dumps({'units': len(sk), 'new_versions': n_new}, ensure_ascii=False)}")
+        if not args.no_sync:
+            rc_sy, out_sy = run_sync(P)
+            print(f"SYNC_SKILLS {'OK' if rc_sy == 0 else 'FAIL rc=' + str(rc_sy)} | {out_sy.strip().splitlines()[-1] if out_sy.strip() else ''}")
     elif args.cmd == "log":
         idx = load_index(P, args.skill)
         for e in idx["versions"]:

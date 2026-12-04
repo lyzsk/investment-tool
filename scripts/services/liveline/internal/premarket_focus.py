@@ -20,7 +20,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[4]
 LIVE = ROOT / "results" / "_live"
 SNAP = ROOT / "scripts" / "dfcf" / "snapshots"
-sys.path[:0] = [str(ROOT / "scripts" / "paperline"), str(ROOT / "scripts" / "ontology" / "knowledge"), str(ROOT / "scripts" / "utils" / "hermes")]
+sys.path[:0] = [str(ROOT / "scripts" / "paperline"), str(ROOT / "scripts" / "ontology" / "knowledge"),
+                str(ROOT / "scripts" / "utils" / "hermes"), str(ROOT / "scripts" / "services" / "kline" / "internal"),
+                str(ROOT / "scripts" / "services" / "market" / "internal")]
 
 
 def jl(p, d=None):
@@ -367,6 +369,34 @@ def market_context(E, F, day, themes):
     return lines
 
 
+def us_concepts(day, limit=5):
+    """当日 md 加红电报里与美股概念/板块相关的原文；只列原文，不做 A 股映射。
+    用户 11/11: 聚焦卡用当日最新电报 + T-1 数据底座；越新越好；联网搜索由模型按需，卡片不自动搜。"""
+    us_strict = ("美股", "纳指", "道指", "标普", "费半", "费城半导体", "美股盘前", "美股收盘", "隔夜全球要闻")
+    us_names = ("英伟达", "台积电", "博通", "AMD", "高通", "恩智浦", "海力士", "闪迪",
+                "CoreWeave", "OpenAI", "Anthropic", "特斯拉", "苹果", "微软", "谷歌", "亚马逊", "Meta")
+    for p in sorted((ROOT / "md").glob(f"*/{day}.md")):
+        text = p.read_text(encoding="utf-8", errors="replace")
+        m = re.search(r"(?ms)^## 加红电报\s*$(.*?)(?=^## |\Z)", text)
+        if not m:
+            continue
+        rows = []
+        for line in m.group(1).splitlines():
+            mm = re.match(r"-\s*\[(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2})\]\s*(.*)$", line.strip())
+            if not mm:
+                continue
+            body = mm.group(3)
+            hit = any(k in body for k in us_strict) or (
+                any(k in body for k in us_names) and any(k in body for k in ("美股", "盘前", "隔夜", "纳斯达克")))
+            if hit:
+                body = re.sub(r"\]\(https?://[^)]+\)\s*$", "]", body).strip()
+                rows.append((mm.group(2), body))
+        if rows:
+            rows.sort()
+            return [f"{t} {body[:120]}" for t, body in rows[-limit:]]
+    return []
+
+
 def theme_map(E):
     """从 expect 的题材/梯队/断板观察里反查 code→题材（只用于卡片展示）。"""
     out = {}
@@ -431,6 +461,67 @@ def risk_warn(day, items):
             for code, (prob, issued) in sorted(latest.items(), key=lambda x: -(x[1][0] or 0))]
 
 
+_CASE = {}
+
+
+def case_hint(code, day):
+    """11/10：盘前候选附同情境案例摘要；复用 ontology.case_retrieval，失败返回空。"""
+    key = (str(code), str(day))
+    if key not in _CASE:
+        try:
+            sys.path.insert(0, str(ROOT / "scripts" / "ontology" / "core"))
+            import case_retrieval as CR
+            R = CR.retrieve(CR.query_situation(code, day, side="买"))
+            txt = CR.render(R)
+            _CASE[key] = next((x for x in txt.splitlines() if "正率" in x), "")
+        except Exception:   # noqa: BLE001
+            _CASE[key] = ""
+    return _CASE[key]
+
+
+_KF = {}
+
+
+def kline_family(code, day):
+    """K 线形态族 + 同族次日统计；盘中盘前都查 ≤day 的最近标签，显式保留 asof/exact。"""
+    key = (str(code), str(day))
+    if key not in _KF:
+        try:
+            import shape_lib as SL
+            r = SL.query(code, day)
+            if r:
+                g = r.get("全期") or {}
+                _KF[key] = {"fam": r.get("fam"), "asof": r.get("asof"), "exact": r.get("exact"),
+                            "n": g.get("n"), "次日收": g.get("次日收 P25/中/P75"),
+                            "次日最高": g.get("次日最高 P25/中/P75")}
+            else:
+                _KF[key] = None
+        except Exception:  # noqa: BLE001
+            _KF[key] = None
+    return _KF[key]
+
+
+def kline_line(x):
+    k = (x or {}).get("kline")
+    if not k:
+        return ""
+    return (f"K线族 {k.get('fam')}（asof {k.get('asof')} exact={k.get('exact')}）"
+            f" 同族次日收 {k.get('次日收')} / 次日最高 {k.get('次日最高')} n={k.get('n')}")
+
+
+def latest_zixuan_plan(day):
+    """11/10：读取前一晚自选结构化计划，供次日早盘聚焦复用；找不到返回空。
+    11/11 用户批：必须校验 plan.target_date == day，不能只按目录名取最新——
+    缺当天 plan 时若回退到更早文件，会把前一天的候选当成今天的。
+    """
+    fs = sorted(p for p in LIVE.glob("20*/zixuan_plan.json") if p.parent.name < day)
+    for p in reversed(fs):
+        j = jl(p, {})
+        if str(j.get("target_date") or "") == str(day):
+            return j
+    return {}
+
+
 def build(day):
     E = jl(LIVE / day / "expect.json", {}) or {}
     W = jl(LIVE / day / "watch_seed.json", {}) or {}
@@ -470,6 +561,8 @@ def build(day):
         x = {"code": c, "name": name or c, "why": why, "theme": kw.pop("theme", None) or thm.get(c)}
         x.update(kw)
         x["profile"] = prof(c)
+        x["case_hint"] = case_hint(c, day)
+        x["kline"] = kline_family(c, E.get("D") or day)
         return x
 
     # 0) 用户当天手工优先级：低吸先放，且不占自动名额
@@ -478,6 +571,20 @@ def build(day):
         if c and c not in seen:
             add(left, seen, item(c, u.get("name") or names.get(c) or c, u.get("why") or "手工优先级",
                                 cond=u.get("cond"), fail=u.get("fail")))
+    # 0b) 昨晚自选计划优先进入次日候选：真正连板归右侧，首板/回踩归左侧；持仓仍排除，后续原候选去重。
+    zp = latest_zixuan_plan(day)
+    for th in zp.get("themes") or []:
+        for s in th.get("stocks") or []:
+            c = str(s.get("code") or "")
+            if not c or c in hold or c in seen or s.get("role") == "跟风":
+                continue
+            why = f"昨晚自选：{th.get('theme')} {th.get('stage')}·{s.get('role')}；早盘需竞价确认"
+            x = item(c, s.get("name") or names.get(c) or c, why, theme=th.get("theme"),
+                     cond="竞价/承接确认后再做", fail="题材退潮或个股跌破前低")
+            if (x.get("profile") or {}).get("streak", 0) >= 2 and len(right) < n_right:
+                add(right, seen, x)
+            elif len(left) < n_left:
+                add(left, seen, x)
     # 右侧：主线梯队里板高最高的（排除持仓）
     for f in focus:
         for s in f.get("梯队") or []:
@@ -568,10 +675,21 @@ def build(day):
         lines.append("字辈: " + " / ".join(parts))
     lines.append(f"昨日梯队: 4板{ladder.get('4', 0)} · 3板{ladder.get('3', 0)} · 2板{ladder.get('2', 0)} · 1板{ladder.get('1', 0)} → 名额: 右{n_right}/左{n_left}/T+1 {n_t1}/T+0 {n_t0}（动态，弱市收缩；持仓不列入）")
     fs = fage(day)
+    if zp.get("themes"):
+        lines += ["昨晚计划: " + " / ".join(f"{x.get('theme')}({x.get('stage')})" for x in zp["themes"]) + "；以下候选已先按昨晚计划去重"]
+        zv = zp.get("verification") or {}
+        zs = zv.get("stats") or {}
+        if zs.get("n"):
+            lines.append(f"前次验证({zv.get('verified_date')}): 买入腿 n={zs.get('n')}，冲高概率 {zs.get('冲高概率')}")
     if fs:
         lines += ["发哥盘前: " + "；".join(fs[:4])]
     else:
         lines += ["发哥盘前: spec 未生成/未到，今天不硬编外围判断"]
+    uc = us_concepts(day)
+    if uc:
+        lines += ["", "美股概念(电报原文, 仅参考, 不映射): " + " / ".join(uc)]
+    else:
+        lines += ["", "美股概念: 当日电报暂未解析（需要更细概念，模型按需联网检索）"]
 
     # 11/4 用户批: 隔夜外围 → A股方向(机械, premarket_global.py)
     # 11/5 修: 原"文件不存在才补"会沿用前一晚 21:00 抓的旧快照(那时美股当天还没收盘),
@@ -600,6 +718,22 @@ def build(day):
     themes = [x.get("theme") for x in (left + right) if x.get("theme")]
     themes += [x for x in (F.get("themes") or []) if x]
     lines += [""] + market_context(E, F, day, themes)
+    # market-skill 统一语义层：只作约束/刹车，不代替个股
+    try:
+        import market_knowledge as MK
+        sel = left + right
+        ths = list(dict.fromkeys([x.get("theme") for x in sel if x.get("theme")]))[:3]
+        stages = [(theme_history(t, day).get("stage") or "") for t in ths]
+        b = max([((x.get("profile") or {}).get("max_board") or 0) for x in sel] or [0])
+        zt = market_snapshot(day).get("涨停")
+        mk = MK.brief({"market": f"涨停{zt}家" if zt is not None else "",
+                       "emotion": " ".join(stages), "theme": " ".join(ths), "theme_stage": " ".join(stages),
+                       "board": f"{b}板" if b else "", "timing": "09:00盘前",
+                       "text": " ".join(str(x.get("why") or "") for x in sel), "purpose": "card"}, top=3)
+        if mk:
+            lines += ["", "市场共性规则（只作约束，不代替个股）:"] + mk
+    except Exception:  # noqa: BLE001
+        pass
     if F.get("theme_note"):
         lines += ["", "题材催化: " + F["theme_note"]]
     if left:
@@ -615,7 +749,11 @@ def build(day):
                 lines.append("  股性(历史行为): " + x["character"])
             if x.get("odds"):
                 lines.append("  概率底座: " + x["odds"])
+            if x.get("case_hint"):
+                lines.append("  相似案例: " + x["case_hint"])
             lines.append("  " + profile_line(x.get("profile")))
+            if kline_line(x):
+                lines.append("  " + kline_line(x))
             if x.get("why"):
                 lines.append("  逻辑: " + x["why"])
             if x.get("cond") or x.get("fail"):
@@ -632,6 +770,8 @@ def build(day):
         lines += ["", f"反抽观察（{len(rebound)}，退潮期：只反抽不低吸）:"]
         for x in rebound:
             lines.append(f"· {x['name']}({x['code']})" + (f" {x['theme']}" if x.get("theme") else "") + " — " + profile_line(x.get("profile")))
+            if kline_line(x):
+                lines.append("  " + kline_line(x))
             if x.get("ctx"):
                 lines.append("  情境: " + x["ctx"])
             if x.get("guard"):
@@ -640,8 +780,12 @@ def build(day):
         lines += ["", f"右侧/连板（{len(right)}）:"]
         for x in right:
             lines.append(f"· {x['name']}({x['code']})" + (f" {x['theme']}" if x.get("theme") else "") + " — " + profile_line(x.get("profile")))
+            if kline_line(x):
+                lines.append("  " + kline_line(x))
             if x.get("why"):
                 lines.append("  逻辑: " + x["why"])
+            if x.get("case_hint"):
+                lines.append("  相似案例: " + x["case_hint"])
     if t1:
         lines.append(f"T+1 续板/趋势（{len(t1)}）: " + " / ".join(f"{x['name']}({x['code']})" for x in t1))
     if t0:

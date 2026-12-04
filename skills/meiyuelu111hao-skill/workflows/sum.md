@@ -8,5 +8,5 @@
 
 # 硬数据层(机械)
 
-node scripts/tzzb/gen_tzzb_md.mjs --ledger meiyuelu --all --write
+node scripts/services/mentor/tzzb/gen_tzzb_md.mjs --ledger meiyuelu --all --write
 ```

@@ -1,4 +1,4 @@
-<!-- 由 scripts/kline_study/stat_inference.py 生成 -->
+<!-- 由 scripts/services/kline/internal/stat_inference.py 生成 -->
 
 h5 超额(T+1 开盘买, 第 5 日收盘卖, 减同日全池均值), 未扣成本。单位 %。块自助: 按日平均超额序列, 块长 10 日, 2000 次; 安慰剂: 每个样本换成同日随机一只股票, 1000 次。
 

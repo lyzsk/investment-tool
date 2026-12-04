@@ -55,6 +55,19 @@ def build(store, skill, question, day, at, limit=12):
         topology = TOPO.compact(codes[0], day)
     except Exception as e:   # noqa: BLE001
         topology = {"err": repr(e)[:200], "as_of": day}
+    market_rules = []
+    try:
+        sys.path.insert(0, str(ROOT / "scripts" / "services" / "market" / "internal"))
+        import market_knowledge as MK
+        dims = primary["context"]["dimensions"]
+        mctx = {"theme": " ".join(dims.get("theme") or []), "theme_stage": dims.get("cycle_stage"),
+                "emotion": dims.get("cycle_stage"), "board": dims.get("position") or dims.get("pattern"),
+                "timing": "盘中", "pattern": dims.get("pattern"), "market": dims.get("cycle_stage") or "",
+                "text": f"{question} " + " ".join(names.get(c) or c for c in codes[:5]), "purpose": "card"}
+        market_rules = [{k: r.get(k) for k in ("id", "family", "status", "title", "action", "why", "evidence", "polarity")}
+                        for r in MK.match(mctx, top=3)]
+    except Exception as e:  # noqa: BLE001
+        market_rules = [{"error": f"{type(e).__name__}: {e}"[:160]}]
     return {"contract_version": "1.1", "mode": "market_pool_consult", "skill": skill, "code": "AUTO", "question": question,
             "at": f"{day}T{at}", "account_mode": "real_start_excluding_601988" if account else "no_account_no_order", "account": account,
             "account_scale": (account or {}).get("scaled"),
@@ -64,4 +77,5 @@ def build(store, skill, question, day, at, limit=12):
             "facts01": facts01, "persona_stable": stable, "persona_on_demand": var, "persona_info": info,
             "knowledge": primary, "knowledge_pool": packs, "market_state": {k: v for k, v in state0.items() if k != "pack"},
             "live02": live02(codes[0], day, at), "decision_windows": evaluate_windows(state0),
-            "retrieval": retrieval, "confidence_assessment": assess(n=0, coverage_ok=not retrieval["missing"])}
+            "retrieval": retrieval, "market_rules": market_rules,
+            "confidence_assessment": assess(n=0, coverage_ok=not retrieval["missing"])}

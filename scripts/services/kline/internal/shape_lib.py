@@ -27,6 +27,62 @@ WALK = ["涨停", "冲高A杀", "高开低走", "单边上涨", "震荡", "深V"
 N = 10
 
 
+_Q = {}
+
+
+def _load_query():
+    """11/9 晚用户令：给其他环节查询用——vec.parquet 已有每票每天的 fam 标签，直接查表，不重算。"""
+    if not _Q:
+        try:
+            df = pd.read_parquet(OUT / "vec.parquet", columns=["symbol", "trade_date", "fam"])
+            _Q["df"] = df
+            _Q["by"] = {(r.symbol[2:], str(r.trade_date)): int(r.fam) for r in df.itertuples()}
+            by_code = {}
+            for r in df.itertuples():
+                by_code.setdefault(r.symbol[2:], []).append((str(r.trade_date), int(r.fam)))
+            for v in by_code.values():
+                v.sort()
+            _Q["by_code"] = by_code
+        except (OSError, ValueError):
+            _Q["by"] = {}
+            _Q["by_code"] = {}
+        try:
+            _Q["fam"] = json.loads((OUT / "families.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            _Q["fam"] = {}
+    return _Q
+
+
+def query(code, D):
+    """给定票+日期 → 所在 K 线族 + 同族次日统计（全期/近60日/票型/用户案例）。
+    数据底座统一入口：signals / 自选推荐 / 盯盘 / paper 都调这里，不各自重算。
+    返回 None = 该票在族库里完全没有 ≤D 的样本。
+    11/11 用户批（K线族数据时点）：vec.parquet 通常只到 T-1；查 T 日时回退到该票最近一个
+    ≤D 的族标签，并在 asof/exact 里标明，避免整卡 kline_family 全 null。
+    """
+    q = _load_query()
+    D = str(D)
+    fam = q["by"].get((str(code), D))
+    asof, exact = D, True
+    if fam is None:
+        prev = [x for x in (q.get("by_code") or {}).get(str(code), []) if x[0] <= D]
+        if prev:
+            asof, fam = prev[-1]
+            exact = (asof == D)
+    if fam is None:
+        return None
+    info = (q["fam"].get("families") or {}).get(str(fam)) or {}
+    return {"fam": fam, "asof": asof, "exact": exact, **info}
+
+
+def top_families(k=10):
+    """样本数最大的前 k 族（给概览/命名用）"""
+    q = _load_query()
+    fams = q["fam"].get("families") or {}
+    rows = sorted(((int(f), v.get("n", 0)) for f, v in fams.items()), key=lambda x: -x[1])
+    return [{"fam": f, "n": n, **fams.get(str(f), {})} for f, n in rows[:k]]
+
+
 def build_vec():
     cols = ["symbol", "trade_date", "open", "high", "low", "close", "atr_pct", "typ", "y1", "p1c", "p1h", "p1l"]
     df = pd.read_parquet(FEAT, columns=cols).sort_values(["symbol", "trade_date"]).reset_index(drop=True)

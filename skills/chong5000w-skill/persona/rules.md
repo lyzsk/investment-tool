@@ -1,5 +1,5 @@
 # 冲5000w · 决策规则（五闸门版, 2026-10-11 全历史回溯蒸馏草稿）
-> 核销过程记录(竞争假设 / 证伪条件 / 反例 / 登记后样本)在同目录 `rule_log.md`, 按 ### 规则编号分节(10/26 起; scripts/md/rules_split_log.py 每晚挪)
+> 核销过程记录(竞争假设 / 证伪条件 / 反例 / 登记后样本)在同目录 `rule_log.md`, 按 ### 规则编号分节(10/26 起; scripts/services/document/md/rules_split_log.py 每晚挪)
 
 > 立法: 每条必须带证据锚点, 样本≥2 才进; 现零条 = 如实(推测层覆盖不足, 不编造)。
 > 填充路径: B' 续跑(ollama 重开) → 【推测】层补齐 → tzzb-skill distill 流提取。
@@ -94,7 +94,7 @@
 ## 历史全量挖掘新增（10/18 thicken.py; 来源 fingerprint.md + hold_mining_chong5000w.md）
 
 
-> 源: `skills/chong5000w-skill/persona/fingerprint.md`(生成 2026-10-17, 成交腿 162 / 新开仓 18 / 卖出事件 63)+ `scripts/tzzb/model_out/reports/hold_mining_chong5000w.md`(10/18, 持仓日 1182, 滚动验证 10 窗)。数字全部抄自这两份材料及现有 rules.md 证据链, 未自行计算新统计量。
+> 源: `skills/chong5000w-skill/persona/fingerprint.md`(生成 2026-10-17, 成交腿 162 / 新开仓 18 / 卖出事件 63)+ `scripts/services/mentor/tzzb/model_out/reports/hold_mining_chong5000w.md`(10/18, 持仓日 1182, 滚动验证 10 窗)。数字全部抄自这两份材料及现有 rules.md 证据链, 未自行计算新统计量。
 > 通用警告: ① 数据止于 2026-07-06(源停更), 全部是 2026 上半年的历史画像; ② W1 腿语义失真(两融/期初存粮/划转)对腿层统计全线有效; ③ hold_mining 的"减仓/加仓"阈值为收盘仓位变动 >8pp, 对他 ≤10% 的碎仓不敏感(见 R9-B)。
 > 等级: 只有 R10、R11 是"滚动验证近期有效"; R12 为"曾有效·近期失效"; 其余为 fingerprint 全历史描述统计(未滚动验证)或 [线索] 级。
 - **五维卡(机械补)**: 本条没有绑定个股=不得互引/不得当同型案例; 情境=无数据(原文未给)

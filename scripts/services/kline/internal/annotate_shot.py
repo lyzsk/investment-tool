@@ -137,7 +137,10 @@ def main(shot, code, end, N=5, outp=None, ytop=None, _depth=0):
             dr.text((tx, yy), t, font=f, fill=(255, 255, 255, 255))
             yy += 40
     canvas = Image.alpha_composite(canvas.convert("RGBA"), ov).convert("RGB")
-    outp = outp or str(Path(shot).with_name(Path(shot).stem + "_标注.png"))
+    if not outp:
+        out_dir = Path(__file__).resolve().parents[4] / "results" / "kline" / end.replace("-", ".")
+        out_dir.mkdir(parents=True, exist_ok=True)
+        outp = str(out_dir / f"{code}_{Path(shot).stem}_标注.png")
     canvas.save(outp)
     print(outp, f"K线根数 {n} 校准误差 {err / abs(k):.3f} 元", o_)
     return outp, o_

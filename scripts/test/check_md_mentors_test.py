@@ -6,14 +6,14 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "scripts" / "tzzb"))
+sys.path.insert(0, str(ROOT / "scripts" / "services" / "mentor" / "tzzb"))
 import check_md_mentors as CM  # noqa: E402
 
 
 class CheckMdMentorsTest(unittest.TestCase):
     def test_user_selected_nine_and_paused_states(self):
         expected = {"gjieshenqiangshou", "zhiyingjuexin", "liuyiqing", "buchitudou0", "stzhilang",
-                    "zuoshoudeirong", "wudaokongfang", "lianghuaxiaohao", "xingjianye"}
+                    "zuoshoudeirong", "wudaokongfang", "lianghuaxiaohao", "lianghuaxiaohaoshiyan", "xingjianye"}
         states = CM.states()
         self.assertEqual(CM.enabled_ids(), expected)
         self.assertEqual(len(states), 20)
@@ -26,7 +26,7 @@ class CheckMdMentorsTest(unittest.TestCase):
         self.assertTrue((ROOT / "skills" / "antoo-skill").exists(), "暂停导师的原skill目录必须保留")
 
     def test_every_registered_positive_mentor_has_explicit_state(self):
-        registered = {r["ledger"] for r in json.loads((ROOT / "scripts" / "tzzb" / "tzzb_ledgers.json").read_text(encoding="utf-8"))
+        registered = {r["ledger"] for r in json.loads((ROOT / "scripts" / "services" / "mentor" / "tzzb" / "tzzb_ledgers.json").read_text(encoding="utf-8"))
                       if r.get("kind") == "pos" and r.get("book")}
         self.assertEqual(registered, set(CM.states()))
 

@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[4]
 sys.stdout.reconfigure(encoding="utf-8")
 sys.path.insert(0, str(ROOT / "scripts" / "utils" / "lib"))
 import mentors  # noqa: E402  10/17 二B-4: 导师登记表
+from skills_sync import sync as sync_skills  # 11/11 用户令: 沉淀后刷新 .claude/skills
 import check_md_mentors as CM  # noqa: E402  10/31 check md 白名单；显式 --ledgers 仍可人工历史复核
 ALL_LEDGERS = [x for x in mentors.active_ids("tzzb") if x in CM.enabled_ids()]   # 日常默认只跑白名单，暂停样例不进每日蒸馏
 
@@ -91,3 +92,5 @@ if all_done:
     print("=== ALL_DISTILL_DONE ===", flush=True)
 else:
     print(f"=== 未全部完成({last}) ===", flush=True)
+
+sync_skills("distill_daily")  # 11/11 用户令: 蒸馏写完 skills/ 后刷新 .claude/skills

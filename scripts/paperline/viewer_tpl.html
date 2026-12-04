@@ -241,12 +241,13 @@ function probsCard(){
 }
 
 function mentorCard(b){
-  const m = b.mentor_day; if (!m) return '';
-  const mt = DATA.mentor[b.skill]||[], same = new Set(m.same||[]);
-  return `<div class="card"><h2>导师真人当天怎么做（对照）</h2><div><b>拟人度：</b>${esc(m.verdict)}</div>
+  const m = b.mentor_day || {}, mt = DATA.mentor[b.skill]||[], same = new Set(m.same||[]);
+  if (!b.mentor_day && !mt.length) return '';
+  const verdict = m.verdict || `导师真人当日 ${mt.length} 笔（来自 tzzb 账本；无拟人度评分）`;
+  return `<div class="card"><h2>导师真人当天怎么做（对照）</h2><div><b>拟人度：</b>${esc(verdict)}</div>
    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:6px">
     <div style="flex:1;min-width:340px"><b class="small">导师真人逐笔（${mt.length} 笔）</b><table><tr><th>时间</th><th>方向</th><th>票</th><th class="num">数量</th><th class="num">价</th></tr>${mt.map(x=>`<tr class="${same.has(x[1])?'on':''}"><td>${x[0]}</td><td class="${x[3]==='BUY'?'pos':'neg'}">${x[3]==='BUY'?'买':'卖'}</td><td>${nmTag(x[1], x[2])}${same.has(x[1])?' <span class="tag">同票</span>':''}</td><td class="num">${x[5]}</td><td class="num">${x[4]}</td></tr>`).join('')||'<tr><td colspan="5" class="mute">当天没有成交</td></tr>'}</table>
-     <div class="small"><b>收盘仓位：</b>${esc(m.close)}</div></div>
+     <div class="small"><b>收盘仓位：</b>${esc(m.close || '未记录')}</div></div>
     <div style="flex:1;min-width:340px"><b class="small">本账成交（${b.trades.length} 笔）</b><table><tr><th>时间</th><th>方向</th><th>票</th><th class="num">数量</th><th class="num">价</th></tr>${b.trades.map(t=>`<tr><td>${t.t}</td><td class="${t.side==='BUY'?'pos':'neg'}">${t.side==='BUY'?'买':'卖'}</td><td>${esc((t.name||'')+' '+t.code)}${same.has(t.code)?' <span class="tag">同票</span>':''}</td><td class="num">${t.qty}</td><td class="num">${t.px}</td></tr>`).join('')||'<tr><td colspan="5" class="mute">无</td></tr>'}</table>
      <div class="small"><b>收盘持仓：</b>${Object.entries(b.positions).map(([k,p])=>`${nmTag(k,p.name)} ${p.qty}`).join('、')||'空仓'}</div></div></div></div>`;
 }

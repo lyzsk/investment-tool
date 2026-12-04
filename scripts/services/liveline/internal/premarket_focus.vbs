@@ -1,5 +1,5 @@
 ' premarket_focus.vbs - 09:00 focus card fallback (no popup; log + exit code)
-' ASCII only. Run via: wscript.exe //B "C:\Users\admin\dev\investment-tool\scripts\live\premarket_focus.vbs"
+' ASCII only. Run via: wscript.exe //B "C:\Users\admin\dev\investment-tool\scripts\services\liveline\internal\premarket_focus.vbs"
 Set sh = CreateObject("WScript.Shell")
 sh.CurrentDirectory = "C:\Users\admin\dev\investment-tool"
 ' 11/6: 原来是 False(异步), Task Scheduler 在 wscript 退出后会把子进程一起结束,

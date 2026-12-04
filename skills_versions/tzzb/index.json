@@ -814,6 +814,158 @@
     "chain": "c40e2373c378",
     "distill": "f49d00eef569"
    }
+  },
+  {
+   "v": 23,
+   "id": "v023_20261112-0016",
+   "ts": "2026-11-12T00:16:18",
+   "effective_from": "2026-11-11T22:50:33",
+   "unit": "skill",
+   "version_hash": "9df8e37f5c00b859210881380c03275f47b59abafb6b5e3a11dd5cf23f6cd57b",
+   "cat_hash": {
+    "提示词": "9df8e37f5c00b859210881380c03275f47b59abafb6b5e3a11dd5cf23f6cd57b"
+   },
+   "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "parent": "v022_20261108-0002",
+   "changed": {
+    "added": [],
+    "modified": [
+     "PROCESS.md",
+     "SKILL.md",
+     "references/ledgers.md",
+     "workflows/distill.md",
+     "workflows/sum.md"
+    ],
+    "removed": []
+   },
+   "changed_by_cat": {
+    "提示词": [
+     "PROCESS.md",
+     "SKILL.md",
+     "references/ledgers.md",
+     "workflows/distill.md",
+     "workflows/sum.md"
+    ]
+   },
+   "data_changed": [],
+   "lines": {
+    "added": 18,
+    "removed": 18
+   },
+   "bytes_weight": 79905,
+   "why": "check-md 2026-11-11 00:16",
+   "code": {
+    "chain": "bfa7f3ba3620",
+    "distill": "5327e6490375"
+   }
+  },
+  {
+   "v": 24,
+   "id": "v024_20261113-1929",
+   "ts": "2026-11-13T19:29:16",
+   "effective_from": "2026-11-13T18:10:10",
+   "unit": "skill",
+   "version_hash": "4dc748ca02f7c53bad1a545d8efdbed15f5aea4e52db79a00edb5d53cc167071",
+   "cat_hash": {
+    "提示词": "4dc748ca02f7c53bad1a545d8efdbed15f5aea4e52db79a00edb5d53cc167071"
+   },
+   "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "parent": "v023_20261112-0016",
+   "changed": {
+    "added": [],
+    "modified": [
+     "PROCESS.md"
+    ],
+    "removed": []
+   },
+   "changed_by_cat": {
+    "提示词": [
+     "PROCESS.md"
+    ]
+   },
+   "data_changed": [],
+   "lines": {
+    "added": 1,
+    "removed": 0
+   },
+   "bytes_weight": 80660,
+   "why": "check-md 2026-11-13 19:29",
+   "code": {
+    "chain": "bfa7f3ba3620",
+    "distill": "22f57d18be3c"
+   }
+  },
+  {
+   "v": 25,
+   "id": "v025_20261116-2320",
+   "ts": "2026-11-16T23:20:34",
+   "effective_from": "2026-11-16T22:11:47",
+   "unit": "skill",
+   "version_hash": "745e45932c7464ebc35f45702ac1d2c0262d4daa1affd994c025035b9aa9cb6e",
+   "cat_hash": {
+    "提示词": "745e45932c7464ebc35f45702ac1d2c0262d4daa1affd994c025035b9aa9cb6e"
+   },
+   "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "parent": "v024_20261113-1929",
+   "changed": {
+    "added": [],
+    "modified": [
+     "PROCESS.md"
+    ],
+    "removed": []
+   },
+   "changed_by_cat": {
+    "提示词": [
+     "PROCESS.md"
+    ]
+   },
+   "data_changed": [],
+   "lines": {
+    "added": 1,
+    "removed": 0
+   },
+   "bytes_weight": 81343,
+   "why": "check-md 2026-11-16 23:20",
+   "code": {
+    "chain": "bfa7f3ba3620",
+    "distill": "1476e7b1ee53"
+   }
+  },
+  {
+   "v": 26,
+   "id": "v026_20261203-0847",
+   "ts": "2026-12-03T08:47:05",
+   "effective_from": "2026-12-03T00:32:16",
+   "unit": "skill",
+   "version_hash": "d88506ada5c2fd87f50eb422496aa37fd27255b0ece98fd0518ab1518aebaa7a",
+   "cat_hash": {
+    "提示词": "d88506ada5c2fd87f50eb422496aa37fd27255b0ece98fd0518ab1518aebaa7a"
+   },
+   "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "parent": "v025_20261116-2320",
+   "changed": {
+    "added": [],
+    "modified": [
+     "PROCESS.md"
+    ],
+    "removed": []
+   },
+   "changed_by_cat": {
+    "提示词": [
+     "PROCESS.md"
+    ]
+   },
+   "data_changed": [],
+   "lines": {
+    "added": 2,
+    "removed": 0
+   },
+   "bytes_weight": 81787,
+   "why": "check-md 2026-12-02 08:47",
+   "code": {
+    "chain": "bfa7f3ba3620",
+    "distill": "13d06b9d8b2c"
+   }
   }
  ],
  "events": [],

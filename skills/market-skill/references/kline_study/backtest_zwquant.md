@@ -1,4 +1,4 @@
-<!-- 由 scripts/kline_study/backtest_zwquant.py 生成 -->
+<!-- 由 scripts/services/kline/internal/backtest_zwquant.py 生成 -->
 
 口径: 信号首次成立日; T+1 开盘买、T+h 收盘卖; 超额 = 减同日全池均值; 按日 = 先按日期平均; t = 按日均值/标准误; 收盘入场 = 信号日收盘买(书中口径, 涨停收盘剔除)的按日超额; **未扣成本**; 单位 %。
 

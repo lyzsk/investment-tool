@@ -1,8 +1,6 @@
 # chain.md — 含笑96998(hanxiao-skill) 决策链契约【10/18 由 zuoshoudeirong-skill/chain.md 复制改名(其源=10/15 stzhilang-skill/chain.md, 原 10/7 由 taoge 模板盖章生成); 模板漂移责任: 改 taoge 模板后须重盖章或手动同步】
 
 > 定位：七步链每一步的**输入/输出/prompt 模板/哨兵/失败重跑粒度**以本文档为唯一定义。
-> 驱动器=原 `scripts/plan-a/run_hanxiao_chain.py`(**2026-10-02 plan-a 废除, 归档已被用户删除不可恢复**;
-> 本文档的 prompt 模板与契约仍有效, 需要重建驱动器时按本文档实现, 与 plan-a 代码无关)。
 > **prompt 纯文本可移植**：hermes(kimi-k3) 与 claude headless 共用同一条链，模板只引用文件路径+占位符，不绑定任何 agent 框架。
 > 纪律：单模型多 pass + 落盘契约，**禁多 agent 互聊和稀泥**（9/28 立法）；事实走确定性代码，LLM 只做判断/评分/表态。
 > 占位符（驱动器填充，纯字符串替换）：`{date}`=yyyymmdd、`{date_dash}`=YYYY-MM-DD、`{run_dir}`=产物目录（正斜杠）。
@@ -10,7 +8,7 @@
 ## 运行目录与产物
 
 ```
-run_dir = results/hanxiao_chain/live-<yyyymmdd>/(10/2 改: 原 plan-a/backtest/runs 已随 plan-a 废除)
+run_dir = results/hanxiao_chain/live-<yyyymmdd>/
 facts.txt            # harness 确定性代码写（build_facts；市场扫描段待 Ⅰ.2 scan.mjs 接入）
 01_facts.md → 02_analysis.md → 03_debate.md → 04_plan.md → 05_risk.md → 06_verdict.md → validate_report.md
 ```
@@ -28,7 +26,6 @@ facts.txt            # harness 确定性代码写（build_facts；市场扫描�
 | 1400/1430 | 02→04→06 | 子链 |
 | 1455 尾盘 | 02→04→06 | 尾盘竞价决策，14:57 前落地 |
 
-- 每个 slot 前 5min 由 `scripts/dfcf/paper/facts.mjs --slot <HHMM>` 构建事实包，驱动器复制为 `{run_dir}/facts.txt`（01 的输入；facts.mjs=共享事实层唯一构建者）。
 - 盘中子链重跑前旧产物改名 `*.prev.md`（见通用规范）；06 终裁 actions 由驱动器机械转 plans 行（LLM 不直接写 plans，防格式漂移）。
 - 决策输出三选一契约（治"永远空仓"bug）：每次 06 必须落地 立即单/条件单/空仓+进场触发条件 之一；`no_trade=true` 时 actions 必须含进场条件单。
 
@@ -41,7 +38,7 @@ facts.txt            # harness 确定性代码写（build_facts；市场扫描�
   它是驱动器机械交叉验证的取数口——**模型自声明不算数，驱动器重算比对**。
 - **失败重跑粒度=单步**：哨兵缺/contract 校验败 → 带失败原因回炉**本步**（≤2 次），不整链重来；再败=链中止 exit 1。
 - **盘中重跑归档**：子链重跑前把被覆盖的旧产物改名 `*.prev.md`（市态对比+溯源用）。
-- **B3 分级加载（2026-10-03）**：rules.md 全量（239KB/134 条）**禁进任何步的 context**；常驻=元指令+profile.md+rules_index.md（索引，驱动器每轮起跑前 `node scripts/md/gen_rules_index.mjs` 自动重建防 stale）；需要某条全文 `grep -n "^### <编号>" rules.md` 按行号捞到下一个 ### 前。
+- **B3 分级加载（2026-10-03）**：rules.md 全量（239KB/134 条）**禁进任何步的 context**；常驻=元指令+profile.md+rules_index.md（索引，驱动器每轮起跑前 `node scripts/services/document/md/gen_rules_index.mjs` 自动重建防 stale）；需要某条全文 `grep -n "^### <编号>" rules.md` 按行号捞到下一个 ### 前。
 
 ## 交叉验证（TODO 0.6 + 用户修正案"至少两次且双向"的落地映射）
 

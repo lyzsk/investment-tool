@@ -19,7 +19,7 @@ import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT / "scripts" / "lib"), str(ROOT / "scripts" / "claude_profile")]
+sys.path[:0] = [str(ROOT / "scripts" / "lib"), str(ROOT / "scripts" / "utils" / "llm")]
 import claude_call as CC   # noqa: E402
 
 NOWIN = getattr(subprocess, "CREATE_NO_WINDOW", 0)

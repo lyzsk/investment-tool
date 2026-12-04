@@ -1,0 +1,820 @@
+{
+ "skill": "market",
+ "unit": "skill",
+ "version": {
+  "v": 53,
+  "id": "v053_20261123-2156",
+  "ts": "2026-11-23T21:56:23",
+  "effective_from": "2026-11-23T19:32:09",
+  "unit": "skill",
+  "version_hash": "def4f768c4d3070b7ab59697873122159a9adbc3313596f0f1dc882a77670a68",
+  "cat_hash": {
+   "提示词": "d3b1ceb6966dba9371bd3432c05554ef172aca8c0799011992c4a2f26c060767",
+   "数据": "adc739baa21e2124d2173f56567ec109df4b2a80d1df37a9581b0ba3f7afb155",
+   "画像": "14733dcdff5327ace98a0acec82b32204d68a6b1a043cd8df6822a50d8a3112a"
+  },
+  "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "parent": "v052_20261123-1923",
+  "changed": {
+   "added": [],
+   "modified": [
+    "persona/kline_cases.md",
+    "persona/reading_methods.md",
+    "persona/user_found.md"
+   ],
+   "removed": []
+  },
+  "changed_by_cat": {
+   "画像": [
+    "persona/kline_cases.md",
+    "persona/reading_methods.md",
+    "persona/user_found.md"
+   ]
+  },
+  "data_changed": [],
+  "lines": {
+   "added": 6,
+   "removed": 6
+  },
+  "bytes_weight": 3500380,
+  "why": "check-md 2026-11-23 21:56",
+  "code": {
+   "chain": "ade566fa5a1d",
+   "distill": "521e5ec24d02"
+  }
+ },
+ "files": {
+  "persona/cases.md": {
+   "sha256": "735d84f63bf8b2ebf257c28ecb1c77358a92064a2a6f752c38356e78fd07b10c",
+   "bytes": 2732,
+   "lines": 36,
+   "mtime": "2026-11-01T21:16:57",
+   "cls": "画像",
+   "bulk": false
+  },
+  "persona/cases_index.md": {
+   "sha256": "61639495cc94fecedcf013ba09c77928dd6ee0567692c582035d3e3f6aaf819e",
+   "bytes": 743,
+   "lines": 8,
+   "mtime": "2026-11-02T00:00:43",
+   "cls": "数据",
+   "bulk": false
+  },
+  "persona/kline_cases.md": {
+   "sha256": "234c2254aaa32c69badceca6ab405a7a2d9e3f869f00da5e5f901bf148c2944c",
+   "bytes": 248234,
+   "lines": 2634,
+   "mtime": "2026-11-23T19:32:09",
+   "cls": "画像",
+   "bulk": false
+  },
+  "persona/kline_families.md": {
+   "sha256": "0d65279fd4b53ed37308fd1f582c8c5ee5869c6ea4b856b90fe58f01b3dd1c17",
+   "bytes": 26112,
+   "lines": 317,
+   "mtime": "2026-11-20T23:10:59",
+   "cls": "画像",
+   "bulk": false
+  },
+  "persona/kline_rules.md": {
+   "sha256": "27a5ba1e9c5b60136e2b15eda4ac5dd24cf2eda6b96d1338a74e31f6cc4da175",
+   "bytes": 19444,
+   "lines": 127,
+   "mtime": "2026-11-11T22:50:33",
+   "cls": "画像",
+   "bulk": false
+  },
+  "persona/profile.md": {
+   "sha256": "0ebad7c839c77c97ce6e9be789fda47e032b30aa6d6e149b9b9bc9212268c513",
+   "bytes": 892,
+   "lines": 7,
+   "mtime": "2026-10-23T02:25:10",
+   "cls": "画像",
+   "bulk": false
+  },
+  "persona/reading_methods.md": {
+   "sha256": "aa31c66168bae87b9cee2f43ad6eee059c0711bd9818cc92fa87d69bed634fb4",
+   "bytes": 69872,
+   "lines": 415,
+   "mtime": "2026-11-23T19:32:01",
+   "cls": "画像",
+   "bulk": false
+  },
+  "persona/rules.md": {
+   "sha256": "f8732a800a3bd5ae5e207f7746fa350e3e1d04932d8672a56df1bd9ff46b65b3",
+   "bytes": 6543,
+   "lines": 40,
+   "mtime": "2026-11-23T00:01:31",
+   "cls": "画像",
+   "bulk": false
+  },
+  "persona/rules_index.md": {
+   "sha256": "81fe7b318d2342cbf2c50547156ed3e9dec159b84fedd6649eb108a419010d9b",
+   "bytes": 3108,
+   "lines": 10,
+   "mtime": "2026-11-23T00:01:31",
+   "cls": "数据",
+   "bulk": false
+  },
+  "persona/user_found.md": {
+   "sha256": "a7887e592053b5d06b203e6c9f88e09e173c99e120c4abeb2f012f7e42425510",
+   "bytes": 138037,
+   "lines": 773,
+   "mtime": "2026-11-23T19:32:01",
+   "cls": "画像",
+   "bulk": false
+  },
+  "references/kline_study/backtest.md": {
+   "sha256": "804c9452134eb5817fb9a2a1355f3ac3428b82fff9d37b9c0ce0739910609ac8",
+   "bytes": 11775,
+   "lines": 100,
+   "mtime": "2026-11-11T22:50:33",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/backtest_extra.md": {
+   "sha256": "f87f778d89e7ce6f8af0fcd9d4abde000ff6e8896d19b94bd906f5e5355076d3",
+   "bytes": 5539,
+   "lines": 57,
+   "mtime": "2026-11-11T22:50:33",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/backtest_factor.md": {
+   "sha256": "88c260d90f2ac0c3ac394e14879911e39aeb1b9c4cf9331b7785f62f62442849",
+   "bytes": 10586,
+   "lines": 131,
+   "mtime": "2026-11-11T22:50:33",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/backtest_minute.md": {
+   "sha256": "97ca1c694f9477757727da7f71b619e7ebd92b15e553932c43266d115d0174e1",
+   "bytes": 4942,
+   "lines": 42,
+   "mtime": "2026-11-11T22:50:33",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/backtest_tables.md": {
+   "sha256": "66b35a78327141606b39e0b1c578cbdde714cd0298f2ef8d69fe1bd55909ecce",
+   "bytes": 27211,
+   "lines": 342,
+   "mtime": "2026-11-11T22:50:33",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/backtest_zwquant.md": {
+   "sha256": "3f9f397cec021ed74cdbce00ee486407525286f222315a6d1790bf7daa4f4a61",
+   "bytes": 4632,
+   "lines": 36,
+   "mtime": "2026-11-11T22:50:33",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/book_aldridge_hft.md": {
+   "sha256": "11b99152d9209a8d6f37cc4e4b401028ff86acca52ffcf2e6ee98d92294a8f69",
+   "bytes": 10427,
+   "lines": 69,
+   "mtime": "2026-10-25T17:39:55",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/book_caopanshou.md": {
+   "sha256": "9312af3aed1812a944392bae665987acb580e2ec79d10d1d2e33d2e73830c56e",
+   "bytes": 4061,
+   "lines": 31,
+   "mtime": "2026-10-24T19:11:46",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/book_clenow_trend.md": {
+   "sha256": "4bad4c5d24582420a0a1082b3f801020ecc96fc950d90343d7c646bd6273dcb7",
+   "bytes": 4919,
+   "lines": 43,
+   "mtime": "2026-10-25T17:37:29",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/book_dorsey_five_rules.md": {
+   "sha256": "ae6ba1805a977d74b1038002a37ae03edcf937329439b4b1171a226fa8781633",
+   "bytes": 1921,
+   "lines": 17,
+   "mtime": "2026-10-24T19:18:47",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/book_edwards_magee.md": {
+   "sha256": "9ecc972f6e7ce73837658903ec59821009c1c292ebd9b4923a4a6ee12c3d6838",
+   "bytes": 7038,
+   "lines": 52,
+   "mtime": "2026-10-25T17:36:39",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/book_elder.md": {
+   "sha256": "309f7ded8f862c199f8d293424a1589408695c5de7519a4c21b44115794d620d",
+   "bytes": 9744,
+   "lines": 66,
+   "mtime": "2026-10-25T17:32:53",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/book_elliott_wave.md": {
+   "sha256": "449f1b9d132d57474e7fd3094380f1e0222156e5c3f75ae730f8b8ad2288054b",
+   "bytes": 5935,
+   "lines": 37,
+   "mtime": "2026-10-25T18:38:41",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/book_flash_boys.md": {
+   "sha256": "5f1517dce3ab7989d65874873e5297e10c59b17808f48b33dc7de607effe8f9c",
+   "bytes": 1938,
+   "lines": 17,
+   "mtime": "2026-10-24T19:18:58",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/book_heima_boduan.md": {
+   "sha256": "b2947ec7b61f48c93a6a6be972708ad54ab67837df50461c024fe0dd2a426cf3",
+   "bytes": 9521,
+   "lines": 58,
+   "mtime": "2026-10-25T18:20:16",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/book_kirkpatrick_vol1.md": {
+   "sha256": "480896343d7cd1301d6a746cde20962083506c21e792aa868fc82d4800ea32be",
+   "bytes": 9279,
+   "lines": 63,
+   "mtime": "2026-10-25T17:31:03",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/book_lingbo_probability.md": {
+   "sha256": "e17c51a71e7f7e22293e5b5f1d9cf377f79279c6751075623d6a90d0500fe9b6",
+   "bytes": 9579,
+   "lines": 64,
+   "mtime": "2026-10-25T18:21:24",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/book_market_sense.md": {
+   "sha256": "39cb94b8b0b96983f0921f54e0a5f88bdf56e660370d767b5eed17e100cca850",
+   "bytes": 3245,
+   "lines": 25,
+   "mtime": "2026-10-24T19:45:41",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/book_marks_cycle.md": {
+   "sha256": "29616123886c090b5b0e7c3453292fcd2a0677a6ecc5d7506ac1aa68ad6b7e61",
+   "bytes": 3818,
+   "lines": 27,
+   "mtime": "2026-10-24T19:11:23",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/book_morris.md": {
+   "sha256": "ec8e768d652b51f0dd1e5a710e627483b8f42541d8b035dc4cd6a465e8ca8d37",
+   "bytes": 9140,
+   "lines": 85,
+   "mtime": "2026-10-24T19:19:03",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/book_murphy_intermarket.md": {
+   "sha256": "794e48364e7ba2c6278626630d530862dfb34d124b9fd9e3e5e62be424912ee9",
+   "bytes": 6582,
+   "lines": 51,
+   "mtime": "2026-10-25T17:31:59",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/book_natenberg_volatility.md": {
+   "sha256": "c6d34efb227f0ea40e74f24203f469c0d764031e27eeb31d5bb390ad4329dfe2",
+   "bytes": 3352,
+   "lines": 21,
+   "mtime": "2026-10-24T19:18:37",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/book_nison_new.md": {
+   "sha256": "9e7130a1075c7c5c04792321396e020248346c93c0ddc701a7a00a9ec8d42589",
+   "bytes": 9937,
+   "lines": 72,
+   "mtime": "2026-10-24T19:07:04",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/book_python_finance.md": {
+   "sha256": "988ac2381b234c3fa3c079c71d6748fbeda15c2cd1bdd4baaaf4e7e9c5032a17",
+   "bytes": 7772,
+   "lines": 62,
+   "mtime": "2026-10-24T20:40:49",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/book_quant_strategy.md": {
+   "sha256": "6e605bb3e8851ffed42d6d70107f824ca637b73a6405719167625a3143e7b1c8",
+   "bytes": 6873,
+   "lines": 49,
+   "mtime": "2026-11-11T22:50:33",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/book_vpa_coulling.md": {
+   "sha256": "51aef5a316d6fb53a2bc955ea527c8fdcd48546b75bc869a4bc226f20f9efbb1",
+   "bytes": 6493,
+   "lines": 51,
+   "mtime": "2026-10-25T18:38:41",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/book_wangning_violent_k.md": {
+   "sha256": "848068d72e1c46d3b78f3fbe8bafb1b58d44f2e1d53520762be76352f1fb269e",
+   "bytes": 8840,
+   "lines": 64,
+   "mtime": "2026-10-25T17:35:16",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/book_wyckoff_meng.md": {
+   "sha256": "02cc7489f7d7d2c7ac856614729048ebc009fb2262c3a9b935b28b30266f2653",
+   "bytes": 12013,
+   "lines": 82,
+   "mtime": "2026-10-25T18:38:41",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/book_zero_quant.md": {
+   "sha256": "b8759f1749ac7c8452307af44c42c81764966ebfeff73fa07726f12e653a369b",
+   "bytes": 6550,
+   "lines": 52,
+   "mtime": "2026-11-11T22:50:33",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/code_kronos_charts.md": {
+   "sha256": "088823bc63c9e4e95ca245e5082e9d0a0f036d5d77d6eb5056475666cbe8d0e8",
+   "bytes": 2572,
+   "lines": 25,
+   "mtime": "2026-10-24T19:23:07",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/code_wyckoff_trading_agent.md": {
+   "sha256": "749f1ded4ca7b000eb287e8b8da458711a234efb7f96ee7462870eb69ba9b6f0",
+   "bytes": 4292,
+   "lines": 39,
+   "mtime": "2026-10-24T19:22:54",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/code_wyckoffpro.md": {
+   "sha256": "9e986134777fc8cee61a76926660c1f1db5f1117a9f48446f98eb08a601866f8",
+   "bytes": 3737,
+   "lines": 48,
+   "mtime": "2026-10-24T19:22:32",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/definitions.md": {
+   "sha256": "346a7aa8a79ef236c04239f861677a71d17e8ffd9b5ce48484978cdd23978e99",
+   "bytes": 12369,
+   "lines": 106,
+   "mtime": "2026-11-11T23:15:40",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/aldridge_fig11-3_trade_moves_quote.jpg": {
+   "sha256": "7c25aa96d700be72494774a0fc12ff5540a828a3b5e50a9bbeb0ea2fd066e338",
+   "bytes": 9332,
+   "lines": 38,
+   "mtime": "2026-10-25T17:27:30",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/aldridge_fig11-6_liquidity_peak.jpg": {
+   "sha256": "e2f21eb102aec06a7916443784fd81d9815d2febe067eb513c40359559479a39",
+   "bytes": 7760,
+   "lines": 18,
+   "mtime": "2026-10-25T17:27:30",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/aldridge_fig11-7_ofi_vs_dp.jpg": {
+   "sha256": "dccea2a5a711f6955bdaf7919e625ba4353ce14b0c82494afa814e7e9d8a14bd",
+   "bytes": 17732,
+   "lines": 90,
+   "mtime": "2026-10-25T17:27:30",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/baoli_fig4-28_diantousongke.jpg": {
+   "sha256": "c0c4f5913f1a978e1594bc617dcdbf1a88b712befe93996ee4b54b656e531a09",
+   "bytes": 14139,
+   "lines": 148,
+   "mtime": "2026-10-25T17:27:30",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/baoli_fig4-33_kongzhongfeiren.jpg": {
+   "sha256": "3afebab15ea12c42ff99283e81bd0d2ac338d57d715b593d232a489131b7019e",
+   "bytes": 15138,
+   "lines": 80,
+   "mtime": "2026-10-25T17:27:30",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/box_002714_2026-10-23.png": {
+   "sha256": "cf1d4bb62e03d8485bb375fc053606ed0c70434a2161f1250e1bf172818b6bc9",
+   "bytes": 112652,
+   "lines": 482,
+   "mtime": "2026-10-24T20:47:49",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/elder_fig6-6_impulse.jpg": {
+   "sha256": "c1948d016ec753b2df695e93dd89f382a41c1427ae60b09e5ebfcf7d3040925b",
+   "bytes": 77704,
+   "lines": 378,
+   "mtime": "2026-10-25T17:27:30",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/elder_fig6-8_safezone_long.jpg": {
+   "sha256": "c128553f6acaf584c3278eb12f137aaa442d50a3c370e55a18d20d2f65498bfb",
+   "bytes": 70268,
+   "lines": 451,
+   "mtime": "2026-10-25T17:27:30",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/elliott_00010.jpg": {
+   "sha256": "fade78cb7dcef2388043b11a4ee169ebc8cc4b716065f07f828d4cf64547ce7f",
+   "bytes": 18204,
+   "lines": 60,
+   "mtime": "2026-10-25T00:46:02",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/elliott_00019.jpg": {
+   "sha256": "e15501dc706ba7906d2043ff570933546a3bdfa2f6f6e19d25c8687c11251d9e",
+   "bytes": 23376,
+   "lines": 54,
+   "mtime": "2026-10-25T00:46:03",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/elliott_00022.jpg": {
+   "sha256": "d2de8adbece03c2de1f6237d127549f7cf98b6e02a86e9e5fbfedbb993faf7db",
+   "bytes": 20628,
+   "lines": 59,
+   "mtime": "2026-10-25T00:46:02",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/elliott_00054.jpg": {
+   "sha256": "15bb7a3a7a43bb8272fc9745d9c8fa90c5f351ac0c74157b8b844ede2ee16783",
+   "bytes": 45740,
+   "lines": 115,
+   "mtime": "2026-10-25T00:46:02",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/elliott_00058.jpg": {
+   "sha256": "557903a99ccade6a1fda6b106a97501a109c00afdf25fde28b28d7ab5ad232a7",
+   "bytes": 44244,
+   "lines": 131,
+   "mtime": "2026-10-25T00:46:02",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/elliott_00062.jpg": {
+   "sha256": "6dcd5186c8331a36c830839e9131146c083d4ccda3c4fe936f0c8d198f738029",
+   "bytes": 68480,
+   "lines": 208,
+   "mtime": "2026-10-25T00:46:02",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/elliott_00066.jpg": {
+   "sha256": "d8efc71db1e1be91416f0adb7151e326fad6c1dd7c8570087f28f0de7e709d8e",
+   "bytes": 35760,
+   "lines": 120,
+   "mtime": "2026-10-25T00:46:02",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/elliott_00080.jpg": {
+   "sha256": "315969b90afbe690a04a06d93337318f79766b5d266db8ff5149382b9052c03c",
+   "bytes": 30960,
+   "lines": 105,
+   "mtime": "2026-10-25T00:46:02",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/elliott_00097.jpg": {
+   "sha256": "86fb10a0a17e7482c3409c5884cabcb58de8f760b63725826a35df17caeff05f",
+   "bytes": 19556,
+   "lines": 41,
+   "mtime": "2026-10-25T00:46:02",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/elliott_00120.jpg": {
+   "sha256": "b4713c9e9f25fc4f495b2a42394c71d270e79c8f777fbb0c60ea029a7e0f19d0",
+   "bytes": 17672,
+   "lines": 50,
+   "mtime": "2026-10-25T00:46:02",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/elliott_00165.jpg": {
+   "sha256": "1802f0637b664d69a74b148f4737d75bdb4460f96dd254d18c99b7c656ade6d6",
+   "bytes": 26648,
+   "lines": 95,
+   "mtime": "2026-10-25T00:46:02",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/gailv_tab2-1_key_bottom_k.jpg": {
+   "sha256": "370fb3563f3f482dbac29e0428a72572d0a7cefa450a2c0da87008fc47ad840c",
+   "bytes": 95857,
+   "lines": 428,
+   "mtime": "2026-10-25T17:27:30",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/heima_tab8-4_system_params.jpg": {
+   "sha256": "67615914403487924de6c7b26ac36b77c35f82cc22cb7f0a67b6b7f31635b68c",
+   "bytes": 124530,
+   "lines": 519,
+   "mtime": "2026-10-25T18:19:21",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/heima_tab8-5_test_000060.jpg": {
+   "sha256": "bd04c4f503db638c31da0089b41409f6e42d89651056201c3d1bb133e7c49c62",
+   "bytes": 122302,
+   "lines": 459,
+   "mtime": "2026-10-25T18:19:21",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/heima_tab8-6_test_600997.jpg": {
+   "sha256": "f63806829c15effc3395bd3931cef7e7ca7a29d3b70c828f47baef1fdba92c61",
+   "bytes": 125298,
+   "lines": 594,
+   "mtime": "2026-10-25T18:19:21",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/kirk_fig13-11_specialist_breakout.jpg": {
+   "sha256": "af63ba29da9bd0fc82f17450a19d3a2310bbfe9180be562fcf374e2752270297",
+   "bytes": 41973,
+   "lines": 159,
+   "mtime": "2026-10-25T17:27:30",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/kirk_fig13-6_anticipated_breakout.jpg": {
+   "sha256": "3aa5edc977c96808912cb88b667a16a6e276f3087a73854dabdca272ed19d117",
+   "bytes": 16122,
+   "lines": 369,
+   "mtime": "2026-10-25T17:27:30",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/morris_tab7-8_part3_engulf_hammer.jpg": {
+   "sha256": "7a88f855553446aaeb5a7b43b1270d83c649c8dbbaeb0944dc9e12d51689bf60",
+   "bytes": 95051,
+   "lines": 534,
+   "mtime": "2026-10-24T19:12:39",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/morris_tab7-8_total.jpg": {
+   "sha256": "e4de252e41be4a86b74c9f34bbec1db78b953656569e00961fd0c68490d7df49",
+   "bytes": 49833,
+   "lines": 193,
+   "mtime": "2026-10-24T19:12:39",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/nison_fig2-38_doji_position.jpg": {
+   "sha256": "1076703e6d098e9bd593142743995069025d97d01a46c38bfc58dcfbf147799e",
+   "bytes": 11260,
+   "lines": 112,
+   "mtime": "2026-10-24T19:12:39",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/nison_fig3-3_spring_line.jpg": {
+   "sha256": "7ef8de86ea6c961cc41f9b4523c02812e71c3bbc4b7b0ff3654d143fa3aeb8f8",
+   "bytes": 4784,
+   "lines": 47,
+   "mtime": "2026-10-24T19:12:39",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/nison_fig3-76_new_high_count.jpg": {
+   "sha256": "ba1c970b2e92690d25a1fedfd34f0af815b22baf6769b939940874c9891ac428",
+   "bytes": 19304,
+   "lines": 169,
+   "mtime": "2026-10-24T19:12:39",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/pyfin_fig10-20_var_gbm_vs_jump.jpg": {
+   "sha256": "b4e3f5b3f344c344251b239413e2dc42fb4fd9e4d374c1fad80a75d3078b5d5e",
+   "bytes": 163522,
+   "lines": 660,
+   "mtime": "2026-10-24T20:39:28",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/pyfin_fig11-9_sp500_qq_fat_tails.jpg": {
+   "sha256": "50892e4ae0272f6d1027bfa9decfc12ac06bae6e38476c07ab63ba97efe0b840",
+   "bytes": 134849,
+   "lines": 797,
+   "mtime": "2026-10-24T20:39:28",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/quantstrat_fig2-3_template.jpg": {
+   "sha256": "351f341d3fab8b54d7f55fe8d068599c66dcf61935776d7d32a7d5ba0367d3f5",
+   "bytes": 121144,
+   "lines": 655,
+   "mtime": "2026-10-24T20:15:44",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/quantstrat_fig9-1_rs_period_scan.jpg": {
+   "sha256": "522f26c283084ce5b3a9b9110364b41a07a0eaec4136d7d26469d64d9e88a7ff",
+   "bytes": 156088,
+   "lines": 725,
+   "mtime": "2026-10-24T20:15:44",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/quantstrat_fig9-9_52w_range_rolling.jpg": {
+   "sha256": "72a36bd5b7ccd1e2380d863a7c6ab0b3d6c2bbad125e15767579ebed805c9a87",
+   "bytes": 84560,
+   "lines": 328,
+   "mtime": "2026-10-24T20:15:44",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/vpa_fig5-18_full_cycle.jpg": {
+   "sha256": "80e9964140dbfff3b9bea4749818c47ec44770f8d511bb9090409b2781318fe8",
+   "bytes": 67232,
+   "lines": 196,
+   "mtime": "2026-10-24T19:15:42",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/vpa_fig6-17_stopping_volume.jpg": {
+   "sha256": "88752f0fdd0afb0a7ab21a402a988413aa4bd59de22a05011ae53bfc448bacde",
+   "bytes": 63563,
+   "lines": 214,
+   "mtime": "2026-10-24T19:15:42",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/vpa_fig7-14_pivot_box_start.jpg": {
+   "sha256": "33deb1cefb9fa4785811f3e34210e9a36366a4e54813453233b884fb4164bf77",
+   "bytes": 57413,
+   "lines": 179,
+   "mtime": "2026-10-24T19:15:42",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/vpa_fig7-16_breakout_volume.jpg": {
+   "sha256": "ce3787b7fd1d7bf3cbb31691e4e9272155c14ff5b31e3fc022ca3ba1b35903ab",
+   "bytes": 84366,
+   "lines": 295,
+   "mtime": "2026-10-24T19:15:42",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/wyckoff_fig2-1_bear_end_4steps.jpg": {
+   "sha256": "e891fff0cd248cc524303cf9d9b8a969fb4b03d8dbe4cf9057c22eec6aef1430",
+   "bytes": 71520,
+   "lines": 466,
+   "mtime": "2026-10-24T19:12:39",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/wyckoff_fig2-28_terminal_shakeout.jpg": {
+   "sha256": "1a306b0ea8c0d3e84d8861831477e449767e3747f97790fd2089b3a0348e7afc",
+   "bytes": 46712,
+   "lines": 225,
+   "mtime": "2026-10-24T19:12:39",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/wyckoff_fig2-2_PS_SC_ST_case.jpg": {
+   "sha256": "039bd42b9b114c36f6828b23f7a22ef08035a875ec9ba97b9664c1c6782f195e",
+   "bytes": 59156,
+   "lines": 400,
+   "mtime": "2026-10-24T19:12:39",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/wyckoff_fig2-4_accum_entry_points.jpg": {
+   "sha256": "7c031508e89df5e8032ce28a6282381dc5dbdb77b6a7ee4dc8db83b12aa22cc9",
+   "bytes": 38692,
+   "lines": 215,
+   "mtime": "2026-10-24T19:12:39",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/wyckoff_fig3-7_distribution_UT_SOW.jpg": {
+   "sha256": "ed82b163032a6e45bb7ca63677b371c71a2482e82acfeb4683b31f8bd07cb506",
+   "bytes": 49416,
+   "lines": 301,
+   "mtime": "2026-10-24T19:12:39",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/wyckoff_fig3-8_000006_distribution.jpg": {
+   "sha256": "232b9e6a050ee665e0bcba88e9e796ed7ea0decc13357b611d55302eaad8ff24",
+   "bytes": 99516,
+   "lines": 407,
+   "mtime": "2026-10-24T19:12:39",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/img/wyckoff_fig4-2_spring_3types.jpg": {
+   "sha256": "03bc7fbe692709091696898cde7eba4b75486bce797213a4732f4ac9f8e77c0b",
+   "bytes": 35648,
+   "lines": 300,
+   "mtime": "2026-10-24T19:12:39",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/open_questions.md": {
+   "sha256": "aed4740efcac6e36eeaffd47563f0e0694a663b62ce586aa5efa0dfbe9ddbbb6",
+   "bytes": 5384,
+   "lines": 49,
+   "mtime": "2026-10-24T20:42:38",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/README.md": {
+   "sha256": "226fd754e32e20a681caeba432af61c38d967545098aec1d9dde0c40cba89902",
+   "bytes": 6679,
+   "lines": 51,
+   "mtime": "2026-11-11T22:50:33",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/stat_inference.md": {
+   "sha256": "cf3e2f7afbc2540f7d19deccb7c3bec9823cb9db78cbc1bb3101391b4b44fe96",
+   "bytes": 2086,
+   "lines": 16,
+   "mtime": "2026-11-11T22:50:33",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "references/kline_study/stat_tails_amplitude.md": {
+   "sha256": "1d8f72600d97b7989784ae50ce9b4310e51c8ffcb38f693b426d4882e50f3cc7",
+   "bytes": 3394,
+   "lines": 42,
+   "mtime": "2026-11-11T22:50:33",
+   "cls": "提示词",
+   "bulk": false
+  },
+  "SKILL.md": {
+   "sha256": "14248f1be2385e9f48c2d48249f435e7c700151d1224bed7cd302e327ff2ee6f",
+   "bytes": 4784,
+   "lines": 35,
+   "mtime": "2026-11-16T20:01:22",
+   "cls": "提示词",
+   "bulk": false
+  }
+ },
+ "code": {
+  "chain": "ade566fa5a1d",
+  "distill": "521e5ec24d02",
+  "chain_files": {
+   "scripts/chain/run_chain.py": "674349500735",
+   "skills/market-skill/workflows/chain.md": null,
+   "skills/market-skill/SKILL.md": "14248f1be238",
+   "scripts/paperline/vendor/params.yaml": "58b89a0d0de5"
+  },
+  "distill_files": {
+   "skills/market-skill/workflows/distill.md": null,
+   "scripts/services/mentor/tzzb/distill_daily.py": "4b93ab6f0efe",
+   "scripts/services/mentor/tzzb/llm_batch_tzzb.py": "65b4b02dc744",
+   "scripts/services/mentor/tzzb/mentor_fingerprint.py": "c3ea15a6e096",
+   "scripts/services/document/bilibili_backfill/backfill_bilibili.py": "9782f7384503",
+   "scripts/services/document/md/gen_profile_index.py": "c7852e516428",
+   "scripts/services/document/md/gen_rules_index.mjs": "6ee6d0e16332",
+   "scripts/services/document/md/check_md_daily.py": "a0cf20c3ea26"
+  }
+ }
+}

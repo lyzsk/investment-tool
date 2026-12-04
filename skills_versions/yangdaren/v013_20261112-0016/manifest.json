@@ -1,0 +1,95 @@
+{
+ "skill": "yangdaren",
+ "unit": "skill",
+ "version": {
+  "v": 13,
+  "id": "v013_20261112-0016",
+  "ts": "2026-11-12T00:16:18",
+  "effective_from": "2026-11-11T22:50:33",
+  "unit": "skill",
+  "version_hash": "5d560d26db9abc92de2c6fc01e12980c93e0690752fb49e58977455d3378592f",
+  "cat_hash": {
+   "数据": "78bb01267e379e1c2237f5028c54f4ea2e25dd7f09998a8fe78695b908ef1fcd",
+   "画像": "14b32bda387f08c00b1a437ff539479b523f54249bd70b7f39553052bd78722c"
+  },
+  "data_hash": "ca9089e7ecce5f9aa2cf93527a227ac98744a03426ab374f5773c74a673096a8",
+  "parent": "v012_20261106-2225",
+  "changed": {
+   "added": [],
+   "modified": [
+    "persona/fingerprint.md"
+   ],
+   "removed": []
+  },
+  "changed_by_cat": {
+   "数据": [
+    "persona/fingerprint.md"
+   ]
+  },
+  "data_changed": [],
+  "lines": {
+   "added": 3,
+   "removed": 3
+  },
+  "bytes_weight": 24304,
+  "why": "check-md 2026-11-11 00:16",
+  "code": {
+   "chain": "b965b05eb15d",
+   "distill": "468b96dfe497"
+  }
+ },
+ "files": {
+  "persona/cases.md": {
+   "sha256": "5d7a06a125f3d1a091ff30f19175f447c7c81482e48aae38c4da95ad78b58cb3",
+   "bytes": 4964,
+   "lines": 61,
+   "mtime": "2026-11-04T00:03:35",
+   "cls": "画像",
+   "bulk": false
+  },
+  "persona/cases_auto.jsonl": {
+   "sha256": "f68f4674a4609e94c28048554ad0cbb4f91d4054f32fdba25511767d1d0905ea",
+   "bytes": 938633,
+   "lines": 1022,
+   "mtime": "2026-11-06T21:48:30",
+   "cls": "数据",
+   "bulk": true
+  },
+  "persona/cases_index.md": {
+   "sha256": "1b4bb0ffa74123538d80cbf54af95f13402afc23d4956553b56caeb3acb9a139",
+   "bytes": 869,
+   "lines": 6,
+   "mtime": "2026-11-04T00:19:48",
+   "cls": "数据",
+   "bulk": false
+  },
+  "persona/fingerprint.md": {
+   "sha256": "9c186879b0d0d0b942f1acf527915a354550202d2eb097d459f5a112365aa14a",
+   "bytes": 18471,
+   "lines": 265,
+   "mtime": "2026-11-11T22:50:33",
+   "cls": "数据",
+   "bulk": false
+  }
+ },
+ "code": {
+  "chain": "b965b05eb15d",
+  "distill": "468b96dfe497",
+  "chain_files": {
+   "scripts/chain/run_chain.py": "674349500735",
+   "skills/yangdaren-skill/workflows/chain.md": null,
+   "skills/yangdaren-skill/SKILL.md": null,
+   "scripts/paperline/vendor/params.yaml": "58b89a0d0de5"
+  },
+  "distill_files": {
+   "skills/yangdaren-skill/workflows/distill.md": null,
+   "scripts/services/mentor/tzzb/distill_daily.py": "4b93ab6f0efe",
+   "scripts/services/mentor/tzzb/llm_batch_tzzb.py": "65b4b02dc744",
+   "scripts/services/mentor/tzzb/mentor_fingerprint.py": "c3ea15a6e096",
+   "scripts/services/document/bilibili_backfill/backfill_bilibili.py": "0d06fa89b944",
+   "scripts/services/document/md/gen_profile_index.py": "c7852e516428",
+   "scripts/services/document/md/gen_rules_index.mjs": "6ee6d0e16332",
+   "scripts/services/document/md/check_md_daily.py": "4e0fcac78ec5"
+  }
+ }
+}

@@ -26,3 +26,14 @@ def build(kind="samples", ledger=None, **kw):
     if kind == "profile":
         return run("python", "scripts/services/mentor/tzzb/gen_tzzb_profile.py", ["--ledger", ledger] if ledger else [])
     return {"ok": False, "error": f"mentor.build 未支持 kind={kind}"}
+
+def leg_verify(date=None, ledger=None, since="2025-09-25", **kw):
+    """11/10 用户令：买入腿 T+1 验证——选手买入后，T+1 能不能卖获利。"""
+    args = ["--since", since]
+    if date:
+        args += ["--date", date]
+    if ledger:
+        args += ["--ledger", ledger]
+    args.append("--json")
+    return run("python", "scripts/services/mentor/internal/leg_verify.py", args)
+

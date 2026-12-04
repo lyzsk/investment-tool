@@ -1,0 +1,113 @@
+--- v022_20261108-0002/PROCESS.md
++++ v023_20261112-0016/PROCESS.md
+@@ -13,5 +13,5 @@
+   运行日志=`scripts/backfill_taoge/tzzb_spec_sweep.log`。17:31 进度 105/144 完成, 批13(03-09~03-13)。
+   **01-21/01-22/03-06 等早期日无【推测】=还没轮到, 非漏跑**(用户抽查提出, 此条释疑)。
+-- 2026-10-02 §2.5 立法: 每次合成前必跑 `node scripts/quotes/fetch_quotes.mjs --market cb --trends-all` 归档当日分时
++- 2026-10-02 §2.5 立法: 每次合成前必跑 `node scripts/services/market/quotes/fetch_quotes.mjs --market cb --trends-all` 归档当日分时
+   (东财分钟级只留 ~5 天, 当天不归档永远丢失; 执行质量复盘依赖)。
+ - 2026-10-02 字段语义纠正: pre/aftPositionPercent=**日级**字段(144/144 天恒 0=从不隔夜),
+--- v022_20261108-0002/SKILL.md
++++ v023_20261112-0016/SKILL.md
+@@ -37,5 +37,5 @@
+ - 上游 `tzzbFetchHandler`(quartz, cron `0 10 15-23 ? * *`, hasNavDay 幂等): fetch_tzzb.mjs → `downloads/tzzb/<ledger>/` → sync 入 `tzzb_record` 表
+ 
+-- 高手清单 `scripts/tzzb/tzzb_ledgers.json`; **skill 名 == ledger id**（10/7 命名立法: liuyiqing/lianghuaxiaohao/a658/bianbenling/xingjianye 各自 `<ledger>-skill`; buchitudou0 同律(10/7 用户纠正: K3 原拼 bchitudou0 丢 u, 全链已正名; 转债特化形态=references/api.md; persona 子层 10/11 用户令拍平废止)）; lianghuaxiaohao 产出一律标"(程序化嫌疑)"
++- 高手清单 `scripts/services/mentor/tzzb/tzzb_ledgers.json`; **skill 名 == ledger id**（10/7 命名立法: liuyiqing/lianghuaxiaohao/a658/bianbenling/xingjianye 各自 `<ledger>-skill`; buchitudou0 同律(10/7 用户纠正: K3 原拼 bchitudou0 丢 u, 全链已正名; 转债特化形态=references/api.md; persona 子层 10/11 用户令拍平废止)）; lianghuaxiaohao 产出一律标"(程序化嫌疑)"
+ 
+ - 过程账: 本目录 `PROCESS.md`（跑批/格式变更/立法/事故各追加一行）
+--- v022_20261108-0002/references/ledgers.md
++++ v023_20261112-0016/references/ledgers.md
+@@ -1,5 +1,5 @@
+ # tzzb 账本来源与选拔规则（references/ledgers.md, 2026-10-07 建档/晚二改审阅版）
+ 
+-> 机器可读版=`scripts/tzzb/tzzb_ledgers.json`。⚠**本表为待用户复核的终稿候选**——json 已按此改（可回滚：信阳谷神一条命令加回；鳄狼King 若否决则出列仅留档案）。
++> 机器可读版=`scripts/services/mentor/tzzb/tzzb_ledgers.json`。⚠**本表为待用户复核的终稿候选**——json 已按此改（可回滚：信阳谷神一条命令加回；鳄狼King 若否决则出列仅留档案）。
+ > 直查链接点开=该账本当日流水 JSON（`position_change_by_share` 端点，浏览器直接看）。
+ 
+--- v022_20261108-0002/workflows/distill.md
++++ v023_20261112-0016/workflows/distill.md
+@@ -49,5 +49,5 @@
+ - 过程说明与最终回复不复述小节/素材包内容; 最终回复每人只列改动清单(如 `R6 样本+1 / 新增 R11 [待验证] / 无改动`) + 哨兵行。
+ 
+-- 规则时间状态(10/17 晚用户批): 每条规则头下第一行是 `- **时间状态**: 建立 YYYY-MM-DD · 最后验证 YYYY-MM-DD · 状态 活跃|待复核|已否定(...)`(列表式规则写成下一行缩进子项 `  - 时间状态: ...`)。新增规则→写这一行(建立=目标日, 最后验证=最近证据日); 本次核销兑现或打脸了某条→把它的「最后验证」改成目标日; 导师的新做法否定了旧规则→旧规则**不删不改正文**, 只把状态改成 `已否定(YYYY-MM-DD, 由 Rxx 取代)`, 新做法另起一条; 活跃/待复核两态由 scripts/md/rule_time_state.py 每晚按最近证据日机械刷新, 不用手改。
++- 规则时间状态(10/17 晚用户批): 每条规则头下第一行是 `- **时间状态**: 建立 YYYY-MM-DD · 最后验证 YYYY-MM-DD · 状态 活跃|待复核|已否定(...)`(列表式规则写成下一行缩进子项 `  - 时间状态: ...`)。新增规则→写这一行(建立=目标日, 最后验证=最近证据日); 本次核销兑现或打脸了某条→把它的「最后验证」改成目标日; 导师的新做法否定了旧规则→旧规则**不删不改正文**, 只把状态改成 `已否定(YYYY-MM-DD, 由 Rxx 取代)`, 新做法另起一条; 活跃/待复核两态由 scripts/services/document/md/rule_time_state.py 每晚按最近证据日机械刷新, 不用手改。
+ 
+ 
+@@ -57,9 +57,9 @@
+ 
+ 
+-0. **机械层先行(10/6 立法, "超越 K3"重构)**: `python scripts/tzzb/gen_tzzb_profile.py --ledger <ledger>` 重跑统计底座——规则里的数字必须来自此输出(手写数字=违规); 桶胜率/出手率/首买通道漂移超阈才进 LLM 审议(对齐土豆分支形态: 机械日常, LLM 审漂移)
++0. **机械层先行(10/6 立法, "超越 K3"重构)**: `python scripts/services/mentor/tzzb/gen_tzzb_profile.py --ledger <ledger>` 重跑统计底座——规则里的数字必须来自此输出(手写数字=违规); 桶胜率/出手率/首买通道漂移超阈才进 LLM 审议(对齐土豆分支形态: 机械日常, LLM 审漂移)
+ 
+-0.3 **素材包先行(10/17 A14②)**: 会话开头一次 Bash 生成本会话全部账本的素材包 `scripts/.venv/Scripts/python.exe -X utf8 scripts/md/build_distill_pack.py --skill <ledger1>,<ledger2>,... --date <目标日>`(零 token, 秒级); 会话开头先 Read 一次同日公共包 `downloads/distill_pack/<目标日>/_common.md`(收评等人人相同的部分, 10/17 晚起不再放进每人的包); 逐人处理时再 Read `downloads/distill_pack/<目标日>/<ledger>.md`, 内含 ①当天本人小节全文 ②收评 + 涨停分析/龙虎榜同票行 ③近 5 个交易日本人同票记录 ④同票规则全文(带 rules.md 行号) + 待验证规则索引 ⑤画像目录。包里有的不再自己 grep/cat md 与 rules; 包里标"未展开/截断"的、或核销还需要的其他规则, 再按 0.5 的索引法按行号补读。某人 PACK_FAIL/脚本非 0 退出 = 该人照旧按 0.5 读原件。
++0.3 **素材包先行(10/17 A14②)**: 会话开头一次 Bash 生成本会话全部账本的素材包 `scripts/.venv/Scripts/python.exe -X utf8 scripts/services/document/md/build_distill_pack.py --skill <ledger1>,<ledger2>,... --date <目标日>`(零 token, 秒级); 会话开头先 Read 一次同日公共包 `downloads/distill_pack/<目标日>/_common.md`(收评等人人相同的部分, 10/17 晚起不再放进每人的包); 逐人处理时再 Read `downloads/distill_pack/<目标日>/<ledger>.md`, 内含 ①当天本人小节全文 ②收评 + 涨停分析/龙虎榜同票行 ③近 5 个交易日本人同票记录 ④同票规则全文(带 rules.md 行号) + 待验证规则索引 ⑤画像目录。包里有的不再自己 grep/cat md 与 rules; 包里标"未展开/截断"的、或核销还需要的其他规则, 再按 0.5 的索引法按行号补读。某人 PACK_FAIL/脚本非 0 退出 = 该人照旧按 0.5 读原件。
+ 
+-0.5 **读取走索引(10/15 A13②)**: 先读 `persona/rules_index.md`(每条规则一行+行号)与 `persona/profile_index.md`(画像目录+行号), 对照目标日小节判断本次要核销/修改哪几条规则、哪几节画像, 再用 `grep -n "^#\{3,4\} R<n> " persona/rules.md` 定位、按行区间 Read 只打开这些节; **禁止整文件读 rules.md/profile.md/cases.md**(cases.md 只 grep 目标日日期, 机械双尾区很大: antoo 200KB); 新增规则写在 rules.md 规则区末尾; 改完 rules.md 后跑 `node scripts/md/gen_rules_index.mjs --skill <ledger>` 刷新索引(索引缺失的账本才允许读全文)
++0.5 **读取走索引(10/15 A13②)**: 先读 `persona/rules_index.md`(每条规则一行+行号)与 `persona/profile_index.md`(画像目录+行号), 对照目标日小节判断本次要核销/修改哪几条规则、哪几节画像, 再用 `grep -n "^#\{3,4\} R<n> " persona/rules.md` 定位、按行区间 Read 只打开这些节; **禁止整文件读 rules.md/profile.md/cases.md**(cases.md 只 grep 目标日日期, 机械双尾区很大: antoo 200KB); 新增规则写在 rules.md 规则区末尾; 改完 rules.md 后跑 `node scripts/services/document/md/gen_rules_index.mjs --skill <ledger>` 刷新索引(索引缺失的账本才允许读全文)
+ 
+ 1. 核销: 该高手 rules.md `[待验证]` vs 目标日 md(小节+收评/涨停分析/电报)——兑现/打脸/不动三态+样本数
+@@ -73,7 +73,7 @@
+ 3.5 **准入闸(10/26 用户批 A3; 新增规则, 或改了已有规则的方向 / 机械触发 / 适用面时必走; 只刷样本数、加验证行不用走)**:
+ 
+-   ① 先改触发条件: 把新增 / 改动规则的机器可判触发写成补丁 `results/skill_exam/<YYYYMMDD>/cand_<ledger>.json`, 内容 `{"rules": [ {"id": "R40", "kind": "pos|open|day", "when": {...}, "act": "...", "by": "10:15", "note": "..."} ]}`(DSL 见 `scripts/skills_ver/rule_dsl.py` 文件头, 写法照抄同目录 `persona/rule_triggers.json` 已有条目; 改已有规则就用同一个 id 覆盖; `"remove": true` = 删除); when 只许用决策时刻已知的字段(脚本会把含当日信息的自动标出、不计入)
++   ① 先改触发条件: 把新增 / 改动规则的机器可判触发写成补丁 `results/skill_exam/<YYYYMMDD>/cand_<ledger>.json`, 内容 `{"rules": [ {"id": "R40", "kind": "pos|open|day", "when": {...}, "act": "...", "by": "10:15", "note": "..."} ]}`(DSL 见 `scripts/services/mentor/skills_ver/rule_dsl.py` 文件头, 写法照抄同目录 `persona/rule_triggers.json` 已有条目; 改已有规则就用同一个 id 覆盖; `"remove": true` = 删除); when 只许用决策时刻已知的字段(脚本会把含当日信息的自动标出、不计入)
+ 
+-   ② 跑闸: `scripts/.venv/Scripts/python.exe -X utf8 scripts/skills_ver/rule_exam.py --skill <ledger> --candidate results/skill_exam/<YYYYMMDD>/cand_<ledger>.json --trigger-dates <触发这条规则的那几天, 逗号分隔>`(零 token, 约 30 秒); 产物 `docs/review/rule_exam_candidate_<YYYYMMDD>_<ledger>.md`
++   ② 跑闸: `scripts/.venv/Scripts/python.exe -X utf8 scripts/services/mentor/skills_ver/rule_exam.py --skill <ledger> --candidate results/skill_exam/<YYYYMMDD>/cand_<ledger>.json --trigger-dates <触发这条规则的那几天, 逗号分隔>`(零 token, 约 30 秒); 产物 `docs/review/rule_exam_candidate_<YYYYMMDD>_<ledger>.md`
+ 
+    ③ 退出码 0 = **通过**(四条全满足: 一致率不降 / 冲突不升 / 误报不升 / 赢过「默认动作」「开盘档查表」两个基线中至少一个) → 把补丁里的条目合进 `persona/rule_triggers.json`(同 id 覆盖), 规则正文写进 rules.md 主体(规则区末尾)
+@@ -135,9 +135,9 @@
+ ```bash
+ 
+-scripts/.venv/Scripts/python.exe scripts/tzzb/gen_tzzb_profile.py --ledger buchitudou0          # 画像全量重跑(435 腿统计+T-1联动)
++scripts/.venv/Scripts/python.exe scripts/services/mentor/tzzb/gen_tzzb_profile.py --ledger buchitudou0          # 画像全量重跑(435 腿统计+T-1联动)
+ 
+-scripts/.venv/Scripts/python.exe scripts/tzzb/gen_tzzb_review.py --ledger <ledger> --json scripts/temp/review_<ledger>_<MMDD>.json   # 10/8 修: 原 scripts/backfill_taoge/ 目录已随重构删除(写彼路径=FileNotFoundError); 现 JSON 工件落 scripts/temp/(如 review_buchitudou0_1008.json)
++scripts/.venv/Scripts/python.exe scripts/services/mentor/tzzb/gen_tzzb_review.py --ledger <ledger> --json scripts/temp/review_<ledger>_<MMDD>.json   # 10/8 修: 原 scripts/backfill_taoge/ 目录已随重构删除(写彼路径=FileNotFoundError); 现 JSON 工件落 scripts/temp/(如 review_buchitudou0_1008.json)
+ 
+-scripts/.venv/Scripts/python.exe scripts/tzzb/gen_tzzb_cases.py --all            # 六人 cases.md 双尾区(直连 review 引擎; 土豆 curated/五人 LLM 叙事区保留)
++scripts/.venv/Scripts/python.exe scripts/services/mentor/tzzb/gen_tzzb_cases.py --all            # 六人 cases.md 双尾区(直连 review 引擎; 土豆 curated/五人 LLM 叙事区保留)
+ 
+ ```
+--- v022_20261108-0002/workflows/sum.md
++++ v023_20261112-0016/workflows/sum.md
+@@ -91,5 +91,5 @@
+ 
+ 
+-`scripts/tzzb/tzzb_ledgers.json` 每行一位: `{ledger, name, key, user_key}`。ledger=抓取/原料目录标识, name=md 小节名。
++`scripts/services/mentor/tzzb/tzzb_ledgers.json` 每行一位: `{ledger, name, key, user_key}`。ledger=抓取/原料目录标识, name=md 小节名。
+ 
+ 
+@@ -101,5 +101,5 @@
+ ```bash
+ 
+-node scripts/tzzb/gen_tzzb_md.mjs --ledger <ledger> --date <yyyy-MM-dd>
++node scripts/services/mentor/tzzb/gen_tzzb_md.mjs --ledger <ledger> --date <yyyy-MM-dd>
+ 
+ ```
+@@ -127,5 +127,5 @@
+ ```bash
+ 
+-node scripts/quotes/fetch_quotes.mjs --market cb --trends-all   # 当日有腿标的的分钟级分时归档(已存在自动跳过)
++node scripts/services/market/quotes/fetch_quotes.mjs --market cb --trends-all   # 当日有腿标的的分钟级分时归档(已存在自动跳过)
+ 
+ ```
+@@ -135,7 +135,7 @@
+ **分钟级行情东财只留 ~5 天, 当天不归档就永远丢失**(2026-10-02 用户立法: 日后做执行质量复盘——
+ 
+-卖飞/逃早/更优操作——依赖此数据)。日线缺失标的(新债)顺手 `node scripts/quotes/fetch_quotes.mjs --market cb --kline --code <code>`。
+-
+-日线级复盘随时可跑: `scripts/.venv/Scripts/python.exe scripts/tzzb/gen_tzzb_review.py --ledger <id>`(卖分位/卖飞上限/持收增量, 六人泛化版)。
++卖飞/逃早/更优操作——依赖此数据)。日线缺失标的(新债)顺手 `node scripts/services/market/quotes/fetch_quotes.mjs --market cb --kline --code <code>`。
++
++日线级复盘随时可跑: `scripts/.venv/Scripts/python.exe scripts/services/mentor/tzzb/gen_tzzb_review.py --ledger <id>`(卖分位/卖飞上限/持收增量, 六人泛化版)。
+ 
+ 
+@@ -179,5 +179,5 @@
+ 目标: `md/<year>S<quarter>/<date>.md` → `## 复盘` → `### 同花顺投资账本` → `#### <name>`。
+ 
+-md 无此骨架(老文件) → 先跑 `node scripts/md/migrate_md_template.mjs` 补骨架, 再写; 当天 md 不存在 → 跳过并在输出里说明。
++md 无此骨架(老文件) → 先跑 `node scripts/services/document/md/migrate_md_template.mjs` 补骨架, 再写; 当天 md 不存在 → 跳过并在输出里说明。
+ 
+ 多高手 = 多个 #### 小节并列, 各写各的。

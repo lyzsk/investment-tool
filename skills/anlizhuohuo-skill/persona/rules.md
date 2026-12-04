@@ -1,8 +1,8 @@
 # 暗里着火 rules（10/17 建档；深度蒸馏后填充，不编造）
-> 核销过程记录(竞争假设 / 证伪条件 / 反例 / 登记后样本)在同目录 `rule_log.md`, 按 ### 规则编号分节(10/26 起; scripts/md/rules_split_log.py 每晚挪)
+> 核销过程记录(竞争假设 / 证伪条件 / 反例 / 登记后样本)在同目录 `rule_log.md`, 按 ### 规则编号分节(10/26 起; scripts/services/document/md/rules_split_log.py 每晚挪)
 
 > **2026-10-18 全历史回溯蒸馏 v2 草稿**(results/distill_history 产物, 未落 skills/; 基底=skills 现行 rules.md, 含 10-18 日增量核销)。
-> 数据底座: `scripts/tzzb/gen_tzzb_profile.py --ledger anlizhuohuo`（40 腿/15 round-trip/22 出手日/16 标的,
+> 数据底座: `scripts/services/mentor/tzzb/gen_tzzb_profile.py --ledger anlizhuohuo`（40 腿/15 round-trip/22 出手日/16 标的,
 > 腿窗口 2025-12-02~2026-08-31, 持仓维度覆盖 213 日, 纯 A 股, generatedAt 2026-10-18T13:17:41, 数值与 10-17 版逐项一致）+ 213 个交易日逐日小节(history_sections.md, 2025-11-27~2026-10-16)。
 > **数字口径**: 统计类数字(胜率/均值/占比/计数)一律出自 profile_stats.txt; cases.md 机械双尾区数字注"cases 机械区";
 > 腿时刻/价格/持仓%/净值日收益=逐日小节硬数据行原文(事实锚点, 非统计); 盘面数字(涨跌家数/板位/封板时刻/龙虎榜涨跌)=当日 md 市场节原文
@@ -40,7 +40,7 @@
 ## 历史全量挖掘新增（10/18 thicken.py; 来源 fingerprint.md + hold_mining_anlizhuohuo.md）
 
 
-> 源: `skills/anlizhuohuo-skill/persona/fingerprint.md`(全历史 40 腿 / 新开仓 15 / 卖出事件 16 / 213 净值日) + `scripts/tzzb/model_out/reports/hold_mining_anlizhuohuo.md`(342 持仓日)。数字全部抄自这两份材料; 引用 rules.md 锚点处注明。
+> 源: `skills/anlizhuohuo-skill/persona/fingerprint.md`(全历史 40 腿 / 新开仓 15 / 卖出事件 16 / 213 净值日) + `scripts/services/mentor/tzzb/model_out/reports/hold_mining_anlizhuohuo.md`(342 持仓日)。数字全部抄自这两份材料; 引用 rules.md 锚点处注明。
 > **两条消费前必读的口径警告**:
 > 1. **时间外段(07-14~10-16)实际只有 1 个操作日 = 08-31**(rules.md R1/R8: 05-22~08-28 零腿、09-01~10-16 连续零腿)。hold_mining 里"持有类"规则的"时间外通过"=后段几乎全在持有, 对一个后段只操作 1 天的人来说信息量很低; "清仓类"的时间外通过只靠 08-31 这 1 次。下面凡写"时间外通过"的, 都按此打折。
 > 2. **hold_mining 的"浮盈"字段疑似实为"昨日涨跌%"**: 逐例对得上——10-16 浮盈 -10.0% = 10-15 收 -10.0%; 10-14 浮盈 +6.6% = 10-13 收 +6.6%; 07-06 铖昌 浮盈 +10.0% = 07-03 铖昌首板(R8); 12-02 上海电力 浮盈 -6.1% = 12-01 净值 -6.11%(R1, 单票 100%)。所以本文件**不按"浮盈/浮亏"桶立规则**, 只在 R21 作旁证并注明。

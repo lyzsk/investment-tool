@@ -3,7 +3,7 @@ name: bianbenling-skill
 description: "边学本领边实践(同花顺投资账本 ledger=bianbenling)人格画像与决策规则——10/5 建线, 原料 78 条流水。md 硬数据层已全历史回填(见 md 各日 #### 边学本领边实践 小节); persona 由 tzzb-distill --ledger bianbenling 逐日沉淀。"
 ---
 
-> ⛔ **10/18 起退出 paper**(原因: 与星见野趋同, 近 30 日 -32%)。只做零 token 机械维护(账本抓取 / md 硬数据层 / 日志卡 / 名片 / 指纹 / 持仓手法挖掘); 不写【推测】、不蒸馏、不加厚、不解读。名单与恢复方法: `scripts/tzzb/paper_excluded.json`
+> ⛔ **10/18 起退出 paper**(原因: 与星见野趋同, 近 30 日 -32%)。只做零 token 机械维护(账本抓取 / md 硬数据层 / 日志卡 / 名片 / 指纹 / 持仓手法挖掘); 不写【推测】、不蒸馏、不加厚、不解读。名单与恢复方法: `scripts/services/mentor/tzzb/paper_excluded.json`
 
 
 # bianbenling-skill · 边学本领边实践(2026-10-05 建线)

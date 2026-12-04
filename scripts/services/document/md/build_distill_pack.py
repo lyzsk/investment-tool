@@ -134,6 +134,71 @@ def _idx_pcts(mc):
     return a, asia, fut
 
 
+def market_knowledge_section(sec, st, d):
+    """market-skill 统一语义层：给蒸馏会话一份相关 M/KD/KS/U 摘要（只作核销/沉淀引用）。"""
+    try:
+        sys.path.insert(0, str(ROOT / "scripts" / "services" / "market" / "internal"))
+        import market_knowledge as MK
+        themes = ""
+        try:
+            sys.path.insert(0, str(ROOT / "scripts" / "paperline" / "tools"))
+            import theme_life as TL
+            themes = " ".join((TL.top(d, after=True, n=6) or {}).get("近 5 日最活跃题材") or [])
+        except Exception:  # noqa: BLE001
+            pass
+        ctx = {"text": (sec or "") + " " + themes, "theme": themes,
+               "timing": "盘后蒸馏", "pattern": "", "purpose": "distill"}
+        rows = MK.match(ctx, top=5)
+        if not rows:
+            return ["## ⑨ market-skill 相关统计（统一语义层）", "", "- 当前情境没命中 M/KD/KS/U；不要硬套。", ""]
+        L = ["## ⑨ market-skill 相关统计（统一语义层；只作核销/沉淀引用，不要求每条都用到）", ""]
+        L += MK.brief(ctx, top=5)
+        return L
+    except Exception as e:  # noqa: BLE001
+        return ["## ⑨ market-skill 相关统计（统一语义层）", "", f"- 读取失败：{e!r}", ""]
+
+
+def kline_similar_section(st, d):
+    """K 线相似/族统计：shape_lib（族）+ 当日 signal 预计算（同票历史窗口）。"""
+    if not st:
+        return []
+    L = ["## ⑩ K 线相似/族统计（shape_lib + signal 预计算；as-of 见各条）", ""]
+    try:
+        sys.path.insert(0, str(ROOT / "scripts" / "services" / "kline" / "internal"))
+        import shape_lib as SL
+        for code in list(st)[:6]:
+            r = SL.query(code, d)
+            if not r:
+                L.append(f"- {st[code]}({code})：族库里没有 ≤{d} 的样本")
+                continue
+            g = r.get("全期") or {}
+            L.append(f"- {st[code]}({code})：族 {r.get('fam')}（asof {r.get('asof')} exact={r.get('exact')}）"
+                     f" n={g.get('n')}；次日收 P25/中/P75={g.get('次日收 P25/中/P75')}；"
+                     f"次日最高 P25/中/P75={g.get('次日最高 P25/中/P75')}")
+    except Exception as e:  # noqa: BLE001
+        L.append(f"- shape_lib 读取失败：{e!r}")
+    try:
+        files = sorted((ROOT / "results" / "_live").glob(f"kline_similar_{d}_*.json"))
+        if not files:
+            L.append("- 当日没有 signal 级 K 线相似预计算（盘中 10:00/10:30/11:30/14:00 才生成）")
+        for f in files[-4:]:
+            try:
+                j = json.loads(f.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            for code in list(st)[:6]:
+                x = (j.get("codes") or {}).get(str(code)) or {}
+                hi = (x.get("之后最高") or {})
+                if hi.get("中位") is not None:
+                    L.append(f"- {st[code]}({code}) @{j.get('at')}：相似段 n={x.get('样本')}，"
+                             f"之后最高中位 {hi.get('中位'):+.2f}%（P25 {hi.get('P25'):+.2f} / P75 {hi.get('P75'):+.2f}），"
+                             f"到收盘中位 {(x.get('到收盘') or {}).get('中位')}%")
+    except Exception as e:  # noqa: BLE001
+        L.append(f"- signal 级 K 线相似读取失败：{e!r}")
+    L.append("")
+    return L
+
+
 def situation_section(skill, d, cap=24000):
     """该导师目标日真实成交/观点对应的 as-of 情境卡；distill 写规则时必须引用它。"""
     f = ROOT / "skills" / f"{skill}-skill" / "persona" / "samples.jsonl"
@@ -272,7 +337,20 @@ def build(skill, d):
         store.close()
     except Exception:
         pass
-    # ⑦ paper 链 vs 本人 偏离
+    # ⑦ 案例检索（复用 ontology.case_retrieval：情境格 + 拓扑 + 正负样本 + 防偷看）
+    try:
+        sys.path.insert(0, str(ROOT / "scripts" / "ontology" / "core"))
+        import case_retrieval as CR
+        L += ["", "## ⑦ 同情境历史案例（只取查询日前的本体与行情）", ""]
+        for code in list(st)[:3]:
+            q = CR.query_situation(code, d, side="买")
+            R = CR.retrieve(q)
+            L += [CR.render(R)[:1800], ""]
+    except Exception as e:   # noqa: BLE001
+        L += ["", f"## ⑦ 同情境历史案例（检索失败：{e!r}）", ""]
+    # ⑨ market-skill 统一语义层 + ⑩ K 线相似（只读，供核销/沉淀引用）
+    L += [""] + market_knowledge_section(sec or "", st, d) + [""] + kline_similar_section(st, d)
+    # ⑪ paper 链 vs 本人 偏离
     try:
         fpt = (ROOT / "skills" / f"{skill}-skill" / "persona" / "fingerprint.md").read_text(encoding="utf-8")
         m = re.search(r"<!-- AUTO:paper偏离 -->([\s\S]*?)<!-- /AUTO:paper偏离 -->", fpt)

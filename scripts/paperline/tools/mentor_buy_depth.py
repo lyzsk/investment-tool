@@ -10,6 +10,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "scripts" / "utils" / "lib"))
+from skill_aliases import skill_id  # noqa: E402
 sys.path.insert(0, str(ROOT / "scripts" / "services" / "document" / "bilibili_backfill"))
 
 
@@ -82,7 +84,7 @@ def plan(skill, D, new_open=True, play=None, mkt=None):
     """10/29 晚用户「重点是做好 a: 按 skill 学导师买的节奏」: 导师 D 之前同类买入(新开 / 加仓; 有打法就先按打法)的
     时段占比 + 每段买价相对昨收 / 开盘的中位 —— 来源 skills/<导师>-skill/persona/cases_auto.jsonl(mentor_fingerprint 每晚重算);
     → {"n", "by": "打法 / 新开 / 全体", "plan": [{"from", "to", "share", "vs_prev", "vs_open", "n"}]}; 样本 <8 → None"""
-    f = ROOT / "skills" / f"{skill}-skill" / "persona" / "cases_auto.jsonl"
+    f = ROOT / "skills" / f"{skill_id(skill)}-skill" / "persona" / "cases_auto.jsonl"
     if not f.exists():
         return None
     B = []

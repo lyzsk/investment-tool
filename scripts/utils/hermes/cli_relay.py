@@ -22,7 +22,7 @@ NOWIN = 0x08000000
 
 def run_on(target, args, timeout=90):
     h = HOSTS[target]
-    script = h["repo"] + r"\scripts\hermes\cli_inject.py"
+    script = h["repo"] + r"\scripts\utils\hermes\cli_inject.py"
     if SELF_NAMES.get(target, "").lower() == socket.gethostname().lower():
         cmd = [sys.executable, str(HERE / "cli_inject.py"), *args]
     else:

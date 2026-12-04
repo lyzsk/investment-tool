@@ -1,6 +1,6 @@
 # K 线 / 威科夫定义 日线回测结论(只读验证)
 
-- 截至 2026-10-24。脚本: `scripts/kline_study/load_daily.py`(从 `investment_market.kline_day` SELECT 到本地 parquet) → `backtest_daily.py`(17 个定义 + 12 个条件基准) → `analysis_extra.py`(背景依赖/收盘位置/确认-异常格子) → `backtest_minute_box.py`(分钟箱体)。**业务库只做了 SELECT, 连接设为会话只读**。
+- 截至 2026-10-24。脚本: `scripts/services/kline/internal/load_daily.py`(从 `investment_market.kline_day` SELECT 到本地 parquet) → `backtest_daily.py`(17 个定义 + 12 个条件基准) → `analysis_extra.py`(背景依赖/收盘位置/确认-异常格子) → `backtest_minute_box.py`(分钟箱体)。**业务库只做了 SELECT, 连接设为会话只读**。
 - 原始表: `backtest_tables.md`(每个信号 × 全期/P1/P2 × h=1/3/5, 含最好最差案例) · `backtest_extra.md` · `backtest_minute.md`
 
 ## 口径

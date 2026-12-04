@@ -51,6 +51,7 @@ def sym(code):
 
 EXTRA = set()   # 手动加录名单(scripts/temp/collect_book_extra.txt), watch() 每次刷新
 SEED_AUTO, TOPO_AUTO, MANUAL_EXTRA = set(), set(), set()   # 11/6: 自动块分档(种子池 T3 / 拓扑邻居最低档), 不再全按手动 T1
+REVIEW_AUTO = set()   # 11/11 用户令: 每日复盘提到的票自动进采集池(T3 候选, 非身份票; 由 pool_score 决定进不进盯盘池)
 EXPIRED = set()   # 10/28 用户: 手动点名超过 2 个交易日(且不是持仓)→ 降到最低档(池满先让位), 不删文件
 
 
@@ -72,11 +73,11 @@ def demoted_codes(text):
 def extra_groups(text):
     """把 collect_book_extra.txt 分档：手动行 / watch_seed 自动块 / 拓扑邻居自动块。
     11/6 用户令: 自动块不能全按“手动加录”排 T1，否则 300 个名额被拓扑邻居占满，聚焦卡和种子池反而进不来。"""
-    groups = {"manual": set(), "seed": set(), "topo": set()}
+    groups = {"manual": set(), "seed": set(), "topo": set(), "review": set()}
     cur = "manual"
     for l in text.splitlines():
         if l.startswith("# >>>"):
-            cur = "seed" if "watch_seed" in l else "topo"
+            cur = "seed" if "watch_seed" in l else ("review" if "复盘提到" in l else "topo")
         elif l.startswith("# <<<"):
             cur = "manual"
         cs = re.findall(r"(?<!\d)\d{6}(?!\d)", l.split("#")[0])
@@ -139,6 +140,31 @@ def focus_codes(D):
         return set()
 
 
+_POOL_LAST = None
+
+
+def _write_collect_pool(D, out):
+    """覆盖当前名单 + 追加历史差异；以后能准确复盘首次进采集池的时间。"""
+    global _POOL_LAST
+    live = ROOT / "results" / "_live" / D
+    live.mkdir(parents=True, exist_ok=True)
+    (live / "collect_pool.json").write_text(json.dumps({
+        "D": D, "t": time.strftime("%H:%M:%S"), "n": len(out),
+        "codes": out, "tiers": {c[2:]: TIER.get(c[2:]) for c in out},
+    }, ensure_ascii=False), encoding="utf-8")
+    cur = set(out)
+    if _POOL_LAST is None:
+        added, removed = cur, set()
+    else:
+        added, removed = cur - _POOL_LAST, _POOL_LAST - cur
+    if added or removed:
+        with (live / "collect_pool_changes.jsonl").open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"t": time.strftime("%H:%M:%S"), "in": sorted(added),
+                                 "out": sorted(removed), "n": len(cur),
+                                 "tiers_in": {c[2:]: TIER.get(c[2:]) for c in added}}, ensure_ascii=False) + "\n")
+    _POOL_LAST = cur
+
+
 def watch(D):
     codes = {"601988", "159941"}   # 做 T 账本标的(10/23 去掉牧原 002714: 用户 10/20 已清仓, 牧原三本账跟随实盘不再做 T; 实盘持仓由下面 snapshots 导出自动加)
     real = set()   # 用户实盘成交里出现过的票
@@ -180,7 +206,9 @@ def watch(D):
             EXTRA.update(act)
             SEED_AUTO.clear(); SEED_AUTO.update(g["seed"] & act)
             TOPO_AUTO.clear(); TOPO_AUTO.update((g["topo"] & act))
-            MANUAL_EXTRA.clear(); MANUAL_EXTRA.update(act - SEED_AUTO - TOPO_AUTO)
+            REVIEW_AUTO.clear(); REVIEW_AUTO.update(g["review"] & act)
+            # 手动段仍只认 g["manual"]; 复盘提到不覆盖手动身份, 也不进 T1
+            MANUAL_EXTRA.clear(); MANUAL_EXTRA.update((g["manual"] & act) - SEED_AUTO - TOPO_AUTO)
             EXPIRED.clear()
             EXPIRED.update(exp - act)
             codes |= EXTRA
@@ -212,7 +240,20 @@ def watch(D):
         T2 = sorted((c for c in T2 if _k.get(c, 1) <= 2), key=lambda c: _k.get(c, 1))   # 10/28 晚用户定: T−1 / T−2 操作过(含清仓)都留; 池满先退 T−2 再退 T−1(名单靠后的先被挤出)
     except Exception:   # noqa: BLE001
         T2_OLD = []
-    T3 = list(dict.fromkeys(list(v3_pool_codes(D)) + sorted(focus_codes(D)) + sorted(SEED_AUTO)))   # T3 = v3 候选池 + 聚焦卡全池 + watch_seed 种子(11/6: 自动块不再挤占 T1)
+    T3 = list(dict.fromkeys(list(v3_pool_codes(D)) + sorted(focus_codes(D)) + sorted(SEED_AUTO) + sorted(REVIEW_AUTO)))   # T3 = v3 候选池 + 聚焦卡全池 + watch_seed 种子 + 复盘提到(11/11: 复盘提到非身份, 由 pool_score 决定进不进盯盘池)
+    try:   # 12/2 用户令: LHB T-1 净买>0 的票进 T3 候选（只加分/进池，不等于买入）
+        lds = sorted(p.name for p in (ROOT / "downloads" / "lhb").glob("20*") if p.name.replace(".", "-") < D)
+        if lds:
+            lrows = json.loads((ROOT / "downloads" / "lhb" / lds[-1] / "list.json").read_text(encoding="utf-8")).get("rows") or []
+            lh = []
+            for r in lrows:
+                if float(r.get("BILLBOARD_NET_AMT") or 0) > 0:
+                    c = str(r.get("SECURITY_CODE") or "")
+                    if c and c not in lh:
+                        lh.append(c)
+            T3 = list(dict.fromkeys(list(T3) + lh[:60]))
+    except Exception:   # noqa: BLE001
+        pass
     try:   # 10/27 晚: 奥普特 09:36 后掉出 3 秒盘口(奥普转债在点名名单, 正股只进了最低档被挤掉) → 名单里所有转债的正股都进 T1(翻红拉升 S10 要靠正股盘口)
         T1 |= {stk[c] for c in (set(codes) | MANUAL_EXTRA | set(T2) | set(T3)) if stk.get(c, "").isdigit()} - T0
     except NameError:
@@ -269,15 +310,10 @@ def watch(D):
     keep = max(keep, sum(1 for c in order if TIER[c] <= 3))   # 10/23 用户令: 盘中新增的 T0~T3(执行票 / 正股 / 导师昨日票 / 候选池)可以把名单撑到 MAXN(60); 到 60 后按档替换 —— 名单按档排序, 低档(T4 梯队 / T5 邻居)先被挤出
     out = [sym(c) for c in order[:keep]]
     out = [x for x in out if x and not x.startswith("bj")]
+    out = cap_cb(out)   # 12/03 用户令: 3秒盘口以正股为主, 转债最多留 MAX_CB 只(顺序=优先级, 靠前的保留)
     CORE_N["n"] = sum(1 for c in order[:keep] if TIER[c] == 0)
     try:   # 11/8 用户令: 采集池名单落盘, 复盘可见(覆盖写, 名单每 10 分钟刷新一次)
-        _p = ROOT / "results" / "_live" / D / "collect_pool.json"
-        _p.parent.mkdir(parents=True, exist_ok=True)
-        _p.write_text(json.dumps({
-            "D": D, "t": time.strftime("%H:%M:%S"), "n": len(out[:MAXN]),
-            "codes": out[:MAXN],
-            "tiers": {c[2:]: TIER.get(c[2:]) for c in out[:MAXN]},
-        }, ensure_ascii=False), encoding="utf-8")
+        _write_collect_pool(D, out[:MAXN])
     except OSError:
         pass
     return out[:MAXN]
@@ -289,6 +325,19 @@ def cut(syms, level):
 
 
 _LADDER, CORE_N, _MHOLD, TIER = {}, {}, {}, {}
+MAX_CB = 5   # 12/03 用户令: 若走"新规则全池判断", 转债可以不要、最多留 5 只(3秒盘口名额让给正股)
+
+
+def cap_cb(out, n=MAX_CB):
+    """转债最多保留 n 只(保持原顺序=优先级; 靠前的 T0 持仓/点名转债先保留)。"""
+    kept, seen = [], 0
+    for x in out:
+        if len(x) >= 4 and x[2:4] in ("11", "12"):
+            seen += 1
+            if seen > n:
+                continue
+        kept.append(x)
+    return kept
 
 
 def mentor_hold_codes(D):

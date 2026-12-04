@@ -15,7 +15,7 @@ C6 方案 B: persona 反问修复=01 模板头已有"任务优先, 禁反问"元
 出口: 0=链完成 1=链中止(回炉耗尽/校验败) 2=用法/环境错 3=ESCALATE_FULL_CHAIN(市况变, 子链升级)
 """
 import argparse, json, os, re, shutil, subprocess, sys, time
-sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "claude_profile"))
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "utils" / "llm"))
 import rotation  # 10/11 多 key 轮换(scripts/utils/llm/rotation.py)
 
 def _cap_single():
@@ -63,7 +63,7 @@ def _flag(name):
     if v in ("0", "1"):
         return v == "1"
     try:
-        for line in (Path(__file__).resolve().parents[1] / "claude_profile" / "chain_flags.txt").read_text(encoding="utf-8").splitlines():
+        for line in (Path(__file__).resolve().parents[1] / "utils" / "llm" / "chain_flags.txt").read_text(encoding="utf-8").splitlines():
             k, _, val = line.split("#")[0].partition("=")
             if k.strip() == name:
                 return val.strip() == "1"
@@ -500,7 +500,7 @@ def _flag_list(name):
     v = os.environ.get(name)
     if v is None:
         try:
-            for line in (Path(__file__).resolve().parents[1] / "claude_profile" / "chain_flags.txt").read_text(encoding="utf-8").splitlines():
+            for line in (Path(__file__).resolve().parents[1] / "utils" / "llm" / "chain_flags.txt").read_text(encoding="utf-8").splitlines():
                 k, _, val = line.split("#")[0].partition("=")
                 if k.strip() == name:
                     v = val
@@ -2537,7 +2537,7 @@ WINDOW_DEFER_S = 2700                                           # 非托管旧�
 def _max_concurrency():
     if os.environ.get("CLAUDE_MAX_CONCURRENCY"):
         return int(os.environ["CLAUDE_MAX_CONCURRENCY"])
-    f = Path(__file__).resolve().parents[1] / "claude_profile" / "max_concurrency.txt"
+    f = Path(__file__).resolve().parents[1] / "utils" / "llm" / "max_concurrency.txt"
     try:
         v = f.read_text(encoding="utf-8").split()[0]
         if v.lower() == "auto":   # 10/17 晚用户定: 车道数 = 链数(一条链同一时刻最多占 1 条车道 → 永不排队)

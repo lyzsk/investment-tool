@@ -1,5 +1,5 @@
-# profile_index.md — zjwzlclf 导师画像目录(链改造 F; 生成于 2026-11-08 00:00)
-> 源: skills/zjwzlclf-skill/persona/profile.md sha12=b4e3ba64003e · 128 行 · 18.3KB · 17 节(超长节按行切片≤6KB)
+# profile_index.md — zjwzlclf 导师画像目录(链改造 F; 生成于 2026-11-11 22:00)
+> 源: skills/zjwzlclf-skill/persona/profile.md sha12=b36de9dfd1a8 · 147 行 · 21.2KB · 19 节(超长节按行切片≤6KB)
 > 用途: 链驱动器开 `CHAIN_PROFILE_INDEX=1` 时, 按当前步把「适用步骤」含本步的节原文机械拼进 prompt(按 节+sha8 在当前 profile.md 重新定位, 改过的节跳过+告警); 其余节模型按行号补读。默认关闭=不读本文件。
 > 标注来源: 复用旧标注, 原标注=--no-llm: 1 节未标注(只按需补读); 节划分/行号/KB/sha8=机械。重跑: `scripts/.venv/Scripts/python.exe -X utf8 scripts/services/document/md/gen_profile_index.py --skill zjwzlclf`(未变节复用标注)
 > 各步注入量(全部适用节原文合计, 驱动器另有单步上限): 02 2.3KB / 03 3.5KB / 04 9.2KB / 05 5.2KB / 06 8.7KB
@@ -31,3 +31,5 @@
 | S15 | 10-26 数据缺口(2026-10-30 蒸馏) | (未标注: --no-llm) | L109-112 | 0.4 | — | 3 | 91913e7d |
 | S16 | 10-27 当日行为(原始腿档补出; 2026-10-30 蒸馏) | (未标注: --no-llm) | L114-119 | 0.9 | — | 3 | 27625315 |
 | S17 | 10-29 当日行为(2026-10-30 蒸馏) | (未标注: --no-llm) | L122-127 | 0.7 | — | 3 | c328e456 |
+| S18 | 11-09 当日行为(无操作日; 2026-11-11 蒸馏) | (未标注: --no-llm) | L130-137 | 1.2 | — | 3 | f22dc7da |
+| S19 | 11-10 当日行为(连续无操作日; 2026-11-11 蒸馏) | (未标注: --no-llm) | L139-146 | 1.6 | — | 3 | f234409d |

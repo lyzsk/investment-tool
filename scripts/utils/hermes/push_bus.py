@@ -34,9 +34,59 @@ def _qf(D):
     return QDIR / f"{D}.jsonl"
 
 
+_ALLOW_RE = re.compile(r"【买入】|卖出|风险")
+_DROP_RE = re.compile(r"观望|持有|进池|新进盯盘|来源不明|盯盘卡|挂单|计划|主题|竞价|翻绿|对账|摘要|合并推送|✅")
+
+
+def filter_text(text):
+    """2026-12-03 晚用户令: 微信只推【买入】+ 持仓卖出/风险（T+1卖点）；【不买入】不再推，只记录。
+    保留买入卡整块(标题+买点/卖点/失效/时间)、卖出/风险行；不买入/等回踩/观望/持有/进池/盯盘/挂单/计划/主题/竞价/翻绿/对账全丢。"""
+    lines = (text or "").splitlines()
+    header, blocks, i = None, [], 0
+    while i < len(lines):
+        s = lines[i].strip()
+        if not s:
+            i += 1
+            continue
+        if s.startswith("分时信号") and header is None:
+            header = s
+            i += 1
+            continue
+        # "不买入"含"买入"二字，必须先排除，否则会被当成买入卡整块保留
+        if s.startswith("【") and ("买入" in s or "等回踩" in s) and "不买入" not in s:
+            blk = [s]
+            i += 1
+            while i < len(lines):
+                t = lines[i].strip()
+                if not t:
+                    i += 1
+                    continue
+                if t.startswith(("【", "💼", "👀", "🔭", "📦")):
+                    break
+                blk.append(t)
+                i += 1
+            blocks.append(blk)
+            continue
+        # 12/03 用户令: 先剥离〔...〕注记再判丢弃词; 否则"〔新进盯盘: 你点名〕"会把整张卡误杀
+        s0 = re.sub(r"〔[^〕]*〕", "", s)
+        if ("卖出" in s0 or "风险" in s0) and not _DROP_RE.search(s0):
+            blocks.append([s])
+        i += 1
+    if not blocks:
+        return ""
+    out = [header] if header else []
+    for b in blocks:
+        out.extend(b)
+    return "\n".join(out)
+
+
 def enqueue(text, src="", urgent=False, key=None, D=None, fast=False, slow=False):
-    """生产方调用: 追加一行就返回(不等发送)"""
+    """生产方调用: 追加一行就返回(不等发送)。2026-11-23: 出口按 action 白名单过滤，非三态/非卖出风险不进队列。"""
     D = D or dt.date.today().isoformat()
+    if "测试" not in (text or ""):
+        text = filter_text(text)
+        if not text:
+            return False
     QDIR.mkdir(parents=True, exist_ok=True)
     rec = {"ts": time.time(), "at": dt.datetime.now().strftime("%H:%M:%S"), "src": src, "urgent": bool(urgent), "fast": bool(fast), "slow": bool(slow), "key": key, "text": text}
     with _qf(D).open("a", encoding="utf-8") as fh:
@@ -46,7 +96,7 @@ def enqueue(text, src="", urgent=False, key=None, D=None, fast=False, slow=False
 
 def on():
     try:
-        for line in (HERE.parent / "claude_profile" / "chain_flags.txt").read_text(encoding="utf-8").splitlines():
+        for line in (HERE.parent / "llm" / "chain_flags.txt").read_text(encoding="utf-8").splitlines():
             k, _, v = line.split("#")[0].partition("=")
             if k.strip() == "PUSH_BUS":
                 return v.strip() == "1"
@@ -66,12 +116,12 @@ def sig_wx_mode():
         return _SIG_CACHE[1]
     v = "1"
     try:
-        for line in (HERE.parent / "claude_profile" / "chain_flags.txt").read_text(encoding="utf-8").splitlines():
+        for line in (HERE.parent / "llm" / "chain_flags.txt").read_text(encoding="utf-8").splitlines():
             k, _, val = line.split("#")[0].partition("=")
             if k.strip() == "SIG_WX":
                 v = val.strip() or "1"
-    except OSError:
-        pass
+    except OSError as e:
+        print(f"[push_bus] 读 chain_flags 失败({e}), SIG_WX 默认 1", file=sys.stderr, flush=True)
     _SIG_CACHE[:] = [time.time(), v]
     return v
 
@@ -231,39 +281,40 @@ def run(D, dry=False, until="15:05:00", once=False):
         _LAST.update(json.loads(lf.read_text(encoding="utf-8")))
     except (OSError, ValueError):
         pass
-    log(D, f"dispatcher 启动 dry={dry} 起点 {off}")
+    log(D, f"dispatcher 启动 dry={dry} 起点 {off} on={on()}")
     while dt.datetime.now().strftime("%H:%M:%S") < until:
         if f.exists() and f.stat().st_size > off:
-            with f.open("r", encoding="utf-8") as fh:
+            with f.open("rb") as fh:   # 11/9 修复: 二进制读+容错解码, offset 落在多字节字符中间也不崩
                 fh.seek(off)
-                for l in fh:
-                    try:
-                        e = json.loads(l)
-                    except ValueError:
+                chunk = fh.read()
+            for raw in chunk.splitlines():
+                try:
+                    e = json.loads(raw.decode("utf-8", "replace"))
+                except ValueError:
+                    continue
+                if e.get("src") == "live_signal":   # 记到达时刻(动态攒批用)
+                    _ARR.append((e.get("ts") or time.time(), "fast" if e.get("fast") else "slow" if e.get("slow") else "norm"))
+                    del _ARR[:-300]
+                    mode = sig_wx_mode()
+                    if mode == "0":   # 止血开关: 分时信号只落队列文件, 不推微信
+                        n_drop += 1
                         continue
-                    if e.get("src") == "live_signal":   # 记到达时刻(动态攒批用)
-                        _ARR.append((e.get("ts") or time.time(), "fast" if e.get("fast") else "slow" if e.get("slow") else "norm"))
-                        del _ARR[:-300]
-                        mode = sig_wx_mode()
-                        if mode == "0":   # 止血开关: 分时信号只落队列文件, 不推微信
+                    if mode == "cb":   # 只推转债行
+                        t = cb_only(e.get("text"))
+                        if not t:
                             n_drop += 1
                             continue
-                        if mode == "cb":   # 只推转债行
-                            t = cb_only(e.get("text"))
-                            if not t:
-                                n_drop += 1
-                                continue
-                            e = {**e, "text": t}
-                    fk = _fill_key(e.get("text"))
-                    if fk:
-                        if fk in seen_fill:
-                            n_dup += 1
-                            continue
-                        seen_fill.add(fk)
-                    if e.get("key"):
-                        pending = [x for x in pending if x.get("key") != e["key"]]   # 新一版顶掉还没发的旧版
-                    pending.append(e)
-                off = fh.tell()
+                        e = {**e, "text": t}
+                fk = _fill_key(e.get("text"))
+                if fk:
+                    if fk in seen_fill:
+                        n_dup += 1
+                        continue
+                    seen_fill.add(fk)
+                if e.get("key"):
+                    pending = [x for x in pending if x.get("key") != e["key"]]   # 新一版顶掉还没发的旧版
+                pending.append(e)
+            off = f.stat().st_size   # 11/9: 用文件大小代替 fh.tell()(二进制句柄已关)
             _save_pending(pf, pending)
             of.write_text(str(off), encoding="utf-8")
         if sig_wx_mode() == "0":

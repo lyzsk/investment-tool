@@ -46,6 +46,9 @@ S7 开盘冲高到位(x=6, 读 yaml)
   ③ 持仓票排前面; 一条最多 MAX_LINES 行, 多的写"另 N 条见 signals.jsonl"
   ④ 配额: 推之前看 wx_send.quota(), 用户上条消息后已推 ≥ 8 条时只推含持仓票的批次, 其余留到下一轮(并在末尾提示回个字)
   ⑤ 重启续跑: 已在 signals.jsonl 里的事件不重复记 / 推; 追赶旧录像时产生的事件(比当前时刻早 5 分钟以上)只记不推
+  ⑥ 11/22 用户令: 买入卡三态(买入/等回踩/不买入)+买点/卖点/失效/时间/置信; 每条检测到的 signal 全量写 card_log.jsonl(含未推送), 影子门只记录不改卡片
+  ⑦ 11/23 用户令: 微信只推三态买入卡；12/02 晚审计改为【买入】/【不买入】推送，【等回踩】只记录；持仓卖出/风险保留
+  ⑧ 12/02 用户令: 09:35 前买入/等回踩降级观察；旧买入卡在 09:35 后且相对昨收 ≥+2% 才推；固定止损 -6.0%；观察/等回踩只记录
   走 scripts/utils/hermes/wx_send.py 的 send(text, src="live_signal", raw=True) —— src 以 v3_ 开头免置信度闸; 推送在后台线程里, 不阻塞检测
 """
 import argparse
@@ -85,8 +88,8 @@ P = {
     "S6_UP": 0.03, "S6_BASE_LATE": "09:20:30", "S16_DOWN": 0.03, "S17_REBOUND": 0.03, "S18_DROP": 0.03, "AUC_FINAL": "09:24:30",
     "S7_X": 6.0, "S7_WIN": 1800,
     "S4P_SIGMA_K": 1.5, "S4P_NEAR": 0.02, "S4C_GAP": 45, "S4C_GAP_MAX": 240, "FAST_SIGS": ("S1", "S7", "S4p", "S4c", "S4b", "S4a", "S8", "S9", "D1", "D2", "D3", "S10", "S11", "S12", "S13", "D4", "D5", "R1", "S2", "S14", "S15", "S16", "S17", "S18", "S19", "S20"),   # 10/26 20:0x 用户: S1 / S7 也走快车道; 10/27 S10 翻红拉升
-    "POOL_SIGS": ("S3", "S4a", "S4p", "S4c", "S4b", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "D4", "D5", "D1", "D2", "D3", "S2", "R1", "S14", "S15", "S16", "S17", "S18", "S19", "S20"), "POOL_DIP_AFTER_ZB": (),   # 10/28 12:2x 用户: 盯盘池出低吸不用过大盘门槛、也不用先炸板(噪声交给统计期望闸 SIG_ODDS)   # 10/26 20:1x 用户"股票推送少": 盘口池里不在盯盘名单的股票(盯盘池)也出 强势 / 板类信号; 低吸只在当天炸过板之后(炸板回踩)
-    "PICK_STOCK": (40, 80), "PICK_CB": (15, 30),   # 10/28 12:4x 用户: 盯盘范围扩大(有统计期望闸兜噪声); 原 20~40 / 10~20   # 10/26 晚用户: 盯盘池股票 20~40 / 名单转债 10~20, 只数按盘面活跃度动态(Picker)
+    "POOL_SIGS": ("S3", "S4a", "S4p", "S4c", "S4b", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "D4", "D5", "D1", "D2", "D3", "S2", "R1", "S14", "S15", "S16", "S17", "S18", "S19", "S20"), "POOL_DIP_AFTER_ZB": (),   # 10/28 12:2x 用户: 盯盘池出低吸不用过大盘门槛、也不用先炸板(噪声交给统计期望闸 SIG_ODDS)   # 10/26 20:1x 用户"股票推送少": 盘口池里不在盯盘名单的股票(盯盘池)也出 强势 / 板类信号; 低吸只在当天炸过板之后(炸板回踩)   # 12/03 晚: 新规则登记 POOL_SIGS 试过→回测 G4 2.031x/胜62.5%/空仓4 不如 G2 2.159x/77.8%/空仓10, 已撤回
+    "PICK_STOCK": (80, 100), "PICK_CB": (0, 5),   # 12/03 晚最终上线口径: 转债采集0~5只；股票 80~100 不变
     "CD_BASE_MIN": 30, "CD_MAX_MIN": 45, "CD_CODE_N": 3, "CD_CODE_WIN_MIN": 30,   # 10/26 20:0x 用户批动态冷却(只管普通 / 慢通道的推送, signals.jsonl 照记)
     "SLOW_SIGS": (), "S8_NEAR": 0.07, "S8_RANGE": 0.025, "S8_HOLD": 900, "S9_NEAR": 0.01,   # 10/26 用户批 S8 / S9(百洋股份 / 锋龙股份上板方式 U21); 10/28 用户: S2 回踩均价来不及看 → SLOW_SIGS 清空走快车道
       # 10/26 用户: 回封提醒要提前 45 秒~1 分钟(原 S4b 只比真回封早 3~6 秒)
@@ -100,6 +103,7 @@ P = {
     "DEDUP_D_MIN": 90, "DEDUP_MIN": 30, "PUSH_GAP_MIN": 30, "MAX_LINES": 12, "STALE_MIN": 5, "QUOTA_SOFT": 8,   # 10/24 主会话: K 2→3、推送间隔 15→30 分钟(agent 回放: 一天约 7~9 条, 微信额度约 10 条)
 }
 NAMES = {"S1": "急跌后拉起", "S2": "回踩均价线不破", "S3": "二次冲高", "S4a": "炸板", "S4p": "拉回贴近涨停", "S4c": "冲击涨停价", "S4b": "回封动作", "S5": "尾盘拉升", "S6": "竞价抢筹", "S7": "开盘冲高到位", "S8": "蓄势预警", "S9": "午后冲板候选", "D1": "跌破均价后企稳", "D2": "冲高回落到开盘价", "D3": "回撤到振幅位企稳", "S10": "绿翻红拉升", "S11": "连续跨越 13 档 3 档", "S12": "卖墙变买墙", "S13": "买墙变卖墙", "D4": "跌停封单松动", "D5": "跌停撬板", "R1": "指数共振低点", "S14": "水下翻水上企稳", "S15": "水上翻水下企稳", "S16": "竞价抢跑", "S17": "竞价低吸", "S18": "竞价高抛", "S19": "首次冲板候选", "S20": "首次跌停候选", "W1": "决策窗口", "T1": "T+1 卖出", "S21": "断板深水"}
+NAMES.update({"N6": "高标早盘错杀", "N7": "首板午后错杀", "N8": "2~3板尾盘强势", "L1": "刘忆青低吸", "T91": "桃哥两连跌停", "Z1": "芷影早盘强势", "Q1": "量化小号上午强势", "ZS1": "做手德融上午强势", "XJ1": "星见野午后强势"})
 MUST_SIGS = ("S10", "S11")   # 10/27 用户"必须提醒": 名单 / 持仓 / 点名里的票(含转债)不受 Picker 名额限制
 DYN = {}   # 10/25 动态参数(signal_params.build; "_global" + 每只票), 启动时 load_dyn(D) 填
 
@@ -328,6 +332,225 @@ class Meta:
 _CB = {}
 _BANDS = {}
 _IDX = {"t": 0.0, "D": None, "rows": {}}   # 10/28: 指数此刻(index_snap.jsonl, 60 秒重读) —— 低吸信号带上「此刻上证 / 创业板」, 回放 10/19~27: 普跌日低吸到收盘中位 −1.8%
+_MKT_TAG = {}
+def _market_tag_prev(D):
+    """11/9 晚: 昨日大盘日内形态（冲高回落/深V/跳水/单边上涨/横盘/其他）。
+    盘中只认昨日——当天形态要收盘后才算（regime_intraday.build），避免未来函数。"""
+    if D not in _MKT_TAG:
+        try:
+            sys.path.insert(0, str(ROOT / "scripts" / "services" / "market" / "internal"))
+            import regime_intraday as RI
+            _, row = RI.prev(D)
+            _MKT_TAG[D] = (row or {}).get("market_tag")
+        except Exception:   # noqa: BLE001
+            _MKT_TAG[D] = None
+    return _MKT_TAG[D]
+
+
+_MOOD_CACHE = {}
+_THEME_ROLE_CACHE = {}
+_THEME_LIFE_CACHE = {}
+
+
+def _prev_md_day(D):
+    """D 之前最后一个有 md 的交易日(跳过周末/无复盘目录)."""
+    try:
+        days = sorted(p.stem for p in (ROOT / "md" / "2026S4").glob("20*.md") if p.stem < D)
+        return days[-1] if days else None
+    except OSError:
+        return None
+
+
+def _theme_life_prev(D):
+    """前一交易日 theme_lifecycle: 题材阶段/龙头/成员; 比 theme_board 只列龙头/跟风覆盖更全."""
+    if D in _THEME_LIFE_CACHE:
+        return _THEME_LIFE_CACHE[D]
+    m = {}
+    try:
+        prev = _prev_md_day(D)
+        if prev:
+            sys.path.insert(0, str(ROOT / "scripts" / "services" / "document" / "md"))
+            import theme_lifecycle as TL
+            r = TL.analyze(prev)
+            for theme, v in (r or {}).items():
+                if not isinstance(v, dict):
+                    continue
+                stage = v.get("阶段")
+                n = v.get("涨停家数")
+                leader = (v.get("龙头") or {}).get("code")
+                for x in v.get("个股") or []:
+                    c = str(x.get("code") or "").zfill(6)
+                    if not c:
+                        continue
+                    role = "leader" if c == str(leader or "").zfill(6) else "member"
+                    # 同一票可能挂在多个题材; 保留第一个(通常是主题材)
+                    m.setdefault(c, (theme, role, n, stage))
+    except Exception:   # noqa: BLE001
+        m = {}
+    _THEME_LIFE_CACHE[D] = m
+    return m
+
+
+def _mood_ctx(D, t):
+    """推送时点最近一条 mood 快照(当前日, 5 分钟粒度); 只读, 无未来函数."""
+    key = D
+    try:
+        p = MKT / D / "mood.jsonl"
+        mt = p.stat().st_mtime if p.exists() else 0
+    except OSError:
+        return {}
+    if key not in _MOOD_CACHE or _MOOD_CACHE[key][0] != mt:
+        arr = []
+        try:
+            for line in p.open(encoding="utf-8"):
+                try:
+                    o = json.loads(line)
+                except ValueError:
+                    continue
+                arr.append(o)
+        except OSError:
+            arr = []
+        arr.sort(key=lambda x: x.get("t", ""))
+        _MOOD_CACHE[key] = (mt, arr)
+    arr = _MOOD_CACHE[key][1]
+    cur = None
+    for o in arr:
+        if o.get("t", "") <= t:
+            cur = o
+        else:
+            break
+    if not cur:
+        return {}
+    return {k: cur.get(k) for k in ("zt", "zb", "dt", "seal", "rise", "fall", "avg")}
+
+
+def _theme_role_prev(D, code):
+    """前一交易日题材/角色(as-of): theme_lifecycle 优先, theme_board 兜底."""
+    code = str(code).zfill(6)
+    life = _theme_life_prev(D)
+    if code in life:
+        return life[code]
+    if D not in _THEME_ROLE_CACHE:
+        m = {}
+        try:
+            prev = _prev_md_day(D)
+            if prev and not (LIVE / prev / "theme_board.json").exists():
+                prev = None
+            if not prev:
+                days = sorted(p.name for p in LIVE.iterdir() if p.is_dir() and p.name[:2] == "20" and p.name < D)
+                prev = days[-1] if days else None
+            if prev:
+                b = json.loads((LIVE / prev / "theme_board.json").read_text(encoding="utf-8"))
+                for c in b.get("clusters") or []:
+                    leader = c.get("leader") or {}
+                    if leader.get("code"):
+                        m[str(leader["code"]).zfill(6)] = (c.get("cluster"), "leader", c.get("n"), None)
+                    for f in c.get("followers") or []:
+                        if f.get("code"):
+                            m[str(f["code"]).zfill(6)] = (c.get("cluster"), "follower", c.get("n"), None)
+        except (OSError, ValueError):
+            m = {}
+        _THEME_ROLE_CACHE[D] = m
+    return _THEME_ROLE_CACHE[D].get(code)
+
+
+def _card_ctx(e, D):
+    """信号的 as-of 动态情境: 情绪/昨日市况/题材角色/波动; 只记录, 不直接改卡片."""
+    ctx = _mood_ctx(D, e.get("t") or "00:00:00")
+    role = _theme_role_prev(D, e["code"])
+    regime_prev = None
+    try:
+        sys.path.insert(0, str(ROOT / "scripts" / "services" / "market" / "internal"))
+        import regime_day as RD
+        _, r = RD.prev(D)
+        regime_prev = (r or {}).get("标签") or (r or {}).get("分级")
+    except Exception:   # noqa: BLE001
+        regime_prev = None
+    try:
+        stop = _card_stop_pct(e["code"], D)
+    except Exception:   # noqa: BLE001
+        stop = 5.0
+    return {
+        "zt": ctx.get("zt"), "zb": ctx.get("zb"), "dt": ctx.get("dt"),
+        "seal": ctx.get("seal"), "rise": ctx.get("rise"), "fall": ctx.get("fall"),
+        "avg": ctx.get("avg"), "mkt_tag_prev": _market_tag_prev(D),
+        "regime_prev": regime_prev,
+        "theme": role[0] if role else None, "theme_role": role[1] if role else None,
+        "theme_n": role[2] if role else None, "theme_stage": role[3] if role else None,
+        "vol_stop": stop,
+    }
+
+
+def _shadow_state(e, D):
+    """影子门: 弱市(推送时点涨停<25) -> 买入降级; 默认不改实际卡片, 只落 card_log."""
+    g = e.get("grade") or {}
+    if g.get("action") != "buy":
+        return None, None, "not_buy"
+    cat = cat_of(e)[1]
+    base = _card_state(e, cat)
+    ctx = _card_ctx(e, D)
+    zt = ctx.get("zt")
+    weak = zt is not None and zt < 25
+    pct = e.get("pct")
+    if weak:
+        if pct is None or pct < 0 or 3 <= pct < 6:
+            shadow = "等回踩"
+        else:
+            shadow = "不买入"
+        return base, shadow, "weak_market"
+    return base, base, "base"
+
+
+_RULE_COND = re.compile(r"^([a-z_]+)=(.+?)\(([+-]?[\d.]+)\)$")
+
+
+def _rule_snapshot(e):
+    """12/02: 从 grade.reasons 抽可解释条件，写 card_log 供规则层回测/复盘。"""
+    cond = {}
+    for r in (e.get("grade") or {}).get("reasons") or []:
+        m = _RULE_COND.match(str(r))
+        if m:
+            cond[m.group(1)] = {"value": m.group(2), "weight": float(m.group(3))}
+    return cond
+
+
+def _rule_candidate(e):
+    """12/02: 只做 shadow 标记，不影响推送/action。
+
+    S2_EARLY = 宽版 S2+早盘；
+    S2_EARLY_TODAY_BOARD1 = 窄版 S2+早盘+今日首板（board_bin=首板，今天已封板后才知道）。
+    注意：不是“昨日首板”（board_prev_bin），两者不能混。
+    """
+    cond = _rule_snapshot(e)
+    if e.get("sig") == "S2" and (cond.get("slot") or {}).get("value") == "早盘":
+        if (cond.get("board_bin") or {}).get("value") == "首板":
+            return "S2_EARLY_TODAY_BOARD1"
+        return "S2_EARLY"
+    return ""
+
+
+def _log_card_state(e, D):
+    """全量买入信号审计: 每条 buy 都写 card_log, 不只推出去的."""
+    try:
+        base, shadow, reason = _shadow_state(e, D)
+        ctx = _card_ctx(e, D)
+        rec = {"at": dt.datetime.now().isoformat(timespec="seconds"), "t": e.get("t"),
+               "code": e["code"], "name": e.get("name"), "sig": e.get("sig"),
+               "action": (e.get("grade") or {}).get("action"), "grade": (e.get("grade") or {}).get("grade"),
+               "px": e.get("px"), "pct": e.get("pct"), "base_state": base,
+               "rule_id": f"G-{e['sig']}" if e.get("sig") else "",
+               "rule_conditions": _rule_snapshot(e),
+               "rule_candidate": _rule_candidate(e),
+               "shadow_rule": bool(e.get("shadow_rule")),
+               "shadow_state": shadow, "shadow_reason": reason,
+               "new_rule": bool(e.get("new_rule")), "mentor_tag": e.get("mentor_tag"),
+               "bear_share": e.get("bear_share"), "regime": e.get("regime"), **ctx}
+        f = LIVE / D / "card_log.jsonl"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        with f.open("a", encoding="utf-8") as w:
+            w.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    except Exception:   # noqa: BLE001  日志失败不拖垮信号
+        pass
 
 
 def idx_now(D, t):
@@ -541,6 +764,17 @@ class St:
         self.wall = {"ask": {}, "bid": {}, "brk": [], "fired": set(), "n": {"S12": 0, "S13": 0}}   # 10/28 墙位翻转: 候选墙 {价: {cnt, mx, t, x, ref}} / 被穿的墙
         self.s8 = None   # 蓄势: 进入"离涨停 ≤2% 且在均价上方"的起点   # 10/26 低吸 D1~D3 状态
         self.s1920 = {"aw": collections.deque(), "touched_up": False, "touched_dn": False}   # T日首次冲板/跌停候选
+        # 12/03 晚: 分钟级阴/阳成交额(与回测 bear_share 同口径: 分钟 close<open 记阴量)
+        self.min_hm = None        # 当前分钟 HH:MM
+        self.min_open = None      # 当前分钟第一笔价
+        self.min_amt = 0.0        # 当前分钟累计成交额
+        self.last_p = None        # 上一笔价(分钟切换时当上一分钟收盘)
+        self.bear_amt = 0.0       # 今日阴量累计
+        self.bull_amt = 0.0       # 今日阳量累计
+
+    def bear_share(self):
+        tot = self.bear_amt + self.bull_amt
+        return self.bear_amt / tot if tot > 0 else None
 
 
 class Picker:
@@ -559,6 +793,12 @@ class Picker:
             self.ps, self.pm, self.qual = PS, PS.PoolManager(), {}
         except Exception:   # noqa: BLE001
             self.ps = self.pm = self.qual = None
+        self._lhb = _lhb_prev_map(getattr(det, "D", ""))
+        self._tiers = {}   # 12/03 晚: 采集池档位(题材/梯队优先保留)
+        try:
+            self._tiers = (json.loads((LIVE / det.D / "collect_pool.json").read_text(encoding="utf-8")).get("tiers") or {})
+        except (OSError, ValueError, AttributeError):
+            pass
 
     def note(self, c, x):
         self.hist[c].append(x)
@@ -567,6 +807,8 @@ class Picker:
 
     def score(self, c, S_, xnow):
         p_, pv = S_.win[-1][1], S_.m.get("prev")
+        if not pv:   # 11/9 修复: 采集池里没日线的票(西部超导/上海沪工等)原来直接 return None→永远进不了 Picker; 用开盘价兜底
+            pv = getattr(S_, "open_px", None) or p_
         if not pv:
             return None
         amp = S_.m.get("amp30") or 3.0
@@ -584,7 +826,17 @@ class Picker:
         ar = min(3.0, (getattr(S_, "a_cum", 0) or 0) / (a1 * mins)) if a1 else 1.0
         pen = sum(1 for t in self.hist.get(c, []) if xnow - t < 1800)
         q = (self.qual or {}).get(c) or {}
-        return 3.0 * touched + move + ar - pen + 0.5 * q.get("score", 0.0)   # 11/8 池子质量分
+        # 12/2: 竞价强弱进选股分（09:25 开盘价/昨收 + 竞价量）
+        opx = getattr(S_, "open_px", None)
+        gap = (opx / pv - 1) * 100 if opx and pv else 0.0
+        auc = 1.0 if gap >= 2 else 0.5 if gap > 0 else -0.5 if gap < -2 else 0.0
+        auv = 0.5 if (getattr(S_, "v_auc", 0) or 0) > 0 else 0.0
+        sel = (1.0 if self._lhb.get(c, 0) > 0 else 0.0) + (0.5 if (getattr(self.det, "_pb", {}) or {}).get(c, 0) >= 2 else 0.0) + (2.0 if c in getattr(self.det, "_liu", set()) else 0.0) + (2.0 if c in getattr(self.det, "_zy", set()) else 0.0) + (2.0 if c in getattr(self.det, "_qh", set()) else 0.0) + (1.5 if c in getattr(self.det, "_zs", set()) else 0.0) + (1.5 if c in getattr(self.det, "_xj", set()) else 0.0) + auc + auv
+        # 12/03 晚: 早盘阴量占比>40% 起线性减分(出货结构降权); 采集池 T0~T4(执行/正股/导师/候选/题材梯队) +0.5 优先保留
+        bs_ = S_.bear_share() or 0.0
+        bear_pen = max(0.0, bs_ - 0.4) * 2.0
+        theme_bonus = 0.5 if self._tiers.get(c, 6) <= 4 else 0.0
+        return 3.0 * touched + move + ar - pen + 0.5 * q.get("score", 0.0) + sel - bear_pen + theme_bonus   # 12/2: LHB/高板/刘忆青/竞价强弱; 12/3: 阴量减分+题材保留
 
     def _log_change(self, st, cb):
         """11/8 用户令: 盯盘池只写变化, 复盘可见（results/_live/<D>/picker_changes.jsonl, TTL 30 天）"""
@@ -610,6 +862,8 @@ class Picker:
         """→ (盯盘池股票集合, 在看的转债集合); 每 60 交易秒算一次"""
         if not force and xnow - self.at < 60:
             return self.out
+        if _flag("PICKER_DEBUG", "0") == "1":
+            print(f"[picker] pick start want={len(want)} det_st={len(self.det.st)}", file=sys.stderr, flush=True)
         if self.ps:
             self.qual = self.ps.quality_map(self.det.D)   # 11/8 池子质量(近 10 天 a/b/c)
             self.pm.reset_day(self.det.D)
@@ -641,7 +895,9 @@ class Picker:
         lo_s, hi_s = P["PICK_STOCK"]
         lo_c, hi_c = P["PICK_CB"]
         st_set, cb_set = take(st_rows, lo_s, hi_s), take(cb_rows, lo_c, hi_c)
-        if self.pm and _flag("POOL_V2", "1") == "1":   # 11/8: 升级/降级 + 滞回; 持仓/点名/keep 不降
+        if self.pm and _flag("POOL_V2", "1") == "1":   # 11/8: 升级/降级 + 滞回; 持仓不退；11/10 纯点名失效可退
+            named_codes = extra_codes()
+            holding_codes = set(getattr(self.det, "holds", None) or set())
             def gate(codes):
                 out = set()
                 for c_ in codes:
@@ -649,7 +905,7 @@ class Picker:
                     if not S_:
                         continue
                     sc = self.score(c_, S_, xnow) or 0.0
-                    if self.pm.update(c_, sc, xnow, key=(c_ in keep)):
+                    if self.pm.update(c_, sc, xnow, key=(c_ in keep), named=(c_ in named_codes), holding=(c_ in holding_codes)):
                         out.add(c_)
                 return out
             st_set, cb_set = gate(st_set), gate(cb_set)
@@ -657,6 +913,187 @@ class Picker:
         self.at = xnow
         self._log_change(st_set, cb_set)
         return self.out
+
+
+def _load_extra_rules():
+    """12/2 用户令: 把 batch 通过的导师 setup 作为新信号；条件来自 CSV，不在代码里硬编码 24 条。"""
+    p = ROOT / "results" / "live" / "mentor_setup_batch_backtest_20261202.csv"
+    out = []
+    try:
+        import csv as _csv
+        rows = list(_csv.DictReader(p.open(encoding="utf-8")))
+    except (OSError, ValueError):
+        return out
+    seen = set()
+    for r in rows:
+        try:
+            n = int(r.get("bt_n") or 0); a = float(r.get("bt_avg")); b = float(r.get("base_avg"))
+        except (TypeError, ValueError):
+            continue
+        if n < 20 or a <= 0 or a <= b:
+            continue
+        key = (r.get("type"), r.get("slot"), r.get("pct"), r.get("board"))
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({"id": f"X{len(out)+1:02d}", "type": r["type"], "slot": r["slot"],
+                    "pct": r["pct"], "board": r["board"]})
+    return out
+
+
+def _load_shadow_rules():
+    """12/2: 每个导师至少配一条 top setup 进 shadow（不推买入），避免“只配几个导师”。"""
+    p = ROOT / "results" / "live" / "mentor_setup_candidates_20261202.csv"
+    best = {}
+    try:
+        import csv as _csv
+        rows = list(_csv.DictReader(p.open(encoding="utf-8")))
+    except (OSError, ValueError):
+        return []
+    for r in rows:
+        try:
+            n = int(r.get("n") or 0); avg = float(r.get("avg") or 0)
+        except (TypeError, ValueError):
+            continue
+        if n < 15:
+            continue
+        lid = r.get("ledger")
+        if lid not in best or avg > best[lid][0]:
+            best[lid] = (avg, r)
+    out = []
+    for lid, (_, r) in best.items():
+        out.append({"id": f"S{len(out)+1:02d}", "type": r["type"], "slot": r["slot"],
+                    "pct": r["pct"], "board": r["board"], "ledger": lid})
+    return out
+
+
+def _mentor_tag_map(D, ledger):
+    """mentor_recent 里某导师 T-1/T-2 买/持的票（只做专用信号和 Picker 权重）。"""
+    p = LIVE / D / "mentor_recent.json"
+    out = set()
+    try:
+        for c, v in (json.loads(p.read_text(encoding="utf-8")).get("codes") or {}).items():
+            tags = v.get("tags") or []
+            if any(ledger in str(x) for x in tags) and any(("买" in str(x) or "持" in str(x)) for x in tags):
+                out.add(str(c))
+    except (OSError, ValueError, TypeError):
+        pass
+    return out
+
+
+def _liuyiqing_tag_map(D):
+    return _mentor_tag_map(D, "liuyiqing")
+
+
+def _zhiying_tag_map(D):
+    return _mentor_tag_map(D, "zhiyingjuexin")
+
+
+def _quant_tag_map(D):
+    return _mentor_tag_map(D, "lianghuaxiaohao")
+
+
+def _zuoshou_tag_map(D):
+    return _mentor_tag_map(D, "zuoshoudeirong")
+
+
+def _xingjian_tag_map(D):
+    return _mentor_tag_map(D, "xingjianye")
+
+
+def _prev_two_ld_map(D):
+    """桃哥 B91: 前两个交易日都封死跌停的票。"""
+    days = sorted(p.parent.name for p in MKT.glob("20*/kline_day.jsonl") if p.parent.name < D)[-6:]
+    prev1, prev2 = set(), set()
+    for i, d in enumerate(days):
+        cur = set()
+        p = MKT / d / "kline_day.jsonl"
+        if p.exists():
+            for l in p.open(encoding="utf-8"):
+                try:
+                    r = json.loads(l)
+                except ValueError:
+                    continue
+                c = str(r.get("symbol") or "")[2:]
+                if len(c) == 6 and r.get("limitDown") and r.get("close") is not None and abs(float(r["close"]) - float(r["limitDown"])) < 0.01:
+                    cur.add(c)
+        if i == len(days) - 1:
+            prev1 = cur
+        elif i == len(days) - 2:
+            prev2 = cur
+    return prev1 & prev2
+
+
+def _lhb_prev_map(D):
+    """前一交易日龙虎榜净买额（只给 Picker 选股加分用，不进信号本身）。"""
+    try:
+        ds = sorted(p.name for p in (ROOT / "downloads" / "lhb").glob("20*") if p.name.replace(".", "-") < D)
+    except OSError:
+        return {}
+    if not ds:
+        return {}
+    p = ROOT / "downloads" / "lhb" / ds[-1] / "list.json"
+    out = {}
+    try:
+        for r in json.loads(p.read_text(encoding="utf-8")).get("rows") or []:
+            c = str(r.get("SECURITY_CODE") or "")
+            if c:
+                out[c] = out.get(c, 0.0) + float(r.get("BILLBOARD_NET_AMT") or 0)
+    except (OSError, ValueError, TypeError):
+        return {}
+    return out
+
+
+def _prev_board_map(D):
+    """前一交易日收盘后的连续封板高度（只给新信号 N6~N8 用）。"""
+    days = sorted(p.parent.name for p in MKT.glob("20*/kline_day.jsonl") if p.parent.name < D)[-10:]
+    st = {}
+    for d in days:
+        cur = {}
+        p = MKT / d / "kline_day.jsonl"
+        if not p.exists():
+            continue
+        for l in p.open(encoding="utf-8"):
+            try:
+                r = json.loads(l)
+            except ValueError:
+                continue
+            c = str(r.get("symbol") or "")[2:]
+            if len(c) != 6:
+                continue
+            if r.get("limitUp") and r.get("close") is not None and float(r["close"]) >= float(r["limitUp"]) - 0.005:
+                cur[c] = st.get(c, 0) + 1
+            else:
+                cur[c] = 0
+        st = cur
+    return st
+
+
+_AMBIGUOUS_LOCAL = {"D": None, "codes": set()}
+
+
+def _ambiguous_local_codes(D):
+    """本地 security_master 同码多名称（如 000078=ST海王/电信等权）时，行情可能混成指数；新规则禁买。"""
+    if _AMBIGUOUS_LOCAL["D"] == D:
+        return _AMBIGUOUS_LOCAL["codes"]
+    fs = [p for p in MKT.glob("20*/security_master.jsonl") if p.parent.name <= D]
+    out = set()
+    if fs:
+        names = collections.defaultdict(set)
+        try:
+            for l in sorted(fs)[-1].open(encoding="utf-8"):
+                try:
+                    r = json.loads(l)
+                except ValueError:
+                    continue
+                c, n = str(r.get("code") or ""), str(r.get("name") or "").strip()
+                if len(c) == 6 and n:
+                    names[c].add(n)
+            out = {c for c, ns in names.items() if len(ns) > 1}
+        except OSError:
+            out = set()
+    _AMBIGUOUS_LOCAL.update(D=D, codes=out)
+    return out
 
 
 class Detector:
@@ -669,6 +1106,17 @@ class Detector:
         self._rev = None   # 正股 → [转债]
         self.holds = set(holds or [])   # 11/8: T1 只对持仓; 空=回放不过滤
         self.t1 = self._load_t1(D)   # 11/8: 前一交易日买入型信号价, T+1 卖出建议用
+        self._pb = _prev_board_map(D)   # 12/2 新信号 N6~N8: 昨收连续封板高度
+        self._new_seen = set()
+        self._extra_rules = _load_extra_rules()   # 导师 setup 24 条（CSV 过闸后）
+        self._shadow_rules = _load_shadow_rules()   # 每个导师 top setup（shadow）
+        self._liu = _liuyiqing_tag_map(D)
+        self._zy = _zhiying_tag_map(D)
+        self._qh = _quant_tag_map(D)
+        self._zs = _zuoshou_tag_map(D)
+        self._xj = _xingjian_tag_map(D)
+        self._lhb = _lhb_prev_map(D)
+        self._ld2 = _prev_two_ld_map(D)
 
     def _load_t1(self, D):
         """前一交易日买入型信号的 code→价格(最后一条); 没有 = 空"""
@@ -723,6 +1171,17 @@ class Detector:
             return out
         x = trs(t)
         v, a = int(r.get("v") or 0), float(r.get("a") or 0)
+        # 12/03 晚: 分钟级阴/阳量(分钟切换时用上一笔价当上一分钟收盘, 与回测 close<open 口径一致)
+        hm_ = t[:5]
+        if S.min_hm != hm_:
+            if S.min_hm is not None and S.last_p is not None and S.min_open is not None:
+                if S.last_p < S.min_open:
+                    S.bear_amt += S.min_amt
+                else:
+                    S.bull_amt += S.min_amt
+            S.min_hm, S.min_open, S.min_amt = hm_, p, 0.0
+        S.min_amt += max(0.0, a - S.a_cum) if getattr(S, "a_cum", None) is not None else 0.0
+        S.last_p = p
         if S.open is None:
             S.open = S.open_px or S.auc_px or p
         if S.v0 is None:
@@ -754,7 +1213,114 @@ class Detector:
         self._s21(S, ctx, out)     # 11/8: 断板深水(前日涨停 + 今开水下 + 盘中破水下第4档)
         self._dt(S, ctx, out)    # 10/28 晚: D4 跌停封单松动 / D5 跌停撬板
         self._wall(S, ctx, out)  # 10/28: 墙位翻转 S12 卖墙变买墙(转强) / S13 买墙变卖墙(转弱)
+        self._new_rules(S, c, t, p, out)   # 12/2: N6/N7/N8 新信号
         return out
+
+    def _new_rules(self, S, c, t, p, out):
+        """12/2 新信号（导师腿抽象）：
+        N6 高标早盘错杀: 昨板≥3, 09:35-10:00, pct -5~-2（09:35 前观察，用户 12/02 令）
+        N7 首板午后错杀: 昨板=1, 13:00-14:00, pct -5~-2
+        N8 2~3板尾盘强势: 昨板2~3, 14:00-14:56, pct≥9
+        只触发一次/票/规则；直接走【买入】卡，止损由 CARD_STOP_PCT 控制（当前 -6.0%）。
+        注意：2.746x 回测只统计旧信号 G2+超跌D，不包含这些新规则；不能把回测统计范围当成关闭新规则的依据。
+        """
+        prev = S.m.get("prev")
+        if not prev or p <= 0 or c in _ambiguous_local_codes(self.D):
+            return
+        pct = (p / prev - 1) * 100
+        pb = self._pb.get(c, 0)
+        rules = (
+            ("N6", pb >= 3, CARD_OBSERVE_BEFORE <= t <= "10:00:00", -5.0 <= pct <= -2.0),
+            ("N7", pb == 1, "13:00:00" <= t <= "14:00:00", -5.0 <= pct <= -2.0),
+            ("N8", 2 <= pb <= 3, "14:00:00" <= t <= "14:56:59", pct >= 9.0),
+        )
+        for sig, ok1, ok2, ok3 in rules:
+            key = (c, sig)
+            if not (ok1 and ok2 and ok3) or key in self._new_seen:
+                continue
+            self._new_seen.add(key)
+            self._ev(S, c, t, sig, p, f"昨板{pb}; 现{pct:+.1f}%", out)
+            if out and out[-1].get("sig") == sig:
+                out[-1]["new_rule"] = True
+                out[-1]["grade"] = {"action": "buy", "grade": "a", "confidence": 0.6,
+                                    "invalid_if": [f"跌破买点 -{CARD_STOP_PCT}%"], "prob": {"n": 30}}
+        # L1 刘忆青低吸：mentor_recent 刘忆青 T-1/T-2 买/持 + 无板 + 早盘 -5~-2
+        key = (c, "L1")
+        if c in self._liu and pb == 0 and CARD_OBSERVE_BEFORE <= t <= "10:30:00" and -5.0 <= pct <= -2.0 and key not in self._new_seen:
+            self._new_seen.add(key)
+            self._ev(S, c, t, "L1", p, f"刘忆青标签; 无板; 现{pct:+.1f}%", out)
+            if out and out[-1].get("sig") == "L1":
+                out[-1]["new_rule"] = True
+                out[-1]["grade"] = {"action": "buy", "grade": "a", "confidence": 0.6,
+                                    "invalid_if": [f"跌破买点 -{CARD_STOP_PCT}%"], "prob": {"n": 42}}
+        # Z1 芷影早盘强势：mentor_recent 芷影 T-1/T-2 买/持 + 无板 + 早盘 5~9
+        key = (c, "Z1")
+        if c in self._zy and pb == 0 and CARD_OBSERVE_BEFORE <= t <= "10:30:00" and 5.0 <= pct < 9.0 and key not in self._new_seen:
+            self._new_seen.add(key)
+            self._ev(S, c, t, "Z1", p, f"芷影标签; 无板; 现{pct:+.1f}%", out)
+            if out and out[-1].get("sig") == "Z1":
+                out[-1]["new_rule"] = True
+                out[-1]["grade"] = {"action": "buy", "grade": "a", "confidence": 0.55,
+                                    "invalid_if": [f"跌破买点 -{CARD_STOP_PCT}%"], "prob": {"n": 20}}
+        # Q1 量化小号上午强势：mentor_recent 量化小号 T-1/T-2 买/持 + 无板 + 上午 2~5
+        key = (c, "Q1")
+        if c in self._qh and pb == 0 and "10:30:00" <= t <= "11:30:00" and 2.0 <= pct < 5.0 and key not in self._new_seen:
+            self._new_seen.add(key)
+            self._ev(S, c, t, "Q1", p, f"量化小号标签; 无板; 现{pct:+.1f}%", out)
+            if out and out[-1].get("sig") == "Q1":
+                out[-1]["new_rule"] = True
+                out[-1]["grade"] = {"action": "buy", "grade": "a", "confidence": 0.55,
+                                    "invalid_if": [f"跌破买点 -{CARD_STOP_PCT}%"], "prob": {"n": 20}}
+        # ZS1 做手德融 / XJ1 星见野：专用 shadow（不推买入）
+        for sig, ok, detail in (
+            ("ZS1", c in self._zs and pb == 0 and "10:30:00" <= t <= "11:30:00" and pct >= 9.0, "做手德融; 上午≥9"),
+            ("XJ1", c in self._xj and pb == 0 and "13:00:00" <= t <= "14:00:00" and 2.0 <= pct < 5.0, "星见野; 午后2~5"),
+        ):
+            key = (c, sig)
+            if ok and key not in self._new_seen:
+                self._new_seen.add(key)
+                self._ev(S, c, t, sig, p, f"SHADOW {detail}; 现{pct:+.1f}%", out)
+                if out and out[-1].get("sig") == sig:
+                    out[-1]["shadow_rule"] = True
+                    out[-1]["grade"] = {"action": "watch", "grade": "b", "confidence": 0.5,
+                                        "invalid_if": ["未过全市场/B点成交核验"], "prob": {"n": 0}}
+        # T91 桃哥 B91: 前两日两连跌停，今日开盘不在跌停价（09:35 首笔判断；09:30 不推）
+        key = (c, "T91")
+        if c in self._ld2 and CARD_OBSERVE_BEFORE <= t <= "09:35:59" and key not in self._new_seen:
+            dn = S.m.get("dn")
+            opx = S.open_px
+            if opx and dn and opx > float(dn) + 0.005:
+                self._new_seen.add(key)
+                self._ev(S, c, t, "T91", p, f"桃哥B91: 两连跌停后非地板开 {opx:.2f}", out)
+                if out and out[-1].get("sig") == "T91":
+                    out[-1]["new_rule"] = True
+                    out[-1]["grade"] = {"action": "buy", "grade": "a", "confidence": 0.55,
+                                        "invalid_if": [f"跌破买点 -{CARD_STOP_PCT}%"], "prob": {"n": 100}}
+        # 导师 setup 24 条：type/slot/pct/board 直接匹配
+        is_cb = c.startswith(("11", "12"))
+        bb = "首板" if pb == 1 else "2~3板" if 2 <= pb <= 3 else "≥4板" if pb >= 4 else "无板"
+        for x in list(self._extra_rules) + list(getattr(self, "_shadow_rules", [])):
+            if (x["type"] == "CB") != is_cb:
+                continue
+            if x["board"] != bb:
+                continue
+            a, b = x["slot"], x["pct"]
+            # slot / pct 映射（与回测一致）
+            win = {"竞价": ("09:30:00", "09:30:59"), "早盘": ("09:30:00", "10:30:00"),
+                   "上午": ("10:30:00", "11:30:00"), "午后": ("13:00:00", "14:00:00"),
+                   "尾盘": ("14:00:00", "14:56:59")}.get(a, ("09:30:00", "10:30:00"))
+            rng = {"≤-5": (-999, -5), "-5~-2": (-5, -2), "-2~0": (-2, 0), "0~2": (0, 2),
+                   "2~5": (2, 5), "5~9": (5, 9), "≥9": (9, 999)}.get(b, (-999, 999))
+            key = (c, x["id"])
+            if key in self._new_seen or not (win[0] <= t <= win[1]) or not (rng[0] <= pct < rng[1]):
+                continue
+            self._new_seen.add(key)
+            self._ev(S, c, t, x["id"], p, f"SHADOW 导师setup {x['type']}/{a}/{b}/{bb}", out)
+            if out and out[-1].get("sig") == x["id"]:
+                # 12/2 用户令: 24 条导师 setup 只跑 shadow，不推买入
+                out[-1]["shadow_rule"] = True
+                out[-1]["grade"] = {"action": "watch", "grade": "b", "confidence": 0.5,
+                                    "invalid_if": ["未过实盘/成交核验"], "prob": {"n": 20}}
 
     def _ev(self, S, c, t, sig, px, detail, out):
         if self.emit_filter and not self.emit_filter(c) and not (sig in MUST_SIGS and self.must and self.must(c)):
@@ -764,6 +1330,9 @@ class Detector:
             if ix:
                 detail = f"{detail}; 此刻 {ix}"
         ev = {"t": t, "code": c, "name": S.m["name"], "sig": sig, "sig_name": NAMES.get(sig, sig), "px": px, "detail": detail}
+        _bs = S.bear_share()
+        if _bs is not None:
+            ev["bear_share"] = round(_bs, 3)   # 12/03 晚: 早盘资金质量(分钟阴量占比), 买入卡约束/Picker 减分用
         if self.holds:
             ev["hold"] = c in self.holds   # 11/8: S4a 拆持仓风险/空仓低吸用
         pv, up = S.m.get("prev"), S.m.get("up")
@@ -784,6 +1353,7 @@ class Detector:
                 ev["water_level"] = ctx.get("water_level")
                 ev["stock_type"] = ctx.get("stock_type")
                 ev["intraday_path"] = ctx.get("intraday_path")   # 11/8 影子: 当天连续内容, 只记录不判决
+                ev["market_tag_prev"] = _market_tag_prev(self.D)   # 11/9 晚: 昨日大盘日内形态(冲高回落/深V/跳水/单边), 给信号当情境
             except Exception as e:   # noqa: BLE001
                 ev["grade_error"] = repr(e)
         out.append(ev)
@@ -1498,6 +2068,8 @@ SIG_CAT = {   # 10/28 13:0x 用户定类别(一个 emoji + 【类别】, 不用�
     "S5": ("🌇", "尾盘"), "S6": ("🎯", "竞价"), "S16": ("🟩", "竞价抢跑"), "S17": ("🔵", "竞价低吸"), "S18": ("🟢", "竞价高抛"), "S19": ("🚀", "首次冲板候选"), "S20": ("🩸", "首次跌停候选"), "W1": ("🧭", "候选窗口"), "R1": ("🌊", "共振"),
     "S12": ("🔺", "转强"), "S13": ("🔻", "转弱"), "D4": ("🔵", "低吸"), "D5": ("🔵", "低吸"),
     "S14": ("🔴", "翻红企稳"), "S15": ("🟢", "翻绿企稳"), "S21": ("🔵", "低吸"), "T1": ("💰", "T+1卖出")}   # 10/29 晚用户: 水下翻水上 / 水上翻水下企稳单列   # 10/28 晚用户批: 墙位翻转 = 转强 / 转弱提醒
+SIG_CAT.update({"N6": ("🔴", "新信号"), "N7": ("🔴", "新信号"), "N8": ("🔴", "新信号"), "L1": ("🔴", "新信号"), "T91": ("🔴", "新信号"), "Z1": ("🔴", "新信号"), "Q1": ("🔴", "新信号"), "ZS1": ("🔴", "新信号"), "XJ1": ("🔴", "新信号")})
+SIG_EMOJI.update({"N6": "🔴", "N7": "🔴", "N8": "🔴", "L1": "🔴", "T91": "🔴", "Z1": "🔴", "Q1": "🔴", "ZS1": "🔴", "XJ1": "🔴"})
 _WHY = {"t": 0.0, "map": {}, "seen": set()}
 
 
@@ -1531,6 +2103,196 @@ def is_key(code, D):
     return any(t in KEY_TAGS for t in tags)
 
 
+CARD_MAX_BUY = 3          # 11/22 用户: 买入卡最多 3 张/条, 多了只留一句
+# 12/02 用户令（17天回测）：买入卡时段/涨幅/止损；改这里即可回滚
+CARD_FILTER_ENABLED = True       # False = 恢复 12/02 前行为
+CARD_OBSERVE_BEFORE = "09:35"    # ① 09:35 前 买入/等回踩 -> 观察（只记录，不推）
+CARD_BUY_MIN_TIME = "09:35"      # ② 买入卡最早信号时刻（含 09:35；12/02 晚用户改：9:35后都推）
+CARD_BUY_MIN_PCT = 2.0           # ② 相对昨收涨幅门槛（%）
+CARD_STOP_PCT = 6.0              # 12/02 晚用户令：买入卡固定止损 -6.0%（T+1 才能卖）；None=回到动态 _card_stop_pct
+CARD_BEAR_MAX = 0.50             # 12/03 晚: 早盘分钟阴量占比 >50% 的买入卡降级观察(回测 V3: 2.378x/胜81.2%/日均+3.03%/最差-6.2%, 拦掉太极股份-8.5%); None=关闭
+G2_THEME_MIN = 3                 # 2.746x G2: 旧信号且(5导师名单 或 昨日题材家数>=3)
+REGIME_WEAK_GUARD = 0             # 2.746x 不含 12/04 新增市况拦截；保持关闭，避免上线口径漂移
+CARD_WAIT_PULLBACK_PUSH = False  # 12/02 晚审计：等回踩不在执行链，只写 card_log/signals.jsonl，不推微信
+PUSH_WINDOW_START = "09:30"       # 12/03 晚用户令: 【买入】/【不买入】推送=全交易时段(原 09:35-11:30 会让 13:00 后的顺延买入卡被 _balance/odds 拦掉); 窗口内这两态跳过 _balance/odds 的只记录
+PUSH_WINDOW_END = "15:00"
+MARKET_GATE_ENABLED = 0           # 12/03 实时市况闸: 1=弱市把买入降为不买入; 首轮回测弱市闸为负(09:41 0.666x), 默认关待定
+SENTIMENT_GATE_ENABLED = 0        # 12/03 收盘: 情绪闸关闭(会挡高潮日天洋/顺灏/百洋等); 改用选股层
+_STANCE = {"D": None, "map": {}}
+
+
+def load_stance(D):
+    """12/02: 读 check-md 三态 stance；只做 stock→stance 覆盖，不改触发检测。
+
+    关键防未来函数：D 日的 md/stance 是收盘后生成的，只能用于 D+1；
+    这里取 <D 的最近一份 check_md_stance.json，而不是 D 当天。
+    """
+    _STANCE["D"], _STANCE["map"] = D, {}
+    try:
+        fs = sorted(p for p in LIVE.glob("2026-*/check_md_stance.json") if p.parent.name < D)
+    except OSError:
+        fs = []
+    if not fs:
+        return
+    p = fs[-1]
+    try:
+        o = json.loads(p.read_text(encoding="utf-8"))
+        _STANCE["map"] = {str(k): (v or {}).get("stance") for k, v in (o.get("stocks") or {}).items()}
+        _STANCE["src"] = p.parent.name
+    except (OSError, ValueError, TypeError):
+        _STANCE["map"] = {}
+_CARD_STOP_CACHE = {}
+
+
+def _card_stop_pct(code, D):
+    """动态止损: 前 5/10 个交易日 |日收益| 加权; clip 3~8%; 无数据默认 5%."""
+    key = (str(code), D)
+    if key in _CARD_STOP_CACHE:
+        return _CARD_STOP_CACHE[key]
+    vals = []
+    try:
+        p = QUOTES / "daily" / f"{code}.json"
+        ks = json.loads(p.read_text(encoding="utf-8")).get("klines") or []
+        prev = None
+        for row in ks:
+            d, c = row.get("d"), row.get("c")
+            if d and c and d < D and prev:
+                vals.append(abs(c / prev - 1) * 100)
+            if c:
+                prev = c
+    except (OSError, ValueError, TypeError):
+        vals = []
+    vals = vals[-10:]
+    if vals:
+        v5 = statistics.mean(vals[-5:]) if len(vals) >= 5 else statistics.mean(vals)
+        v10 = statistics.mean(vals)
+        stop = min(8.0, max(3.0, 1.0 * (0.6 * v5 + 0.4 * v10)))
+    else:
+        stop = 5.0
+    _CARD_STOP_CACHE[key] = stop
+    return stop
+
+
+def _card_state(e, cat):
+    """买入信号三态: 买入 / 等回踩 / 不买入；12/02 增加第四态“观察”（只记录不推）.
+
+    12/02 用户令（17天回测）：
+      ① 09:35 前 买入/等回踩 一律降级观察、不推买入；
+      ② 买入仅在 09:35 之后 且 相对昨收涨幅 ≥ +2% 时保留，否则降级观察。
+    阈值/开关/止损见 CARD_* 常量；观察态不生成微信卡（沿用 11/23 只推三态规则）。
+    """
+    if e.get("new_rule"):
+        st0 = _STANCE["map"].get(str(e.get("code") or ""))
+        return "不买入" if st0 == "no_buy" else "买入"
+    pct, to_up = e.get("pct"), e.get("to_up")
+    if pct is None:
+        state = "买入"
+    elif pct >= 9.0 or (to_up is not None and to_up > -1.0):
+        state = "不买入"
+    elif pct >= 6.0:
+        state = "等回踩"
+    elif pct < 0 and cat != "低吸":
+        state = "等回踩"
+    else:
+        state = "买入"
+    if CARD_FILTER_ENABLED:
+        hm = (e.get("t") or "")[:5]
+        if state in ("买入", "等回踩") and hm and hm < CARD_OBSERVE_BEFORE:
+            return "观察"
+        if state == "买入" and (not hm or hm < CARD_BUY_MIN_TIME or pct is None or pct < CARD_BUY_MIN_PCT):
+            return "观察"
+    st = _STANCE["map"].get(str(e.get("code") or ""))
+    if st == "no_buy":
+        return "不买入"
+    if st == "wait" and state == "买入":
+        return "等回踩"
+    if MARKET_GATE_ENABLED and state == "买入" and e.get("market_level") == "weak":
+        return "不买入"
+    if SENTIMENT_GATE_ENABLED and state == "买入" and e.get("market_stage") in ("退潮", "高潮"):
+        return "不买入"
+    if (e.get("mentor_tag") is not None and not e["mentor_tag"]
+            and (e.get("theme_n") or 0) < G2_THEME_MIN and state in ("买入", "等回踩")):
+        return "观察"   # 2.746x G2: 旧信号且(5导师名单 或 昨日题材家数>=3)才出买入卡
+    if CARD_BEAR_MAX is not None and e.get("bear_share") is not None and e["bear_share"] > CARD_BEAR_MAX and state in ("买入", "等回踩"):
+        return "观察"   # 12/03 晚: 早盘阴量占比>50% = 出货结构, 只记录不推(回测拦掉的卡均-2.17% vs 保留-1.31%)
+    if REGIME_WEAK_GUARD and e.get("regime") == "权重护盘/个股弱" and state in ("买入", "等回踩"):
+        return "观察"   # 12/04: 市况感知 v1，只拦权重护盘但个股弱的主链卡；其余市况不拦
+    return state
+
+
+def _is_buy_card(e):
+    """12/02 用户令: 固定下来的【买入】卡（旧 signal / 新 signal 都算）一律走快车道。
+    等回踩/不买入/观察 不算；sell/watch 不算。"""
+    if (e.get("grade") or {}).get("action") != "buy":
+        return False
+    try:
+        return _card_state(e, cat_of(e)[1]) == "买入"
+    except Exception:
+        return False
+
+
+def _pct_vs(px, prev, x):
+    return (x / prev - 1) * 100 if prev else None
+
+
+def _buy_card(e, D):
+    """11/22 用户: 微信只给动作/买点/卖点/失效/时间+置信; why 不进正文."""
+    g = e.get("grade") or {}
+    if g.get("action") != "buy" or not e.get("px"):
+        return None
+    cat = cat_of(e)[1]
+    state = _card_state(e, cat)
+    if state == "观察" or (state == "等回踩" and not CARD_WAIT_PULLBACK_PUSH):
+        return None   # 观察/等回踩 = 只记录(card_log/signals.jsonl)，不生成微信卡；等回踩仍保留状态供审计/P1研究
+    px = float(e["px"])
+    pct = e.get("pct")
+    prev = px / (1 + pct / 100.0) if pct is not None else None
+    stop_pct = CARD_STOP_PCT if CARD_STOP_PCT is not None else _card_stop_pct(e["code"], D)
+    band = min(1.0, max(0.3, 0.1 * stop_pct))
+    if state == "不买入":
+        obs = px * 1.01
+        obs_pct = _pct_vs(px, prev, obs) if prev else None
+        tail_obs = f"（{obs_pct:+.1f}% vs 昨收）" if obs_pct is not None else ""
+        lines = [f"【不买入】{e['name']}（{e['code']}）",
+                 f"下一个观察点：{obs:.2f}{tail_obs}"]
+    else:
+        if state == "等回踩":
+            pull = min(2.0, 0.4 * stop_pct)
+            ref = px * (1 - pull / 100.0)
+            lo, hi = ref * (1 - band / 100.0), ref * (1 + band / 100.0)
+            if prev:
+                lines = [f"【等回踩】{e['name']}（{e['code']}）",
+                         f"买点：回踩 {lo:.2f}-{hi:.2f}（{_pct_vs(px, prev, lo):+.1f}%~{_pct_vs(px, prev, hi):+.1f}% vs 昨收），不到不买"]
+            else:
+                lines = [f"【等回踩】{e['name']}（{e['code']}）", f"买点：回踩 {lo:.2f}-{hi:.2f}，不到不买"]
+        else:
+            ref = px
+            lo, hi = px * (1 - band / 100.0), px * (1 + band / 100.0)
+            if prev:
+                lines = [f"【买入】{e['name']}（{e['code']}）",
+                         f"买点：{px:.2f}（{pct:+.1f}% vs 昨收）附近，回踩{lo:.2f}-{hi:.2f}"]
+            else:
+                lines = [f"【买入】{e['name']}（{e['code']}）", f"买点：{px:.2f} 附近，回踩{lo:.2f}-{hi:.2f}"]
+        stop = ref * (1 - stop_pct / 100.0)
+        lines.append(f"卖点：止损{stop:.2f}（-{stop_pct:.1f}% vs 买点）；+8%激活回落2%")
+        inv = [str(x).strip() for x in (g.get("invalid_if") or []) if str(x).strip()]
+        conds = [f"跌破{stop:.2f}"] + inv[:1]
+        if len(conds) < 2:
+            now_hm = dt.datetime.now().strftime("%H:%M")
+            when = "10:30" if now_hm < "10:30" else ("14:00" if now_hm < "14:00" else "收盘前")
+            conds.append(f"{when}未站上{ref * 1.01:.2f}")
+        lines.append("失效：" + " / ".join(conds[:2]))
+    conf = g.get("confidence")
+    if conf is None:
+        conf = (e.get("odds") or {}).get("p")
+    n = (g.get("prob") or {}).get("n") or (e.get("odds") or {}).get("n")
+    tail = f"{e['t'][:5]} · 置信{conf * 100:.0f}%" if conf is not None else f"{e['t'][:5]}"
+    if n:
+        tail += f" n{n}"
+    lines.append(tail)
+    return lines
+
+
 def compose(evs, D, hold):
     """合并成一条: 持仓在前, 同组按时间; 最多 MAX_LINES 行; 10/26: 每条带信号 emoji, 当天第一次推的盯盘票标 🆕 + 进盯盘原因"""
     hs = sorted([e for e in evs if e["code"] in hold], key=lambda e: e["t"])
@@ -1538,16 +2300,47 @@ def compose(evs, D, hold):
     vs = sorted([e for e in evs if e["code"] not in hold and e.get("pool")], key=lambda e: e["t"])
     why = watch_why(D)
     L, n = [f"分时信号 {dt.datetime.now():%H:%M}"], 0   # 10/26 用户: "同票 30 分钟只报一次 / 盘面事实不是买卖建议"已知, 不推(省字数)
+    cards, shown, skipped_buy = 0, 0, 0
+    blocked = {e["code"] for e in evs if (e.get("grade") or {}).get("action") in ("sell", "avoid")}
+    seen_buy = set()
     for title, grp in (("💼 持仓:", hs), ("👀 盯盘票:", ot), ("🔭 盯盘池(触发盯盘条件进池的股票 / 转债):", vs)):
         if not grp:
             continue
+        # 11/22: 卖出/风险永远排在买入卡前面，防止 3 张买入卡把持仓卖出挤掉
+        risk = [e for e in grp if (e.get("grade") or {}).get("action") in ("sell", "avoid")]
+        buys = [e for e in grp if (e.get("grade") or {}).get("action") == "buy"]
+        rest = []   # 11/23 用户令: 微信只推三态买入卡(+持仓卖出/风险), 其余信号只记录
+        if not risk and not buys:
+            continue
         L.append(title)
-        for e in grp:
+        start_len = len(L)
+        ordered = sorted(risk, key=lambda e: e["t"]) + sorted(buys, key=lambda e: e["t"]) + sorted(rest, key=lambda e: e["t"])
+        for e in ordered:
             if n >= P["MAX_LINES"]:
                 break
             em, cat = cat_of(e)
-            s = f"{em}【{cat}】{line(e)}"
-            g = e.get("grade") or {}   # 11/8 用户令: 统一 S<数字><级别><动作>, 如 S11a买 / S7b看 / S4a a卖
+            g = e.get("grade") or {}
+            if g.get("action") == "buy":
+                if e["code"] in blocked or e["code"] in seen_buy:
+                    continue
+                card = _buy_card(e, D)
+                if not card:   # 11/23: 没三态卡 = 只记录, 不进微信；12/02: 观察态也走这里
+                    skipped_buy += 1
+                    continue
+                if card:
+                    seen_buy.add(e["code"])
+                    if cards < CARD_MAX_BUY:
+                        L.extend(card)
+                        cards += 1
+                        shown += 1
+                        n += 5
+                        _WHY["seen"].add(e["code"])
+                        continue
+                    skipped_buy += 1
+                    continue
+            st = _card_state(e, cat)
+            s = (f"{em}【低吸信号·不买入】{line(e, show_sig=False)}"
+                 if st == "不买入" and cat == "低吸" else f"{em}【{cat}】{line(e)}")
             if g.get("grade") and g.get("action"):
                 w = {"buy": "买入", "sell": "卖出", "watch": "观望", "avoid": "不买入", "hold": "持有"}.get(g["action"], "")
                 if w:
@@ -1570,8 +2363,16 @@ def compose(evs, D, hold):
             _WHY["seen"].add(e["code"])
             L.append(s)
             n += 1
-    if len(evs) > n:
-        L.append(f"另 {len(evs) - n} 条见 results/_live/{D}/signals.jsonl")
+            shown += 1
+        if len(L) == start_len:
+            L.pop()   # 11/23: 本组只有被拦掉/无卡事件 → 不推空标题
+    if shown == 0:
+        return ""
+    if skipped_buy:
+        L.append(f"另 {skipped_buy} 条买入信号已记录（results/_live/{D}/signals.jsonl）")
+    extra = len(evs) - shown - skipped_buy
+    if extra > 0:
+        L.append(f"另 {extra} 条已记录（results/_live/{D}/signals.jsonl）")
     return "\n".join(L)
 
 
@@ -1621,6 +2422,21 @@ class Pusher:
         with self.lock:
             self.pending.append(e)
 
+    def drop(self, e, why, detail=""):
+        """未推送也必须留痕：stale / odds_gate / balance 分开记，便于复盘真实漏报点。"""
+        try:
+            f = LIVE / self.D / "signals_drop.jsonl"
+            f.parent.mkdir(parents=True, exist_ok=True)
+            rec = {"at": dt.datetime.now().isoformat(timespec="seconds"),
+                   "t": e.get("t"), "code": e.get("code"), "name": e.get("name"), "sig": e.get("sig"),
+                   "why": why, "detail": detail, "detect_lag_s": e.get("detect_lag_s"),
+                   "grade": (e.get("grade") or {}).get("grade"), "action": (e.get("grade") or {}).get("action"),
+                   "odds": e.get("odds")}
+            with f.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        except (OSError, ValueError):
+            pass
+
     def _log_push(self, lane, evs, text):
         """11/8 用户令: 记录实际推送的每一条, 复盘时和 signals.jsonl 对比看哪些被拦。
         写 results/_live/<D>/push_log.jsonl（append）。
@@ -1659,10 +2475,18 @@ class Pusher:
         if self.ratio is None:   # Picker 没选中任何转债 = 今天没转债可看, 不限股票
             return rest
         cb_avg = self._cb_day / max(1.0, (now_ - self._t0) / 3600)   # 今天每小时平均转债推送, 防"这一小时刚好没转债信号就把股票全压住"
+        morning = PUSH_WINDOW_START <= dt.datetime.now().strftime("%H:%M") <= PUSH_WINDOW_END
         out = []
         for e in rest:
             is_cb = e["code"][:2] in ("11", "12")
-            if not is_cb and e["code"] not in hold and n_st >= self.ratio * max(1, n_cb, cb_avg):
+            three_state = False
+            if morning and not is_cb:
+                try:
+                    three_state = _card_state(e, cat_of(e)[1]) in ("买入", "不买入")
+                except Exception:   # noqa: BLE001
+                    three_state = False
+            if not is_cb and e["code"] not in hold and not three_state and n_st >= self.ratio * max(1, n_cb, cb_avg):
+                self.drop(e, "balance", f"普通股票通道比例限制: n_st={n_st} ratio={self.ratio:.2f} n_cb={n_cb} cb_avg={cb_avg:.2f}")
                 continue
             self._cb_day += is_cb
             out.append(e)
@@ -1705,8 +2529,8 @@ class Pusher:
             fast_p, norm_p = float(_flag("SIG_LANE_FAST", "0.45")), float(_flag("SIG_LANE_NORM", "0.35"))   # 10/29 晚用户批: 快车道门槛 50% → 45%
 
             def lane(e):
-                if e["code"] in key or e["sig"] == "R1" or e["sig"] in ("S16", "S18", "S20"):
-                    return "fast"   # 风险信号(抢跑/高抛/首次跌停)永远快车道, 不按 odds 降级
+                if e["code"] in key or e["sig"] == "R1" or e["sig"] in ("S16", "S18", "S20") or e.get("new_rule") or _is_buy_card(e):
+                    return "fast"   # 风险信号(抢跑/高抛/首次跌停)永远快车道；12/02 固定下来的【买入】卡（旧/新 signal）一律快车道，避免被慢通道攒批 3~10 分钟
                 pz = (e.get("odds") or {}).get("p")
                 pz = 0.0 if pz is None else pz
                 ln = "fast" if pz >= fast_p else "norm" if pz >= norm_p else "slow"
@@ -1726,16 +2550,19 @@ class Pusher:
             ne, se = self._balance(ne, hold), self._balance(se, hold)
             if fe:
                 txt = compose(fe, self.D, hold)
-                self._log_push("fast", fe, txt)
-                PB.enqueue(txt, src="live_signal", urgent=True, fast=True, D=self.D)
+                if txt:   # 11/23: 空=本批只有记录类信号
+                    self._log_push("fast", fe, txt)
+                    PB.enqueue(txt, src="live_signal", urgent=True, fast=True, D=self.D)
             if ne:
                 txt = compose(ne, self.D, hold)
-                self._log_push("norm", ne, txt)
-                PB.enqueue(txt, src="live_signal", D=self.D)
+                if txt:
+                    self._log_push("norm", ne, txt)
+                    PB.enqueue(txt, src="live_signal", D=self.D)
             if se:
                 txt = compose(se, self.D, hold)
-                self._log_push("slow", se, txt)
-                PB.enqueue(txt, src="live_signal", slow=True, D=self.D)
+                if txt:
+                    self._log_push("slow", se, txt)
+                    PB.enqueue(txt, src="live_signal", slow=True, D=self.D)
             return
         if self.busy or not self.pending or time.time() - self.last_push < P["PUSH_GAP_MIN"] * 60:
             return
@@ -1751,6 +2578,10 @@ class Pusher:
         if t0 and used >= P["QUOTA_SOFT"] and not has_hold:
             return   # 配额紧: 没有持仓票的批次先攒着
         text = compose(evs, self.D, hold)
+        if not text:   # 11/23: 本批没有三态卡/风险信号 → 只记录, 不推
+            with self.lock:
+                self.pending = [e for e in self.pending if e not in evs]
+            return
         if t0 and used >= P["QUOTA_SOFT"]:
             text += f"\n(微信额度: 你 {t0:%H:%M} 后已推 {used} 条, 方便时回个字)"
         with self.lock:
@@ -1785,15 +2616,36 @@ def v3_holds(D):
 
 
 def real_holds():
-    """用户实盘持仓代码(snapshots 最近一份成交导出; 只取代码, 数量金额不出内存 —— 实盘隐私)"""
+    """用户实盘持仓代码: 最近账户导出 持仓数量>0 ∪ 其后的成交净买入; 只取代码, 数量金额不出内存 —— 实盘隐私。
+    12/03 修: 旧版只 glob 成交单且要求行首是序号, 现行交割单行首是时间 → 恒为空, 持仓票不进盯盘/不进持仓状态。"""
     out = set()
     try:
-        import t_bot as TB
-        for f in TB._snap_files()[-1:]:
-            for l in f.read_text(encoding="utf-8").splitlines():
+        snap = ROOT / "scripts" / "dfcf" / "snapshots"
+        exp = sorted(snap.glob("20??-??-??_账户_导出.txt"))
+        base = None
+        if exp:
+            base = exp[-1].name[:10]
+            for l in exp[-1].read_text(encoding="utf-8").splitlines():
                 w = l.split()
-                if len(w) >= 5 and w[0].isdigit() and len(w[0]) <= 3 and len(w[1]) == 6 and w[1].isdigit():
-                    out.add(w[1])
+                if len(w) >= 5 and w[0].isdigit() and len(w[1]) == 6 and w[1].isdigit():
+                    try:
+                        if float(w[3]) > 0:
+                            out.add(w[1])
+                    except ValueError:
+                        pass
+        import t_bot as TB
+        for f in TB._snap_files():
+            d = f.name[:10]
+            if base and d <= base:
+                continue
+            day_net = {}
+            for (_t, code, side, qty, *_a) in TB.real_trades(d):
+                day_net[code] = day_net.get(code, 0) + (qty if side == "BUY" else -qty)
+            for c, q in day_net.items():
+                if q > 0:
+                    out.add(c)
+                elif q < 0:
+                    out.discard(c)
     except Exception:   # noqa: BLE001
         pass
     return out
@@ -1836,15 +2688,19 @@ def _flag(k, d=""):
 
 
 def extra_codes():
-    """10/26 用户点名加的票(scripts/temp/collect_book_extra.txt, 和 3 秒盘口池同一份)也出信号"""
+    """10/26 用户点名加的票也出信号；**只取手动段**，不取 watch_seed/拓扑自动段。
+    11/9 修复: 原来用 extra_split[0] 把 500+ 只拓扑邻居也当成"点名"，盯盘池从 100 涨到 614、信号泛滥。
+    """
     try:
-        t = (ROOT / "scripts" / "temp" / "collect_book_extra.txt").read_text(encoding="utf-8")
+        t = (ROOT / "scripts" / "config" / "collect_book_extra.txt").read_text(encoding="utf-8")   # 11/9 修复: 读 config(手动加录), 不读 temp(radar/topo 自动段); 原来全天的点名票都只在 config, 从没进 watch
     except OSError:
         return set()
-    try:   # 10/28 用户: 手动点名超过 2 个交易日自动退出(和 3 秒盘口同一口径 collect_book.extra_split)
+    try:   # 手动段 ∩ 未过期；自动段不进来
         sys.path.insert(0, str(ROOT / "scripts" / "services" / "market" / "internal"))
         import collect_book as CBK
-        return CBK.extra_split(t, dt.date.today().isoformat())[0]
+        g = CBK.extra_groups(t)
+        act, _exp = CBK.extra_split(t, dt.date.today().isoformat())
+        return g["manual"] & act
     except Exception:   # noqa: BLE001
         return set(re.findall(r"(?<!\d)\d{6}(?!\d)", t))
 
@@ -1882,6 +2738,7 @@ def sim_pushes(evs):
 def replay(D, until=None, codes=None, all_=False, samples=5):
     load_yaml()
     load_dyn(D)
+    load_stance(D)
     meta = Meta(D)
     want = None if all_ else set(codes or watch_codes(D))
     det = Detector(D, meta, emit=(lambda c: c in want) if want is not None else None)
@@ -1917,15 +2774,16 @@ def replay(D, until=None, codes=None, all_=False, samples=5):
     return kept
 
 
-# ================================================================ 实盘
 def run(D, codes=None, all_=False, dry=False):
     load_yaml()
     load_dyn(D)
+    load_stance(D)
     meta = Meta(D)
     meta.sigmas()
     fixed = set(codes) if codes else None
     D_NOW["D"] = D
-    state = {"want": fixed or watch_codes(D), "at": time.time(), "hold": v3_holds(D) | real_holds()}
+    state = {"want": fixed or watch_codes(D), "at": time.time(), "hold": v3_holds(D) | real_holds(),
+             "market": {"level": "neutral", "score": 0.0}}
 
     def refresh():
         if time.time() - state["at"] > 60:
@@ -1980,7 +2838,11 @@ def run(D, codes=None, all_=False, dry=False):
         radar = Radar(D, LIVE / D / "radar", max_day=int(_flag("RADAR_MAX_DAY", "6")))
     print(f"[signals] {D} 开始 pid={os.getpid()} 盯 {'全部' if all_ else len(state['want'])} 只 → {out_f}", file=sys.stderr, flush=True)
     f = MKT / D / "book_snap.jsonl"
-    fh, buf = None, ""
+    fh, bbuf = None, b""   # 11/9 晚: 二进制读, 支持从任意偏移 seek(文本模式只能 seek(0,2))
+
+    mentor_all = set()
+    for _mn in ("_liu", "_zy", "_qh", "_zs", "_xj"):
+        mentor_all |= set(getattr(det, _mn, set()) or set())
 
     def handle(r):
         now_hm = dt.datetime.now().strftime("%H:%M:%S")
@@ -1999,14 +2861,48 @@ def run(D, codes=None, all_=False, dry=False):
             picker.note(e["code"], trs(e["t"]))
             seen.add(key)
             e["hold"] = e["code"] in state["hold"]
-            passed = odds_gate(e) or e["hold"]   # 10/28 用户: 统计期望闸(历史盈利率 ≥25% 才推); 你的持仓照推(卖点信息)
+            lag_s = max(0, secs(now_hm) - secs(e["t"]))
+            e["detect_lag_s"] = lag_s
+            e["processed_at"] = dt.datetime.now().isoformat(timespec="seconds")
+            e["market_level"] = (state.get("market") or {}).get("level")   # 12/03 实时市况(每30秒更新)
+            _role = _theme_role_prev(D, e["code"])
+            e["theme_n"] = (_role[2] if _role else 0) or 0   # 2.746x G2 题材家数分支
+            e["mentor_tag"] = e["code"] in mentor_all   # 12/03 选股层: 5 位导师 T-1/T-2 名单
+            try:
+                import market_regime as MRG
+                if time.time() - state.get("_regime_at", 0) > 60:
+                    state["_regime"] = MRG.asof(D, now_hm)
+                    state["_regime_at"] = time.time()
+                e["regime"] = (state.get("_regime") or {}).get("stage", "missing")
+            except Exception:   # noqa: BLE001
+                e["regime"] = "missing"
+            try:
+                import sentiment_stage as SS
+                _pd = SS.prev_md_day(D)
+                if _pd not in state.setdefault("_mood", {}):
+                    state["_mood"][_pd] = SS.md_stats(_pd)
+                e["market_stage"] = SS.live_stage(_mood_ctx(D, e.get("t") or "00:00:00"), state["_mood"].get(_pd))
+            except Exception:   # noqa: BLE001
+                e["market_stage"] = "中性"
+            _log_card_state(e, D)   # 全量审计: 所有检测到的 signal(含未推送)
+            try:
+                _st = _card_state(e, cat_of(e)[1])
+            except Exception:   # noqa: BLE001
+                _st = None
+            _win = PUSH_WINDOW_START <= dt.datetime.now().strftime("%H:%M") <= PUSH_WINDOW_END
+            passed = (odds_gate(e) or e["hold"] or e.get("new_rule")
+                      or (_win and _st == "不买入"))   # 12/03: 窗口内不买入警告放行; 买入卡仍过 odds 闸(回测口径不变)
             if not passed:
                 e["gated"] = True
-            stale = secs(now_hm) - secs(e["t"]) > P["STALE_MIN"] * 60
+            stale = lag_s > P["STALE_MIN"] * 60
             if stale:
                 e["stale"] = True
             with out_f.open("a", encoding="utf-8") as w:
                 w.write(json.dumps(e, ensure_ascii=False) + "\n")
+            if stale:
+                pusher.drop(e, "stale", f"检测延迟 {lag_s}s > {P['STALE_MIN']}min")
+            if not passed:
+                pusher.drop(e, "odds_gate", "历史统计期望闸未通过")
             if e["sig"] in OSC_SIGS:   # 10/29 晚: 来回穿计数在落盘时加(和 osc_n 的历史口径一致: 含没过闸的)
                 pusher._osc[e["code"]] += 1
             if not stale and passed:
@@ -2020,12 +2916,45 @@ def run(D, codes=None, all_=False, dry=False):
                             pusher.add(we)
                     except Exception as e_:   # 雷达失败不拖垮原signal
                         print(f"[signals] 雷达事件失败 {e_!r}", file=sys.stderr, flush=True)
+        # 每条盘口处理完就尝试入队；不要等整个 chunk 的新票/信号全部算完才推。
+        pusher.tick()
     try:
         while True:
             hm = dt.datetime.now().strftime("%H:%M:%S")
             if hm > "15:00:30":
                 break
             refresh()
+            if time.time() - state.get("_mkt_t", 0) > 30:   # 12/03 实时市况: 每30秒同步指数状态
+                try:
+                    import market_state_gate as MSG
+                    state["market"] = MSG.from_panel(D)
+                except Exception:   # noqa: BLE001
+                    state["market"] = {"level": "neutral", "score": 0.0}
+                state["_mkt_t"] = time.time()
+            det.holds = state["hold"]   # 11/9 修复: 清仓/建仓后动态更新, 不用重启进程
+            if not fixed and _flag("SIG_FLIP", "1") == "1" and not state.get("flip_pushed"):
+                try:   # 11/9 用户令: 翻绿预警(指数从红转绿), 一天一次
+                    import intraday_regime as IR
+                    _flipped, _det = IR.flip_green(D, hm)
+                    if _flipped:
+                        state["flip_pushed"] = True
+                        _lines = []
+                        for _s, _v in (_det or {}).items():
+                            if _v.get("flip"):
+                                _nm = {"sh000001": "上证", "sz399001": "深成", "sz399006": "创业板"}.get(_s, _s)
+                                _lines.append(f"{_nm} {_v['now']:+.2f}%(前 {_v['prev']:+.2f}%)")
+                        _txt = f"🔻【翻绿预警 {hm[:5]}】" + " / ".join(_lines) + "；指数由红转绿，注意降仓"
+                        with out_f.open("a", encoding="utf-8") as _w:
+                            _w.write(json.dumps({"t": hm, "code": "000001", "name": "翻绿预警", "sig": "R1",
+                                                 "sig_name": "翻绿预警", "px": 0, "detail": _txt, "hold": False},
+                                                ensure_ascii=False) + "\n")
+                        try:
+                            import push_bus as PB
+                            PB.enqueue(_txt, src="flip_green", urgent=True, D=D)
+                        except Exception:   # noqa: BLE001
+                            pass
+                except Exception:   # noqa: BLE001
+                    pass
             if not fixed and _flag("SIG_RES", "1") == "1":   # 10/28 用户: 指数共振低点 R1 —— 一次列出此刻在均价下方的盯盘 / 盯盘池 / 持仓票
                 try:
                     info = res_check(D, hm)
@@ -2060,23 +2989,34 @@ def run(D, codes=None, all_=False, dry=False):
                             print(f"[signals] 竞价结果推送失败 {e_!r}", file=sys.stderr, flush=True)
                     threading.Thread(target=_ap, daemon=True).start()
             if pool_on:
-                xs = [S_.x_last for S_ in list(det.st.values())[:50] if getattr(S_, "x_last", None)]
+                xs = [S_.x_last for S_ in det.st.values() if getattr(S_, "x_last", None)]   # 11/9 修复: 原来只取前 50 只, 转债占满时 xs 为空 → Picker 不调用
+                if _flag("PICKER_DEBUG", "0") == "1":
+                    print(f"[pool] det_st={len(det.st)} xs={len(xs)} want={len(state['want'])}", file=sys.stderr, flush=True)
                 if xs:
                     vis["st"], vis["cb"] = picker.pick(state["want"], keep_of(), max(xs))
                     pusher.ratio = max(1.0, min(3.0, len(vis["st"]) / len(vis["cb"]))) if vis["cb"] else None   # 10/27 晚: 股票:转债 推送比例跟两边活跃只数走
             if fh is None:
                 if f.exists():
-                    fh = f.open("r", encoding="utf-8", errors="replace")
+                    fh = f.open("rb")   # 11/9 晚: 二进制读, 支持任意偏移 seek(文本模式只能 seek(0,2))
+                    if _flag("SIG_TAIL_START", "1") == "1":
+                        # 11/9 晚用户令: 从"末尾前 N MB"开始读, 不是纯末尾 —— 保证重启后 Detector 有最近 5~10 分钟数据;
+                        # 纯末尾读 = 每次重启从零积累 5~15 分钟, 今天 09:30 池子空 / 盘中 24 次重启断档的根因
+                        tail_mb = int(_flag("SIG_TAIL_MB", "8") or 8)
+                        fh.seek(0, 2)
+                        _size = fh.tell()
+                        if _size > tail_mb * 1024 * 1024:
+                            fh.seek(_size - tail_mb * 1024 * 1024)
+                            fh.readline()   # 跳过可能被切断的半行
                 elif f.with_suffix(".jsonl.gz").exists() and hm > "15:00:00":
                     break
             if fh is not None:
                 chunk = fh.read()
                 if chunk:
-                    buf += chunk
-                    *lines, buf = buf.split("\n")
-                    for l in lines:
+                    bbuf += chunk
+                    *blines, bbuf = bbuf.split(b"\n")
+                    for lb in blines:
                         try:
-                            handle(json.loads(l))
+                            handle(json.loads(lb.decode("utf-8", "replace")))
                         except ValueError:
                             continue
                 elif not f.exists():   # 被收盘压缩挪走
@@ -2107,7 +3047,8 @@ def push_test(D):
     load_yaml()
     load_dyn(D)
     meta = Meta(D)
-    evs = [{"t": "10:12:03", "code": "002307", "name": meta.name("002307"), "sig": "S2", "sig_name": NAMES["S2"], "px": 3.56, "detail": ""},
+    evs = [{"t": "10:12:03", "code": "002307", "name": meta.name("002307"), "sig": "S2", "sig_name": NAMES["S2"], "px": 3.56, "detail": "", "pct": 2.0, "to_up": -5.0,
+            "grade": {"grade": "a", "action": "buy", "confidence": 0.7, "invalid_if": ["跌破均价线"], "prob": {"n": 50}}},
            {"t": "10:05:30", "code": "601988", "name": meta.name("601988"), "sig": "S1", "sig_name": NAMES["S1"], "px": 7.09, "detail": ""}]
     import wx_send
     return wx_send.send(compose(evs, D, {"601988"}), src="live_signal", raw=True, dry=True)

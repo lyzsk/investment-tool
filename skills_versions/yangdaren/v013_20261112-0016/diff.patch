@@ -1,0 +1,23 @@
+--- v012_20261106-2225/persona/fingerprint.md
++++ v013_20261112-0016/persona/fingerprint.md
+@@ -1,5 +1,5 @@
+ # 洋大人(yangdaren) 交易指纹·机械层
+ 
+-> 生成: 2026-11-06T21:48:10 | 脚本: scripts/tzzb/mentor_fingerprint.py(零 token, 只读) | as-of: 全量
++> 生成: 2026-11-06T21:48:10 | 脚本: scripts/services/mentor/tzzb/mentor_fingerprint.py(零 token, 只读) | as-of: 全量
+ > 数据窗口: 2025-09-30 ~ 2026-10-12 | 成交腿 746 | 买入事件(日×票) 350, 其中新开仓 324 | 卖出事件 340
+ > 行情面板: 2025-06-03 ~ 2026-11-06(行情库 kline_day, 不复权价+交易所昨收) | 新开仓中有行情的占 98%
+@@ -29,5 +29,5 @@
+ 10/08 以来新开仓(n=3): 首板打板 33% / 突破新高 33% / 追涨 33%
+ 
+-分类器定义见 scripts/tzzb/model_out/reports/mentor_fingerprint_20261016.md「打法分类器」; 主标签只用买入前状态+买价, 副标签里的时段/低吸依赖成交时刻与日线区间。
++分类器定义见 scripts/services/mentor/tzzb/model_out/reports/mentor_fingerprint_20261016.md「打法分类器」; 主标签只用买入前状态+买价, 副标签里的时段/低吸依赖成交时刻与日线区间。
+ 
+ ## 二、选股指纹(新开仓, 买入前一日状态 vs 同日全市场候选)
+@@ -241,5 +241,5 @@
+ 结论: 指纹清晰度=清晰·个性化(Top50 命中/最好基线 = ×1.6)
+ 
+-## 十、板型买点(当天怎么走 × 买在哪一段; 10/25 新增, 零 token, scripts/tzzb/board_entry.py)
++## 十、板型买点(当天怎么走 × 买在哪一段; 10/25 新增, 零 token, scripts/services/mentor/tzzb/board_entry.py)
+ 
+ > 买入事件 330(日 × 票, 只算股票); 有分钟路径的 63(19%, 开板次数和买点时段按分钟判), 其余按日线降级。收益都相对买入均价, 不扣费。

@@ -52,9 +52,11 @@ sys.stderr.reconfigure(encoding="utf-8")
 
 
 
-SCRIPT_DIR = Path(__file__).resolve().parent          # scripts/
+SCRIPT_DIR = Path(__file__).resolve().parent          # scripts/services/document/bilibili/
 
-ASSETS = SCRIPT_DIR.parent / "models"                 # 模型+字典仓库=scripts/models/(10/2 迁入 scripts/services/document/bilibili/ 后上溯一级)
+ASSETS = SCRIPT_DIR.parent / "models"                 # 兼容旧位置（services/document/models）
+if not (ASSETS / "stock_dict.json").exists():         # 2026-11-23 修复: 脚本在 bilibili/ 下, 实际模型/字典在 scripts/models
+    ASSETS = SCRIPT_DIR.parents[2] / "models"
 
 MODEL_DIR = ASSETS / "Qwen2.5-VL-7B-Instruct"
 
@@ -1350,9 +1352,9 @@ def stage_llm_correct(out: Path, bvid: str):
 
     产物(fail-closed)。用完 keep_alive=0 卸载 14B。产物: 覆写 <bvid>.txt, 记录 <bvid>.llmcorrect.log。"""
 
-    sys.path.insert(0, str(ASSETS.parent))       # scripts/models/ (local_llm)
+    sys.path.insert(0, str(ASSETS))              # scripts/models/ (local_llm)
 
-    sys.path.insert(0, str(ASSETS.parent / "bilibili"))  # scripts/services/document/bilibili/ (asr_correct_local)
+    sys.path.insert(0, str(SCRIPT_DIR))          # scripts/services/document/bilibili/ (asr_correct_local)
 
     try:
 
@@ -1518,7 +1520,7 @@ def cleanup_frames(days=30):
 
     cutoff = time.time() - days * 86400
 
-    root = SCRIPT_DIR.parent / "results" / "bilibili"
+    root = SCRIPT_DIR.parents[3] / "results" / "bilibili"
 
     n = left = 0
 
@@ -1622,7 +1624,7 @@ def main():
 
     #   等 25 分钟还拿不到 = exit 75(GPU 忙), 不半截写产物。ASR 走 CPU, 不拿锁
 
-    sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "utils" / "lib"))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "scripts" / "utils" / "lib"))
 
     import gpu_lock  # noqa: E402
 

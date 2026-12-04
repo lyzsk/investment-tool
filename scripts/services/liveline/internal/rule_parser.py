@@ -68,16 +68,29 @@ def parse_line(line, skill, line_no):
     # 正文里抽情境 / 动作 / 证据
     situation, action, evidence = "", "", ""
     raw_body = _clean(body)
+    # 11/11 用户令: market-skill 新索引 = 情境在前、标题/动作在后、⏱ 降为末尾元数据
+    market_sit = head.startswith("情境:") or head.startswith("情境：")
+    if market_sit:
+        situation = _clean(re.split(r"[:：]", head, maxsplit=1)[1])
+        tm = re.match(r"标题[:：]\s*(.*)", meta)
+        if tm:
+            title = _clean(tm.group(1))
+        am = re.match(r"\s*动作[:：]\s*(.*)", body)
+        if am:
+            action = _clean(re.split(r"\(⏱", am.group(1), maxsplit=1)[0])
+        mm = re.search(r"\((⏱[^)]*)\)", body)
+        if mm:
+            meta = mm.group(1)
     # 情境: 显式 "情境:" 优先; 否则用 "规则:" 前的内容
-    if "情境:" in body or "情境：" in body:
+    if not market_sit and ("情境:" in body or "情境：" in body):
         s = re.split(r"情境[:：]", body, maxsplit=1)[1]
         situation = _clean(re.split(r"[；;]|→|规则[:：]|证据[:：]", s, maxsplit=1)[0])
-    if "规则:" in body or "规则：" in body:
+    if not market_sit and ("规则:" in body or "规则：" in body):
         a = re.split(r"规则[:：]", body, maxsplit=1)[1]
         action = _clean(re.split(r"[；;]|证据[:：]|触发|置信度|统计面", a, maxsplit=1)[0])
-    elif body:
+    elif not market_sit and body:
         action = _clean(re.split(r"[；;]|证据[:：]", body, maxsplit=1)[0])[:300]
-    if "证据:" in body or "证据：" in body:
+    if not market_sit and ("证据:" in body or "证据：" in body):
         e = re.split(r"证据[:：]", body, maxsplit=1)[1]
         evidence = _clean(re.split(r"\[→正文\]", e, maxsplit=1)[0])[:300]
     return {

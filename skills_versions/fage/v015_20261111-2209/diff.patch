@@ -1,0 +1,23 @@
+--- v014_20261109-1847/SKILL.md
++++ v015_20261111-2209/SKILL.md
+@@ -24,5 +24,5 @@
+ # 1. 抓取+挂载(零 token, cwd=investment-tool 项目根)
+ 
+-node scripts/wechat/fetch_wechat.mjs --url <url> --write
++node scripts/services/document/wechat/fetch_wechat.mjs --url <url> --write
+ 
+ #    exit 0=ok / 2=文章被GG(回执用户"已删, 下次早点贴") / 5=反爬(过5分钟重试1次) / 6=未知公众号(回执用户登记)
+@@ -32,5 +32,5 @@
+ #     {"指数":"走强|走弱|不确定","情绪":"修复|退潮|不确定","依据":"支撑该方向的原文片段"}
+ #     只判断当日方向; 结构分化/双向表述/看不出来 → 写"不确定"(不猜)。由 scripts/lib/forecast_fage.py 消费
+-# 4. 重挂载: node scripts/wechat/fetch_wechat.mjs --remount --account <account> --date <date> --write
++# 4. 重挂载: node scripts/services/document/wechat/fetch_wechat.mjs --remount --account <account> --date <date> --write
+ 
+ ```
+@@ -85,5 +85,5 @@
+ - 提到的票 情绪标的(B): 断板(昨涨停今未涨停) / 炸板 / 当日跌 >5% 任一 = 命中; **仅原话含 不看好/回避/别碰/退潮 才判**, 否则跳过
+ - 基线一律=大盘同向(大盘也涨/跌 ⇒ 命中不值钱); 情绪标的只核发哥看空的那部分, 与他看好时不核
+-| 账号清单 | `scripts/wechat/wechat_accounts.json` | 人工(加公众号=加一行) |
++| 账号清单 | `scripts/services/document/wechat/wechat_accounts.json` | 人工(加公众号=加一行) |
+ 
+ ## 纪律

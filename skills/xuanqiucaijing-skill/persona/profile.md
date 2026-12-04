@@ -68,7 +68,7 @@
 
 ## 深度蒸馏（10/16）——选股/买点/卖点/市况/盘中节奏的"因"
 
-> 口径: 数字出自 fingerprint.md(10/16 21:09, 腿窗口 2026-08-26~2026-10-12, 仅 45 个净值日, 新开仓 43——**样本小、时段短, 只覆盖一段行情**)、fills_rt.jsonl(买 61/卖 59 笔有分钟线; 12 条 00:00:00 手录腿无分钟线已剔除)、orders_inferred.json(买单 75/卖单 67)、scripts/tzzb/model_out/reports/mentor_model_20261016.md; "持仓日卖出率"为本次用 mentor_fingerprint.Market/Mentor 只读重算(腿推算持仓, 257 个持仓股日, 不独立)。两融账户(总仓 ~216%), 去漂移净额等口径在杠杆账户上可能失真。动机分布合计 100%。
+> 口径: 数字出自 fingerprint.md(10/16 21:09, 腿窗口 2026-08-26~2026-10-12, 仅 45 个净值日, 新开仓 43——**样本小、时段短, 只覆盖一段行情**)、fills_rt.jsonl(买 61/卖 59 笔有分钟线; 12 条 00:00:00 手录腿无分钟线已剔除)、orders_inferred.json(买单 75/卖单 67)、scripts/services/mentor/tzzb/model_out/reports/mentor_model_20261016.md; "持仓日卖出率"为本次用 mentor_fingerprint.Market/Mentor 只读重算(腿推算持仓, 257 个持仓股日, 不独立)。两融账户(总仓 ~216%), 去漂移净额等口径在杠杆账户上可能失真。动机分布合计 100%。
 
 ### 【选股逻辑】
 

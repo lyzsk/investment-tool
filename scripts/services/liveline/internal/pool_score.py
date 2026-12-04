@@ -19,10 +19,10 @@ ROOT = Path(__file__).resolve().parents[4]
 LIVE = ROOT / "results" / "_live"
 
 _QUAL = {"t": 0.0, "map": {}}
-UP_N, DOWN_N = 2, 3
-COOLDOWN = 600          # 交易秒
-MAX_SWITCH_DAY = 10
-ACT_TH = 3.0            # 与 Picker.ACT_TH 一致
+UP_N, DOWN_N = 1, 3   # 11/9: 进池 2→1(一次过线就进, 原来要连续 2 次 + 600 秒, 太慢); 降级仍要连续 3 次
+COOLDOWN = 300        # 交易秒; 11/9: 600→300
+MAX_SWITCH_DAY = 100   # 仅保留计数/监控；11/10 起不再作为硬闸，避免换手时池子冻结；噪声由 COOLDOWN + 升降级滞回控制
+ACT_TH = 1.0            # 11/9 修复: 3.0→1.0; Picker 已按 3.0 选过一轮, gate 再卡 3.0 等于双重过滤, 到 14:00 后池子冻结在 8 只
 
 
 def quality_map(D, days=10):
@@ -91,10 +91,16 @@ class PoolManager:
     def note_signal(self, code, x):
         self._s(code)["last_sig"] = x
 
-    def update(self, code, score, xnow, key=False, context=0.0):
-        """→ True=留在/进入盯盘池, False=退出/不进入"""
+    def update(self, code, score, xnow, key=False, context=0.0, named=False, holding=False):
+        """→ True=留在/进入盯盘池, False=退出/不进入
+        11/10 用户令：纯点名不再永久占位；已在池且 30 分钟无新信号可退回采集池。持仓永不因此退出。"""
         s = self._s(code)
         if key:
+            idle = xnow - s["last_sig"] >= 1800
+            if named and not holding and s["in_pool"] and idle and xnow - s["since"] >= COOLDOWN:
+                s.update(in_pool=False, down=0, since=xnow)
+                self.switches += 1
+                return False
             s.update(up=0, down=0, in_pool=True)
             return True
         if score >= ACT_TH + 1:
@@ -105,14 +111,14 @@ class PoolManager:
             s["up"] = max(0, s["up"] - 1)
             s["down"] = max(0, s["down"] - 1)
         if not s["in_pool"]:
-            if s["up"] >= UP_N and self.switches < MAX_SWITCH_DAY and xnow - s["since"] >= COOLDOWN:
+            if s["up"] >= UP_N and xnow - s["since"] >= COOLDOWN:
                 s.update(in_pool=True, up=0, since=xnow, last_sig=xnow)
                 self.switches += 1
                 return True
             return False
         # 已在池: 降级
         idle = xnow - s["last_sig"] >= 1800
-        if (s["down"] >= DOWN_N or idle) and self.switches < MAX_SWITCH_DAY and xnow - s["since"] >= COOLDOWN:
+        if (s["down"] >= DOWN_N or idle) and xnow - s["since"] >= COOLDOWN:
             s.update(in_pool=False, down=0, since=xnow)
             self.switches += 1
             return False

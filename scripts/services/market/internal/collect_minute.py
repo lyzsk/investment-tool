@@ -282,27 +282,33 @@ def bars_from_ticks(sym, day, ticks, unit, pre_close, scale=1.0):
     return bars
 
 
-def flow_from_ticks(sym, day, ticks, unit):
-    """10/18 晚(用户定 P1): 逐笔的主动买卖方向不再丢弃 → 每分钟 主动买量 / 主动卖量 / 中性量 / 笔数(只写有成交的分钟)。
-    pytdx buyorsell: 0=主动买(外盘) 1=主动卖(内盘) 2=中性(集合竞价/平盘) 其他(实测少量 5)=记中性。方向是按成交价对买一/卖一推的, 不是交易所原始标记。
-    单独写 tick_flow.jsonl, 不进 kline_minute.jsonl(Java 入库格式不动)"""
+def flow_from_ticks(sym, day, ticks, unit, scale=1.0):
+    """10/18 晚(用户定 P1): 每分钟主动买/卖量、金额、中性量与笔数(只写有成交的分钟)。
+    pytdx buyorsell: 0=主动买(外盘) 1=主动卖(内盘) 2=中性(集合竞价/平盘) 其他=中性。
+    方向按成交价对买一/卖一推断，不是交易所原始标记；金额=price×scale×vol×unit。
+    单独写 tick_flow.jsonl, 不进 kline_minute.jsonl(Java 入库格式不动)；金额为12/04新增字段，旧文件需重补才有。"""
     bk = {}
     for x in ticks:
         lab = label_of(x["time"])
         if lab is None or x["vol"] <= 0:
             continue
-        r = bk.setdefault(lab, {"symbol": sym, "barTime": f"{day}T{lab}:00", "buyVol": 0, "sellVol": 0, "neuVol": 0, "n": 0, "buyN": 0, "sellN": 0})
+        r = bk.setdefault(lab, {"symbol": sym, "barTime": f"{day}T{lab}:00", "buyVol": 0, "sellVol": 0, "neuVol": 0,
+                                  "buyAmt": 0.0, "sellAmt": 0.0, "neuAmt": 0.0, "n": 0, "buyN": 0, "sellN": 0})
         v = int(x["vol"]) * unit
+        amt = float(x["price"]) * scale * v
         side = x.get("buyorsell")
         if side == 0:
-            r["buyVol"] += v
+            r["buyVol"] += v; r["buyAmt"] += amt
             r["buyN"] += 1
         elif side == 1:
-            r["sellVol"] += v
+            r["sellVol"] += v; r["sellAmt"] += amt
             r["sellN"] += 1
         else:
-            r["neuVol"] += v
+            r["neuVol"] += v; r["neuAmt"] += amt
         r["n"] += 1
+    for r in bk.values():
+        for k in ("buyAmt", "sellAmt", "neuAmt"):
+            r[k] = round(r[k], 2)
     return [bk[k] for k in LABELS if k in bk]
 
 
@@ -342,7 +348,7 @@ def flow_only(day, out, force):
                         api.disconnect()
                         api = connect(ymd)
                     continue
-                flows.extend(flow_from_ticks(sym, day, ticks, unit))
+                flows.extend(flow_from_ticks(sym, day, ticks, unit, sc))
             except Exception as e:   # noqa: BLE001
                 miss += 1
                 log(f"失败 {sym}: {e}")
@@ -435,7 +441,7 @@ def main():
                         bad.append(sym)
                     b = bars_from_ticks(sym, day, ticks, unit, k.get("preClose"), sc) if ticks else []
                     if b:
-                        flows.extend(flow_from_ticks(sym, day, ticks, unit))
+                        flows.extend(flow_from_ticks(sym, day, ticks, unit, sc))
                 if b:
                     bars.extend(b)
                 else:

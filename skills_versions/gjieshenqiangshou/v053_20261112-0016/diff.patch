@@ -1,0 +1,95 @@
+--- v052_20261111-2209/persona/fingerprint.md
++++ v053_20261112-0016/persona/fingerprint.md
+@@ -1,5 +1,5 @@
+ # g界神枪手(gjieshenqiangshou) 交易指纹·机械层
+ 
+-> 生成: 2026-11-11T22:05:48 | 脚本: scripts/services/mentor/tzzb/mentor_fingerprint.py(零 token, 只读) | as-of: 全量
++> 生成: 2026-11-11T23:24:54 | 脚本: scripts/services/mentor/tzzb/mentor_fingerprint.py(零 token, 只读) | as-of: 全量
+ > 数据窗口: 2026-04-14 ~ 2026-11-10 | 成交腿 167 | 买入事件(日×票) 79, 其中新开仓 73 | 卖出事件 78
+ > 行情面板: 2025-06-03 ~ 2026-11-11(行情库 kline_day, 不复权价+交易所昨收) | 新开仓中有行情的占 100%
+--- v052_20261111-2209/persona/orders_inferred.json
++++ v053_20261112-0016/persona/orders_inferred.json
+@@ -2,5 +2,5 @@
+  "ledger": "gjieshenqiangshou",
+  "generated": "2026-10-28 23:59",
+- "script": "scripts/tzzb/order_inference.py",
++ "script": "scripts/services/mentor/tzzb/order_inference.py",
+  "method": "成交方式=tick test+分钟K位置+穿价检查的打分(每笔概率); 被动单挂单时刻窗口=上次穿价之后; 深度 d=(τ0价-挂价)/τ0价(卖取反), τ0 规则由用户实盘真值选; 去偏=1/π 加权, π=本导师交易过的(票,日)分钟路径上假想挂单 H 分钟内首达概率(σ√H 归一)",
+  "assumptions": {
+--- v052_20261111-2209/persona/rules.md
++++ v053_20261112-0016/persona/rules.md
+@@ -1,4 +1,4 @@
+ # g界神枪手 · 决策规则（五闸门版, 2026-10-28 骨架）
+-> 核销过程记录(竞争假设 / 证伪条件 / 反例 / 登记后样本)在同目录 `rule_log.md`, 按 ### 规则编号分节(10/26 起; scripts/md/rules_split_log.py 每晚挪)
++> 核销过程记录(竞争假设 / 证伪条件 / 反例 / 登记后样本)在同目录 `rule_log.md`, 按 ### 规则编号分节(10/26 起; scripts/services/document/md/rules_split_log.py 每晚挪)
+ 
+ > 立法: 每条必须带证据锚点, 样本≥2 才进; 现零条 = 如实(未蒸馏, 不编造)。
+--- v052_20261111-2209/persona/rules_index.md
++++ v053_20261112-0016/persona/rules_index.md
+@@ -2,5 +2,5 @@
+ > 源: rules.md(35 条/24KB)。本索引=常驻; **禁全量读 rules.md**。
+ > 捞全文: grep -n "<编号> " skills/gjieshenqiangshou-skill/persona/rules.md 得行号, 读到下一条规则前(10/11 修: 原写死 taoge 路径)。
+-> 标记: ✅=已验证(md/plan-a) ⏳=待验证/话术 ❌=已证伪/已失效(反例优先, 保留); ⏱验MM-DD·状态=最近证据日 + 活跃/待复核(20 个交易日没新证据, 用时降权)/已否定(保留不删)
++> 标记: ✅=已验证(md) ⏳=待验证/话术 ❌=已证伪/已失效(反例优先, 保留); ⏱验MM-DD·状态=最近证据日 + 活跃/待复核(20 个交易日没新证据, 用时降权)/已否定(保留不删)
+ 
+ ## R 类(35 条)
+--- v052_20261111-2209/workflows/chain.md
++++ v053_20261112-0016/workflows/chain.md
+@@ -2,6 +2,4 @@
+ 
+ > 定位：七步链每一步的**输入/输出/prompt 模板/哨兵/失败重跑粒度**以本文档为唯一定义。
+-> 驱动器=原 `scripts/plan-a/run_gjieshenqiangshou_chain.py`(**2026-10-02 plan-a 废除, 归档已被用户删除不可恢复**;
+-> 本文档的 prompt 模板与契约仍有效, 需要重建驱动器时按本文档实现, 与 plan-a 代码无关)。
+ > **prompt 纯文本可移植**：hermes(kimi-k3) 与 claude headless 共用同一条链，模板只引用文件路径+占位符，不绑定任何 agent 框架。
+ > 纪律：单模型多 pass + 落盘契约，**禁多 agent 互聊和稀泥**（9/28 立法）；事实走确定性代码，LLM 只做判断/评分/表态。
+@@ -11,5 +9,5 @@
+ 
+ ```
+-run_dir = results/gjieshenqiangshou_chain/live-<yyyymmdd>/(10/2 改: 原 plan-a/backtest/runs 已随 plan-a 废除)
++run_dir = results/gjieshenqiangshou_chain/live-<yyyymmdd>/
+ facts.txt            # harness 确定性代码写（build_facts；市场扫描段待 Ⅰ.2 scan.mjs 接入）
+ 01_facts.md → 02_analysis.md → 03_debate.md → 04_plan.md → 05_risk.md → 06_verdict.md → validate_report.md
+@@ -29,5 +27,4 @@
+ | 1455 尾盘 | 02→04→06 | 尾盘竞价决策，14:57 前落地 |
+ 
+-- 每个 slot 前 5min 由 `scripts/dfcf/paper/facts.mjs --slot <HHMM>` 构建事实包，驱动器复制为 `{run_dir}/facts.txt`（01 的输入；facts.mjs=共享事实层唯一构建者）。
+ - 盘中子链重跑前旧产物改名 `*.prev.md`（见通用规范）；06 终裁 actions 由驱动器机械转 plans 行（LLM 不直接写 plans，防格式漂移）。
+ - 决策输出三选一契约（治"永远空仓"bug）：每次 06 必须落地 立即单/条件单/空仓+进场触发条件 之一；`no_trade=true` 时 actions 必须含进场条件单。
+@@ -42,5 +39,5 @@
+ - **失败重跑粒度=单步**：哨兵缺/contract 校验败 → 带失败原因回炉**本步**（≤2 次），不整链重来；再败=链中止 exit 1。
+ - **盘中重跑归档**：子链重跑前把被覆盖的旧产物改名 `*.prev.md`（市态对比+溯源用）。
+-- **B3 分级加载（2026-10-03）**：rules.md 全量（239KB/134 条）**禁进任何步的 context**；常驻=元指令+profile.md+rules_index.md（索引，驱动器每轮起跑前 `node scripts/md/gen_rules_index.mjs` 自动重建防 stale）；需要某条全文 `grep -n "^### <编号>" rules.md` 按行号捞到下一个 ### 前。
++- **B3 分级加载（2026-10-03）**：rules.md 全量（239KB/134 条）**禁进任何步的 context**；常驻=元指令+profile.md+rules_index.md（索引，驱动器每轮起跑前 `node scripts/services/document/md/gen_rules_index.mjs` 自动重建防 stale）；需要某条全文 `grep -n "^### <编号>" rules.md` 按行号捞到下一个 ### 前。
+ 
+ ## 交叉验证（TODO 0.6 + 用户修正案"至少两次且双向"的落地映射）
+@@ -172,5 +169,5 @@
+ ①遗留票组=昨日语境遗留（facts 已给 paper_state/昨日候选）；
+ ②g界神枪手选股方向组=必填推导链（本导师自己的路径（10/15 方案 A））：本链现有持仓先处置(按持股中位 1 天/P75 2 天的节奏)→新开仓按本导师主打法(连板接力/涨停回调)在能力圈行业(电力/家居用品/装修装饰Ⅱ)里找→封板/拉板确认后买→仓位按本导师习惯(收盘总仓中位 97%、持股中位 1 只)，每环带三件套（证据锚=沉淀出处/失效条件/置信度）；推不出个股也要推出方向+板块，"暂缺"只允许挂在断链环上写明缺什么；无证据硬凑=学偏，禁止。
+-**取数（10/15 方案 A）**：方向组个股来源=①本链现有持仓与本导师熟票(爱丽家居/恒尚节能/埃斯顿/天娱数科/立新能源类) → ②本导师指纹池(scripts/tzzb/pools/<日>.json)与 facts 里符合主打法(连板接力/涨停回调)的能力圈票 → ③其他(须注明理由)。**能力圈外的方向可以整组不碰**(不必为 02 的每个方向都出候选; 02 也只会给能力圈内的方向)。
++**取数（10/15 方案 A）**：方向组个股来源=①本链现有持仓与本导师熟票(爱丽家居/恒尚节能/埃斯顿/天娱数科/立新能源类) → ②本导师指纹池(scripts/services/mentor/tzzb/pools/<日>.json)与 facts 里符合主打法(连板接力/涨停回调)的能力圈票 → ③其他(须注明理由)。**能力圈外的方向可以整组不碰**(不必为 02 的每个方向都出候选; 02 也只会给能力圈内的方向)。
+ **持有期与离场（10/16 晚加；先当下后多日）**：①每只候选在 contract 写 hold_days=预期持有交易日数（默认取 prompt 末尾「本导师持有期参考」的中位天数，符合条件可拿到上限，超上限必须写 over_cap_why）+exit_plan=一句话离场条件（止损价/止盈条件/持满几天不及预期就走）；②**遗留组的持仓票先对照买入时写下的判断**（prompt 末尾「持仓论点回看」块给了买入日、当时理由、计划持有天数、已持有天数）：给 thesis_check=成立|部分成立|不成立 + thesis_note=一句理由——论点还成立就拿到 exit_plan 写的条件再走，不成立才卖，不要每天从零评估；已持有天数超过计划=时间离场到期，要么走，要么写清为什么延长。
+ 每只候选给 6 位代码（从 facts 六榜/电报/state_digest 抄，查不到写 null）+条件价+仓位建议。写入 {run_dir}/04_plan.md，contract 块：
+@@ -290,5 +287,5 @@
+ ①遗留票组=昨日语境遗留（facts 已给 paper_state/昨日候选；每只持仓都要给处置意见）；
+ ②g界神枪手选股方向组=必填推导链（本导师自己的路径（10/15 方案 A））：本链现有持仓先处置(按持股中位 1 天/P75 2 天的节奏)→新开仓按本导师主打法(连板接力/涨停回调)在能力圈行业(电力/家居用品/装修装饰Ⅱ)里找→封板/拉板确认后买→仓位按本导师习惯(收盘总仓中位 97%、持股中位 1 只)，每环带三件套（证据锚=沉淀出处/失效条件/置信度）；推不出个股也要推出方向+板块，"暂缺"只允许挂在断链环上写明缺什么；无证据硬凑=学偏，禁止。
+-**取数（10/15 方案 A）**：方向组个股来源=①本链现有持仓与本导师熟票(爱丽家居/恒尚节能/埃斯顿/天娱数科/立新能源类) → ②本导师指纹池(scripts/tzzb/pools/<日>.json)与 facts 里符合主打法(连板接力/涨停回调)的能力圈票 → ③其他(须注明理由)。**能力圈外的方向可以整组不碰**(不必为 02 的每个方向都出候选; 02 也只会给能力圈内的方向)。
++**取数（10/15 方案 A）**：方向组个股来源=①本链现有持仓与本导师熟票(爱丽家居/恒尚节能/埃斯顿/天娱数科/立新能源类) → ②本导师指纹池(scripts/services/mentor/tzzb/pools/<日>.json)与 facts 里符合主打法(连板接力/涨停回调)的能力圈票 → ③其他(须注明理由)。**能力圈外的方向可以整组不碰**(不必为 02 的每个方向都出候选; 02 也只会给能力圈内的方向)。
+ **仓位数字口径（10/12 起）**：总仓下限/单票上限/至少几只票由驱动器按 params.yaml+本链账本算好，以 prompt 末尾「驱动器仓位约束」块为唯一口径（模板与 persona 里的任何仓位数字与之冲突时以约束块为准）；下限优先于 regime 总仓上限，禁止 no_trade 空仓收场。
+ **精简输出纪律（10/13 链改造 G）**——正文只写三节：
+--- v052_20261111-2209/workflows/distill.md
++++ v053_20261112-0016/workflows/distill.md
+@@ -11,5 +11,5 @@
+ ```bash
+ 
+-scripts/.venv/Scripts/python.exe -X utf8 scripts/tzzb/... # 经 tzzb-skill distill 流程, --ledger gjieshenqiangshou
++scripts/.venv/Scripts/python.exe -X utf8 scripts/services/mentor/tzzb/... # 经 tzzb-skill distill 流程, --ledger gjieshenqiangshou
+ 
+ ```
+--- v052_20261111-2209/workflows/sum.md
++++ v053_20261112-0016/workflows/sum.md
+@@ -9,4 +9,4 @@
+ # 硬数据层(机械)
+ 
+-node scripts/tzzb/gen_tzzb_md.mjs --ledger gjieshenqiangshou --all --write
++node scripts/services/mentor/tzzb/gen_tzzb_md.mjs --ledger gjieshenqiangshou --all --write
+ ```

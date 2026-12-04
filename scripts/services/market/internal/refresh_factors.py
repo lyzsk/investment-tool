@@ -92,7 +92,7 @@ def prev_trade_day(day):
 
     """10/17 健壮性 M7: 交易日历上的上一交易日(scripts/utils/lib/a_rules: 上证日线归档 + 节假日表兜底)"""
 
-    sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "utils" / "lib"))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "scripts" / "utils" / "lib"))
 
     import a_rules as AR   # noqa: PLC0415
 

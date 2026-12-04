@@ -23,7 +23,7 @@ description: "Use when 处理红旗大街发哥盘前推演: 入口①盘前蒸�
 
 # 1. 抓取+挂载(零 token, cwd=investment-tool 项目根)
 
-node scripts/wechat/fetch_wechat.mjs --url <url> --write
+node scripts/services/document/wechat/fetch_wechat.mjs --url <url> --write
 
 #    exit 0=ok / 2=文章被GG(回执用户"已删, 下次早点贴") / 5=反爬(过5分钟重试1次) / 6=未知公众号(回执用户登记)
 # 2. 读 downloads/wechat/<account>/<date>/text.md, 按下面「蒸馏口径」产出【推演要点】
@@ -31,7 +31,7 @@ node scripts/wechat/fetch_wechat.mjs --url <url> --write
 # 3b. 写方向标签 downloads/wechat/<account>/<date>/forecast.json(11/4 起, 供机械核销; 只给发哥线写)
 #     {"指数":"走强|走弱|不确定","情绪":"修复|退潮|不确定","依据":"支撑该方向的原文片段"}
 #     只判断当日方向; 结构分化/双向表述/看不出来 → 写"不确定"(不猜)。由 scripts/lib/forecast_fage.py 消费
-# 4. 重挂载: node scripts/wechat/fetch_wechat.mjs --remount --account <account> --date <date> --write
+# 4. 重挂载: node scripts/services/document/wechat/fetch_wechat.mjs --remount --account <account> --date <date> --write
 
 ```
 
@@ -84,7 +84,7 @@ node scripts/wechat/fetch_wechat.mjs --url <url> --write
 - 提到的票 正向/反向(A): 当日涨跌 vs 上证——正向命中=跑赢且收涨, 反向命中=收跌或跑输 3pt 以上
 - 提到的票 情绪标的(B): 断板(昨涨停今未涨停) / 炸板 / 当日跌 >5% 任一 = 命中; **仅原话含 不看好/回避/别碰/退潮 才判**, 否则跳过
 - 基线一律=大盘同向(大盘也涨/跌 ⇒ 命中不值钱); 情绪标的只核发哥看空的那部分, 与他看好时不核
-| 账号清单 | `scripts/wechat/wechat_accounts.json` | 人工(加公众号=加一行) |
+| 账号清单 | `scripts/services/document/wechat/wechat_accounts.json` | 人工(加公众号=加一行) |
 
 ## 纪律
 
@@ -92,6 +92,7 @@ node scripts/wechat/fetch_wechat.mjs --url <url> --write
 2. 小节重挂载=整小节覆盖幂等, 保【核销】行; spec.md 是【推演要点】唯一真源(md 里手改会被覆盖)
 3. 消费侧(taoge-skill chain 01 facts)引用推演要点时必须标注=**主观判断层**, 与 scan 硬榜分层, 权重归 02
 4. alpha 未验证纪律: 攒 2-3 周核销样本前, 推演要点在 01 facts 只作参考不作依据
+5. **双写冲突复查(11/9 再现)**: 贴入 URL 后 CLI 会再次落 spec.md 覆盖 hermes 版(11/9 08:15 CLI 版丢了全部【提到的票】和【节点】维度, 还多出原文没有的"玄学退潮")。hermes 注入后必须 `ls -l spec.md` + `grep -c 推演要点\|提到的票` 复查; 被覆盖=按先写者为准重写自家 spec → remount → CLI 版另存 `spec.cli-overwrite.bak.md` → 当轮报用户, 不静默合并
 
 ## 上下游
 

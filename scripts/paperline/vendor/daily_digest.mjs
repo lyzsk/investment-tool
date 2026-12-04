@@ -89,7 +89,7 @@ lines.push("详情: scripts/paperline/vendor/report.html(悬停看全部账户);
 const msg = lines.join("\n");
 console.log(msg);
 // 10/27 用户令: 现在不跑 paper line, 【paper 日报】不再推微信; chain_flags.txt PAPER_DIGEST_PUSH=1 才推(默认关), 关着时只打印
-const _flagPath = path.join(SCRIPT_DIR, "..", "..", "claude_profile", "chain_flags.txt");
+const _flagPath = path.join(SCRIPT_DIR, "..", "..", "utils", "llm", "chain_flags.txt");
 const _digestPush = (() => { try { const m = fs.readFileSync(_flagPath, "utf8").match(/^\s*PAPER_DIGEST_PUSH\s*=\s*(\S+)/m); return m ? m[1] === "1" : false; } catch { return false; } })();
 if (process.argv.includes("--send") && !_digestPush) console.log("[daily_digest] PAPER_DIGEST_PUSH 关(10/27 用户令), 不推微信");
 if (process.argv.includes("--send") && _digestPush) {

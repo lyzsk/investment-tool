@@ -295,7 +295,7 @@ def _ledger_calib_line(v2):
     try:
         import sys
         from pathlib import Path
-        sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "utils" / "lib"))
+        sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "scripts" / "utils" / "lib"))
         import forecast_ledger as FL
         c = FL.db()
         r = FL.calib(c, "kline_v2", "two_day_top1", f"票型:{v2.get('票型') or '未知'}")

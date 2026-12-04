@@ -1,4 +1,4 @@
-<!-- 由 scripts/kline_study/stat_tails_amplitude.py 生成 -->
+<!-- 由 scripts/services/kline/internal/stat_tails_amplitude.py 生成 -->
 
 股票池同 backtest_daily, 2024-10-24~2026-10-15, 2241239 个股票日。单位 %。
 

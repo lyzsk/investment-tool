@@ -1,9 +1,9 @@
 # antoo · 决策规则（五闸门版, 2026-10-15 全历史回溯蒸馏草稿）
-> 核销过程记录(竞争假设 / 证伪条件 / 反例 / 登记后样本)在同目录 `rule_log.md`, 按 ### 规则编号分节(10/26 起; scripts/md/rules_split_log.py 每晚挪)
+> 核销过程记录(竞争假设 / 证伪条件 / 反例 / 登记后样本)在同目录 `rule_log.md`, 按 ### 规则编号分节(10/26 起; scripts/services/document/md/rules_split_log.py 每晚挪)
 
 > 立法: 每条必须带证据锚点, 样本≥2 才进; 原骨架零条 = 如实(未蒸馏, 不编造)——本稿为首次全历史蒸馏, 全部条目为新增。
 > 填充路径: md 硬数据层(gen_tzzb_md) → 【推测】层(llm_batch_tzzb 32B) → distill_history.py --ledger antoo 历史蒸馏。
-> 数据底座: `scripts/tzzb/gen_tzzb_profile.py --ledger antoo`（32068 腿 / 10735 round-trip / 185 出手日 / 82 标的,
+> 数据底座: `scripts/services/mentor/tzzb/gen_tzzb_profile.py --ledger antoo`（32068 腿 / 10735 round-trip / 185 出手日 / 82 标的,
 > 窗口 2026-01-05~10-13, A股 32067 腿 + 转债 1 腿, generatedAt 2026-10-15T12:08:08）+ 186 个交易日逐日小节(history_sections.md)。
 > **数字口径**: 统计类数字(胜率/均值/占比/计数)一律出自 profile_stats.txt; 逐日净值/日收益/持仓%/腿时刻/腿价=history_sections 小节硬数据行原文
 > (事实锚点, 非统计, 标 `Lxxxx`=history_sections 行号); 盘面数字(涨跌家数/指数涨跌)=当日 md 收评概况行或收评电报原文(不含任何人物小节)。
@@ -60,7 +60,7 @@
 ## 历史全量挖掘新增（10/18 thicken.py; 来源 fingerprint.md + hold_mining_antoo.md）
 
 
-> 源: `persona/fingerprint.md`(全历史逐笔机械统计, 选股规则前 70% 挖 / 后 30% 验, 训练截止 06-26; §四/§五/§六 为全样本描述统计, 未做时间切分) + `scripts/tzzb/model_out/reports/hold_mining_antoo.md`(持仓日 875 个, 07-17 及以前挖 / 之后验)。
+> 源: `persona/fingerprint.md`(全历史逐笔机械统计, 选股规则前 70% 挖 / 后 30% 验, 训练截止 06-26; §四/§五/§六 为全样本描述统计, 未做时间切分) + `scripts/services/mentor/tzzb/model_out/reports/hold_mining_antoo.md`(持仓日 875 个, 07-17 及以前挖 / 之后验)。
 > 口径: hold_mining 的"清仓/减仓(降>8pp)/加仓(升>8pp)/持有"按收盘仓位对比; 全样本基线 清仓 18% / 减仓 13% / 加仓 15% / 持有 54%, 验段基线 清仓 14% / 加仓 18% / 持有 55%。
 > 只收现有 R1–R10 没覆盖的; 数字全部抄自两份材料, 未自行重算。
 - **五维卡(机械补)**: 本条没有绑定个股=不得互引/不得当同型案例; 情境=无数据(原文未给)

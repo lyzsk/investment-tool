@@ -174,7 +174,7 @@ def mentor_notes():
 
 def _meiyuelu_notes():
     try:
-        t = (ROOT / "skills" / "meiyuelu-skill" / "persona" / "profile.md").read_text(encoding="utf-8")
+        t = (ROOT / "skills" / "meiyuelu111hao-skill" / "persona" / "profile.md").read_text(encoding="utf-8")
         i = t.index("## 【专题: 银行股与ETF")
         j = t.find("\n## ", i + 5)
         return t[i:j if j > 0 else i + 4000][:3500]

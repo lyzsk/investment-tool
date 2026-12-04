@@ -155,13 +155,33 @@ def main():
     print(f"{'OK  ' if ok else 'FAIL'} 节流 30 分钟: {r}")
     if not ok:
         FAIL.append("节流")
-    # 排版: 持仓在前
-    msg = S.compose([{"t": "10:12:03", "code": "000002", "name": "乙", "sig": "S2", "sig_name": "回踩均价线不破", "px": 3.56},
-                     {"t": "10:20:00", "code": "000001", "name": "甲", "sig": "S1", "sig_name": "急跌后拉起", "px": 7.09}], D, {"000001"})
-    ok = msg.index("甲(000001) S1 急跌后拉起 10:20 价 7.09") < msg.index("乙(000002) S2 回踩均价线不破 10:12 价 3.56")
+    # 排版: 持仓在前（11/22 后 compose 只出三态买入卡，测试事件必须带 grade=buy）
+    g = {"action": "buy", "grade": "a", "confidence": 0.7, "invalid_if": ["跌破均价"], "prob": {"n": 50}}
+    msg = S.compose([{"t": "10:12:03", "code": "000002", "name": "乙", "sig": "S2", "sig_name": "回踩均价线不破", "px": 3.56, "pct": 3.0, "grade": g},
+                     {"t": "10:20:00", "code": "000001", "name": "甲", "sig": "S1", "sig_name": "急跌后拉起", "px": 7.09, "pct": 3.0, "grade": g}], D, {"000001"})
+    ok = "甲" in msg and "乙" in msg and msg.index("甲") < msg.index("乙")
     print(f"{'OK  ' if ok else 'FAIL'} 推送排版持仓在前\n{msg}")
     if not ok:
         FAIL.append("排版")
+
+    # 12/02 审计：等回踩只记录不推微信；买入卡照常，持仓/风险不受影响。
+    wait_e = {"t": "10:12:03", "code": "000003", "name": "丙", "sig": "S11", "sig_name": "追涨", "px": 10.70, "pct": 7.0, "to_up": -3.0, "grade": g}
+    ok = S._buy_card(wait_e, D) is None and "等回踩" not in S.compose([wait_e], D, set())
+    print(f"{'OK  ' if ok else 'FAIL'} 等回踩只记录不推微信")
+    if not ok:
+        FAIL.append("等回踩只记录")
+
+    # 12/03 盘前冒烟：09:35 起买入可推；09:34:59仍观察；不买入卡可生成。
+    e935 = {"t": "09:35:00", "code": "000004", "name": "丁", "sig": "S7", "sig_name": "冲高到位", "px": 10.20, "pct": 2.0, "to_up": -7.27, "grade": g}
+    e934 = dict(e935, t="09:34:59")
+    buy_ok = (S._buy_card(e935, D) or [""])[0].startswith("【买入】") and S._buy_card(e934, D) is None
+    S._STANCE["map"]["000004"] = "no_buy"
+    no_buy = S._buy_card(e935, D)
+    S._STANCE["map"].pop("000004", None)
+    ok = buy_ok and bool(no_buy) and no_buy[0].startswith("【不买入】")
+    print(f"{'OK  ' if ok else 'FAIL'} 09:35买入/不买入冒烟；09:34:59观察")
+    if not ok:
+        FAIL.append("09:35买入/不买入")
 
     print(f"\n{'全部通过' if not FAIL else '失败: ' + ', '.join(FAIL)}")
     return 1 if FAIL else 0

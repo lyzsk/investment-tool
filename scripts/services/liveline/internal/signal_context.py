@@ -55,12 +55,109 @@ def prev_trade_day(D):
 
 def _regime_of(day):
     r = _load_regime().get(day) or {}
-    return {
+    out = {
         "prev_regime": r.get("state"),
         "prev_regime_conf": r.get("state_conf"),
         "prev_regime_probs": r.get("probs"),
         "prev_regime_vector": {k: v.get("score") for k, v in (r.get("vector") or {}).items()},
     }
+    try:   # 11/9 晚: 昨日大盘日内形态 + 状态转移(今日分级→明日概率), 给所有信号共用
+        sys.path.insert(0, str(ROOT / "scripts" / "services" / "market" / "internal"))
+        import regime_intraday as RI
+        import regime_day as RD
+        _, prow = RI.prev(day)
+        out["prev_market_tag"] = (prow or {}).get("market_tag")
+        t = RD.transitions()
+        lab = (RD.get(day) or {}).get("分级")
+        out["next_regime_probs"] = t.get(lab) if lab else None
+    except Exception:   # noqa: BLE001
+        out.setdefault("prev_market_tag", None)
+        out.setdefault("next_regime_probs", None)
+    return out
+
+
+_AP = {}
+
+
+def _auction_ctx(gap):
+    """11/9 晚用户令：竞价后规律——gap 档 → 当日/次日分布（全市场历史 300 万+ 样本，不是只算当天）。"""
+    if gap is None:
+        return None
+    if "d" not in _AP:
+        try:
+            sys.path.insert(0, str(ROOT / "scripts" / "services" / "market" / "internal"))
+            import auction_pattern as AP
+            _AP["d"] = AP.query(gap)
+        except Exception:   # noqa: BLE001
+            _AP["d"] = None
+    return _AP["d"]
+
+
+
+
+_T1O = {}
+def _t1_order_prev(code, day):
+    """11/10 用户令：T+1 先后顺序——昨日最高点在前30分钟还是之后、冲高后回落多少。
+    数据源 t1_order（分钟线 10/13 之后）；盘中查前一日，不偷看当天。"""
+    if not day:
+        return None
+    key = (str(code), str(day))
+    if key not in _T1O:
+        try:
+            sys.path.insert(0, str(ROOT / "scripts" / "services" / "market" / "internal"))
+            import t1_order as T1
+            _T1O[key] = T1.query(code, day)
+        except Exception:   # noqa: BLE001
+            _T1O[key] = None
+    return _T1O[key]
+
+
+_SIMC = {}
+
+
+def _similar_ctx(code, day):
+    """情境相似统一复用 ontology.case_retrieval；返回可读的同格统计，不再引用隔离的简化实现。"""
+    if not day:
+        return None
+    key = (str(code), str(day))
+    if key not in _SIMC:
+        try:
+            sys.path.insert(0, str(ROOT / "scripts" / "ontology" / "core"))
+            import case_retrieval as CR
+            R = CR.retrieve(CR.query_situation(code, day, side="买"))
+            text = CR.render(R)
+            _SIMC[key] = {"source": "case_retrieval", "n": R.get("n_dp"),
+                          "summary": next((x for x in text.splitlines() if "正率" in x), ""),
+                          "text": text[:900]}
+        except Exception:   # noqa: BLE001
+            _SIMC[key] = None
+    return _SIMC[key]
+
+
+_KF = {}
+
+
+def _kline_family(code, day):
+    """11/9 晚用户令：K 线形态族（40 族 / 179k 样本）——给定票+截止日 → 族 + 同族次日统计。
+    盘中查前一交易日（当天日线还没生成）；数据底座统一入口，signals / 自选 / 盯盘 / paper 共用。"""
+    if not day:
+        return None
+    key = (str(code), str(day))
+    if key not in _KF:
+        try:
+            sys.path.insert(0, str(ROOT / "scripts" / "services" / "kline" / "internal"))
+            import shape_lib as SL
+            r = SL.query(code, day)
+            if r:
+                g = r.get("全期") or {}
+                _KF[key] = {"fam": r.get("fam"), "asof": r.get("asof"), "exact": r.get("exact"),
+                            "n": r.get("n"), "票型": r.get("票型"),
+                            "次日收": g.get("次日收 P25/中/P75"), "次日最高": g.get("次日最高 P25/中/P75")}
+            else:
+                _KF[key] = None
+        except Exception:   # noqa: BLE001
+            _KF[key] = None
+    return _KF[key]
 
 
 def _theme_today(D, t):
@@ -363,12 +460,26 @@ def build(D, code, t, px, prev, open_px=None, up=None, dn=None, idx="", sigma=No
     except Exception:   # noqa: BLE001
         pass
 
+    ir = None
+    try:   # 11/9 用户令: 盘中实时 regime, 不再只等收盘
+        import intraday_regime as IR
+        ir = IR.current(D, t)
+    except Exception:   # noqa: BLE001
+        pass
+
     pct_now = round((float(px) / float(prev) - 1) * 100, 2) if prev and px else None
     wb, wpos = water_band(pct_now, limit_pct)
     wl = water_level(pct_now, limit_pct)
     wb_open, _ = water_band(gap, limit_pct)
     wl_open = water_level(gap, limit_pct)
     path = intraday_path(D, code, t, prev, px, limit_pct)
+    # 11/10：新底座字段缺失必须显式记录，不能靠静默 catch 伪装成已接入。
+    for name, value in [("kline_family", _kline_family(code, prev_day)),
+                        ("t1_order_prev", _t1_order_prev(code, prev_day)),
+                        ("similar_ctx", _similar_ctx(code, D)),
+                        ("auction_ctx", _auction_ctx(gap))]:
+        if value is None:
+            missing.append(name)
 
     out = {
         "D": D, "code": code, "t": t, "px": px,
@@ -390,7 +501,12 @@ def build(D, code, t, px, prev, open_px=None, up=None, dn=None, idx="", sigma=No
         "water_low": None,    # 需要分钟线，由调用方补；缺数据不猜
         "water_high": None,
         "stock_type": st_type,
+        "intraday_regime": ir,
         "intraday_path": path,
+        "kline_family": _kline_family(code, prev_day),
+        "t1_order_prev": _t1_order_prev(code, prev_day),
+        "similar_ctx": _similar_ctx(code, D),
+        "auction_ctx": _auction_ctx(gap),
         "sigma5": sigma,
         "amp30": amp30,
         "is_cb": code[:2] in ("11", "12"),

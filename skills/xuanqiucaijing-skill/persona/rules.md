@@ -1,5 +1,5 @@
 # 宣秋财经 · 决策规则（五闸门版, 2026-10-11 全历史回溯蒸馏草稿）
-> 核销过程记录(竞争假设 / 证伪条件 / 反例 / 登记后样本)在同目录 `rule_log.md`, 按 ### 规则编号分节(10/26 起; scripts/md/rules_split_log.py 每晚挪)
+> 核销过程记录(竞争假设 / 证伪条件 / 反例 / 登记后样本)在同目录 `rule_log.md`, 按 ### 规则编号分节(10/26 起; scripts/services/document/md/rules_split_log.py 每晚挪)
 
 > 立法(沿用原骨架头): 每条必须带证据锚点, 样本≥2 才进; 不编造。原骨架"零条=如实(推测层覆盖不足)"状态至本版终结——本版规则**只用硬数据行**立论, 【推测】(32B初稿)行仅作线索。
 > 填充路径(沿用): B' 续跑 → 【推测】层补齐 → tzzb-skill distill 流提取; 本版=distill 第 2-5 步对**全历史 43 日**一次性执行。
@@ -54,7 +54,7 @@
 ## 历史全量挖掘新增（10/18 thicken.py; 来源 fingerprint.md + hold_mining_xuanqiucaijing.md）
 
 
-> 源: `skills/xuanqiucaijing-skill/persona/fingerprint.md`(成交腿 160, 2026-08-26~10-12) + `scripts/tzzb/model_out/reports/hold_mining_xuanqiucaijing.md`(持仓日 257, 20260804~20261013; 挖 ≤09-16 / 验 之后)。
+> 源: `skills/xuanqiucaijing-skill/persona/fingerprint.md`(成交腿 160, 2026-08-26~10-12) + `scripts/services/mentor/tzzb/model_out/reports/hold_mining_xuanqiucaijing.md`(持仓日 257, 20260804~20261013; 挖 ≤09-16 / 验 之后)。
 > 编号接现有 R14, 从 R15 起。数字全部抄自上述两份材料(及现有 rules.md 证据链), 未自行推算。
 > 验证口径: hold_mining 条目只有"时间外通过"的写成规则主体; "未通过/样本不足"一律标 [线索] 并注明。fingerprint 条目为全历史统计(除七节外未做时间外切分), 标"全历史统计"。
 > 重要提醒: hold_mining 的**单项持仓情境 3 条 + 组合情境 1 条全部时间外未通过**——"持仓遇到某情境怎么处理"这一块目前没有站得住的规则, R21~R23 都只是线索。

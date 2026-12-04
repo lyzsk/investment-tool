@@ -11,7 +11,7 @@
 用法: scripts/.venv/Scripts/python.exe -X utf8 scripts/services/trade/dfcf/live_settle.py [--date yyyy-MM-dd] [--code 002714]
       缺省=今天 + 回填所有历史日的到期窗口
 """
-import argparse, datetime as dt, json, re, sys
+import argparse, datetime as dt, gzip, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
@@ -41,13 +41,21 @@ def trades_of(day, code):
     return sorted(out, key=lambda x: x["t"])
 
 
+def _sym(code):
+    # 沪市股票 6xxxxx；沪市转债 110/111/113/118；其余（含深市 123/127/128 转债）走 sz。
+    return ("sh" if code.startswith(("6", "110", "111", "113", "118")) else "sz") + code
+
+
 def day_bar(day, code):
-    sym = ("sh" if code.startswith("6") else "sz") + code
+    sym = _sym(code)
     f = ROOT / "downloads" / "market" / day / "kline_day.jsonl"
     if f.exists():
         for line in f.read_text(encoding="utf-8").splitlines():
-            if f'"{sym}"' in line:
-                j = json.loads(line)
+            # 新采集器写 {"symbol":"sh600838",...}；旧格式用 {"s":"sh600838",...}。
+            if f'"{sym}"' not in line:
+                continue
+            j = json.loads(line)
+            if j.get("symbol", j.get("s")) == sym:
                 return {"o": j["open"], "h": j["high"], "l": j["low"], "c": j["close"]}
     f = ROOT / "downloads" / "quotes" / "daily" / f"{code}.json"
     if f.exists():
@@ -63,7 +71,42 @@ def minute_bars(day, code):
         bars = json.loads(f.read_text(encoding="utf-8"))["stocks"][code]["bars"]
         return {k: v for k, v in bars.items() if "09:30" <= k <= "15:00"}
     except (OSError, KeyError, ValueError):
-        return {}
+        pass
+    # 11/10 起全市场分钟采集已有统一事实层；没有 live 盯盘快照时也必须能结算。
+    sym = _sym(code)
+    f = ROOT / "downloads" / "market" / day / "kline_minute.jsonl"
+    out = {}
+    if f.exists():
+        with f.open(encoding="utf-8") as fh:
+            for line in fh:
+                if f'"{sym}"' not in line:
+                    continue
+                j = json.loads(line)
+                if j.get("symbol") != sym:
+                    continue
+                hm = j["barTime"][11:16]
+                if "09:30" <= hm <= "15:00":
+                    out[hm] = {"o": j["open"], "h": j["high"], "l": j["low"], "c": j["close"]}
+    if out:
+        return out
+    # 转债常不在 kline_minute 主采集里，最后用 3 秒盘口合成；不能让全天高点污染“卖出以后”的核算。
+    f = ROOT / "downloads" / "market" / day / "book_snap.jsonl.gz"
+    if f.exists():
+        with gzip.open(f, "rt", encoding="utf-8") as fh:
+            for line in fh:
+                j = json.loads(line)
+                if j.get("s") != sym or not j.get("p"):
+                    continue
+                hm = j["t"][:5]
+                if not ("09:30" <= hm <= "15:00"):
+                    continue
+                p = float(j["p"])
+                if hm not in out:
+                    out[hm] = {"o": p, "h": p, "l": p, "c": p}
+                else:
+                    z = out[hm]
+                    z["h"], z["l"], z["c"] = max(z["h"], p), min(z["l"], p), p
+    return out
 
 
 def trading_days_after(day, n):

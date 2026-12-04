@@ -26,6 +26,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT / "scripts" / "utils" / "lib"))
+from skill_aliases import skill_id  # noqa: E402
 TZ = ROOT / "downloads" / "tzzb"
 MARK0, MARK1 = "<!-- AUTO:paper偏离 -->", "<!-- /AUTO:paper偏离 -->"
 START = "2026-10-08"
@@ -92,7 +94,7 @@ def main():
             continue
         pd = paper_daily(b)
         buys = defaultdict(set)
-        for l in (ROOT / "skills" / f"{sk}-skill" / "persona" / "cases_auto.jsonl").read_text(encoding="utf-8").splitlines() if (ROOT / "skills" / f"{sk}-skill" / "persona" / "cases_auto.jsonl").exists() else []:
+        for l in (ROOT / "skills" / f"{skill_id(sk)}-skill" / "persona" / "cases_auto.jsonl").read_text(encoding="utf-8").splitlines() if (ROOT / "skills" / f"{skill_id(sk)}-skill" / "persona" / "cases_auto.jsonl").exists() else []:
             try:
                 r = json.loads(l)
             except ValueError:
@@ -142,7 +144,7 @@ def main():
               "avg_gap": round(sum(r["gap"] for r in rows if r.get("gap") is not None) / max(1, sum(1 for r in rows if r.get("gap") is not None)), 4)}
         res[src] = {"skill": sk, "name": x.get("name"), "summary": sm, "days": rows}
         # 写进 skill(蒸馏消费)
-        fp = ROOT / "skills" / f"{sk}-skill" / "persona" / "fingerprint.md"
+        fp = ROOT / "skills" / f"{skill_id(sk)}-skill" / "persona" / "fingerprint.md"
         if fp.exists():
             L = [MARK0, f"## paper 链 vs 本人真实操作 偏离(paper_vs_real.py 每晚机械生成 {a.date}; 蒸馏时先看这块: 差在哪一环)", "",
                  f"- 近 {sm['days']} 天: 持仓有重合 {sm['overlap_days']} 天(另有只是同板块的半重合 {sm['half_days']} 天) | 你的持仓里链也有的仓位平均 {sm['avg_cover'] * 100:.0f}% | 链股票仓位比你平均 {sm['avg_pos_gap'] * 100:+.0f} 个百分点"

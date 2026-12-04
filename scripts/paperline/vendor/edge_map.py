@@ -24,6 +24,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT / "scripts" / "utils" / "lib"))
+from skill_aliases import skill_id  # noqa: E402
 OUT = HERE / "edge_map"
 DEF = dict(min_n=20, cut_mean=-0.005, boost_mean=0.005, t_min=1.0, k_cell=20, k_play=30, k_mentor=50, fee_pct=0.0015,
            temp_bins=[40, 80], real_weight={"mode": "auto", "chain_k": 60, "real_fixed": 0.7})
@@ -73,7 +75,7 @@ def _cal():
 
 
 def samples(ledger, asof, P):
-    f = ROOT / "skills" / f"{ledger}-skill" / "persona" / "cases_auto.jsonl"
+    f = ROOT / "skills" / f"{skill_id(ledger)}-skill" / "persona" / "cases_auto.jsonl"
     if not f.exists():
         return []
     scope = {}

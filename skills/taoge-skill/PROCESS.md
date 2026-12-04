@@ -6,7 +6,7 @@
 - 2026-10-03 批量改写 2026-09-09(手工会话, 锚点=2026-09-29 格式): 旧小节"上证 3941.39 -0.97%"
   与 vision OCR 多帧(3951.51 +0.28%)矛盾被纠正——教训: 旧合成产物的大盘数值须与当前 vision.json
   复核, 不继承; 另发现聚合器两处 OCR 串行(注意力榜中百集团/新安股份行)与杭钢 6.31 误读(OCR 头部"最新:6.56"为准)。
-- 2026-10-02 **scripts 大重组(用户终裁)**: plan-a/plan-b/plan-c/taoge-paper 废除(曾压缩 1851 文件 33MB,
+- 2026-10-02 **scripts 大重组(用户终裁)**: 旧 paper 链废除(曾压缩 1851 文件 33MB,
   **用户当日手工删除归档不可恢复**)。**v2 域目录化(同日)**: scripts/{bilibili,tzzb,cls,md} 分域,
   Java 6 处调用路径已同步改(BilibiliVideoServiceImpl/ClsTelegraphServiceImpl/MarkdownFormatServiceImpl/
   TzzbFetchHandler); backfill 守护迁入 `scripts/backfill_taoge/backfill_taoge.py`(**PAUSE=本目录 PAUSE**);

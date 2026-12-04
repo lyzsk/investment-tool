@@ -14,10 +14,10 @@ tools:
 
   - name: market.compute
     service: market.compute
-    description: 从原始观测计算指标/市况/拓扑/题材树；regime=多维状态向量+概率+hysteresis（同时更新规则版 baseline）。
+    description: 从原始观测计算指标/市况/拓扑/题材树/竞价后规律；regime=多维状态向量+概率+hysteresis（同时更新规则版 baseline）；auction_pattern=竞价 gap 分档后的当日与次日分布。
     when_to_use: 采集完成后，或需要重建派生数据时。
     when_not_to_use: 原始数据缺失/未更新。
-    input: {feature: "regime|topology|factors|indicators|theme_tree", date: "YYYY-MM-DD"}
+    input: {feature: "regime|topology|factors|indicators|theme_tree|auction_pattern", date: "YYYY-MM-DD"}
     output: "{ok, trace_id, stdout, stderr, baseline}"
     as_of: required
     timeout_s: 900
@@ -41,6 +41,36 @@ tools:
     output: "{ok, trace_id, stdout, stderr}"
     as_of: required
     timeout_s: 600
+
+  - name: market.situation_match
+    service: market.situation_match
+    description: market-skill 规则按情境倒序检索 top-k；返回匹配规则 + 去年同月同日 md 题材历史；零 token，只读。
+    when_to_use: 盘中/盘后需要判断当前情境匹配哪条 M 规则，或要联想去年/前年同月资金偏好时。
+    when_not_to_use: 不要用它替代规则原文；命中后仍按 link 读 rules.md 正文。
+    input: {query: "JSON object（season/emotion/theme/board/timing/market/pattern）", date: "YYYY-MM-DD", top: 5}
+    output: "{ok, trace_id, exit, stdout, stderr}；stdout=JSON{query,rules,history,data_gaps}"
+    as_of: optional
+    timeout_s: 60
+
+  - name: market.knowledge
+    service: market.knowledge
+    description: market-skill 统一语义层（M/KD/KS/U 合并）按情境检索 top-k；每条带 status/情境/动作/n/置信/截至/source。
+    when_to_use: 盘中信号、自选卡、聚焦、蒸馏需要引用市场共性统计，或要查某情境命中哪些 M/KS/U 规则时。
+    when_not_to_use: 不要用它替代规则原文；命中后仍按 source/line 读原文；统计只作情境提示，不直接改方向。
+    input: {query: "JSON object（market/emotion/theme/theme_stage/board/timing/pattern/text）", top: 3, families: "M,KS,U,KD（可选）"}
+    output: "{ok, trace_id, exit, stdout, stderr}；stdout=JSON{query,rules}"
+    as_of: optional
+    timeout_s: 60
+
+  - name: market.knowledge_build
+    service: market.knowledge_build
+    description: 从 market-skill 的 rules.md / kline_rules.md / user_found.md 重建统一语义层 JSONL（results/_live/market_knowledge.jsonl）。
+    when_to_use: market-skill 规则文件改动后、或 nightly 重算时。
+    when_not_to_use: 规则文件未变化时不必重复跑。
+    input: {}
+    output: "{ok, trace_id, exit, stdout, stderr}"
+    as_of: optional
+    timeout_s: 60
 
   - name: lhb.collect
     service: lhb.collect
@@ -71,6 +101,14 @@ tools:
     as_of: required
     timeout_s: 1800
 
+  - name: mentor.leg_verify
+    service: mentor.leg_verify
+    description: 买入腿 T+1 验证——选手买入后，T+1 能不能卖获利（次日最高/开盘/收盘/最低 + 冲高概率；不是收盘均值）。
+    when_to_use: 评估"选手买了→明天能不能卖更高"、校验信号胜率、按选手/票型分层。
+    input: {since: "2025-09-25", date: "YYYY-MM-DD", ledger: "liuyiqing"}
+    output: "{ok, stdout: json}"
+    as_of: required
+    timeout_s: 300
   - name: mentor.query
     service: mentor.query
     description: 按五维检索导师相似样本/指纹。

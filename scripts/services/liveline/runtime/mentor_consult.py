@@ -12,6 +12,8 @@ sys.path[:0] = [str(ROOT / "scripts" / "chain"), str(ROOT / "scripts" / "ontolog
 import common as CS  # noqa: E402
 sys.path.insert(0, str(ROOT / "scripts" / "paperline"))
 import pack as PaperPack  # noqa: E402
+sys.path.insert(0, str(ROOT / "scripts" / "utils" / "lib"))
+from skill_aliases import skill_id  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # paper_line/session.py 与 v2/session.py 同名，v2优先
 from context_pack import get_context_pack, ContextPending  # noqa: E402
 from decision_pack import focus01, retrieve, retrieve_deferred  # noqa: E402
@@ -250,6 +252,22 @@ def build_pack(store, skill, code, question, day, at, fact_builder=None, persona
         similar_samples = SM.similar(skill, code, dims_now or knowledge["context"]["dimensions"], day=day, n=5)
     except Exception:  # noqa: BLE001  无样本库=明确空，不伪造
         similar_samples = []
+    # market-skill 统一语义层：只作情境提示/刹车，和 mentor persona 分开引用
+    market_rules = []
+    try:
+        sys.path.insert(0, str(ROOT / "scripts" / "services" / "market" / "internal"))
+        import market_knowledge as MK
+        dims = dims_now or knowledge["context"]["dimensions"]
+        mctx = {"theme": " ".join(dims.get("theme") or []), "theme_stage": dims.get("cycle_stage"),
+                "emotion": dims.get("cycle_stage"), "board": dims.get("position") or dims.get("pattern"),
+                "timing": "盘中", "pattern": dims.get("pattern"),
+                "market": dims.get("cycle_stage") or "",
+                "text": f"{code} {names.get(code) or code} {question} {dims.get('pattern') or ''}",
+                "purpose": "card"}
+        market_rules = [{k: r.get(k) for k in ("id", "family", "status", "title", "action", "why", "evidence", "polarity")}
+                        for r in MK.match(mctx, top=3)]
+    except Exception as e:  # noqa: BLE001
+        market_rules = [{"error": f"{type(e).__name__}: {e}"[:160]}]
     world = WS.snapshot(day, at, code, knowledge=knowledge)
     state = market_current(store, code, day, at)
     windows = evaluate_windows(state)
@@ -286,6 +304,7 @@ def build_pack(store, skill, code, question, day, at, fact_builder=None, persona
             "market_state": market_state, "live02": now02, "decision_windows": windows,
             "prev_decision": (lambda p: {"decision": p, "since_prev": _since_prev(code, day, at, p)} if p else None)(_prev_decision(skill, code, day, at)),
             "similar_samples": similar_samples,
+            "market_rules": market_rules,
             "strong_next_hint": {"liuyiqing": "strong_next §4.4：刘忆青卖点约=同状态次日冲高 P25~P30；赚在低吸时机，不在选股",
                                  "zhiyingjuexin": "strong_next §4.4：芷影卖点约=同状态次日冲高 P15~P20；本事在挑板，不在封板率"}.get(skill, "strong_next：强势股次日冲高回落，卖点别按中位数"),
             "retrieval": retrieval, "confidence_assessment": confidence_assessment}
@@ -302,6 +321,7 @@ def prompt_fast(pack):
             "只按指定导师画像回答他/她在当前情境可能怎么做，给少量选择(最多3个)，不要替用户自动选择或成交。"
             "01事实、导师规则/案例、公共 verified 证据分层引用；相似案例必须写差异，不要求一模一样。"
             "优先读 similar_samples：写他当时怎么做/结果/与今天异同；persona 只作边界、风控和偏好，不背人格拍脑袋。"
+            "market_rules 是 market-skill 的统一语义层（M/KD/KS/U），只作情境提示/刹车；引用写编号，不直接改方向。"
             "没有相似样本时明确说没有，不凭规则标题造动作。"
             "统计是概率底座：strong_next_hint 给卖点分位/市场基线；可做'虽然统计X但当前Y'的偏离，须写失效条件。"
             "必要查询已由代码执行并附 retrieval；retrieval 只放决策必需的聚合证据，逐条席位历史/窗口/分时/全量事件不硬塞。"
@@ -670,7 +690,7 @@ def main():
     ap.add_argument("--stage", choices=["auto", "fast", "slow"], default="auto")
     ap.add_argument("--execute", action="store_true")
     a = ap.parse_args()
-    if not (ROOT / "skills" / f"{a.skill}-skill" / "SKILL.md").exists():
+    if not (ROOT / "skills" / f"{skill_id(a.skill)}-skill" / "SKILL.md").exists():
         raise ValueError(f"未知 skill: {a.skill}")
     stage = a.stage if a.stage != "auto" else stage_for(a.at)
     out = ROOT / "results" / "_live" / a.date / "consult"

@@ -561,7 +561,7 @@ async function replay(date, dry) {
 //   成交价: 排过队(restedAt)= 挂价; 盘前单首个穿越 = 开盘价与挂价取优; 盘中新单首个快照就越价 = 该快照价与挂价取优 ← 3
 //   盘口里没有这只票 / 窗口里没有快照 → 退回原单快照口径                                                ← 11 / 5(停牌=无快照=不成交)
 //   未处理(已知): 部分成交(12) / 同一轮多张单严格按时间排序(7, 现按挂单顺序) / 3 秒内的尖峰(9)
-const flagOn = (name) => { if (process.env[name] === "0" || process.env[name] === "1") return process.env[name] === "1"; try { return fs.readFileSync(path.join(SCRIPT_DIR, "..", "..", "claude_profile", "chain_flags.txt"), "utf8").split(/\r?\n/).some((l) => l.split("#")[0].trim() === `${name}=1`); } catch { return false; } };
+const flagOn = (name) => { if (process.env[name] === "0" || process.env[name] === "1") return process.env[name] === "1"; try { return fs.readFileSync(path.join(SCRIPT_DIR, "..", "..", "utils", "llm", "chain_flags.txt"), "utf8").split(/\r?\n/).some((l) => l.split("#")[0].trim() === `${name}=1`); } catch { return false; } };
 let PATH_CACHE = null;
 const MATCH_PATH = flagOn("MATCH_PATH");
 function pathRows(date) {
@@ -857,13 +857,13 @@ if (!MODE) { console.error("用法: --init | --import <file> | --import-fills <f
 // chain_flags.txt OLD_PAPER_SETTLE=1 才恢复; 手动补算历史日(--restate)不受影响
 if (MODE === "eod" && !process.argv.includes("--restate")) {
     let on = false;
-    try { const m = fs.readFileSync(path.join(SCRIPT_DIR, "..", "..", "claude_profile", "chain_flags.txt"), "utf8").match(/^\s*OLD_PAPER_SETTLE\s*=\s*(\S+)/m); on = !!m && m[1] === "1"; } catch { on = false; }
+    try { const m = fs.readFileSync(path.join(SCRIPT_DIR, "..", "..", "utils", "llm", "chain_flags.txt"), "utf8").match(/^\s*OLD_PAPER_SETTLE\s*=\s*(\S+)/m); on = !!m && m[1] === "1"; } catch { on = false; }
     if (!on) { console.log("[matcher] OLD_PAPER_SETTLE 关(10/27 用户令), 旧 paper 收盘结算跳过"); process.exit(0); }
 }
 // 10/27 23:0x 用户令: 旧 paper 盘中撮合(Java paperMatchHandler 调 --once)也停; chain_flags.txt OLD_PAPER_MATCH=1 才恢复
 if (MODE === "once") {
     let on = false;
-    try { const m = fs.readFileSync(path.join(SCRIPT_DIR, "..", "..", "claude_profile", "chain_flags.txt"), "utf8").match(/^\s*OLD_PAPER_MATCH\s*=\s*(\S+)/m); on = !!m && m[1] === "1"; } catch { on = false; }
+    try { const m = fs.readFileSync(path.join(SCRIPT_DIR, "..", "..", "utils", "llm", "chain_flags.txt"), "utf8").match(/^\s*OLD_PAPER_MATCH\s*=\s*(\S+)/m); on = !!m && m[1] === "1"; } catch { on = false; }
     if (!on) { console.log("[matcher] OLD_PAPER_MATCH 关(10/27 用户令), 旧 paper 盘中撮合跳过"); process.exit(0); }
 }
 // 10/11 账本互斥锁: 读-改-写整段持锁(原 --once 载入账本→等行情→存盘期间, 链的 --import 存盘被覆盖=丢单);

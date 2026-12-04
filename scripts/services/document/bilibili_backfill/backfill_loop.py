@@ -34,7 +34,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
-ROOT = HERE.parents[4]
+ROOT = HERE.parents[3]   # 11/24 修复: HERE=目录(services/document/bilibili_backfill) → parents[3]=项目根; 原 [4] 指到 dev
 
 sys.path.insert(0, str(HERE))
 

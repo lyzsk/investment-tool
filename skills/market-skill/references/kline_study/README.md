@@ -46,6 +46,6 @@
 - `backtest.md` 回测结论(§七 为第二轮); 原始表 `backtest_tables.md` / `backtest_extra.md` / `backtest_minute.md` / `backtest_factor.md`(动量因子五分位) / `backtest_zwquant.md`(零起点书中规则) / `stat_inference.md`(显著性口径复核, §八) / `stat_tails_amplitude.md`(尾部/VaR/做 T 振幅)
 - `open_questions.md` 冲突、不确定、读不到的材料、待拍板事项
 - `img/` 21 张代表图(含《Python 金融大数据分析》qq 图与 VaR 对比图; 含《量化投资策略》图 2.3 回测模板、图 9.1 计算周期扫描、图 9.9 52 周范围滚动超额)(威科夫结构/Spring 三类/派发、尼森弹簧线/十字位置/迭创新高、库林孤立支点/突破量能/放量止跌、莫里斯统计表)
-- 脚本 `scripts/kline_study/`: extract_epub.py · db_ro.py(只读连接) · load_daily.py · kline_defs.py · backtest_daily.py · analysis_extra.py · backtest_minute_box.py · factor_quintile.py · backtest_zwquant.py · stat_tails_amplitude.py · stat_inference.py
+- 脚本 `scripts/services/kline/internal/`: extract_epub.py · db_ro.py(只读连接) · load_daily.py · kline_defs.py · backtest_daily.py · analysis_extra.py · backtest_minute_box.py · factor_quintile.py · backtest_zwquant.py · stat_tails_amplitude.py · stat_inference.py
 - 本地缓存(不入库): `C:\Users\admin\dev\_kline_extract\`(书的全文抽取、图片、行情 parquet)
 - skill 草稿(建议, 等用户看完报告再定): `skills/kline-skill/`

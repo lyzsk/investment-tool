@@ -22,6 +22,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "scripts" / "utils" / "lib"))
+from skill_aliases import skill_id  # noqa: E402
 sys.path.insert(0, str(ROOT / "scripts" / "services" / "document" / "bilibili_backfill"))
 
 
@@ -63,7 +65,7 @@ def minute_day(code, d):
 
 
 def sells_of(skill):
-    f = ROOT / "skills" / f"{skill}-skill" / "persona" / "cases_auto.jsonl"
+    f = ROOT / "skills" / f"{skill_id(skill)}-skill" / "persona" / "cases_auto.jsonl"
     return [r for r in (json.loads(l) for l in f.read_text(encoding="utf-8").splitlines() if l.strip()) if r.get("side") == "卖" and r.get("vwap")]
 
 
@@ -111,7 +113,7 @@ def build(skill):
             if key not in panel or row["sold"]:
                 panel[key] = row
     # 10/28 晚: 持仓日当天有没有再买(加仓 / 先买后卖做T) —— 原面板只标"卖没卖", 拿着隔夜仓时 skill 只会想卖(刘忆青 10/28 百洋股份: 导师低位加仓再卖, skill 按 R39 清仓)
-    f = ROOT / "skills" / f"{skill}-skill" / "persona" / "cases_auto.jsonl"
+    f = ROOT / "skills" / f"{skill_id(skill)}-skill" / "persona" / "cases_auto.jsonl"
     buys = {}
     for b_ in (json.loads(l) for l in f.read_text(encoding="utf-8").splitlines() if l.strip()):
         if b_.get("side") == "买" and b_.get("vwap"):

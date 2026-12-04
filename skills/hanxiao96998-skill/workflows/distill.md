@@ -4,5 +4,5 @@
 > 全文契约: `skills/tzzb-skill/workflows/distill.md`。
 
 ```bash
-scripts/.venv/Scripts/python.exe -X utf8 scripts/tzzb/... # 经 tzzb-skill distill 流程, --ledger hanxiao
+scripts/.venv/Scripts/python.exe -X utf8 scripts/services/mentor/tzzb/... # 经 tzzb-skill distill 流程, --ledger hanxiao
 ```

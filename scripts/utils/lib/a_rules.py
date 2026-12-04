@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""a_rules.py — A 股交易规则统一模块(2026-10-16 建; 与 a_rules.mjs 同口径, 共用样例 a_rules_cases.json 互相对照)
+"""a_rules.py — A 股交易规则统一模块(2026-10-16 建; 与 a_rules.mjs 同口径, 共用样例 a_rules_cases.json 互相对照; 条件单 helper 仅 Python)
 
 规则出处与生效日期见 docs/rules/a_share_trading_rules.md(每条标"已核实/待核实")。本模块只管"规则", 不取行情、不写库。
 历史回放必须传 date(按当日规则); date=None 视为今天。
@@ -15,7 +15,8 @@
     lot_rule(code) → {min, step, max_limit, max_market, unit}; valid_qty(code, qty, side, held) / round_qty(code, qty)
     is_t0(code, name)                 → 当日回转(T+0)品种
     cond_available_qty(day_available, limit_qty) → 条件单可用数量(T日真实可用 − 已挂限价单数量; 限价单优先)
-    cond_trigger_price(monitor_price, pct, kind) → 条件单触发价(回落卖出=监控价×(1−pct%); 反弹买入=监控价×(1+pct%))
+    cond_trigger_price_from_high(high_price, pct, kind) → 东财默认触发价(回落=监控期最高×(1−pct%); 反弹=监控期最低×(1+pct%))
+    cond_trigger_price(monitor_price, pct, kind) → 旧口径/保底价触发(监控价×(1±pct%)); 默认回落请用 from_high
     pct_from_prev(price, prev_close)  → 价格相对 T-1 收盘的百分比(0%=昨收; 讨论/挂单一律双写)
     volume_unit(source, code)         → 源成交量 × 该倍数 = 股/份(转债=张)
     fees(side, amount, code, date, commission_rate, min_commission) → {commission, stamp, transfer, handling, total}
@@ -187,6 +188,18 @@ def _is_trade_day_fallback(d):
         except (OSError, ValueError):
             _HOL[y] = {}
     return dt.date.fromisoformat(d).weekday() < 5 and _HOL[y].get(d) is not True
+
+
+def is_trade_day(d=None):
+    """公开：A 股交易日。归档范围内查上证日线交易日序列；归档之后用 weekend + 法定假日表
+    （inv-common/src/main/resources/holiday/<年>.json，true=放假；调休上班的周六交易所也不开市）。"""
+    s = ndate(d)
+    cal = trade_days()
+    if cal and cal[0] <= s <= cal[-1]:
+        import bisect
+        i = bisect.bisect_left(cal, s)
+        return i < len(cal) and cal[i] == s
+    return _is_trade_day_fallback(s)
 
 
 def count_trade_days(d0, d1):
@@ -502,27 +515,25 @@ def is_t0(code, name=None):
     return False
 
 
-# ---------------- 券商条件单口径（用户券商，2026-11-05 用户令；非交易所规则） ----------------
-# 用户券商只有两种条件单（没有 OCO / 原生固定止损）：
-#   回落卖出：监控价 ≥ 价格(元) 才触发；从【监控价】起算累计回落 幅度% → 触发；
-#             触发价 = 监控价 × (1 − 幅度%)；触发后按 即时现价/买一/买二/卖一/卖二 卖出 数量 股。
-#   反弹买入：监控价 ≤ 价格(元) 才触发；从【监控价】起算累计反弹 幅度% → 触发；
-#             触发价 = 监控价 × (1 + 幅度%)；触发后按 即时现价/买一/买二/卖一/卖二 买入 数量 股。
-# 买入端"可用"= 可用股数（2026-11-05 用户确认，不是现金）。
-# 限价单优先：条件单挂完后如果又挂了限价单，限价单优先成交；
-#             条件单可用数量 = 真正 T 日可用股数 − 限价单数量。
+# ---------------- 东方财富条件单口径（2026-11-22 用户令；以 App 实际为准） ----------------
+# 回落卖出：监控价是用户自填的**激活门槛**；价格首次 ≥ 监控价后开始监控，
+#           记录监控期间最高价，按最高价回落 幅度% 触发；
+#           触发价 = 监控期最高价 × (1 − 幅度%)；不是监控价 × (1−幅度%)。
+# 反弹买入：价格首次 ≤ 监控价后开始监控最低价，触发价 = 最低价 × (1 + 幅度%)。
+# 止盈止损单是“一单两腿”：止盈腿可开回落卖出，止损腿是固定价（成本−x%）。
+# 买入端“可用”= 可用股数；限价单优先，条件单数量 = T 日可用 − 已挂限价单数量。
 COND_ORDER_TYPES = {
     "回落卖出": {
-        "触发条件": "监控价 ≥ 价格(元)",
-        "触发幅度": "从监控价起算累计回落 幅度%",
-        "触发价": "监控价 × (1 − 幅度%)",
+        "触发条件": "价格 ≥ 监控价（监控价是激活门槛）",
+        "触发幅度": "监控价上穿后，从监控期最高价累计回落 幅度%",
+        "触发价": "监控期最高价 × (1 − 幅度%)",
         "委托价": "即时现价/买一/买二/卖一/卖二",
         "数量": "T日可用股数 − 已挂限价单股数",
     },
     "反弹买入": {
-        "触发条件": "监控价 ≤ 价格(元)",
-        "触发幅度": "从监控价起算累计反弹 幅度%",
-        "触发价": "监控价 × (1 + 幅度%)",
+        "触发条件": "价格 ≤ 监控价（监控价是激活门槛）",
+        "触发幅度": "监控价下穿后，从监控期最低价累计反弹 幅度%",
+        "触发价": "监控期最低价 × (1 + 幅度%)",
         "委托价": "即时现价/买一/买二/卖一/卖二",
         "数量": "可用股数 − 已挂限价单数量（买入同为可用股数）",
     },
@@ -534,9 +545,18 @@ def cond_available_qty(day_available, limit_qty=0):
     return max(0, int(day_available) - int(limit_qty or 0))
 
 
+def cond_trigger_price_from_high(high_price, pct, kind="回落卖出"):
+    """东财默认口径：回落卖出 = 监控期最高价×(1−pct%)；反弹买入 = 监控期最低价×(1+pct%)。"""
+    h, p = float(high_price), float(pct) / 100.0
+    return h * (1 - p) if kind == "回落卖出" else h * (1 + p)
+
+
 def cond_trigger_price(monitor_price, pct, kind="回落卖出"):
-    """条件单触发价：回落卖出 = 监控价×(1−pct%)；反弹买入 = 监控价×(1+pct%)。
-    注意：回落卖出只在 价格≥监控价 时触发；反弹买入只在 价格≤监控价 时触发。"""
+    """旧口径/保底价触发：回落卖出 = 监控价×(1−pct%)；反弹买入 = 监控价×(1+pct%)。
+
+    仅适用于 App 的“保底价触发”（价格回到监控价即触发）或价格从未创新高的情形；
+    东财默认的“监控期最高价回落”请用 `cond_trigger_price_from_high`。
+    """
     m, p = float(monitor_price), float(pct) / 100.0
     return m * (1 - p) if kind == "回落卖出" else m * (1 + p)
 

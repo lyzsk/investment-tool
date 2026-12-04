@@ -4,6 +4,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -391,8 +392,12 @@ def main():
     parts = {p.lower() for p in Path(a.out).resolve().parts}
     if current.get("user") and not ({"private", "results"} & parts) and not a.allow_public:
         raise SystemExit(f"拒绝写入公开路径: {a.out} (含实盘成交; 改到 docs/private/ 或 results/，或显式加 --allow-public)")
-    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(a.out).write_text(inject(current, all_days), encoding="utf-8")
+    out = Path(a.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    # 11/29: 原子写；tzzb 自动重建与 check_md 重建并发时，读者不会读到半个 HTML
+    tmp = out.with_name(out.name + f".tmp{os.getpid()}")
+    tmp.write_text(inject(current, all_days), encoding="utf-8")
+    os.replace(tmp, out)
     print(f"→ {a.out} (继承原 viewer dark mode / 左侧菜单 / BS 画法；{len(all_days)} 天可切换；{len(current['knowledge'])} 个公共情境)")
 
 

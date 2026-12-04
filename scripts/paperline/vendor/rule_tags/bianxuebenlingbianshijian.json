@@ -1,0 +1,50 @@
+{
+ "skill": "bianxuebenlingbianshijian",
+ "file": "skills/bianxuebenlingbianshijian-skill/persona/rules.md",
+ "rules": {
+  "R7": {
+   "id": "R7",
+   "title": "单票梭哈+微型卫星仓——持仓结构本身就是波动源",
+   "level_tag": "教训",
+   "struck": false,
+   "dir": null,
+   "dir_raw": null,
+   "src": "机械补标",
+   "mech": null,
+   "mech_text": null,
+   "level": "话术级"
+  },
+  "R3": {
+   "id": "R3",
+   "title": "图腾票反复回路——东山精密 9 个\"卖出→回买\"圈, 出走都很短",
+   "level_tag": "画像",
+   "struck": false,
+   "dir": "双向",
+   "dir_raw": null,
+   "src": "机械补标",
+   "mech": null,
+   "mech_text": null,
+   "level": "话术级"
+  },
+  "R5": {
+   "id": "R5",
+   "title": "转债 10 张=无买腿、持仓出现次日即卖〔通用/无票〕",
+   "level_tag": "画像",
+   "struck": false,
+   "dir": "双向",
+   "dir_raw": null,
+   "src": "机械补标",
+   "mech": {
+    "kind": "overnight_sell",
+    "text": "昨日新买的转债、今日仍持有 → 今日早盘卖",
+    "codes_re": "^(11|12)"
+   },
+   "mech_text": null,
+   "level": "机械"
+  }
+ },
+ "n": 3,
+ "n_mech": 1,
+ "n_dir": 2,
+ "n_distilled": 0
+}

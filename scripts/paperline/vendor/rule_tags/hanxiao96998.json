@@ -1,0 +1,70 @@
+{
+ "skill": "hanxiao96998",
+ "file": "skills/hanxiao96998-skill/persona/rules.md",
+ "rules": {
+  "R1": {
+   "id": "R1",
+   "title": "核心票松发股份长期底仓 + 双向价格阶梯: 涨时分笔递增价卖, 跌时分笔递降价买, 底仓从不清",
+   "level_tag": "画像",
+   "struck": false,
+   "dir": "双向",
+   "dir_raw": null,
+   "src": "机械补标",
+   "mech": null,
+   "mech_text": null,
+   "level": "话术级"
+  },
+  "R6": {
+   "id": "R6",
+   "title": "后段仓位棘轮: 大跌日递降补核心到 ≥90%, 反弹只卖小档, 终局 99.6% 单吊后清仓",
+   "level_tag": "教训",
+   "struck": false,
+   "dir": "双向",
+   "dir_raw": null,
+   "src": "机械补标",
+   "mech": null,
+   "mech_text": null,
+   "level": "话术级"
+  },
+  "R22": {
+   "id": "R22",
+   "title": "(线索·过时)昨日涨停的持仓次日不卖, 继续拿",
+   "level_tag": "画像",
+   "struck": false,
+   "dir": "卖",
+   "dir_raw": null,
+   "src": "机械补标",
+   "mech": null,
+   "mech_text": null,
+   "level": "话术级"
+  },
+  "R39": {
+   "id": "R39",
+   "title": "新股中签, 上市首日集合竞价卖掉",
+   "level_tag": "画像",
+   "struck": false,
+   "dir": "卖",
+   "dir_raw": null,
+   "src": "机械补标",
+   "mech": null,
+   "mech_text": null,
+   "level": "话术级"
+  },
+  "R41": {
+   "id": "R41",
+   "title": "(小样本)新开卫星头一周内跌到约 -10% 以上 → 绿盘一次清, 不走老卫星\"拖着+红盘解套\"那条路补 R7、R33、",
+   "level_tag": "画像",
+   "struck": false,
+   "dir": null,
+   "dir_raw": null,
+   "src": "机械补标",
+   "mech": null,
+   "mech_text": null,
+   "level": "话术级"
+  }
+ },
+ "n": 5,
+ "n_mech": 0,
+ "n_dir": 4,
+ "n_distilled": 0
+}

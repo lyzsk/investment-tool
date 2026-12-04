@@ -12,10 +12,13 @@
 import json
 import os
 import re
+import sys
 from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "scripts" / "utils" / "lib"))
+from skill_aliases import skill_id  # noqa: E402
 DIR = Path(__file__).resolve().parent / "decisions"
 FLAGS = ROOT / "scripts" / "utils" / "llm" / "chain_flags.txt"
 # 10/20 用户: "反思窗口要按导师持有期, 这样才动态起来, 准确性才高" —— 结算全窗口, 反思 / 回注 / 评估按各导师真实持有交易日中位数挑窗口
@@ -29,7 +32,7 @@ def hold_window(skill):
     if skill in HOLD_OVERRIDE:
         return HOLD_OVERRIDE[skill]
     try:
-        t = (ROOT / "skills" / f"{skill}-skill" / "persona" / "fingerprint.md").read_text(encoding="utf-8")
+        t = (ROOT / "skills" / f"{skill_id(skill)}-skill" / "persona" / "fingerprint.md").read_text(encoding="utf-8")
     except OSError:
         return 1
     m = re.search(r"持有交易日(?:\(非日内\))?[:：]?\s*(\d+(?:\.\d+)?)", t)

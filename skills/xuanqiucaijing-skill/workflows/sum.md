@@ -7,9 +7,9 @@
 
 # 硬数据层(机械)
 
-node scripts/tzzb/gen_tzzb_md.mjs --ledger xuanqiucaijing --all --write
+node scripts/services/mentor/tzzb/gen_tzzb_md.mjs --ledger xuanqiucaijing --all --write
 
 # 推测层(批量, 32B pre-sum + 抽检)
 
-scripts/.venv/Scripts/python.exe scripts/tzzb/llm_batch_tzzb.py --ledger xuanqiucaijing
+scripts/.venv/Scripts/python.exe scripts/services/mentor/tzzb/llm_batch_tzzb.py --ledger xuanqiucaijing
 ```

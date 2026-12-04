@@ -62,6 +62,44 @@ def _load():
     return _C["d"]
 
 
+TRANS = OUT.parent / "regime_transitions.json"
+
+
+def transitions(out=None):
+    """11/9 晚用户令：状态转移矩阵 P(明日|今日)，给 signals / 自选 / paper 共用。
+    输出 regime_transitions.json：{今日分级: {明日分级: 概率, "n": 样本数}}"""
+    from collections import Counter
+    d = out or _load()
+    ks = sorted(d)
+    cnt = {}
+    for a, b in zip(ks, ks[1:]):
+        ta = d[a].get("分级")
+        tb = d[b].get("分级")
+        if ta and tb:
+            cnt.setdefault(ta, Counter())[tb] += 1
+    res = {}
+    for a, c in cnt.items():
+        n = sum(c.values())
+        res[a] = {b: round(v / n, 3) for b, v in c.most_common()}
+        res[a]["n"] = n
+    try:
+        TRANS.write_text(json.dumps(res, ensure_ascii=False, indent=0), encoding="utf-8")
+    except OSError:
+        pass
+    return res
+
+
+def tomorrow(D):
+    """当前分级 → 明日各状态概率（给盘中/盘后直接查）"""
+    try:
+        t = json.loads(TRANS.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        t = transitions()
+    row = _load().get(D) or {}
+    lab = row.get("分级")
+    return t.get(lab) if lab else None
+
+
 def get(D):
     return _load().get(D)
 
@@ -78,10 +116,12 @@ def main():
     ap.add_argument("--since", default="2024-06-01")
     a = ap.parse_args()
     out = build(a.since)
+    tr = transitions(out)
     import collections
     print(len(out), "天", collections.Counter(v["标签"].split("·")[0] for v in out.values()))
     for d in sorted(out)[-8:]:
         print(d, json.dumps(out[d], ensure_ascii=False))
+    print("转移矩阵:", json.dumps(tr, ensure_ascii=False))
 
 
 if __name__ == "__main__":

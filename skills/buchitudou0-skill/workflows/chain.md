@@ -143,7 +143,7 @@
 - 输出：`07_review.md`；contract=`{"预案对照":"..."}`
 
 ````prompt
-任务：对 {date} 的 cb 链做复盘。读 {run_dir}/ 全部产物 + scripts/dfcf/paper/books/A-cb.json 当日成交/废单。预案对照：每个 action 的触发/失效/成交结果 vs 终裁假设；废单逐笔归因（锚错/时段错/价未到）。产出规则修正提案（不过五闸门不许进 rules.md，只进提案区）。
+任务：对 {date} 的 cb 链做复盘。读 {run_dir}/ 全部产物（当日成交/废单）。预案对照：每个 action 的触发/失效/成交结果 vs 终裁假设；废单逐笔归因（锚错/时段错/价未到）。产出规则修正提案（不过五闸门不许进 rules.md，只进提案区）。
 写入 {run_dir}/07_review.md，contract 块：
 ```contract
 {"预案对照":"..."}

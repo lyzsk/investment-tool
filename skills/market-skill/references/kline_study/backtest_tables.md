@@ -1,4 +1,4 @@
-<!-- 由 scripts/kline_study/backtest_daily.py 生成; 行数 2240635; 生成于 2026-10-24 19:49 -->
+<!-- 由 scripts/services/kline/internal/backtest_daily.py 生成; 行数 2240635; 生成于 2026-10-24 19:49 -->
 
 P1 = 信号日 2024-10-24~2025-10-23; P2 = 2025-10-24~2026-10-15。收益单位 %, 未扣成本(往返约 0.2%)。
 

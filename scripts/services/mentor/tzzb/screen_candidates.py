@@ -56,7 +56,7 @@ CGUARD = CROOT / "_guard"
 
 MIN_NEED = 150      # 一个候选账本增量至少要这么多额度才开抓(首次全量会用到上千; 不够的中途停, 下次增量续)
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "utils" / "lib"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "scripts" / "utils" / "lib"))
 
 import mentors  # noqa: E402  10/17 二B-4: 导师登记表
 

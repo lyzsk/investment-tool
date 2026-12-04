@@ -1,4 +1,4 @@
-<!-- 由 scripts/kline_study/analysis_extra.py 生成 -->
+<!-- 由 scripts/services/kline/internal/analysis_extra.py 生成 -->
 
 口径同 backtest_tables.md: T+1 开盘买, 超额=减同日全股票池均值, 按日=先按日期平均再平均, t=按日均值/标准误; 单位 %。
 

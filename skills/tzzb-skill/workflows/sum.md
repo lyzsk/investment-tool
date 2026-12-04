@@ -44,12 +44,12 @@
 
 ### 1. 读高手清单
 
-`scripts/tzzb/tzzb_ledgers.json` 每行一位: `{ledger, name, key, user_key}`。ledger=抓取/原料目录标识, name=md 小节名。
+`scripts/services/mentor/tzzb/tzzb_ledgers.json` 每行一位: `{ledger, name, key, user_key}`。ledger=抓取/原料目录标识, name=md 小节名。
 
 ### 2. 生成硬数据层(零 token)
 
 ```bash
-node scripts/tzzb/gen_tzzb_md.mjs --ledger <ledger> --date <yyyy-MM-dd>
+node scripts/services/mentor/tzzb/gen_tzzb_md.mjs --ledger <ledger> --date <yyyy-MM-dd>
 ```
 
 产出: 净值行(链算日收益+过夜状态+day_positions 真实仓位) + round-trip 明细(FIFO配对, 转债=张/正股=股, 封顶10笔) + 汇总(胜率/平均单笔/平均持仓/名义本金) + ⚠️过夜仓警告。
@@ -62,12 +62,12 @@ node scripts/tzzb/gen_tzzb_md.mjs --ledger <ledger> --date <yyyy-MM-dd>
 ### 2.5 归档当日行情(机械, 不可再生——每次合成必做)
 
 ```bash
-node scripts/quotes/fetch_quotes.mjs --market cb --trends-all   # 当日有腿标的的分钟级分时归档(已存在自动跳过)
+node scripts/services/market/quotes/fetch_quotes.mjs --market cb --trends-all   # 当日有腿标的的分钟级分时归档(已存在自动跳过)
 ```
 
 **分钟级行情东财只留 ~5 天, 当天不归档就永远丢失**(2026-10-02 用户立法: 日后做执行质量复盘——
-卖飞/逃早/更优操作——依赖此数据)。日线缺失标的(新债)顺手 `node scripts/quotes/fetch_quotes.mjs --market cb --kline --code <code>`。
-日线级复盘随时可跑: `scripts/.venv/Scripts/python.exe scripts/tzzb/gen_tzzb_review.py --ledger <id>`(卖分位/卖飞上限/持收增量, 六人泛化版)。
+卖飞/逃早/更优操作——依赖此数据)。日线缺失标的(新债)顺手 `node scripts/services/market/quotes/fetch_quotes.mjs --market cb --kline --code <code>`。
+日线级复盘随时可跑: `scripts/.venv/Scripts/python.exe scripts/services/mentor/tzzb/gen_tzzb_review.py --ledger <id>`(卖分位/卖飞上限/持收增量, 六人泛化版)。
 
 ### 3. 补【推测】思维逆推层(LLM)
 
@@ -88,7 +88,7 @@ node scripts/quotes/fetch_quotes.mjs --market cb --trends-all   # 当日有腿�
 ### 4. 挂载(整小节覆盖)
 
 目标: `md/<year>S<quarter>/<date>.md` → `## 复盘` → `### 同花顺投资账本` → `#### <name>`。
-md 无此骨架(老文件) → 先跑 `node scripts/md/migrate_md_template.mjs` 补骨架, 再写; 当天 md 不存在 → 跳过并在输出里说明。
+md 无此骨架(老文件) → 先跑 `node scripts/services/document/md/migrate_md_template.mjs` 补骨架, 再写; 当天 md 不存在 → 跳过并在输出里说明。
 多高手 = 多个 #### 小节并列, 各写各的。
 
 ### 5. 校验

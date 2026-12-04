@@ -46,9 +46,11 @@ function jitter() {
 }
 
 /* GET JSON: 风控页/验证页是 HTML("<" 开头)而非 JSON, 直接抛错让调用方走 catch 降级 */
-async function getJson(url, referer = "https://www.bilibili.com") {
+async function getJson(url, referer = "https://www.bilibili.com", cookie = null) {
   let r;
-  try { r = await gfetch(url, { headers: { ...UA, Referer: referer } }); }
+  const h = { ...UA, Referer: referer };
+  if (cookie) h.Cookie = cookie;   // 11/10: playurl 补 buvid cookie（B站收紧后不带 cookie 不给音频流）
+  try { r = await gfetch(url, { headers: h }); }
   catch (e) { if (e.kind === "BLOCKED") throw new Error("risk-blocked(熔断中): " + url.slice(0, 80)); throw e; }
   const t = await r.text();
   if (t.startsWith("<")) throw new Error("risk-blocked: " + url.slice(0, 80));
@@ -274,9 +276,10 @@ async function discoverBySearch() {
 }
 
 /* 下载单个视频的全部产物: mp4(画面) + m4a(音轨) + json(元数据) */
-async function downloadProducts(video, outDir, wantVideo, wantAudio) {
+async function downloadProducts(video, outDir, wantVideo, wantAudio, cookie = null) {
   // 一次 playurl 同时拿 dash.audio + dash.video(原来两个脚本各调一次=重复请求)
-  const play = await getJson(`https://api.bilibili.com/x/player/playurl?bvid=${video.bvid}&cid=${video.cid}&fnval=16&fourk=0`);
+  if (!cookie) { try { cookie = await buvidCookie(); } catch (e) { console.error(`buvid 获取失败(download): ${e.message}`); } }
+  const play = await getJson(`https://api.bilibili.com/x/player/playurl?bvid=${video.bvid}&cid=${video.cid}&fnval=16&fourk=0`, "https://www.bilibili.com", cookie);
 
   if (wantAudio) {
     const m4a = path.join(outDir, `${video.bvid}.m4a`);

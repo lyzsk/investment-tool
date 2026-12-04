@@ -674,7 +674,7 @@ def limit_now(sec, pc, day=None):
 
         return None, None
 
-    sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "utils" / "lib"))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "scripts" / "utils" / "lib"))
 
     import a_rules as AR   # noqa: PLC0415
 

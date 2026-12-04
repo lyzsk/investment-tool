@@ -1,0 +1,103 @@
+--- v090_20261111-2209/persona/fingerprint.md
++++ v091_20261112-0016/persona/fingerprint.md
+@@ -1,5 +1,5 @@
+ # 悟到空方为悟道(wudaokongfang) 交易指纹·机械层
+ 
+-> 生成: 2026-11-11T22:05:19 | 脚本: scripts/services/mentor/tzzb/mentor_fingerprint.py(零 token, 只读) | as-of: 全量
++> 生成: 2026-11-11T23:24:30 | 脚本: scripts/services/mentor/tzzb/mentor_fingerprint.py(零 token, 只读) | as-of: 全量
+ > 数据窗口: 2025-10-13 ~ 2026-11-11 | 成交腿 1394 | 买入事件(日×票) 539, 其中新开仓 277 | 卖出事件 530
+ > 行情面板: 2025-06-03 ~ 2026-11-11(行情库 kline_day, 不复权价+交易所昨收) | 新开仓中有行情的占 99%
+--- v090_20261111-2209/persona/orders_inferred.json
++++ v091_20261112-0016/persona/orders_inferred.json
+@@ -2,5 +2,5 @@
+  "ledger": "wudaokongfang",
+  "generated": "2026-10-17 13:16",
+- "script": "scripts/tzzb/order_inference.py",
++ "script": "scripts/services/mentor/tzzb/order_inference.py",
+  "method": "成交方式=tick test+分钟K位置+穿价检查的打分(每笔概率); 被动单挂单时刻窗口=上次穿价之后; 深度 d=(τ0价-挂价)/τ0价(卖取反), τ0 规则由用户实盘真值选; 去偏=1/π 加权, π=本导师交易过的(票,日)分钟路径上假想挂单 H 分钟内首达概率(σ√H 归一)",
+  "assumptions": {
+--- v090_20261111-2209/persona/rules.md
++++ v091_20261112-0016/persona/rules.md
+@@ -1,4 +1,4 @@
+ # 悟到空方为悟道 rules（10/17 建档；深度蒸馏后填充，不编造）
+-> 核销过程记录(竞争假设 / 证伪条件 / 反例 / 登记后样本)在同目录 `rule_log.md`, 按 ### 规则编号分节(10/26 起; scripts/md/rules_split_log.py 每晚挪)
++> 核销过程记录(竞争假设 / 证伪条件 / 反例 / 登记后样本)在同目录 `rule_log.md`, 按 ### 规则编号分节(10/26 起; scripts/services/document/md/rules_split_log.py 每晚挪)
+ 
+ > **2026-10-18 全历史回溯蒸馏 v2 草稿**(覆盖 10-17 草稿; 10-17 版 R1~R7 逐条用全历史核销, 编号不变, 新增从 R8 起)。
+@@ -79,5 +79,5 @@
+ 
+ 
+-> 源: skills/wudaokongfang-skill/persona/fingerprint.md(全历史逐笔, 窗口 2025-10-13~2026-10-16)+ scripts/tzzb/model_out/reports/hold_mining_wudaokongfang.md(544 持仓日, 前段 ≤2026-06-29 挖、后段验)。
++> 源: skills/wudaokongfang-skill/persona/fingerprint.md(全历史逐笔, 窗口 2025-10-13~2026-10-16)+ scripts/services/mentor/tzzb/model_out/reports/hold_mining_wudaokongfang.md(544 持仓日, 前段 ≤2026-06-29 挖、后段验)。
+ > 口径: hold_mining 条目的"占比 / n"均为挖掘段数字, 时间外数字单列; fingerprint 各节**未做时间外验证**(第七/九节除外), 引用时按 [样本 n] 标, 不标"时间外通过"。
+ > 只有 R10、R11 两条是 hold_mining"时间外通过"的规则主体; R12~R17 为时间外未通过的 [线索]/[小样本]。
+@@ -86,5 +86,5 @@
+ 
+ 
+-> 源: `skills/wudaokongfang-skill/persona/case_log/index.md`(246 日机械标签) + `case_log/2025-10.md ~ 2026-10.md`(13 个月日卡全部通读) + `scripts/tzzb/model_out/reports/hold_mining_wudaokongfang.md`(滚动验证版)。
++> 源: `skills/wudaokongfang-skill/persona/case_log/index.md`(246 日机械标签) + `case_log/2025-10.md ~ 2026-10.md`(13 个月日卡全部通读) + `scripts/services/mentor/tzzb/model_out/reports/hold_mining_wudaokongfang.md`(滚动验证版)。
+ > 口径: hold_mining 条目的 n / 占比 = 全样本合计(报告原文), 滚动验证结论原文照抄; 日卡数字(时刻 / 价格 / 较昨收 / 较开 / 仓位 / 次日)= 日卡原文; 标"枚举"的计数 = 本轮逐卡人工数出, 日期全部列出、可逐条复核, **可能有漏**, 未经脚本。
+ > "次日 X%"= 日卡「结果(次日)」行原文(新开 / 余仓 = 该票次日涨跌; 卖出 = 卖后次日收较卖价)。
+--- v090_20261111-2209/persona/rules_index.md
++++ v091_20261112-0016/persona/rules_index.md
+@@ -2,5 +2,5 @@
+ > 源: rules.md(5 条/29KB)。本索引=常驻; **禁全量读 rules.md**。
+ > 捞全文: grep -n "<编号> " skills/wudaokongfang-skill/persona/rules.md 得行号, 读到下一条规则前(10/11 修: 原写死 taoge 路径)。
+-> 标记: ✅=已验证(md/plan-a) ⏳=待验证/话术 ❌=已证伪/已失效(反例优先, 保留); ⏱验MM-DD·状态=最近证据日 + 活跃/待复核(20 个交易日没新证据, 用时降权)/已否定(保留不删)
++> 标记: ✅=已验证(md) ⏳=待验证/话术 ❌=已证伪/已失效(反例优先, 保留); ⏱验MM-DD·状态=最近证据日 + 活跃/待复核(20 个交易日没新证据, 用时降权)/已否定(保留不删)
+ 
+ ## R 类(5 条)
+--- v090_20261111-2209/workflows/chain.md
++++ v091_20261112-0016/workflows/chain.md
+@@ -2,6 +2,4 @@
+ 
+ > 定位：七步链每一步的**输入/输出/prompt 模板/哨兵/失败重跑粒度**以本文档为唯一定义。
+-> 驱动器=原 `scripts/plan-a/run_wudaokongfang_chain.py`(**2026-10-02 plan-a 废除, 归档已被用户删除不可恢复**;
+-> 本文档的 prompt 模板与契约仍有效, 需要重建驱动器时按本文档实现, 与 plan-a 代码无关)。
+ > **prompt 纯文本可移植**：hermes(kimi-k3) 与 claude headless 共用同一条链，模板只引用文件路径+占位符，不绑定任何 agent 框架。
+ > 纪律：单模型多 pass + 落盘契约，**禁多 agent 互聊和稀泥**（9/28 立法）；事实走确定性代码，LLM 只做判断/评分/表态。
+@@ -11,5 +9,5 @@
+ 
+ ```
+-run_dir = results/wudaokongfang_chain/live-<yyyymmdd>/(10/2 改: 原 plan-a/backtest/runs 已随 plan-a 废除)
++run_dir = results/wudaokongfang_chain/live-<yyyymmdd>/
+ facts.txt            # harness 确定性代码写（build_facts；市场扫描段待 Ⅰ.2 scan.mjs 接入）
+ 01_facts.md → 02_analysis.md → 03_debate.md → 04_plan.md → 05_risk.md → 06_verdict.md → validate_report.md
+@@ -29,5 +27,4 @@
+ | 1455 尾盘 | 02→04→06 | 尾盘竞价决策，14:57 前落地 |
+ 
+-- 每个 slot 前 5min 由 `scripts/dfcf/paper/facts.mjs --slot <HHMM>` 构建事实包，驱动器复制为 `{run_dir}/facts.txt`（01 的输入；facts.mjs=共享事实层唯一构建者）。
+ - 盘中子链重跑前旧产物改名 `*.prev.md`（见通用规范）；06 终裁 actions 由驱动器机械转 plans 行（LLM 不直接写 plans，防格式漂移）。
+ - 决策输出三选一契约（治"永远空仓"bug）：每次 06 必须落地 立即单/条件单/空仓+进场触发条件 之一；`no_trade=true` 时 actions 必须含进场条件单。
+@@ -42,5 +39,5 @@
+ - **失败重跑粒度=单步**：哨兵缺/contract 校验败 → 带失败原因回炉**本步**（≤2 次），不整链重来；再败=链中止 exit 1。
+ - **盘中重跑归档**：子链重跑前把被覆盖的旧产物改名 `*.prev.md`（市态对比+溯源用）。
+-- **B3 分级加载（2026-10-03）**：rules.md 全量（239KB/134 条）**禁进任何步的 context**；常驻=元指令+profile.md+rules_index.md（索引，驱动器每轮起跑前 `node scripts/md/gen_rules_index.mjs` 自动重建防 stale）；需要某条全文 `grep -n "^### <编号>" rules.md` 按行号捞到下一个 ### 前。
++- **B3 分级加载（2026-10-03）**：rules.md 全量（239KB/134 条）**禁进任何步的 context**；常驻=元指令+profile.md+rules_index.md（索引，驱动器每轮起跑前 `node scripts/services/document/md/gen_rules_index.mjs` 自动重建防 stale）；需要某条全文 `grep -n "^### <编号>" rules.md` 按行号捞到下一个 ### 前。
+ 
+ ## 交叉验证（TODO 0.6 + 用户修正案"至少两次且双向"的落地映射）
+--- v090_20261111-2209/workflows/distill.md
++++ v091_20261112-0016/workflows/distill.md
+@@ -11,5 +11,5 @@
+ ```bash
+ 
+-scripts/.venv/Scripts/python.exe -X utf8 scripts/tzzb/... # 经 tzzb-skill distill 流程, --ledger wudaokongfang
++scripts/.venv/Scripts/python.exe -X utf8 scripts/services/mentor/tzzb/... # 经 tzzb-skill distill 流程, --ledger wudaokongfang
+ 
+ ```
+--- v090_20261111-2209/workflows/sum.md
++++ v091_20261112-0016/workflows/sum.md
+@@ -17,5 +17,5 @@
+ 
+ 
+-node scripts/tzzb/gen_tzzb_md.mjs --ledger wudaokongfang --all --write
++node scripts/services/mentor/tzzb/gen_tzzb_md.mjs --ledger wudaokongfang --all --write
+ 
+ 
+@@ -25,5 +25,5 @@
+ 
+ 
+-scripts/.venv/Scripts/python.exe scripts/tzzb/llm_batch_tzzb.py --ledger wudaokongfang
++scripts/.venv/Scripts/python.exe scripts/services/mentor/tzzb/llm_batch_tzzb.py --ledger wudaokongfang
+ 
+ ```

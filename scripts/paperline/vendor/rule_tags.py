@@ -25,6 +25,7 @@ SKILLS = ROOT / "skills"
 OUT = HERE / "rule_tags"
 sys.path.insert(0, str(ROOT / "scripts" / "utils" / "lib"))
 import mentors  # noqa: E402  10/17 二B-4: 导师登记表
+from skill_aliases import skill_id  # noqa: E402
 TZZB = [x for x in mentors.ids("tzzb") if x != "buchitudou0"] + ["buchitudou0"]   # 土豆排末(原顺序)
 HEAD = re.compile(r"^#{3,4}\s+(R\d+)\s+(.+?)\s*$", re.M)
 BUY_W = re.compile(r"买|吸|建仓|入场|加仓|排板|打板|接回|低吸|追涨|开仓|上车|抢筹")
@@ -113,7 +114,7 @@ def build_one(skill):
     if not f.exists():
         return None
     rules = [tag_rule(r) for r in parse_rules(f.read_text(encoding="utf-8", errors="replace"))]
-    return {"skill": skill, "file": f"skills/{skill}-skill/persona/rules.md", "rules": {r["id"]: r for r in rules},
+    return {"skill": skill_id(skill), "file": f"skills/{skill_id(skill)}-skill/persona/rules.md", "rules": {r["id"]: r for r in rules},
             "n": len(rules), "n_mech": sum(1 for r in rules if r["mech"]), "n_dir": sum(1 for r in rules if r["dir"]),
             "n_distilled": sum(1 for r in rules if r["src"] == "蒸馏标注")}
 
